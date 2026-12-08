@@ -39,7 +39,7 @@
 | Task | Model | Result |
 |---|---|---|
 | PORT_PLAN.md from web game | sonnet | done |
-| Player body/weapons/abilities | sonnet | running |
+| Player body/weapons/abilities | sonnet | done, merged (12 EditMode tests) |
 | Vampires + wave director + modifiers | sonnet | done, merged (16 EditMode tests) |
 | Run flow + shop + level-up + pickups | sonnet | running |
 | Boss Bvici | sonnet | done, merged (9 EditMode tests) |
