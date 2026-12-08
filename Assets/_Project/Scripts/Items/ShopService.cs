@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using UnityEngine;
+using AfterHour.Core;
+
+namespace AfterHour.Items
+{
+    public enum PurchaseResult { Ok, Sold, Poor, Invalid }
+
+    /// <summary>One shop slot: item, current price (discount applied) and whether it is bought.</summary>
+    public sealed class ShopOffer { public string ItemId; public int Price; public bool Sold; }
+
+    /// <summary>
+    /// The bar shop (port of rollOffers / priceOf / buy / reroll): 4 slots, rarity per slot weighted by
+    /// the wave phase and luck, no duplicates, owned items never offered, reroll cost 5+2n with one free
+    /// reroll per visit for Stammgast. Takes the RunState as parameter so it is unit-testable and
+    /// survives RunState replacement on a new run.
+    /// </summary>
+    public sealed class ShopService
+    {
+        readonly GameConfig _cfg; readonly SimRandom _rng;
+        public readonly List<ShopOffer> Offers = new List<ShopOffer>();
+        public int Rerolls { get; private set; }
+        public bool FreeUsed { get; private set; }
+
+        public ShopService(GameConfig cfg, SimRandom rng) { _cfg = cfg; _rng = rng; }
+
+        /// <summary>A new shop visit (each intermission): fresh offers, reroll counters reset.</summary>
+        public void NewVisit(RunState run) { Rerolls = 0; FreeUsed = false; Roll(run); }
+
+        /// <summary>Rarity weights of the current wave, non-common ones scaled by luck (min factor 0.1).</summary>
+        public float[] RarityWeights(RunState run)
+        {
+            var w = (float[])_cfg.Economy.RarityWeightsForWave(run.Wave, _cfg.Waves.bossEvery).Clone();
+            float luck = Mathf.Max(0.1f, 1f + run.Stats.luck);
+            for (int i = 1; i < w.Length; i++) w[i] *= luck;
+            return w;
+        }
+
+        public int PriceOf(RunState run, ItemDef it)
+            => Mathf.Max(1, SimMath.Round(it.price * (1f - Mathf.Min(_cfg.Tuning.maxDiscount, run.Stats.discount))));
+
+        public int PriceOf(RunState run, string itemId) => PriceOf(run, _cfg.Economy.Item(itemId));
+
+        void Available(RunState run, int rarity, List<string> taken, List<ItemDef> into)
+        {
+            into.Clear();
+            foreach (var it in _cfg.Economy.items)
+                if (it.rarity == rarity && !run.Owns(it.id) && !taken.Contains(it.id)) into.Add(it);
+        }
+
+        /// <summary>Rolls a fresh set of offers (also used by reroll).</summary>
+        public void Roll(RunState run)
+        {
+            Offers.Clear();
+            var weights = RarityWeights(run);
+            var taken = new List<string>();
+            var cand = new float[weights.Length];
+            var pool = new List<ItemDef>();
+            for (int slot = 0; slot < _cfg.Economy.shopSlots; slot++)
+            {
+                bool any = false;
+                for (int r = 0; r < weights.Length; r++)
+                {
+                    Available(run, r, taken, pool);
+                    bool ok = weights[r] > 0f && pool.Count > 0;
+                    cand[r] = ok ? weights[r] : 0f; any |= ok;
+                }
+                if (!any) break;
+                int rar = _rng.Weighted(cand);
+                Available(run, rar, taken, pool);
+                var it = pool[_rng.Range(0, pool.Count)];
+                taken.Add(it.id);
+                Offers.Add(new ShopOffer { ItemId = it.id, Price = PriceOf(run, it) });
+            }
+        }
+
+        /// <summary>Prices change when a discount item is bought.</summary>
+        public void RefreshPrices(RunState run) { foreach (var o in Offers) o.Price = PriceOf(run, o.ItemId); }
+
+        public int RerollCost(RunState run)
+            => run.Stats.freeReroll && !FreeUsed ? 0 : _cfg.Economy.rerollBase + _cfg.Economy.rerollStep * Rerolls;
+
+        public PurchaseResult Buy(RunState run, int slot)
+        {
+            if (slot < 0 || slot >= Offers.Count) return PurchaseResult.Invalid;
+            var o = Offers[slot];
+            if (o.Sold) return PurchaseResult.Sold;
+            if (run.Marks < o.Price) return PurchaseResult.Poor;
+            run.TrySpend(o.Price);
+            run.Owned.Add(o.ItemId);
+            run.ItemsBought++;
+            run.Recalc();
+            o.Sold = true;
+            RefreshPrices(run);
+            return PurchaseResult.Ok;
+        }
+
+        public PurchaseResult Reroll(RunState run)
+        {
+            int cost = RerollCost(run);
+            if (run.Marks < cost) return PurchaseResult.Poor;
+            if (cost > 0) run.TrySpend(cost);
+            if (cost == 0) FreeUsed = true; else Rerolls++;
+            Roll(run);
+            return PurchaseResult.Ok;
+        }
+    }
+}

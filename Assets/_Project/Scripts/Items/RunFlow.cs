@@ -1,0 +1,350 @@
+using System.Collections.Generic;
+using UnityEngine;
+using AfterHour.Core;
+
+namespace AfterHour.Items
+{
+    /// <summary>A chest card: which slot ("q" / "space") gets which new ability.</summary>
+    public struct ChestOffer { public string Slot; public string AbilityId; }
+
+    /// <summary>
+    /// The run phase machine (port of startRun / startWave / endWave / enterIntermission / gameOver /
+    /// continueRun, shop, level-up and chest of the web game). Sets the arena phase, owns the shop and
+    /// level-up services, persists the run through an <see cref="IRunStore"/> and exposes read-only
+    /// state for the UI. Also an arena system: while in the intermission it watches the chest.
+    /// </summary>
+    public sealed class RunFlow : IRunFlow, IArenaSystem
+    {
+        readonly Arena _a;
+        readonly ShopService _shop;
+        readonly LevelUpService _level;
+        readonly List<ChestOffer> _chestOffers = new List<ChestOffer>();
+        ChestPickup _chest;
+
+        /// <summary>Run tempo preset (BPM) applied by <see cref="StartNewRun"/>.</summary>
+        public float Bpm = 140f;
+        /// <summary>Save target. Default PlayerPrefs in interactive play (see ItemsInstaller), memory otherwise.</summary>
+        public IRunStore Store;
+
+        public int Order => 100;
+
+        // ---- read-only state for the UI / bots
+        public IReadOnlyList<ShopOffer> ShopOffers => _shop.Offers;
+        public IReadOnlyList<LevelOffer> LevelOffers => _level.Offers;
+        public IReadOnlyList<ChestOffer> ChestOffers => _chestOffers;
+        public int ShopRerollCost => _shop.RerollCost(_a.Run);
+        public int LevelRerollCost => _level.RerollCost;
+        public bool HasChest => _chest != null && !_chest.Removed;
+        /// <summary>HP restored by the regeneration at the start of the last intermission.</summary>
+        public int LastHealed { get; private set; }
+        /// <summary>Wave number that was cleared last (also the wave of the win screen).</summary>
+        public int LastWaveCleared { get; private set; }
+        /// <summary>Marks collected (+) or lost (-) from the floor at the last wave end.</summary>
+        public int LastLyingDelta { get; private set; }
+        public int LastInterest { get; private set; }
+        public int BestWave => Store?.BestWave ?? 0;
+        public bool HasSavedRun => Store != null && Store.HasRun;
+        public ShopService Shop => _shop;
+        public LevelUpService LevelUp => _level;
+
+        public RunFlow(Arena arena, ShopService shop, LevelUpService level, IRunStore store)
+        {
+            _a = arena; _shop = shop; _level = level; Store = store;
+        }
+
+        RunState Run => _a.Run;
+        GameConfig Cfg => _a.Config;
+        IPlayerInfo Player => _a.Get<IPlayerInfo>();
+
+        // ------------------------------------------------------------------ start / continue
+        public void StartNewRun()
+        {
+            Store?.ClearRun();
+            ResetWorld();
+            _a.ResetRun();
+            Run.BpmPreset = Mathf.RoundToInt(Bpm);
+            _a.Tempo = Arena.TempoForBpm(Bpm);
+            _a.Get<IHeroSpawner>()?.ResetHeroes(true);
+            StartWave(1);
+        }
+
+        /// <summary>Loads the saved run (if any) and enters its intermission. False if there is none.</summary>
+        public bool ContinueSavedRun()
+        {
+            if (Store == null || !Store.HasRun) return false;
+            string json = Store.LoadRun();
+            if (string.IsNullOrEmpty(json)) return false;
+            ResetWorld();
+            _a.ResetRun();
+            JsonUtility.FromJsonOverwrite(json, Run);
+            if (Run.Wave <= 0) { _a.ResetRun(); return false; }
+            Run.Bind(Cfg, _a.Events);
+            _a.Tempo = Arena.TempoForBpm(Run.BpmPreset);
+            _a.Get<IHeroSpawner>()?.ResetHeroes(true);
+            SyncBodyHp(0, true);
+            EnterIntermission(false);
+            return true;
+        }
+
+        void ResetWorld()
+        {
+            _chest = null;
+            _a.Roster.Clear(true);
+            _a.Scheduler.Clear();
+        }
+
+        // ------------------------------------------------------------------ waves
+        public void StartWave(int n)
+        {
+            RemoveChest();
+            Run.Wave = n;
+            Player?.ResetForWave();
+            _a.SetPhase(RunPhase.Playing);
+            _a.Get<IWaveInfo>()?.StartWave(n);
+            _a.Events.RaiseCue(Cue.WaveStart, Vector2.zero);
+            _a.Events.RaiseWaveStarted(n);
+        }
+
+        /// <summary>Wave over (timer ran out or boss defeated): port of endWave.</summary>
+        public void WaveCleared()
+        {
+            if (_a.Phase != RunPhase.Playing) return;
+            int wave = Run.Wave;
+            LastWaveCleared = wave;
+            // Afterhour-Ticket: a free grey upgrade
+            if (Run.Stats.afterhour && Cfg.Economy.upgrades.Length > 0)
+            {
+                var up = Cfg.Economy.upgrades[_a.Rng.Range(0, Cfg.Economy.upgrades.Length)];
+                int old = Run.Stats.maxHp;
+                Run.Picks.Add(new UpgradePick(up.id, 0));
+                Run.Recalc();
+                SyncBodyHp(old, false);
+            }
+            var pickups = _a.Get<IPickupFactory>();
+            pickups?.ClearHazards();
+            // remaining vampires die without rewards
+            var combat = _a.Get<ICombat>();
+            var list = _a.Roster.Of(EntityKind.Vampire);
+            var tmp = new List<SimEntity>(list);
+            foreach (var e in tmp) if (e is HostileBody h && !h.Dying) combat?.Kill(h, false);
+            _a.Scheduler.Cancel(SchedTag.Wave);
+            _a.Events.RaiseWaveCleared(wave);
+            // marks on the floor
+            LastLyingDelta = pickups != null
+                ? pickups.EndOfWaveMarks(Run.Stats.autoCollect, Run.Stats.goldFlask, Cfg.Economy.lyingLossFraction) : 0;
+            // interest on saved marks
+            LastInterest = 0;
+            if (Run.Stats.interest > 0 && Run.Marks > 0)
+            {
+                int z = Mathf.FloorToInt(Run.Marks * Run.Stats.interest + 0.0001f);
+                if (z > 0) { Run.AddMarks(z); LastInterest = z; }
+            }
+            if (wave == Cfg.Waves.totalWaves && !Run.Endless)
+            {
+                Store?.ClearRun();
+                Store?.SaveBest(wave);
+                _a.SetPhase(RunPhase.Win);
+                _a.Events.RaiseCue(Cue.WaveClear, Vector2.zero);
+                return;
+            }
+            _a.Events.RaiseCue(Cue.WaveClear, Vector2.zero);
+            EnterIntermission(true);
+        }
+
+        public void BossDefeatedFinal() => WaveCleared();
+
+        void EnterIntermission(bool fresh)
+        {
+            _a.SetPhase(RunPhase.Intermission);
+            LastHealed = 0;
+            var body = Player?.Body;
+            if (fresh && body != null)
+            {
+                float before = body.Hp;
+                body.Heal(SimMath.Round(Run.Stats.regen));
+                LastHealed = Mathf.RoundToInt(body.Hp - before);
+                if (LastHealed > 0) _a.Events.RaiseCue(Cue.PickupHeal, body.Position);
+            }
+            _shop.NewVisit(Run);
+            if (fresh && Cfg.Waves.IsBossWave(Run.Wave)) SpawnChest();
+            Save();
+            if (Run.PendingLevels > 0) OpenLevelUp();
+        }
+
+        public void ContinueToNextWave()
+        {
+            if (_a.Phase != RunPhase.Intermission) return;
+            StartWave(Run.Wave + 1);
+        }
+
+        // ------------------------------------------------------------------ shop
+        public void OpenShop()
+        {
+            if (_a.Phase != RunPhase.Intermission) return;
+            if (_shop.Offers.Count == 0) _shop.NewVisit(Run);
+            _a.SetPhase(RunPhase.Shop);
+        }
+
+        public void CloseShop()
+        {
+            if (_a.Phase != RunPhase.Shop) return;
+            _a.SetPhase(RunPhase.Intermission);
+        }
+
+        public bool Buy(int slot)
+        {
+            if (_a.Phase != RunPhase.Shop) return false;
+            int oldMax = Run.Stats.maxHp;
+            var r = _shop.Buy(Run, slot);
+            if (r != PurchaseResult.Ok)
+            {
+                if (r == PurchaseResult.Poor) _a.Events.RaiseCue(Cue.Error, Vector2.zero);
+                return false;
+            }
+            SyncBodyHp(oldMax, false);
+            _a.Events.RaiseCue(Cue.ShopBuy, Vector2.zero);
+            _a.Events.RaiseItemBought(_shop.Offers[slot].ItemId);
+            Save();
+            return true;
+        }
+
+        public bool RerollShop()
+        {
+            if (_a.Phase != RunPhase.Shop) return false;
+            if (_shop.Reroll(Run) != PurchaseResult.Ok) { _a.Events.RaiseCue(Cue.Error, Vector2.zero); return false; }
+            _a.Events.RaiseCue(Cue.ShopReroll, Vector2.zero);
+            return true;
+        }
+
+        // ------------------------------------------------------------------ level-up
+        void OpenLevelUp()
+        {
+            _a.SetPhase(RunPhase.LevelUp);
+            _level.Open(Run);
+        }
+
+        public void PickLevelUp(int index)
+        {
+            if (_a.Phase != RunPhase.LevelUp) return;
+            int oldMax = Run.Stats.maxHp;
+            if (!_level.Pick(Run, index)) return;
+            SyncBodyHp(oldMax, false);
+            _a.Events.RaiseCue(Cue.ShopBuy, Vector2.zero);
+            Save();
+            if (Run.PendingLevels > 0) _level.Open(Run);
+            else _a.SetPhase(RunPhase.Intermission);
+        }
+
+        public bool RerollLevelUp()
+        {
+            if (_a.Phase != RunPhase.LevelUp) return false;
+            if (!_level.Reroll(Run)) { _a.Events.RaiseCue(Cue.Error, Vector2.zero); return false; }
+            _a.Events.RaiseCue(Cue.ShopReroll, Vector2.zero);
+            return true;
+        }
+
+        // ------------------------------------------------------------------ chest
+        void SpawnChest()
+        {
+            RemoveChest();
+            _chest = (_a.Get<IPickupFactory>() as PickupFactory)?.SpawnChest(Cfg.Arena.chestPos);
+        }
+
+        void RemoveChest()
+        {
+            if (_chest != null) _chest.Remove();
+            _chest = null;
+        }
+
+        /// <summary>Opens the chest immediately (bots cannot walk to it). No-op without chest.</summary>
+        public void OpenChestNow()
+        {
+            if (_a.Phase == RunPhase.Intermission && HasChest) OpenChest();
+        }
+
+        void OpenChest()
+        {
+            RemoveChest();
+            _chestOffers.Clear();
+            AddChestOffer("q", Cfg.Abilities.qIds, Run.AbilityQ);
+            AddChestOffer("space", Cfg.Abilities.spaceIds, Run.AbilitySpace);
+            _a.Events.RaiseCue(Cue.ChestOpen, Cfg.Arena.chestPos);
+            _a.SetPhase(RunPhase.Chest);
+        }
+
+        void AddChestOffer(string slot, string[] ids, string current)
+        {
+            var pool = new List<string>();
+            foreach (var id in ids) if (id != current) pool.Add(id);
+            if (pool.Count == 0) return;
+            _chestOffers.Add(new ChestOffer { Slot = slot, AbilityId = pool[_a.Rng.Range(0, pool.Count)] });
+        }
+
+        /// <summary>index into <see cref="ChestOffers"/>; -1 keeps the current abilities.</summary>
+        public void PickChest(int index)
+        {
+            if (_a.Phase != RunPhase.Chest) return;
+            if (index >= 0 && index < _chestOffers.Count)
+            {
+                var o = _chestOffers[index];
+                if (o.Slot == "q") Run.AbilityQ = o.AbilityId; else Run.AbilitySpace = o.AbilityId;
+                _a.Events.RaiseCue(Cue.LevelUp, Vector2.zero);
+            }
+            _chestOffers.Clear();
+            _a.SetPhase(RunPhase.Intermission);
+            Save();
+        }
+
+        // ------------------------------------------------------------------ pause / end
+        public void TogglePause()
+        {
+            if (_a.Phase == RunPhase.Playing) _a.SetPhase(RunPhase.Paused);
+            else if (_a.Phase == RunPhase.Paused) _a.SetPhase(RunPhase.Playing);
+        }
+
+        public void GameOver()
+        {
+            if (_a.Phase == RunPhase.GameOver || _a.Phase == RunPhase.Win || _a.Phase == RunPhase.Title) return;
+            Store?.ClearRun();
+            Store?.SaveBest(Mathf.Max(0, Run.Wave - 1));
+            _a.SetPhase(RunPhase.GameOver);
+        }
+
+        public void ContinueEndless()
+        {
+            if (_a.Phase != RunPhase.Win) return;
+            Run.Endless = true;
+            _a.Events.RaiseMessage("endless");
+            _a.Events.RaiseCue(Cue.WaveClear, Vector2.zero);
+            EnterIntermission(true);
+        }
+
+        // ------------------------------------------------------------------ tick
+        public void SimTick(float dt)
+        {
+            if (_a.Phase != RunPhase.Intermission || !HasChest) return;
+            var body = Player?.Body;
+            if (body == null) return;
+            if (Vector2.Distance(body.Position, Cfg.Arena.chestPos) <= Cfg.Arena.chestRadius) OpenChest();
+        }
+
+        // ------------------------------------------------------------------ helpers
+        void Save()
+        {
+            if (Store == null) return;
+            Store.SaveRun(JsonUtility.ToJson(Run));
+        }
+
+        /// <summary>Port of recalcStats' HP rule: gaining max HP heals that amount; HP is capped to the new max.</summary>
+        void SyncBodyHp(int oldMax, bool setOnly)
+        {
+            var body = Player?.Body;
+            if (body == null) return;
+            int max = Run.Stats.maxHp;
+            body.MaxHp = max;
+            if (setOnly) { body.Hp = Mathf.Min(body.Hp, max); return; }
+            if (max > oldMax) body.Heal(max - oldMax);
+            body.Hp = Mathf.Min(body.Hp, max);
+        }
+    }
+}
