@@ -12,7 +12,7 @@ namespace AfterHour.UI
     /// The app shell placed in the game scene. Creates the Arena (WorldScale 0.05) from a GameConfigAsset,
     /// installs all gameplay features (ArenaBootstrap), then attaches the presentation: ArtDirector,
     /// CameraRig and UIRoot, plus an EventSystem if the scene has none. Also plugs in the human input brain
-    /// (via <see cref="HumanBrainFactory"/>, set by the orchestrator) unless autoplay is on.
+    /// (HumanInputBrain on the player body) unless autoplay is on.
     /// Everything is null-safe: missing gameplay services never break the shell.
     /// </summary>
     [DefaultExecutionOrder(-200)]
@@ -32,7 +32,6 @@ namespace AfterHour.UI
         /// orchestrator plugs it in (see docs/CORE_REQUESTS.md). The brain is assigned to the player body's
         /// "Brain" member (property or field of type IPlayerBrain) whenever a new player body appears.
         /// </summary>
-        public Func<Arena, Camera, IPlayerBrain> HumanBrainFactory;
 
         public Arena Arena { get; private set; }
         public ArtDirector Art { get; private set; }
@@ -89,7 +88,9 @@ namespace AfterHour.UI
             if (Arena == null) return;
             Arena.Tempo = Arena.TempoForBpm(Settings.Bpm);
             if (Arena.Run != null) Arena.Run.BpmPreset = Settings.Bpm;
-            Arena.Config.Partner.enabledByDefault = !Settings.PlaySolo;
+            var flow = Arena.Get<AfterHour.Items.RunFlow>();
+            if (flow != null) flow.Bpm = Settings.Bpm;                       // RunFlow applies tempo on StartNewRun
+            Arena.Get<AfterHour.Partner.PartnerSpawner>()?.SetEnabled(!Settings.PlaySolo);
         }
 
         void StartAutoplay()
@@ -108,26 +109,13 @@ namespace AfterHour.UI
 
         void Update()
         {
-            if (Arena == null || Autoplay || HumanBrainFactory == null) return;
+            if (Arena == null || Autoplay) return;
             var body = Arena.Get<IPlayerInfo>()?.Body;
             if (body == null || body == _brainBody) return;
             _brainBody = body;
-            IPlayerBrain brain = null;
-            try { brain = HumanBrainFactory(Arena, Rig != null ? Rig.Camera : Camera.main); }
-            catch (Exception e) { Debug.LogError("[AfterHour] human brain factory failed: " + e.Message); }
-            if (brain != null) AssignBrain(body, brain);
-        }
-
-        /// <summary>Sets the "Brain" member of the player body (the only reflection in the shell, resolved once per body).</summary>
-        static void AssignBrain(HeroBody body, IPlayerBrain brain)
-        {
-            const BindingFlags F = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
-            var t = body.GetType();
-            var p = t.GetProperty("Brain", F);
-            if (p != null && p.CanWrite && p.PropertyType.IsAssignableFrom(brain.GetType())) { p.SetValue(body, brain); return; }
-            var f = t.GetField("Brain", F);
-            if (f != null && f.FieldType.IsAssignableFrom(brain.GetType())) { f.SetValue(body, brain); return; }
-            Debug.LogWarning("[AfterHour] player body " + t.Name + " has no assignable 'Brain' member");
+            // the human plays: the only place the keyboard/mouse brain is plugged in
+            if (body is AfterHour.Player.PlayerBody pb)
+                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? Rig.Camera : Camera.main);
         }
     }
 }

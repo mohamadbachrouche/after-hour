@@ -36,7 +36,7 @@ namespace AfterHour.UI
                 _diffImg[i] = b.GetComponent<Image>();
             }
             UiKit.Gap(v, 16);
-            var c = UiKit.MakeButton(v, "Continue", UiTheme.ButtonGhost, () => Ctx.StartRun?.Invoke(), out _cont);
+            var c = UiKit.MakeButton(v, "Continue", UiTheme.ButtonGhost, () => { if (Ctx.Arena?.Get<AfterHour.Items.RunFlow>()?.ContinueSavedRun() != true) Ctx.StartRun?.Invoke(); }, out _cont);
             _contGo = c.gameObject;
             UiKit.MakeButton(v, "Start", UiTheme.Button, () => Ctx.StartRun?.Invoke(), out _start);
             UiKit.MakeButton(v, "Language", UiTheme.ButtonGhost, () => { Settings.Language = Settings.Language == "de" ? "en" : "de"; }, out _lang);
@@ -56,8 +56,8 @@ namespace AfterHour.UI
                 UiKit.SetText(_diff[i], Loc.T("ui.diff." + Bpms[i]));
                 _diffImg[i].color = Settings.Bpm == Bpms[i] ? UiTheme.Button : UiTheme.ButtonGhost;
             }
-            // Continue only when a save flag exists (the run flow sets "afterhour.hasSave"); it starts through IRunFlow too.
-            UiKit.SetActive(_contGo, PlayerPrefs.GetInt("afterhour.hasSave", 0) == 1);
+            // Continue only when the run flow has a saved run.
+            UiKit.SetActive(_contGo, Ctx.Arena?.Get<AfterHour.Items.RunFlow>()?.HasSavedRun == true);
         }
     }
 
