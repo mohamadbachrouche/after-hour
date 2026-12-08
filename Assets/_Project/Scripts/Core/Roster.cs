@@ -75,7 +75,7 @@ namespace AfterHour.Core
                     if (e == null) { list.RemoveAt(i); continue; }
                     if (!e.Removed) continue;
                     list.RemoveAt(i);
-                    Object.Destroy(e.gameObject);
+                    DestroyGo(e.gameObject);
                 }
             }
         }
@@ -86,10 +86,16 @@ namespace AfterHour.Core
             for (int k = 0; k < _byKind.Length; k++)
             {
                 if (keepHeroes && (k == (int)EntityKind.Player || k == (int)EntityKind.Partner)) continue;
-                foreach (var e in _byKind[k]) if (e != null) Object.Destroy(e.gameObject);
+                foreach (var e in _byKind[k]) if (e != null) DestroyGo(e.gameObject);
                 _byKind[k].Clear();
             }
             _pendingAdd.Clear();
+        }
+
+        /// <summary>Destroy that also works in EditMode tests (no play loop).</summary>
+        static void DestroyGo(GameObject go)
+        {
+            if (Application.isPlaying) Object.Destroy(go); else Object.DestroyImmediate(go);
         }
 
         internal void SyncViews(float alpha)

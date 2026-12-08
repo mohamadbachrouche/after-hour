@@ -26,7 +26,7 @@
 - Core contracts (Scripts/Core): Arena, Roster, SimEntity, Bodies, Brains, Services, Combat, RunState, PlayerStats, GameConfig (+ JSON in Config/), Scheduler, RNG, geometry, installers. Compiles.
 
 ## In progress (parallel Sonnet workers in git worktrees, branches worktree-agent-*)
-- Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).
+- Audio (Scripts/Audio, tools/audio) · Partner (Scripts/Partner) · Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).
 
 ## Exact next step
 - When workers report: review, merge each branch into main, resolve CORE_REQUESTS, wire HumanInputBrain into GameRoot, compile, run EditMode+PlayMode, then Milestone 2/3 commit+tag+push.
@@ -39,8 +39,10 @@
 | Task | Model | Result |
 |---|---|---|
 | PORT_PLAN.md from web game | sonnet | done |
-| Player body/weapons/abilities | sonnet | running |
-| Vampires + wave director + modifiers | sonnet | running |
-| Run flow + shop + level-up + pickups | sonnet | running |
-| Boss Bvici | sonnet | running |
+| Player body/weapons/abilities | sonnet | done, merged (12 EditMode tests) |
+| Vampires + wave director + modifiers | sonnet | done, merged (16 EditMode tests) |
+| Run flow + shop + level-up + pickups | sonnet | done, merged (41 EditMode tests) |
+| Boss Bvici | sonnet | done, merged (9 EditMode tests) |
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
+| Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
+| AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
