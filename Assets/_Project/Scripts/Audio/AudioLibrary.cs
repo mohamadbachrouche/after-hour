@@ -1,0 +1,115 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace AfterHour.Audio
+{
+    /// <summary>Kind of a song section; the lights and shake react to it (reference section().kind).</summary>
+    public enum SectionKind { Intro, Normal, Buildup, Drop, Breakdown }
+
+    /// <summary>One arrangement section as written to the club_&lt;bpm&gt;.json sidecar by tools/audio/make_audio.py.</summary>
+    [Serializable]
+    public sealed class MusicSection
+    {
+        public int startBeat;
+        public int lengthBeats;
+        public string kind;
+        public string name;
+
+        public SectionKind Kind => MusicSidecar.ParseKind(kind);
+    }
+
+    /// <summary>
+    /// Parsed sidecar of a music loop: tempo, length and sections. The sections tile the loop exactly,
+    /// so the beat clock can map any time to a section without looking at the audio.
+    /// </summary>
+    [Serializable]
+    public sealed class MusicSidecar
+    {
+        public int bpm;
+        public string style;
+        public int beatsPerBar = 4;
+        public int totalBeats;
+        public float loopSeconds;
+        public int sampleRate;
+        public MusicSection[] sections;
+
+        public static SectionKind ParseKind(string k)
+        {
+            switch ((k ?? "").ToLowerInvariant())
+            {
+                case "intro": return SectionKind.Intro;
+                case "buildup": return SectionKind.Buildup;
+                case "drop": return SectionKind.Drop;
+                case "breakdown": return SectionKind.Breakdown;
+                default: return SectionKind.Normal;
+            }
+        }
+
+        public static MusicSidecar Parse(string json) => JsonUtility.FromJson<MusicSidecar>(json);
+
+        /// <summary>The original CLUB_PARTS arrangement (68 bars) for a tempo; used when no sidecar is available.</summary>
+        public static MusicSidecar Default(int bpm)
+        {
+            var s = new MusicSidecar { bpm = bpm, style = "default", beatsPerBar = 4, totalBeats = 272 };
+            s.loopSeconds = s.totalBeats * 60f / bpm;
+            string[] kinds = { "normal", "breakdown", "buildup", "drop", "normal", "buildup", "drop" };
+            int[] bars = { 16, 8, 8, 16, 8, 4, 8 };
+            s.sections = new MusicSection[kinds.Length];
+            int b = 0;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                s.sections[i] = new MusicSection { startBeat = b, lengthBeats = bars[i] * 4, kind = kinds[i], name = kinds[i] };
+                b += bars[i] * 4;
+            }
+            return s;
+        }
+    }
+
+    /// <summary>
+    /// ScriptableObject (Resources/AudioLibrary) listing every generated clip: SFX by id and the
+    /// music loops with their sidecar JSON by BPM. Built by the editor tool in Audio/Editor so the
+    /// runtime needs no AssetDatabase and the clips are included in builds.
+    /// </summary>
+    public sealed class AudioLibrary : ScriptableObject
+    {
+        [Serializable] public struct SfxEntry { public string id; public AudioClip clip; }
+        [Serializable] public struct MusicEntry { public int bpm; public AudioClip clip; public TextAsset sidecar; }
+
+        public List<SfxEntry> Sfx = new List<SfxEntry>();
+        public List<MusicEntry> Music = new List<MusicEntry>();
+
+        static AudioLibrary _cached;
+        Dictionary<string, AudioClip> _sfxById;
+
+        /// <summary>Loads Resources/AudioLibrary (null if the library asset has not been built yet).</summary>
+        public static AudioLibrary Load()
+        {
+            if (_cached == null) _cached = Resources.Load<AudioLibrary>("AudioLibrary");
+            return _cached;
+        }
+
+        public AudioClip FindSfx(string id)
+        {
+            if (_sfxById == null)
+            {
+                _sfxById = new Dictionary<string, AudioClip>();
+                for (int i = 0; i < Sfx.Count; i++) if (Sfx[i].clip != null) _sfxById[Sfx[i].id] = Sfx[i].clip;
+            }
+            return id != null && _sfxById.TryGetValue(id, out var c) ? c : null;
+        }
+
+        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar)
+        {
+            for (int i = 0; i < Music.Count; i++)
+            {
+                if (Music[i].bpm != bpm) continue;
+                clip = Music[i].clip;
+                sidecar = Music[i].sidecar != null ? MusicSidecar.Parse(Music[i].sidecar.text) : MusicSidecar.Default(bpm);
+                return clip != null;
+            }
+            clip = null; sidecar = MusicSidecar.Default(bpm);
+            return false;
+        }
+    }
+}
