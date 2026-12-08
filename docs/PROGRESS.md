@@ -40,7 +40,7 @@
 |---|---|---|
 | PORT_PLAN.md from web game | sonnet | done |
 | Player body/weapons/abilities | sonnet | running |
-| Vampires + wave director + modifiers | sonnet | running |
+| Vampires + wave director + modifiers | sonnet | done, merged (16 EditMode tests) |
 | Run flow + shop + level-up + pickups | sonnet | running |
 | Boss Bvici | sonnet | running |
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
