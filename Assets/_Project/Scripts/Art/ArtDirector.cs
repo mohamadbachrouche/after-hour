@@ -15,6 +15,10 @@ namespace AfterHour.Art
     {
         /// <summary>Replace to swap primitives for models (graphics pass).</summary>
         public IVisualFactory Factory = new PrimitiveVisualFactory();
+        /// <summary>Set by a club art module that builds the real environment.</summary>
+        public bool SkipGreyboxClub;
+        public CameraRig Rig => _rig;
+        public Arena Arena => _arena;
 
         sealed class Handle { public Renderer[] Renderers; public float FlashUntil; }
 
@@ -41,7 +45,9 @@ namespace AfterHour.Art
             _arena = arena; _rig = rig;
             _white = new MaterialPropertyBlock();
             _white.SetColor("_BaseColor", Color.white); _white.SetColor("_Color", Color.white);
-            BuildClub();
+            // art modules (characters, club, lighting, VFX ...) may replace the factory / the greybox club
+            ArtModules.RunAll(arena, rig, this);
+            if (!SkipGreyboxClub) BuildClub();
             arena.Events.EntitySpawned += OnSpawned;
             arena.Events.DamageDealt += OnDamage;
             // entities that already exist (heroes spawned by installers)
