@@ -22,6 +22,7 @@ namespace AfterHour.Items
             var flow = new RunFlow(arena, shop, level, store);
             arena.Register<IRunFlow>(flow);
             arena.Register(flow);
+            arena.Register<IShopView>(new ShopViewAdapter(flow));
         }
     }
 }
