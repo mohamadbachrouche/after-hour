@@ -35,6 +35,7 @@ namespace AfterHour.UI
 
         public Arena Arena { get; private set; }
         public ArtDirector Art { get; private set; }
+        public AfterHour.Audio.AudioDirector Audio { get; private set; }
         public CameraRig Rig { get; private set; }
         public UIRoot UI { get; private set; }
         public bool Booted { get; private set; }
@@ -72,6 +73,11 @@ namespace AfterHour.UI
             Art = new GameObject("Art").AddComponent<ArtDirector>();
             Art.transform.SetParent(transform, false);
             Art.Attach(Arena, Rig);
+
+            // audio listens to events only (music clock raises presentation-only beat/drop events)
+            Audio = new GameObject("Audio").AddComponent<AfterHour.Audio.AudioDirector>();
+            Audio.transform.SetParent(transform, false);
+            Audio.Bind(Arena);
 
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();

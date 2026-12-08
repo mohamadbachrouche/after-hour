@@ -13,7 +13,7 @@ namespace AfterHour.UI
         const string P = "afterhour.";
         public static event Action Changed;
 
-        static float _music = GetF("music", 1f), _sfx = GetF("sfx", 0.35f);
+        static float _music = AfterHour.Audio.AudioPrefs.MusicVolume, _sfx = AfterHour.Audio.AudioPrefs.SfxVolume;
         static bool _shake = GetF("shake", 1) == 1, _lights = GetF("lights", 1) == 1, _solo = GetF("solo", 0) == 1, _musicMuted;
         static int _bpm = (int)GetF("bpm", 140);
         static string _lang = PlayerPrefs.GetString(P + "lang", DefaultLanguage());
@@ -21,15 +21,15 @@ namespace AfterHour.UI
         static float GetF(string k, float d) => PlayerPrefs.GetFloat(P + k, d);
         static string DefaultLanguage() => Application.systemLanguage == SystemLanguage.German ? "de" : "en";
 
-        public static float MusicVolume { get => _music; set { _music = Mathf.Clamp01(value); Save("music", _music); } }
-        public static float SfxVolume { get => _sfx; set { _sfx = Mathf.Clamp01(value); Save("sfx", _sfx); } }
+        public static float MusicVolume { get => _music; set { _music = Mathf.Clamp01(value); AfterHour.Audio.AudioPrefs.SetMusicVolume(_music); Changed?.Invoke(); } }
+        public static float SfxVolume { get => _sfx; set { _sfx = Mathf.Clamp01(value); AfterHour.Audio.AudioPrefs.SetSfxVolume(_sfx); Changed?.Invoke(); } }
         public static bool ScreenShake { get => _shake; set { _shake = value; Save("shake", value ? 1 : 0); } }
         public static bool Lights { get => _lights; set { _lights = value; Save("lights", value ? 1 : 0); } }
-        public static bool PlaySolo { get => _solo; set { _solo = value; Save("solo", value ? 1 : 0); } }
+        public static bool PlaySolo { get => _solo; set { _solo = value; Save("solo", value ? 1 : 0); PlayerPrefs.SetInt("afterhour.partner", value ? 0 : 1); } }
         /// <summary>Difficulty as BPM preset: 130 / 140 / 150 / 160.</summary>
         public static int Bpm { get => _bpm; set { _bpm = value; Save("bpm", value); } }
         /// <summary>M key; not persisted.</summary>
-        public static bool MusicMuted { get => _musicMuted; set { _musicMuted = value; Changed?.Invoke(); } }
+        public static bool MusicMuted { get => _musicMuted; set { _musicMuted = value; AfterHour.Audio.AudioPrefs.SetMusicOn(!value); Changed?.Invoke(); } }
         /// <summary>"de" or "en".</summary>
         public static string Language
         {
