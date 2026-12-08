@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-08 20:45 (orchestrator session active)
+**Last heartbeat:** 2026-12-08 21:55 (orchestrator session active)
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
@@ -21,11 +21,16 @@
 - Unity 6000.0.66f1 project at repo root; packages: URP 17.0.4, Input System 1.14.2, Cinemachine 3.1.4, uGUI/TMP 2.0, Localization 1.5.4, glTFast 6.13.1, Test Framework 1.6.0, ML-Agents 4.0.0 (+Inference Engine 2.4.1) – all compile.
 - `.gitignore`, `.gitattributes` (LFS), `CLAUDE.md`, `docs/SPEC.md`, scheduled task `after-hour-resume` (hourly, minute 7), caffeinate running.
 
-## In progress
-- PORT_PLAN.md (Sonnet worker reading the full web game).
+- GitHub repo `after-hour` (private) created, pushed.
+- docs/PORT_PLAN.md (full extraction of the web game), docs/ARCHITECTURE.md, docs/WORKER_BRIEF.md.
+- Core contracts (Scripts/Core): Arena, Roster, SimEntity, Bodies, Brains, Services, Combat, RunState, PlayerStats, GameConfig (+ JSON in Config/), Scheduler, RNG, geometry, installers. Compiles.
+
+## In progress (parallel Sonnet workers in git worktrees, branches worktree-agent-*)
+- Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).
 
 ## Exact next step
-- Create GitHub repo + first push; then core architecture (Scripts/Core) + compile helper scripts.
+- When workers report: review, merge each branch into main, resolve CORE_REQUESTS, wire HumanInputBrain into GameRoot, compile, run EditMode+PlayMode, then Milestone 2/3 commit+tag+push.
+- If this session died: check `git worktree list` and `git branch -a` for worker branches; merge the finished ones (compile after each).
 
 ## Open problems
 - none
@@ -33,4 +38,9 @@
 ## Worker / model log
 | Task | Model | Result |
 |---|---|---|
-| PORT_PLAN.md from web game | sonnet | running |
+| PORT_PLAN.md from web game | sonnet | done |
+| Player body/weapons/abilities | sonnet | running |
+| Vampires + wave director + modifiers | sonnet | running |
+| Run flow + shop + level-up + pickups | sonnet | running |
+| Boss Bvici | sonnet | running |
+| Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
