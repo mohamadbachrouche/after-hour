@@ -1,0 +1,1489 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: AfterHour_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 071532814d01a4ca2a3bf3ff667772c9, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 284155904
+    m_Localized: Bat Swarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933120
+    m_Localized: 'Turn into bats for 1.2 s: invulnerable, faster, and you bite everything
+      in your way.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933121
+    m_Localized: Bat Swarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933122
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933123
+    m_Localized: A short, fast sprint. You cannot be hit while it lasts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933124
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933125
+    m_Localized: Hypnosis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933126
+    m_Localized: Every enemy around you dances for 2.5 s and stops attacking.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933127
+    m_Localized: Hypnosis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933128
+    m_Localized: Mist Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933129
+    m_Localized: Teleport to the cursor and leave a slowing mist cloud behind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933130
+    m_Localized: Mist Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933131
+    m_Localized: Subwoofer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933132
+    m_Localized: 'Drop a speaker on the floor: 3 bass hits with damage and knockback.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933133
+    m_Localized: Subwoofer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933134
+    m_Localized: Crowd Surf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933135
+    m_Localized: Leap to the cursor, untouchable in the air, with a shockwave on
+      landing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933136
+    m_Localized: Crowd Surf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933137
+    m_Localized: Shockwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933138
+    m_Localized: Charges with kills. A red shockwave blasts around you and you are
+      briefly invulnerable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933139
+    m_Localized: Shockwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933140
+    m_Localized: Wave {0} cleared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933141
+    m_Localized: Wave {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933142
+    m_Localized: "Wave {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933143
+    m_Localized: COUNT 909 CALLS THE CROWD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933144
+    m_Localized: COUNT 909 BOLTS FOR HIS COFFIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933145
+    m_Localized: COUNT 909 DROPS THE BEAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933146
+    m_Localized: COUNT 909
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933147
+    m_Localized: COUNT 909 TURNED TO STONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933148
+    m_Localized: PHASE 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933149
+    m_Localized: Bvici, the vampire DJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933150
+    m_Localized: Keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933151
+    m_Localized: 'Ability [Q]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933152
+    m_Localized: 'Movement [Space]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933153
+    m_Localized: Grab a new ability or keep yours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933154
+    m_Localized: LOOT CRATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933155
+    m_Localized: ENDLESS MODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933156
+    m_Localized: Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933157
+    m_Localized: Glow Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933158
+    m_Localized: Tank Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933159
+    m_Localized: Bottle Thrower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933160
+    m_Localized: 'Blackout: the lights go out'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933161
+    m_Localized: The lights die. You will barely see them coming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933162
+    m_Localized: 'Glowstick party: glow ravers everywhere'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933163
+    m_Localized: 'Glow ravers dominate: shiny, fragile, explosive.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933164
+    m_Localized: 'Rush hour: vampires pour in faster'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933165
+    m_Localized: Shorter spawn gaps, bigger groups, faster feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933166
+    m_Localized: 'Tank wave: heavy bouncers on the floor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933167
+    m_Localized: Mostly big, slow, very hard-headed ravers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933168
+    m_Localized: BLOCKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933169
+    m_Localized: LOOT CRATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933170
+    m_Localized: DODGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933171
+    m_Localized: LEVEL UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933172
+    m_Localized: Poppers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933173
+    m_Localized: SECOND LIFE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933174
+    m_Localized: ULT READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933175
+    m_Localized: UNBREAKABLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933176
+    m_Localized: Mouse to aim, left click to shoot or slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933177
+    m_Localized: Boss down! Open the crate for a new ability.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933178
+    m_Localized: "WASD move \xB7 Mouse aim and attack \xB7 Space dash \xB7 Q ability
+      \xB7 R swap weapon \xB7 E bar \xB7 F/G/H partner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933179
+    m_Localized: 'E: open the bar between waves'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933180
+    m_Localized: Level up! Pick one upgrade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933181
+    m_Localized: WASD to move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933182
+    m_Localized: 'F / G / H: tell your partner to follow, hold or focus'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933183
+    m_Localized: Run over dropped Pfand bottles to collect them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933184
+    m_Localized: 'Q: special ability. The ult charges with kills'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933185
+    m_Localized: 'R: swap between pistols and katana'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933186
+    m_Localized: Spend your Pfand tokens in the bar, then start the next wave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933187
+    m_Localized: 'Space: movement ability (dash)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933188
+    m_Localized: HOW TO SURVIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933189
+    m_Localized: 'Your ult is ready: press Q.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933190
+    m_Localized: Right click fires the red wave (katana only)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933191
+    m_Localized: '{0} {1} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933192
+    m_Localized: '{0} ready'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933193
+    m_Localized: BOSS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933194
+    m_Localized: "WASD move \xB7 Mouse aim \xB7 Left click attack \xB7 Right click
+      wave \xB7 Q ability \xB7 Space movement \xB7 R swap weapon \xB7 F/G/H partner
+      orders \xB7 Esc pause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933195
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933196
+    m_Localized: "Level {0} \xB7 +{1} upgrade(s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933197
+    m_Localized: Life {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933198
+    m_Localized: Pfand tokens {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933199
+    m_Localized: 'Music off [M]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933200
+    m_Localized: 'Music on [M]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933201
+    m_Localized: Partner {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933202
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933203
+    m_Localized: '{0} left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933204
+    m_Localized: Ult {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933205
+    m_Localized: 'Ult ready [Q]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933206
+    m_Localized: Wave {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933207
+    m_Localized: "Wave {0} \xB7 Endless"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933208
+    m_Localized: Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933209
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933210
+    m_Localized: Pistols
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933211
+    m_Localized: +{0} life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933212
+    m_Localized: 'Next wave [Space]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933213
+    m_Localized: 'Next wave:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933214
+    m_Localized: 'Bar [E]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933215
+    m_Localized: E opens the bar, Space starts the next wave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933216
+    m_Localized: Wave {0} cleared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933217
+    m_Localized: 'Katana right click: red wave as a ranged attack'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933218
+    m_Localized: Kick Drum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933219
+    m_Localized: Both pistols fire at the same time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933220
+    m_Localized: Double Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933221
+    m_Localized: Every 4th katana swing hits all around you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933222
+    m_Localized: Turntable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933223
+    m_Localized: Bullets bounce once off walls and pillars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933224
+    m_Localized: Pinball Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933225
+    m_Localized: Bullets pierce every enemy in a line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933226
+    m_Localized: Silver Bullets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933227
+    m_Localized: Every dash ends with a landing shockwave (8 damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933228
+    m_Localized: Stage Dive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933229
+    m_Localized: 2 dash charges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933230
+    m_Localized: Sneakers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933231
+    m_Localized: 1 s after the ult, a second wave at half strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933232
+    m_Localized: Echo Unit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933233
+    m_Localized: Crumbling vampires explode (2 damage all around)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933234
+    m_Localized: Dust Burst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933235
+    m_Localized: Every 6 s a strobe flash makes enemies half speed for 1.5 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933236
+    m_Localized: Strobe Blind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933237
+    m_Localized: All bar prices -10%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933238
+    m_Localized: Guest List
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933239
+    m_Localized: Muffled, but sturdy. The bass hurts less
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933240
+    m_Localized: Earplugs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933241
+    m_Localized: Free, boring, surprisingly healthy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933242
+    m_Localized: Tap Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933243
+    m_Localized: Keeps the jaw busy and the fingers quick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933244
+    m_Localized: Chewing Gum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933245
+    m_Localized: Indoors, at night. Sees further, moves slower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933246
+    m_Localized: Sunglasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933247
+    m_Localized: Gets everywhere. Brings a little luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933248
+    m_Localized: Glitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933249
+    m_Localized: Light on your feet, light on your sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933250
+    m_Localized: Hand Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933251
+    m_Localized: Proof you were here. And you feel it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933252
+    m_Localized: Entry Stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933253
+    m_Localized: Bad for you, good for your punch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933254
+    m_Localized: Cig Butt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933255
+    m_Localized: Your coat is safe. Your speed, less so
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933256
+    m_Localized: Coat Check Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933257
+    m_Localized: Heavy hands, heavy knockback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933258
+    m_Localized: Bouncer Gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933259
+    m_Localized: Bottles rush to you, and a bit of luck comes with them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933260
+    m_Localized: Pfand Bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933261
+    m_Localized: Cheap and cutting, but offers no cover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933262
+    m_Localized: Cardboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933263
+    m_Localized: Fast hands, fast feet, fragile heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933264
+    m_Localized: Blue Punisher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933265
+    m_Localized: Caffeine for your trigger finger. Your body pays later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933266
+    m_Localized: Club-Mate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933267
+    m_Localized: Fills up with interest and luck, drags you down a bit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933268
+    m_Localized: Fanny Pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933269
+    m_Localized: Reach and crits, but the katana feels lighter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933270
+    m_Localized: Laser Pointer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933271
+    m_Localized: Tough and tight. Not made for running
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933272
+    m_Localized: Leather Harness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933273
+    m_Localized: A sip for every bite, but your regeneration suffers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933274
+    m_Localized: Blood Bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933275
+    m_Localized: 'While you stand still: +6 armor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933276
+    m_Localized: Regular Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933277
+    m_Localized: 'Every 10 s a shard stays on the floor: 10 damage to the first enemy
+      to step on it'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933278
+    m_Localized: Shards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933279
+    m_Localized: 'Every 15 s for 3 s: +40% speed and attack speed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933280
+    m_Localized: Poppers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933281
+    m_Localized: Sturdy and stylish, but heavy on the arms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933282
+    m_Localized: Leather Jacket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933283
+    m_Localized: Hits like a truck, moves like a sloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933284
+    m_Localized: Keta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933285
+    m_Localized: Pfand in, luck and interest out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933286
+    m_Localized: Deposit Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933287
+    m_Localized: After every wave a random grey level-up for free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933288
+    m_Localized: After-Hour Ticket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933289
+    m_Localized: 'Every 8 s fog around you: enemies inside move at half speed for
+      2 s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933290
+    m_Localized: Fog Machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933291
+    m_Localized: Louder, faster, but you hear less of the room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933292
+    m_Localized: Headphones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933293
+    m_Localized: Every 5 s eight light beams shoot out of you (8 damage each)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933294
+    m_Localized: Disco Ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933295
+    m_Localized: Money and luck flow. You are a bit too tipsy to fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933296
+    m_Localized: Champagne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933297
+    m_Localized: The first hit of every wave is blocked completely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933298
+    m_Localized: Awareness Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933299
+    m_Localized: You are the show. The armor, less so
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933300
+    m_Localized: Headliner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933301
+    m_Localized: Every 3 s a laser hits the nearest enemy (15 damage, pierces everything)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933302
+    m_Localized: Laser Show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933303
+    m_Localized: All bar prices -25%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933304
+    m_Localized: Golden Guest List
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933305
+    m_Localized: 'Once per wave at 0 life: 3 s invulnerable, then carry on with 1
+      life'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933306
+    m_Localized: Unbreakable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933307
+    m_Localized: Dash recharges faster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933308
+    m_Localized: Table Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933309
+    m_Localized: You dodge hits more often
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933310
+    m_Localized: Dance Step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933311
+    m_Localized: More damage against Count 909
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933312
+    m_Localized: Backstage Pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933313
+    m_Localized: Fire, poison, shock and holy deal more damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933314
+    m_Localized: Neon Paint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933315
+    m_Localized: Heavy, but it protects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933316
+    m_Localized: Biker Cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933317
+    m_Localized: Bullets shove enemies much further back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933318
+    m_Localized: Bass Cabinet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933319
+    m_Localized: Pfand flies to you from further away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933320
+    m_Localized: Grabber Claw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933321
+    m_Localized: The ult charges much faster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933322
+    m_Localized: Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933323
+    m_Localized: Your dash carries you further
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933324
+    m_Localized: Platform Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933325
+    m_Localized: Bigger, stronger ult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933326
+    m_Localized: Speaker Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933327
+    m_Localized: Neon pink, better safe than sorry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933328
+    m_Localized: Awareness Vest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933329
+    m_Localized: Crits hit much harder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933330
+    m_Localized: Steel Toes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933331
+    m_Localized: 'Once per run at 0 life: get back up with half life'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933332
+    m_Localized: Paramedic Bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933333
+    m_Localized: Every katana swing sends out a red shockwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933334
+    m_Localized: Sawtooth Synth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933335
+    m_Localized: Every 3rd volley also fires 8 bullets all around
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933336
+    m_Localized: Fireworks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933337
+    m_Localized: Lifesteal counts double, every kill gives +15% speed for 3 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933338
+    m_Localized: Blood Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933339
+    m_Localized: The ult needs only 25 points instead of 40
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933340
+    m_Localized: Endless Loop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933341
+    m_Localized: Every 8 s a shockwave around you (10 damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933342
+    m_Localized: Drop the Bass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933343
+    m_Localized: Invisible for 1 s after a dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933344
+    m_Localized: Darkroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933345
+    m_Localized: 'Pistol hits set enemies on fire: 2 damage/s for 3 s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933346
+    m_Localized: Lighter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933347
+    m_Localized: +50% Pfand, dropped Pfand never disappears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933348
+    m_Localized: Golden Deposit Bottle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933349
+    m_Localized: 'Switches every 2 s: red ring +30% damage, white ring +30% speed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933350
+    m_Localized: King of the Dancefloor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933351
+    m_Localized: At the end of each wave all Pfand on the floor is collected for
+      you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933352
+    m_Localized: Bottle Collector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933353
+    m_Localized: Every volley fires 2 extra shots in a fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933354
+    m_Localized: Confetti Cannon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933355
+    m_Localized: Katana slashes forwards and backwards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933356
+    m_Localized: Mirror Wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933357
+    m_Localized: You dash through enemies and bite each one (5 damage)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933358
+    m_Localized: Pogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933359
+    m_Localized: 1 free reroll per bar visit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933360
+    m_Localized: Regular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933361
+    m_Localized: "Reroll \xB7 {0} Pfand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933362
+    m_Localized: Choose an upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933363
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933364
+    m_Localized: Blackout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933365
+    m_Localized: Harder bites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933366
+    m_Localized: Elite vampires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933367
+    m_Localized: More elite vampires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933368
+    m_Localized: Endless scaling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933369
+    m_Localized: Glowstick party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933370
+    m_Localized: Tougher vampires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933371
+    m_Localized: Nothing special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933372
+    m_Localized: Rush hour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933373
+    m_Localized: Faster vampires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933374
+    m_Localized: Tank wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933375
+    m_Localized: Special traits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933376
+    m_Localized: More special traits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933377
+    m_Localized: 'New: Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933378
+    m_Localized: 'New: Glow Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933379
+    m_Localized: 'New: Tank Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933380
+    m_Localized: 'New: Bottle Thrower'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933381
+    m_Localized: ENDLESS MODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933382
+    m_Localized: New run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933383
+    m_Localized: "Reached: wave {0} \xB7 Best: wave {1} cleared"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933384
+    m_Localized: You turned to dust
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127424
+    m_Localized: Abort run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127425
+    m_Localized: Really abort? The run will be lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127426
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127427
+    m_Localized: Yes, abort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127428
+    m_Localized: Your items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127429
+    m_Localized: 'Resume [Esc]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127430
+    m_Localized: Damage dealt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127431
+    m_Localized: Kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127432
+    m_Localized: Pfand tokens earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127433
+    m_Localized: Damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127434
+    m_Localized: Stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127435
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127436
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127437
+    m_Localized: Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127438
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127439
+    m_Localized: Legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127440
+    m_Localized: Mythic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127441
+    m_Localized: Light show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127442
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127443
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127444
+    m_Localized: Screen shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127445
+    m_Localized: Play solo (no partner)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127446
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127447
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127448
+    m_Localized: 'Back [E]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127449
+    m_Localized: 'Pfand tokens: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127450
+    m_Localized: Next wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127451
+    m_Localized: Your items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127452
+    m_Localized: Not enough Pfand tokens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127453
+    m_Localized: "Reroll \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127454
+    m_Localized: Sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127455
+    m_Localized: THE BAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127456
+    m_Localized: Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127457
+    m_Localized: Attack speed %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127458
+    m_Localized: Boss damage %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127459
+    m_Localized: Crit chance %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127460
+    m_Localized: Crit damage %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127461
+    m_Localized: Dash cooldown %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127462
+    m_Localized: Dash distance %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127463
+    m_Localized: Damage %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127464
+    m_Localized: Dodge %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127465
+    m_Localized: Element damage %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127466
+    m_Localized: Interest %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127467
+    m_Localized: Knockback %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127468
+    m_Localized: Lifesteal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127469
+    m_Localized: Luck %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127470
+    m_Localized: Magnet %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127471
+    m_Localized: Max life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127472
+    m_Localized: Melee damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127473
+    m_Localized: Range %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127474
+    m_Localized: Ranged damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127475
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127476
+    m_Localized: Speed %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127477
+    m_Localized: Ult damage %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127478
+    m_Localized: Ult charge %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127479
+    m_Localized: Ult radius %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127480
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127481
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127482
+    m_Localized: "Easy \xB7 130 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127483
+    m_Localized: "Normal \xB7 140 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127484
+    m_Localized: "Medium \xB7 150 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127485
+    m_Localized: "Hard \xB7 160 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127486
+    m_Localized: Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127487
+    m_Localized: 'Language: English'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127488
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127489
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127490
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127491
+    m_Localized: New run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127492
+    m_Localized: The after-hour club is full of vampires. Dance. Shoot. Survive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127493
+    m_Localized: AFTER HOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127494
+    m_Localized: Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127495
+    m_Localized: Attack speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127496
+    m_Localized: Boss damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127497
+    m_Localized: Crit chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127498
+    m_Localized: Crit damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127499
+    m_Localized: Dash cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127500
+    m_Localized: Dash distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127501
+    m_Localized: Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127502
+    m_Localized: Dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127503
+    m_Localized: Element damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127504
+    m_Localized: Interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127505
+    m_Localized: Knockback
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127506
+    m_Localized: Lifesteal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127507
+    m_Localized: Luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127508
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127509
+    m_Localized: Max life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127510
+    m_Localized: Melee damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127511
+    m_Localized: Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127512
+    m_Localized: Ranged damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127513
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127514
+    m_Localized: Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127515
+    m_Localized: Ult damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127516
+    m_Localized: Ult charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127517
+    m_Localized: Ult radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127518
+    m_Localized: Continue endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127519
+    m_Localized: New run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127520
+    m_Localized: "Survived all {0} waves \xB7 Pfand tokens: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127521
+    m_Localized: Run complete
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
