@@ -1,0 +1,346 @@
+{
+    "totalWaves": 40,
+    "bossEvery": 10,
+    "durationShort": 30.0,
+    "durationLong": 45.0,
+    "longFromWave": 21,
+    "firstSpawnDelay": 1.2000000476837159,
+    "telegraphTime": 1.0,
+    "endDelay": 1.100000023841858,
+    "intervalBase": 2.0,
+    "intervalPerWave": 0.03999999910593033,
+    "intervalMin": 0.550000011920929,
+    "intervalProgressCut": 0.5,
+    "groupBase": 1,
+    "groupEveryWaves": 5,
+    "groupProgressBonus": 2.0,
+    "maxAliveBase": 10.0,
+    "maxAlivePerWave": 1.0,
+    "origMaxAliveBase": 20.0,
+    "origMaxAlivePerWave": 2.0,
+    "spawnJitterX": 14.0,
+    "spawnJitterY": 4.0,
+    "exitWeightBase": 0.3499999940395355,
+    "exitWeightDistDiv": 100.0,
+    "typeUnlockWave": [
+        1,
+        22,
+        14,
+        6
+    ],
+    "origTypeUnlockWave": [
+        1,
+        31,
+        21,
+        11
+    ],
+    "hpStepBase": 1.628894567489624,
+    "hpStepWaves": 10,
+    "endlessDmgPerWave": 0.05000000074505806,
+    "endlessHpPerWave": 0.05999999865889549,
+    "xpMul": 1.600000023841858,
+    "marksMul": 1.600000023841858,
+    "rewardMulEarly": 0.6499999761581421,
+    "rewardMulFullFromWave": 12,
+    "eliteHpMul": 2.5,
+    "eliteDmgMul": 1.25,
+    "eliteScale": 1.350000023841858,
+    "eliteRewardMul": 3.0,
+    "eliteSpeedMul": 1.0499999523162842,
+    "bands": [
+        {
+            "fromWave": 1,
+            "toWave": 5,
+            "hpMul": 1.0,
+            "dmgMul": 1.0,
+            "speedMul": 1.0,
+            "eliteChance": 0.0,
+            "traitChance": 0.0,
+            "typeWeightMul": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "tags": []
+        },
+        {
+            "fromWave": 6,
+            "toWave": 10,
+            "hpMul": 1.149999976158142,
+            "dmgMul": 1.0,
+            "speedMul": 1.0,
+            "eliteChance": 0.0,
+            "traitChance": 0.0,
+            "typeWeightMul": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "tags": [
+                "mod.hp_up"
+            ]
+        },
+        {
+            "fromWave": 11,
+            "toWave": 15,
+            "hpMul": 1.2999999523162842,
+            "dmgMul": 1.100000023841858,
+            "speedMul": 1.0,
+            "eliteChance": 0.03999999910593033,
+            "traitChance": 0.05000000074505806,
+            "typeWeightMul": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.elites"
+            ]
+        },
+        {
+            "fromWave": 16,
+            "toWave": 20,
+            "hpMul": 1.4500000476837159,
+            "dmgMul": 1.149999976158142,
+            "speedMul": 1.0299999713897706,
+            "eliteChance": 0.05999999865889549,
+            "traitChance": 0.07999999821186066,
+            "typeWeightMul": [
+                1.0,
+                1.0,
+                1.2999999523162842,
+                1.2999999523162842
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.elites",
+                "mod.traits"
+            ]
+        },
+        {
+            "fromWave": 21,
+            "toWave": 25,
+            "hpMul": 1.600000023841858,
+            "dmgMul": 1.25,
+            "speedMul": 1.0499999523162842,
+            "eliteChance": 0.07999999821186066,
+            "traitChance": 0.11999999731779099,
+            "typeWeightMul": [
+                1.0,
+                1.2999999523162842,
+                1.5,
+                1.5
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.speed_up",
+                "mod.elites",
+                "mod.traits"
+            ]
+        },
+        {
+            "fromWave": 26,
+            "toWave": 30,
+            "hpMul": 1.7999999523162842,
+            "dmgMul": 1.350000023841858,
+            "speedMul": 1.0800000429153443,
+            "eliteChance": 0.10999999940395355,
+            "traitChance": 0.18000000715255738,
+            "typeWeightMul": [
+                1.0,
+                1.600000023841858,
+                1.7999999523162842,
+                1.7999999523162842
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.speed_up",
+                "mod.elites_more",
+                "mod.traits_more"
+            ]
+        },
+        {
+            "fromWave": 31,
+            "toWave": 35,
+            "hpMul": 2.0,
+            "dmgMul": 1.4500000476837159,
+            "speedMul": 1.100000023841858,
+            "eliteChance": 0.14000000059604646,
+            "traitChance": 0.25,
+            "typeWeightMul": [
+                1.0,
+                2.0,
+                2.0,
+                2.0
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.speed_up",
+                "mod.elites_more",
+                "mod.traits_more"
+            ]
+        },
+        {
+            "fromWave": 36,
+            "toWave": 40,
+            "hpMul": 2.25,
+            "dmgMul": 1.600000023841858,
+            "speedMul": 1.1200000047683716,
+            "eliteChance": 0.18000000715255738,
+            "traitChance": 0.3199999928474426,
+            "typeWeightMul": [
+                1.0,
+                2.200000047683716,
+                2.200000047683716,
+                2.200000047683716
+            ],
+            "tags": [
+                "mod.hp_up",
+                "mod.dmg_up",
+                "mod.speed_up",
+                "mod.elites_more",
+                "mod.traits_more"
+            ]
+        },
+        {
+            "fromWave": 41,
+            "toWave": 9999,
+            "hpMul": 2.25,
+            "dmgMul": 1.600000023841858,
+            "speedMul": 1.1200000047683716,
+            "eliteChance": 0.20000000298023225,
+            "traitChance": 0.4000000059604645,
+            "typeWeightMul": [
+                1.0,
+                2.5,
+                2.5,
+                2.5
+            ],
+            "tags": [
+                "mod.endless"
+            ]
+        }
+    ],
+    "endlessEliteChancePerWave": 0.004999999888241291,
+    "endlessEliteChanceMax": 0.5,
+    "traits": [
+        {
+            "id": "armoured",
+            "unlockWave": 11,
+            "weight": 1.0,
+            "value": 0.4000000059604645,
+            "value2": 0.0
+        },
+        {
+            "id": "fast",
+            "unlockWave": 11,
+            "weight": 1.0,
+            "value": 1.350000023841858,
+            "value2": 0.0
+        },
+        {
+            "id": "shielded",
+            "unlockWave": 14,
+            "weight": 1.0,
+            "value": 1.0,
+            "value2": 0.0
+        },
+        {
+            "id": "regenerating",
+            "unlockWave": 18,
+            "weight": 0.800000011920929,
+            "value": 0.03999999910593033,
+            "value2": 0.0
+        },
+        {
+            "id": "splitter",
+            "unlockWave": 21,
+            "weight": 0.699999988079071,
+            "value": 2.0,
+            "value2": 0.4000000059604645
+        },
+        {
+            "id": "bloodlink",
+            "unlockWave": 25,
+            "weight": 0.6000000238418579,
+            "value": 60.0,
+            "value2": 1.5
+        }
+    ],
+    "events": [
+        {
+            "id": "blackout",
+            "waves": [
+                7,
+                17,
+                27,
+                37
+            ],
+            "endlessEvery": 10,
+            "endlessOffset": 7,
+            "spawnIntervalMul": 1.0,
+            "speedMul": 1.0,
+            "groupBonus": 0.0,
+            "forceType": "",
+            "forceTypeWeightMul": 1.0,
+            "blackout": true
+        },
+        {
+            "id": "rush",
+            "waves": [
+                13,
+                23,
+                33,
+                39
+            ],
+            "endlessEvery": 10,
+            "endlessOffset": 3,
+            "spawnIntervalMul": 0.6000000238418579,
+            "speedMul": 1.149999976158142,
+            "groupBonus": 1.0,
+            "forceType": "",
+            "forceTypeWeightMul": 1.0,
+            "blackout": false
+        },
+        {
+            "id": "tankwave",
+            "waves": [
+                16,
+                26,
+                36
+            ],
+            "endlessEvery": 10,
+            "endlessOffset": 6,
+            "spawnIntervalMul": 1.2000000476837159,
+            "speedMul": 1.0,
+            "groupBonus": 0.0,
+            "forceType": "raver_tank",
+            "forceTypeWeightMul": 5.0,
+            "blackout": false
+        },
+        {
+            "id": "glowparty",
+            "waves": [
+                24,
+                34
+            ],
+            "endlessEvery": 10,
+            "endlessOffset": 4,
+            "spawnIntervalMul": 1.0,
+            "speedMul": 1.0,
+            "groupBonus": 0.0,
+            "forceType": "raver_glow",
+            "forceTypeWeightMul": 5.0,
+            "blackout": false
+        }
+    ]
+}

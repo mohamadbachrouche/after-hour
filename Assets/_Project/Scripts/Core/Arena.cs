@@ -41,8 +41,13 @@ namespace AfterHour.Core
         public float SimTime { get; private set; }
         /// <summary>Fixed ticks executed since the run started.</summary>
         public long TickCount { get; private set; }
-        /// <summary>Global game-speed multiplier (tempo / BPM preset). 1 = 130 BPM baseline.</summary>
-        public float TimeScaleSim = 1f;
+        /// <summary>
+        /// Tempo multiplier from the BPM preset: 1 + (BPM-140)/100 (130→0.9 … 160→1.2).
+        /// Like the original it only speeds up the vampires (walking, throwing), not the player.
+        /// </summary>
+        public float Tempo = 1f;
+        public RunState Run { get; private set; }
+        public SimScheduler Scheduler { get; private set; }
 
         readonly List<IArenaSystem> _systems = new List<IArenaSystem>();
         readonly Dictionary<Type, object> _services = new Dictionary<Type, object>();
@@ -60,6 +65,10 @@ namespace AfterHour.Core
             Geometry = config.Arena.BuildGeometry();
             Roster = new Roster(this);
             _systems.Clear(); _services.Clear();
+            Run = new RunState();
+            Run.Bind(config, Events);
+            Scheduler = new SimScheduler(this);
+            Register(Scheduler);
             SimTime = 0f; TickCount = 0;
             Phase = RunPhase.Title;
             _initialised = true;
@@ -81,6 +90,22 @@ namespace AfterHour.Core
         public T Get<T>() where T : class => _services.TryGetValue(typeof(T), out var s) ? (T)s : null;
 
         // ---------- phase machine ----------
+        /// <summary>Tempo multiplier for a BPM preset (targetTempo in the original).</summary>
+        public static float TempoForBpm(float bpm)
+        {
+            while (bpm < 100) bpm *= 2; while (bpm > 200) bpm /= 2;
+            return Mathf.Clamp(1f + (bpm - 140f) / 100f, 0.7f, 1.5f);
+        }
+
+        /// <summary>Starts a fresh RunState (new run) keeping config/RNG.</summary>
+        public void ResetRun()
+        {
+            Run = new RunState();
+            Run.Bind(Config, Events);
+            Scheduler.Clear();
+            SimTime = 0f; TickCount = 0;
+        }
+
         public void SetPhase(RunPhase next)
         {
             if (next == Phase) return;
@@ -95,11 +120,11 @@ namespace AfterHour.Core
             Step(Time.fixedDeltaTime);
         }
 
-        /// <summary>Advances the simulation by one fixed step (scaled by the tempo multiplier).</summary>
+        /// <summary>Advances the simulation by one fixed step (only while Playing).</summary>
         public void Step(float fixedDt)
         {
             if (Phase != RunPhase.Playing) return;
-            float dt = fixedDt * TimeScaleSim;
+            float dt = fixedDt;
             SimTime += dt; TickCount++;
             Roster.TickAll(dt);
             for (int i = 0; i < _systems.Count; i++) _systems[i].SimTick(dt);

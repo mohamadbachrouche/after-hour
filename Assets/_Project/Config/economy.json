@@ -1,0 +1,1658 @@
+{
+    "rarities": [
+        "common",
+        "uncommon",
+        "rare",
+        "legend",
+        "mythic"
+    ],
+    "rarityColors": [
+        {
+            "r": 0.6392157077789307,
+            "g": 0.6392157077789307,
+            "b": 0.6705882549285889,
+            "a": 1.0
+        },
+        {
+            "r": 0.1568627506494522,
+            "g": 0.9019607901573181,
+            "b": 0.4313725531101227,
+            "a": 1.0
+        },
+        {
+            "r": 0.23529411852359773,
+            "g": 0.5490196347236633,
+            "b": 1.0,
+            "a": 1.0
+        },
+        {
+            "r": 0.6901960968971252,
+            "g": 0.3607843220233917,
+            "b": 1.0,
+            "a": 1.0
+        },
+        {
+            "r": 1.0,
+            "g": 0.1882352977991104,
+            "b": 0.250980406999588,
+            "a": 1.0
+        }
+    ],
+    "rarityWeights0": [
+        90.0,
+        9.0,
+        1.0,
+        0.0,
+        0.0
+    ],
+    "rarityWeights1": [
+        40.0,
+        50.0,
+        9.0,
+        1.0,
+        0.0
+    ],
+    "rarityWeights2": [
+        10.0,
+        20.0,
+        30.0,
+        35.0,
+        5.0
+    ],
+    "shopSlots": 4,
+    "levelOffers": 4,
+    "rerollBase": 5,
+    "rerollStep": 2,
+    "levelRerollBase": 2,
+    "levelRerollStep": 2,
+    "xpBase": 10,
+    "xpPerLevel": 5,
+    "lyingLossFraction": 0.4000000059604645,
+    "statKeys": [
+        "maxHp",
+        "regen",
+        "lifesteal",
+        "dmgPct",
+        "meleeDmg",
+        "rangedDmg",
+        "atkSpeed",
+        "crit",
+        "range",
+        "armor",
+        "speed",
+        "luck",
+        "interest",
+        "dodge",
+        "critDmg",
+        "elemPct",
+        "dashCdPct",
+        "dashDist",
+        "ultGain",
+        "ultDmg",
+        "ultRadius",
+        "bossDmg",
+        "magnet",
+        "knock"
+    ],
+    "upgrades": [
+        {
+            "id": "u_hp",
+            "stat": "maxHp",
+            "baseValue": 10.0,
+            "full": false
+        },
+        {
+            "id": "u_regen",
+            "stat": "regen",
+            "baseValue": 5.0,
+            "full": false
+        },
+        {
+            "id": "u_steal",
+            "stat": "lifesteal",
+            "baseValue": 1.0,
+            "full": true
+        },
+        {
+            "id": "u_dmg",
+            "stat": "dmgPct",
+            "baseValue": 4.0,
+            "full": false
+        },
+        {
+            "id": "u_kdmg",
+            "stat": "meleeDmg",
+            "baseValue": 1.0,
+            "full": true
+        },
+        {
+            "id": "u_pdmg",
+            "stat": "rangedDmg",
+            "baseValue": 1.0,
+            "full": true
+        },
+        {
+            "id": "u_atk",
+            "stat": "atkSpeed",
+            "baseValue": 5.0,
+            "full": false
+        },
+        {
+            "id": "u_crit",
+            "stat": "crit",
+            "baseValue": 2.0,
+            "full": false
+        },
+        {
+            "id": "u_range",
+            "stat": "range",
+            "baseValue": 10.0,
+            "full": false
+        },
+        {
+            "id": "u_armor",
+            "stat": "armor",
+            "baseValue": 1.0,
+            "full": true
+        },
+        {
+            "id": "u_speed",
+            "stat": "speed",
+            "baseValue": 3.0,
+            "full": false
+        },
+        {
+            "id": "u_luck",
+            "stat": "luck",
+            "baseValue": 5.0,
+            "full": false
+        },
+        {
+            "id": "u_interest",
+            "stat": "interest",
+            "baseValue": 3.0,
+            "full": false
+        }
+    ],
+    "items": [
+        {
+            "id": "n01",
+            "rarity": 0,
+            "nameDe": "Konfettikanone",
+            "element": "",
+            "descDe": "Jede Salve +2 Schüsse im Fächer",
+            "price": 15,
+            "stats": [
+                {
+                    "stat": "rangedDmg",
+                    "value": -1.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "fan",
+                    "op": "add",
+                    "value": 2.0
+                }
+            ]
+        },
+        {
+            "id": "n03",
+            "rarity": 0,
+            "nameDe": "Spiegelwand",
+            "element": "",
+            "descDe": "Katana schlägt nach vorne und hinten",
+            "price": 15,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "backSlash",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "n09",
+            "rarity": 0,
+            "nameDe": "Stammgast",
+            "element": "",
+            "descDe": "1 kostenloses Neuwürfeln pro Shop-Besuch",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "freeReroll",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b04",
+            "rarity": 0,
+            "nameDe": "Flipperautomat",
+            "element": "",
+            "descDe": "Kugeln prallen einmal von Wänden und Säulen ab",
+            "price": 18,
+            "stats": [
+                {
+                    "stat": "range",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "ricochet",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b10",
+            "rarity": 0,
+            "nameDe": "Strobo-Blendung",
+            "element": "licht",
+            "descDe": "Alle 6 s blendet ein Strobo-Blitz: Gegner 1,5 s halb so schnell",
+            "price": 15,
+            "stats": [
+                {
+                    "stat": "crit",
+                    "value": 3.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "strobe",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "n08",
+            "rarity": 0,
+            "nameDe": "Pogo",
+            "element": "blut",
+            "descDe": "Du dashst durch Gegner hindurch und beißt jeden (5 Schaden)",
+            "price": 18,
+            "stats": [
+                {
+                    "stat": "lifesteal",
+                    "value": 2.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "dashCut",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "i_atem",
+            "rarity": 0,
+            "nameDe": "Ventilator",
+            "element": "",
+            "descDe": "Dash lädt schneller nach",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "dashCdPct",
+                    "value": -25.0
+                },
+                {
+                    "stat": "speed",
+                    "value": 3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_sprung",
+            "rarity": 0,
+            "nameDe": "Plateau-Boots",
+            "element": "",
+            "descDe": "Der Dash trägt dich weiter",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "dashDist",
+                    "value": 30.0
+                },
+                {
+                    "stat": "speed",
+                    "value": 2.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_nase",
+            "rarity": 0,
+            "nameDe": "Greifzange",
+            "element": "",
+            "descDe": "Pfand fliegt dir aus größerer Entfernung zu",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "magnet",
+                    "value": 60.0
+                },
+                {
+                    "stat": "luck",
+                    "value": 5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_knock",
+            "rarity": 0,
+            "nameDe": "Bassbox",
+            "element": "",
+            "descDe": "Kugeln stoßen Gegner deutlich weiter weg",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "knock",
+                    "value": 60.0
+                },
+                {
+                    "stat": "rangedDmg",
+                    "value": 1.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_speedult",
+            "rarity": 0,
+            "nameDe": "Speed",
+            "element": "",
+            "descDe": "Die Ult lädt viel schneller",
+            "price": 15,
+            "stats": [
+                {
+                    "stat": "ultGain",
+                    "value": 25.0
+                },
+                {
+                    "stat": "armor",
+                    "value": -1.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_jacke",
+            "rarity": 0,
+            "nameDe": "Bikerkutte",
+            "element": "",
+            "descDe": "Schwer, aber schützt",
+            "price": 16,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 3.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_weste",
+            "rarity": 0,
+            "nameDe": "Awareness-Weste",
+            "element": "",
+            "descDe": "Neon-Pink, sicher ist sicher",
+            "price": 16,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": 25.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "b01",
+            "rarity": 1,
+            "nameDe": "Kick-Drum",
+            "element": "bass",
+            "descDe": "Rechtsklick mit Katana: rote Welle als Fernangriff",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "meleeDmg",
+                    "value": 1.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "waveAttack",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b03",
+            "rarity": 1,
+            "nameDe": "Drehteller",
+            "element": "",
+            "descDe": "Jeder 4. Katana-Hieb trifft rundherum",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 1.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "whirl",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b06",
+            "rarity": 1,
+            "nameDe": "Stagedive",
+            "element": "bass",
+            "descDe": "Am Ende jedes Dashs landest du mit einer Schockwelle (8 Schaden)",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "speed",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "bassDash",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b07",
+            "rarity": 1,
+            "nameDe": "Turnschuhe",
+            "element": "",
+            "descDe": "2 Dash-Ladungen",
+            "price": 35,
+            "stats": [
+                {
+                    "stat": "speed",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "dashCharges",
+                    "op": "set",
+                    "value": 2.0
+                }
+            ]
+        },
+        {
+            "id": "b09",
+            "rarity": 1,
+            "nameDe": "Staubexplosion",
+            "element": "",
+            "descDe": "Zerfallende Vampire explodieren (2 Schaden rundherum)",
+            "price": 32,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "chain",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l08",
+            "rarity": 1,
+            "nameDe": "Feuerzeug",
+            "element": "feuer",
+            "descDe": "Pistolen-Treffer setzen Gegner in Brand: 2 Schaden/s für 3 s",
+            "price": 35,
+            "stats": [
+                {
+                    "stat": "rangedDmg",
+                    "value": 1.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "burn",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "i_ausw",
+            "rarity": 1,
+            "nameDe": "Tanzschritt",
+            "element": "",
+            "descDe": "Du weichst Treffern öfter aus",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "dodge",
+                    "value": 10.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": -5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_wucht",
+            "rarity": 1,
+            "nameDe": "Stahlkappen",
+            "element": "",
+            "descDe": "Krits treffen viel härter",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "critDmg",
+                    "value": 50.0
+                },
+                {
+                    "stat": "crit",
+                    "value": 2.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_elem",
+            "rarity": 1,
+            "nameDe": "Neonfarbe",
+            "element": "",
+            "descDe": "Feuer, Gift, Strom und Heilig machen mehr Schaden",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "elemPct",
+                    "value": 30.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_ultw",
+            "rarity": 1,
+            "nameDe": "Lautsprecherturm",
+            "element": "",
+            "descDe": "Größere, stärkere Ult",
+            "price": 32,
+            "stats": [
+                {
+                    "stat": "ultDmg",
+                    "value": 30.0
+                },
+                {
+                    "stat": "ultRadius",
+                    "value": 15.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "i_boss",
+            "rarity": 1,
+            "nameDe": "Backstagepass",
+            "element": "",
+            "descDe": "Mehr Schaden gegen Count 909",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "bossDmg",
+                    "value": 25.0
+                },
+                {
+                    "stat": "dmgPct",
+                    "value": 2.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "b02",
+            "rarity": 2,
+            "nameDe": "Doppelshot",
+            "element": "",
+            "descDe": "Beide Pistolen feuern gleichzeitig",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": -10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "doubleShot",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "b05",
+            "rarity": 2,
+            "nameDe": "Silberkugeln",
+            "element": "heilig",
+            "descDe": "Kugeln fliegen durch alle Gegner in einer Linie",
+            "price": 55,
+            "stats": [
+                {
+                    "stat": "rangedDmg",
+                    "value": 2.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "pierce",
+                    "op": "set",
+                    "value": 99.0
+                }
+            ]
+        },
+        {
+            "id": "b08",
+            "rarity": 2,
+            "nameDe": "Echogerät",
+            "element": "",
+            "descDe": "1 s nach der Ult eine zweite, halb so starke Welle",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "ultGain",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "ultEcho",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l04",
+            "rarity": 2,
+            "nameDe": "Blutmond",
+            "element": "blut",
+            "descDe": "Lebensraub zählt doppelt, jeder Kill 3 s +15 % Tempo",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "lifesteal",
+                    "value": 3.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "bloodMoon",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l07",
+            "rarity": 2,
+            "nameDe": "Darkroom",
+            "element": "",
+            "descDe": "Nach einem Dash 1 s unsichtbar",
+            "price": 48,
+            "stats": [],
+            "effects": [
+                {
+                    "flag": "shadow",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l03",
+            "rarity": 2,
+            "nameDe": "Feuerwerk",
+            "element": "",
+            "descDe": "Jede 3. Salve feuert zusätzlich 8 Kugeln rundherum",
+            "price": 55,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": -5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "hail",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l10",
+            "rarity": 2,
+            "nameDe": "König der Tanzfläche",
+            "element": "licht",
+            "descDe": "Wechselt alle 2 s: roter Ring +30 % Schaden · weißer Ring +30 % Tempo",
+            "price": 55,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "danceKing",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l09",
+            "rarity": 2,
+            "nameDe": "Goldene Pfandflasche",
+            "element": "",
+            "descDe": "+50 % Pfand, liegengebliebenes Pfand verschwindet nicht mehr",
+            "price": 45,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "markBonus",
+                    "op": "add",
+                    "value": 0.5
+                },
+                {
+                    "flag": "goldFlask",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l01",
+            "rarity": 3,
+            "nameDe": "Notarztkoffer",
+            "element": "",
+            "descDe": "Einmal pro Run bei 0 Leben mit halbem Leben aufstehen",
+            "price": 85,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": 20.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "secondLife",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l02",
+            "rarity": 3,
+            "nameDe": "Sägezahn-Synth",
+            "element": "bass",
+            "descDe": "Jeder Katana-Hieb schickt eine rote Druckwelle los",
+            "price": 85,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "bladeStorm",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l05",
+            "rarity": 3,
+            "nameDe": "Endlos-Loop",
+            "element": "",
+            "descDe": "Die Ult braucht nur 25 statt 40 Punkte",
+            "price": 90,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": -10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "ultCost",
+                    "op": "set",
+                    "value": 25.0
+                }
+            ]
+        },
+        {
+            "id": "l11",
+            "rarity": 3,
+            "nameDe": "Flaschensammler",
+            "element": "",
+            "descDe": "Am Wellenende wird alles liegende Pfand automatisch eingesammelt",
+            "price": 85,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "autoCollect",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "l06",
+            "rarity": 3,
+            "nameDe": "Drop the Bass",
+            "element": "bass",
+            "descDe": "Alle 8 s eine Druckwelle um dich (10 Schaden)",
+            "price": 95,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 2.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "dropBass",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c01",
+            "rarity": 0,
+            "nameDe": "Gästeliste",
+            "element": "",
+            "descDe": "Alle Shop-Preise −10 %",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 3.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "discount",
+                    "op": "add",
+                    "value": 0.10000000149011612
+                }
+            ]
+        },
+        {
+            "id": "c02",
+            "rarity": 0,
+            "nameDe": "Ohrstöpsel",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 2.0
+                },
+                {
+                    "stat": "range",
+                    "value": -5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c03",
+            "rarity": 0,
+            "nameDe": "Leitungswasser",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "regen",
+                    "value": 10.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": 3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c04",
+            "rarity": 0,
+            "nameDe": "Kaugummi",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": 6.0
+                },
+                {
+                    "stat": "armor",
+                    "value": -1.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c05",
+            "rarity": 0,
+            "nameDe": "Sonnenbrille",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "range",
+                    "value": 15.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c06",
+            "rarity": 0,
+            "nameDe": "Glitzer",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 10.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c07",
+            "rarity": 0,
+            "nameDe": "Handfächer",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "speed",
+                    "value": 6.0
+                },
+                {
+                    "stat": "meleeDmg",
+                    "value": -1.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c08",
+            "rarity": 0,
+            "nameDe": "Eintrittsstempel",
+            "element": "",
+            "descDe": "",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": 6.0
+                },
+                {
+                    "stat": "regen",
+                    "value": 5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c09",
+            "rarity": 0,
+            "nameDe": "Kippe",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 6.0
+                },
+                {
+                    "stat": "regen",
+                    "value": -5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c10",
+            "rarity": 0,
+            "nameDe": "Garderobenmarke",
+            "element": "",
+            "descDe": "",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "interest",
+                    "value": 5.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -2.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c11",
+            "rarity": 0,
+            "nameDe": "Türsteher-Handschuhe",
+            "element": "",
+            "descDe": "",
+            "price": 14,
+            "stats": [
+                {
+                    "stat": "meleeDmg",
+                    "value": 2.0
+                },
+                {
+                    "stat": "knock",
+                    "value": 25.0
+                },
+                {
+                    "stat": "atkSpeed",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c12",
+            "rarity": 0,
+            "nameDe": "Pfandtüte",
+            "element": "",
+            "descDe": "",
+            "price": 12,
+            "stats": [
+                {
+                    "stat": "magnet",
+                    "value": 50.0
+                },
+                {
+                    "stat": "luck",
+                    "value": 3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c13",
+            "rarity": 1,
+            "nameDe": "Pappe",
+            "element": "",
+            "descDe": "",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 15.0
+                },
+                {
+                    "stat": "armor",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c14",
+            "rarity": 1,
+            "nameDe": "Blue Punisher",
+            "element": "",
+            "descDe": "",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": 8.0
+                },
+                {
+                    "stat": "speed",
+                    "value": 5.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": -8.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c15",
+            "rarity": 1,
+            "nameDe": "Club-Mate",
+            "element": "",
+            "descDe": "",
+            "price": 26,
+            "stats": [
+                {
+                    "stat": "atkSpeed",
+                    "value": 10.0
+                },
+                {
+                    "stat": "regen",
+                    "value": -10.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c16",
+            "rarity": 1,
+            "nameDe": "Bauchtasche",
+            "element": "",
+            "descDe": "",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "interest",
+                    "value": 10.0
+                },
+                {
+                    "stat": "luck",
+                    "value": 5.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -3.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c17",
+            "rarity": 1,
+            "nameDe": "Laserpointer",
+            "element": "",
+            "descDe": "",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "range",
+                    "value": 20.0
+                },
+                {
+                    "stat": "crit",
+                    "value": 4.0
+                },
+                {
+                    "stat": "meleeDmg",
+                    "value": -1.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c18",
+            "rarity": 1,
+            "nameDe": "Lederharness",
+            "element": "",
+            "descDe": "",
+            "price": 28,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 3.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": 6.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -4.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c19",
+            "rarity": 1,
+            "nameDe": "Blutkonserve",
+            "element": "",
+            "descDe": "",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "lifesteal",
+                    "value": 3.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": 5.0
+                },
+                {
+                    "stat": "regen",
+                    "value": -10.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c20",
+            "rarity": 1,
+            "nameDe": "Stammplatz",
+            "element": "",
+            "descDe": "Solange du stillstehst: +6 Rüstung",
+            "price": 26,
+            "stats": [
+                {
+                    "stat": "speed",
+                    "value": -3.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "standArmor",
+                    "op": "add",
+                    "value": 6.0
+                }
+            ]
+        },
+        {
+            "id": "c21",
+            "rarity": 1,
+            "nameDe": "Scherben",
+            "element": "",
+            "descDe": "Alle 10 s bleibt eine Scherbe liegen: 10 Schaden für den ersten Gegner, der drauftritt",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 2.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "shards",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c22",
+            "rarity": 1,
+            "nameDe": "Poppers",
+            "element": "",
+            "descDe": "Alle 15 s für 3 s: +40 % Tempo und Angriffstempo",
+            "price": 30,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": -3.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "poppers",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c23",
+            "rarity": 2,
+            "nameDe": "Lederjacke",
+            "element": "",
+            "descDe": "",
+            "price": 48,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 4.0
+                },
+                {
+                    "stat": "maxHp",
+                    "value": 10.0
+                },
+                {
+                    "stat": "atkSpeed",
+                    "value": -6.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c24",
+            "rarity": 2,
+            "nameDe": "Keta",
+            "element": "",
+            "descDe": "",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 20.0
+                },
+                {
+                    "stat": "crit",
+                    "value": 5.0
+                },
+                {
+                    "stat": "speed",
+                    "value": -10.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c25",
+            "rarity": 2,
+            "nameDe": "Pfandautomat",
+            "element": "",
+            "descDe": "",
+            "price": 48,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 15.0
+                },
+                {
+                    "stat": "interest",
+                    "value": 8.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c26",
+            "rarity": 2,
+            "nameDe": "Afterhour-Ticket",
+            "element": "",
+            "descDe": "Nach jeder Welle ein zufälliges graues Level-Upgrade gratis",
+            "price": 55,
+            "stats": [],
+            "effects": [
+                {
+                    "flag": "afterhour",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c27",
+            "rarity": 2,
+            "nameDe": "Nebelmaschine",
+            "element": "",
+            "descDe": "Alle 8 s Nebel um dich: Gegner darin 2 s halb so schnell",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "armor",
+                    "value": 1.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "fog",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c28",
+            "rarity": 2,
+            "nameDe": "Kopfhörer",
+            "element": "",
+            "descDe": "",
+            "price": 50,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 10.0
+                },
+                {
+                    "stat": "atkSpeed",
+                    "value": 8.0
+                },
+                {
+                    "stat": "range",
+                    "value": -10.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c29",
+            "rarity": 3,
+            "nameDe": "Discokugel",
+            "element": "",
+            "descDe": "Alle 5 s schießen 8 Lichtstrahlen aus dir (je 8 Schaden)",
+            "price": 85,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "disco",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c30",
+            "rarity": 3,
+            "nameDe": "Champagner",
+            "element": "",
+            "descDe": "",
+            "price": 80,
+            "stats": [
+                {
+                    "stat": "interest",
+                    "value": 15.0
+                },
+                {
+                    "stat": "luck",
+                    "value": 15.0
+                },
+                {
+                    "stat": "dmgPct",
+                    "value": -5.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c31",
+            "rarity": 3,
+            "nameDe": "Awareness-Team",
+            "element": "",
+            "descDe": "Der erste Treffer jeder Welle wird komplett geblockt",
+            "price": 85,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": 5.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "awareness",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c32",
+            "rarity": 4,
+            "nameDe": "Headliner",
+            "element": "",
+            "descDe": "",
+            "price": 120,
+            "stats": [
+                {
+                    "stat": "dmgPct",
+                    "value": 20.0
+                },
+                {
+                    "stat": "atkSpeed",
+                    "value": 15.0
+                },
+                {
+                    "stat": "speed",
+                    "value": 8.0
+                },
+                {
+                    "stat": "armor",
+                    "value": -4.0
+                }
+            ],
+            "effects": []
+        },
+        {
+            "id": "c33",
+            "rarity": 4,
+            "nameDe": "Lasershow",
+            "element": "",
+            "descDe": "Alle 3 s trifft ein Laser den nächsten Gegner (15 Schaden, durchbohrt alles)",
+            "price": 130,
+            "stats": [
+                {
+                    "stat": "range",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "laser",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "c34",
+            "rarity": 4,
+            "nameDe": "Goldene Gästeliste",
+            "element": "",
+            "descDe": "Alle Shop-Preise −25 %",
+            "price": 110,
+            "stats": [
+                {
+                    "stat": "luck",
+                    "value": 25.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "discount",
+                    "op": "add",
+                    "value": 0.25
+                }
+            ]
+        },
+        {
+            "id": "c35",
+            "rarity": 4,
+            "nameDe": "Unkaputtbar",
+            "element": "",
+            "descDe": "Einmal pro Welle bei 0 Leben: 3 s unverwundbar, dann weiter mit 1 Leben",
+            "price": 140,
+            "stats": [
+                {
+                    "stat": "maxHp",
+                    "value": 10.0
+                }
+            ],
+            "effects": [
+                {
+                    "flag": "unbreakable",
+                    "op": "set",
+                    "value": 1.0
+                }
+            ]
+        }
+    ]
+}

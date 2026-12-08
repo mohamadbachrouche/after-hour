@@ -1,0 +1,114 @@
+{
+    "displayName": "Bvici",
+    "hp": [
+        300.0,
+        550.0,
+        850.0,
+        1300.0
+    ],
+    "dmgMul": [
+        1.0,
+        1.2000000476837159,
+        1.399999976158142,
+        1.600000023841858
+    ],
+    "pace": [
+        1.0,
+        0.8500000238418579,
+        0.7200000286102295,
+        0.6000000238418579
+    ],
+    "contact": 15.0,
+    "disc": 12.0,
+    "bass": 20.0,
+    "scratch": 18.0,
+    "home": {
+        "x": 320.0,
+        "y": 66.0
+    },
+    "coffin": {
+        "x": 263.0,
+        "y": 60.0
+    },
+    "floorY": 150.0,
+    "radius": 15.0,
+    "introDelayFromDj": 0.8999999761581421,
+    "introDelayFromCoffin": 1.7000000476837159,
+    "jumpTime": 0.6499999761581421,
+    "jumpDelay": 0.30000001192092898,
+    "firstAttackDelay": 1.2000000476837159,
+    "attackGapFirstFight": 1.899999976158142,
+    "attackGap": 2.5999999046325685,
+    "wanderSpeed": 50.0,
+    "wanderRetarget": 3.0,
+    "wanderArea": {
+        "serializedVersion": "2",
+        "x": 60.0,
+        "y": 120.0,
+        "width": 460.0,
+        "height": 190.0
+    },
+    "fight1": [
+        "discs"
+    ],
+    "fight2": [
+        "discs",
+        "discs",
+        "scratch"
+    ],
+    "fight3": [
+        "discs",
+        "bass",
+        "discs",
+        "scratch"
+    ],
+    "fight4": [
+        "discs",
+        "bass",
+        "scratch",
+        "discs",
+        "crowd"
+    ],
+    "discCount": [
+        5,
+        3,
+        2,
+        4
+    ],
+    "discSpread": [
+        0.4000000059604645,
+        0.3499999940395355,
+        0.18000000715255738,
+        0.30000001192092898
+    ],
+    "discOut": [
+        0.3499999940395355,
+        0.6000000238418579,
+        1.0
+    ],
+    "discSpeed": 220.0,
+    "discSpeedFar": 260.0,
+    "discReturnSpeed": 280.0,
+    "discSteer": 4.0,
+    "discHitRadius": 11.0,
+    "discMaxLife": 4.0,
+    "bassTelegraph": 0.8999999761581421,
+    "bassRingTime": 1.5,
+    "bassRingRadius": 420.0,
+    "bassRingWidth": 8.0,
+    "bassSecondRingDelay": 0.44999998807907107,
+    "scratchTelegraph": 0.6499999761581421,
+    "scratchSpeed": 420.0,
+    "scratchTime": 0.8500000238418579,
+    "scratchTimeLate": 1.0,
+    "crowdBase": 2,
+    "rewardXp": 20,
+    "rewardMarks": 30,
+    "rewardUlt": 10.0,
+    "fleeDelay": 0.4000000059604645,
+    "fleeTime": 0.3799999952316284,
+    "endWaveDelay": 0.699999988079071,
+    "petrifyTime": 2.5999999046325685,
+    "endlessDmgPerCycle": 0.20000000298023225,
+    "endlessHpPerCycle": 0.6000000238418579
+}

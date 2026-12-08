@@ -1,0 +1,113 @@
+{
+    "types": [
+        {
+            "id": "raver",
+            "hp": 5.0,
+            "speed": 40.0,
+            "damage": 10.0,
+            "marks": 1,
+            "ult": 1,
+            "xp": 1,
+            "radius": 8.0,
+            "weight": 1.0,
+            "zigzag": false,
+            "toxic": false,
+            "knock": false,
+            "ranged": false,
+            "visualScale": 1.0,
+            "color": {
+                "r": 0.550000011920929,
+                "g": 0.3499999940395355,
+                "b": 0.949999988079071,
+                "a": 1.0
+            }
+        },
+        {
+            "id": "raver_glow",
+            "hp": 4.0,
+            "speed": 72.0,
+            "damage": 8.0,
+            "marks": 1,
+            "ult": 2,
+            "xp": 2,
+            "radius": 7.0,
+            "weight": 0.699999988079071,
+            "zigzag": true,
+            "toxic": true,
+            "knock": false,
+            "ranged": false,
+            "visualScale": 0.8999999761581421,
+            "color": {
+                "r": 0.20000000298023225,
+                "g": 1.0,
+                "b": 0.44999998807907107,
+                "a": 1.0
+            }
+        },
+        {
+            "id": "raver_tank",
+            "hp": 16.0,
+            "speed": 26.0,
+            "damage": 15.0,
+            "marks": 5,
+            "ult": 3,
+            "xp": 3,
+            "radius": 11.0,
+            "weight": 0.3499999940395355,
+            "zigzag": false,
+            "toxic": false,
+            "knock": true,
+            "ranged": false,
+            "visualScale": 1.350000023841858,
+            "color": {
+                "r": 0.949999988079071,
+                "g": 0.25,
+                "b": 0.30000001192092898,
+                "a": 1.0
+            }
+        },
+        {
+            "id": "raver_thrower",
+            "hp": 8.0,
+            "speed": 36.0,
+            "damage": 6.0,
+            "marks": 2,
+            "ult": 4,
+            "xp": 2,
+            "radius": 8.0,
+            "weight": 0.30000001192092898,
+            "zigzag": false,
+            "toxic": false,
+            "knock": false,
+            "ranged": true,
+            "visualScale": 1.0,
+            "color": {
+                "r": 1.0,
+                "g": 0.6499999761581421,
+                "b": 0.15000000596046449,
+                "a": 1.0
+            }
+        }
+    ],
+    "zigzagFreq": 8.0,
+    "zigzagAmp": 0.8999999761581421,
+    "fleeDist": 110.0,
+    "strafeDist": 160.0,
+    "strafeMul": 0.6000000238418579,
+    "throwRange": 210.0,
+    "firstThrowMin": 2.5,
+    "firstThrowRand": 2.0,
+    "throwMin": 3.799999952316284,
+    "throwRand": 1.2000000476837159,
+    "bottleFlight": 0.949999988079071,
+    "bottleLead": 0.15000000596046449,
+    "bottleHitRadius": 13.0,
+    "bottleArc": 50.0,
+    "toxicTime": 4.5,
+    "toxicRx": 15.0,
+    "toxicRy": 6.0,
+    "toxicDamage": 4.0,
+    "spawnFadeIn": 0.30000001192092898,
+    "separation": 1.0,
+    "danceSpeed": 60.0
+}

@@ -27,6 +27,14 @@ namespace AfterHour.Core
         /// <summary>Height above the floor for the visual (world units).</summary>
         public float VisualHeight;
 
+        // ---- art contract: the Art layer builds a "Visual" child from these (model by key, or a
+        // coloured primitive fallback). Gameplay never reads the visual back.
+        /// <summary>Art key, e.g. "player", "vampire.raver", "boss", "bullet", "mark".</summary>
+        public virtual string VisualKey => GetType().Name;
+        public virtual Color VisualColor => Color.white;
+        /// <summary>Visual scale relative to the art's default size.</summary>
+        public virtual float VisualScale => 1f;
+
         Vector2 _prevPos;
 
         public virtual void Init(Arena arena, Vector2 pos)

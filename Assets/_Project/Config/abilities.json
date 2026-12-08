@@ -1,0 +1,35 @@
+{
+    "qIds": [
+        "ult",
+        "subwoofer",
+        "hypnose"
+    ],
+    "spaceIds": [
+        "dash",
+        "bats",
+        "mist",
+        "surf"
+    ],
+    "subwooferCd": 10.0,
+    "subwooferRadius": 55.0,
+    "subwooferDamage": 8.0,
+    "subwooferPulseGap": 0.6000000238418579,
+    "subwooferPulses": 3,
+    "hypnoseCd": 9.0,
+    "hypnoseRadius": 85.0,
+    "hypnoseTime": 2.5,
+    "batsCd": 6.0,
+    "batsTime": 1.2000000476837159,
+    "batsSpeedMul": 1.600000023841858,
+    "batsRadius": 18.0,
+    "batsDamage": 4.0,
+    "mistCd": 5.0,
+    "mistRange": 90.0,
+    "mistRadius": 55.0,
+    "mistSlowTime": 2.0,
+    "surfCd": 7.0,
+    "surfRange": 110.0,
+    "surfTime": 0.6000000238418579,
+    "surfRadius": 50.0,
+    "surfDamage": 10.0
+}

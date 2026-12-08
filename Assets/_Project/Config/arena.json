@@ -1,0 +1,277 @@
+{
+    "width": 640.0,
+    "height": 360.0,
+    "playerSpawn": {
+        "x": 320.0,
+        "y": 230.0
+    },
+    "partnerSpawn": {
+        "x": 290.0,
+        "y": 240.0
+    },
+    "chestPos": {
+        "x": 320.0,
+        "y": 214.0
+    },
+    "chestRadius": 20.0,
+    "boxes": [
+        {
+            "id": "wall_top",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 640.0,
+            "h": 30.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "wall_left",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 12.0,
+            "h": 360.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "wall_right",
+            "x": 628.0,
+            "y": 0.0,
+            "w": 12.0,
+            "h": 360.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "wall_bottom",
+            "x": 0.0,
+            "y": 348.0,
+            "w": 640.0,
+            "h": 12.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "dj_booth",
+            "x": 236.0,
+            "y": 0.0,
+            "w": 168.0,
+            "h": 102.0,
+            "blocksProjectiles": false
+        },
+        {
+            "id": "speaker_l",
+            "x": 194.0,
+            "y": 30.0,
+            "w": 28.0,
+            "h": 34.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "speaker_r",
+            "x": 418.0,
+            "y": 30.0,
+            "w": 28.0,
+            "h": 34.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "corner_l",
+            "x": 12.0,
+            "y": 28.0,
+            "w": 50.0,
+            "h": 40.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "corner_r",
+            "x": 578.0,
+            "y": 28.0,
+            "w": 50.0,
+            "h": 40.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "bar_counter",
+            "x": 572.0,
+            "y": 108.0,
+            "w": 22.0,
+            "h": 160.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "bar_back",
+            "x": 610.0,
+            "y": 88.0,
+            "w": 18.0,
+            "h": 204.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "stool_1",
+            "x": 552.0,
+            "y": 130.0,
+            "w": 14.0,
+            "h": 12.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "stool_2",
+            "x": 552.0,
+            "y": 172.0,
+            "w": 14.0,
+            "h": 12.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "stool_3",
+            "x": 552.0,
+            "y": 214.0,
+            "w": 14.0,
+            "h": 12.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "stool_4",
+            "x": 552.0,
+            "y": 256.0,
+            "w": 14.0,
+            "h": 12.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "pillar_0",
+            "x": 135.0,
+            "y": 128.0,
+            "w": 33.0,
+            "h": 27.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "pillar_1",
+            "x": 135.0,
+            "y": 230.0,
+            "w": 33.0,
+            "h": 27.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "pillar_2",
+            "x": 472.0,
+            "y": 128.0,
+            "w": 33.0,
+            "h": 27.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "pillar_3",
+            "x": 472.0,
+            "y": 230.0,
+            "w": 33.0,
+            "h": 27.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "sofa",
+            "x": 13.0,
+            "y": 152.0,
+            "w": 32.0,
+            "h": 86.0,
+            "blocksProjectiles": true
+        },
+        {
+            "id": "armchair",
+            "x": 45.0,
+            "y": 121.0,
+            "w": 34.0,
+            "h": 24.0,
+            "blocksProjectiles": true
+        }
+    ],
+    "circles": [],
+    "exits": [
+        {
+            "x": 108.0,
+            "y": 42.0
+        },
+        {
+            "x": 532.0,
+            "y": 42.0
+        },
+        {
+            "x": 108.0,
+            "y": 330.0
+        },
+        {
+            "x": 532.0,
+            "y": 330.0
+        }
+    ],
+    "exitSigns": [
+        {
+            "x": 108.0,
+            "y": 4.0
+        },
+        {
+            "x": 532.0,
+            "y": 4.0
+        },
+        {
+            "x": 108.0,
+            "y": 353.0
+        },
+        {
+            "x": 532.0,
+            "y": 353.0
+        }
+    ],
+    "pillars": [
+        {
+            "x": 135.0,
+            "y": 108.0
+        },
+        {
+            "x": 135.0,
+            "y": 210.0
+        },
+        {
+            "x": 472.0,
+            "y": 108.0
+        },
+        {
+            "x": 472.0,
+            "y": 210.0
+        }
+    ],
+    "barZone": {
+        "serializedVersion": "2",
+        "x": 515.0,
+        "y": 90.0,
+        "width": 97.0,
+        "height": 202.0
+    },
+    "sofaPos": {
+        "x": 13.0,
+        "y": 150.0
+    },
+    "armchairPos": {
+        "x": 45.0,
+        "y": 114.0
+    },
+    "lampY": 13.0,
+    "axis": 323.0,
+    "lampX": [
+        163.0,
+        203.0,
+        243.0,
+        283.0,
+        323.0,
+        363.0,
+        403.0,
+        443.0,
+        483.0
+    ],
+    "abilityClamp": {
+        "serializedVersion": "2",
+        "x": 20.0,
+        "y": 30.0,
+        "width": 600.0,
+        "height": 304.0
+    }
+}
