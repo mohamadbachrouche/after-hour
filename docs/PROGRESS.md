@@ -1,18 +1,18 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-08 21:55 (orchestrator session active)
+**Last heartbeat:** 2026-12-08 23:15 (orchestrator session active)
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
 |---|---|---|
 | 1 | Setup + PORT_PLAN | in progress |
-| 2 | Core gameplay greybox | pending |
-| 3 | Shared config + wave modifiers | pending |
-| 4 | Abilities, chests, boss, win, endless, pause | pending |
-| 5 | AI partner | pending |
+| 2 | Core gameplay greybox | done (tag m2) |
+| 3 | Shared config + wave modifiers | done (tag m3) |
+| 4 | Abilities, chests, boss, win, endless, pause | done (tag m4) |
+| 5 | AI partner | done (tag m5) |
 | 6 | Localization EN/DE | pending |
 | 7 | Graphics pass | pending |
-| 8 | Audio | pending |
+| 8 | Audio | done (tag m8) |
 | 9 | ML preparation (disabled) | pending |
 | 10 | Polish, performance, macOS build | pending |
 | 11 | Testing + report | pending |
@@ -24,6 +24,9 @@
 - GitHub repo `after-hour` (private) created, pushed.
 - docs/PORT_PLAN.md (full extraction of the web game), docs/ARCHITECTURE.md, docs/WORKER_BRIEF.md.
 - Core contracts (Scripts/Core): Arena, Roster, SimEntity, Bodies, Brains, Services, Combat, RunState, PlayerStats, GameConfig (+ JSON in Config/), Scheduler, RNG, geometry, installers. Compiles.
+
+- All gameplay merged; EditMode 101/101, PlayMode 5/5 (bot plays waves, boss wave, death, determinism). macOS build works (`tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`); autoplay screenshots via `-afterhourAutoplay -afterhourShots <dir>`.
+- Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress (parallel Sonnet workers in git worktrees, branches worktree-agent-*)
 - Audio (Scripts/Audio, tools/audio) · Partner (Scripts/Partner) · Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).

@@ -30,9 +30,32 @@ namespace AfterHour.Editor
         public static void BuildAll()
         {
             EnsureTmpEssentials();
+            EnsureMaterialTemplates();
             var cfg = BuildConfigAsset();
             BuildScene(cfg);
             Debug.Log("[AfterHour] Game scene built: " + ScenePath);
+        }
+
+        /// <summary>
+        /// URP Lit material templates in Resources (plain + emissive). Runtime materials are cloned
+        /// from them, which keeps the shader and its emission variant in player builds.
+        /// </summary>
+        public static void EnsureMaterialTemplates()
+        {
+            const string dir = "Assets/_Project/Resources/Materials";
+            Directory.CreateDirectory(dir);
+            var sh = Shader.Find("Universal Render Pipeline/Lit");
+            foreach (var emissive in new[] { false, true })
+            {
+                var path = dir + (emissive ? "/AH_LitEmissive.mat" : "/AH_Lit.mat");
+                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); }
+                m.shader = sh;
+                m.SetFloat("_Smoothness", 0.15f);
+                if (emissive) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", Color.white); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; }
+                EditorUtility.SetDirty(m);
+            }
+            AssetDatabase.SaveAssets();
         }
 
         /// <summary>Imports the TMP essential resources (default font, shaders, settings) if they are missing.</summary>

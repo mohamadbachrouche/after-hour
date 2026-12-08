@@ -22,6 +22,7 @@ namespace AfterHour.Art
         static readonly Dictionary<int, Material> Cache = new Dictionary<int, Material>();
         static Shader _shader;
 
+        /// <summary>Fallback only; builds use the Resources templates so URP Lit (+ emission variant) is never stripped.</summary>
         public static Shader LitShader
         {
             get
@@ -40,7 +41,9 @@ namespace AfterHour.Art
             var c32 = (Color32)c;
             int key = (c32.r << 24 | c32.g << 16 | c32.b << 8 | c32.a) ^ (emissive ? 0x5A5A5A5A : 0);
             if (Cache.TryGetValue(key, out var m) && m != null) return m;
-            m = new Material(LitShader) { name = "Grey_" + (emissive ? "E_" : "") + ColorUtility.ToHtmlStringRGBA(c) };
+            var template = Resources.Load<Material>(emissive ? "Materials/AH_LitEmissive" : "Materials/AH_Lit");
+            m = (template != null ? new Material(template) : new Material(LitShader));
+            m.name = "Grey_" + (emissive ? "E_" : "") + ColorUtility.ToHtmlStringRGBA(c);
             m.color = c;
             if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.15f);

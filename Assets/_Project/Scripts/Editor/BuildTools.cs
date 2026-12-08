@@ -1,0 +1,33 @@
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace AfterHour.Editor
+{
+    /// <summary>
+    /// Reproducible player builds. Batch: -executeMethod AfterHour.Editor.BuildTools.BuildMac
+    /// → Builds/Mac/AfterHour.app (Apple Silicon). Rebuilds the scene first so the build always
+    /// matches the code/config.
+    /// </summary>
+    public static class BuildTools
+    {
+        [MenuItem("Tools/AfterHour/Build macOS App")]
+        public static void BuildMac()
+        {
+            SceneBuilder.BuildAll();
+            UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.ARM64;
+            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            var opts = new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = "Builds/Mac/AfterHour.app",
+                target = BuildTarget.StandaloneOSX,
+                options = BuildOptions.None,
+            };
+            var report = BuildPipeline.BuildPlayer(opts);
+            Debug.Log($"[AfterHour] Build {report.summary.result}: {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalErrors} errors, {report.summary.totalTime}");
+            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+        }
+    }
+}

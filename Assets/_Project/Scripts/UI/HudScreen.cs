@@ -90,7 +90,7 @@ namespace AfterHour.UI
             float hp = body != null ? Mathf.Max(0, body.Hp) : 0, max = body != null ? body.MaxHp : (stats != null ? stats.maxHp : 100);
             UiKit.SetBar(_hpFill, max > 0 ? hp / max : 0);
             UiKit.SetText(_hpLabel, Loc.T("hud.life", Mathf.CeilToInt(hp), Mathf.RoundToInt(max)));
-            UiKit.SetText(_weapon, Loc.T("hud.weapon") + " " + Loc.T(info != null && info.UsingKatana ? "hud.weapon.katana" : "hud.weapon.pistol") + " [F]");
+            UiKit.SetText(_weapon, Loc.T("hud.weapon") + " " + Loc.T(info != null && info.UsingKatana ? "hud.weapon.katana" : "hud.weapon.pistol") + " [R]");
             // Space ability
             float sc = info != null ? info.SpaceCooldown01 : 0f;
             string sName = Ctx.AbilityName(run.AbilitySpace);

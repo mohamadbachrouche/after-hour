@@ -85,7 +85,12 @@ namespace AfterHour.UI
             UI.BeforeStartRun = ApplyStartSettings;
             UI.Init(Arena);
 
-            if (Autoplay) StartAutoplay();
+            if (Autoplay)
+            {
+                var ap = gameObject.AddComponent<AutoplayDirector>();
+                ap.Arena = Arena;
+                StartAutoplay();
+            }
         }
 
         /// <summary>Applies Settings that influence a new run: tempo from the difficulty BPM and the solo toggle.</summary>
