@@ -5,7 +5,7 @@
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Setup + PORT_PLAN | in progress |
+| 1 | Setup + PORT_PLAN | done (tag m1) |
 | 2 | Core gameplay greybox | done (tag m2) |
 | 3 | Shared config + wave modifiers | done (tag m3) |
 | 4 | Abilities, chests, boss, win, endless, pause | done (tag m4) |
