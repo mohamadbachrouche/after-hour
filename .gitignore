@@ -34,3 +34,6 @@ crashlytics-buildid.txt
 # local test output
 /TestResults/
 /Screenshots/raw/
+
+# Claude worktrees / local settings
+/.claude/
