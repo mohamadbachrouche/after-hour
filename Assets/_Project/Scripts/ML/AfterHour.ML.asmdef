@@ -1,0 +1,8 @@
+{
+  "name": "AfterHour.ML",
+  "rootNamespace": "AfterHour.ML",
+  "references": ["AfterHour","Unity.ML-Agents"],
+  "includePlatforms": [],
+  "autoReferenced": true,
+  "defineConstraints": ["AFTERHOUR_ML"]
+}

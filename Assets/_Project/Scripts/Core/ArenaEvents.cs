@@ -1,0 +1,58 @@
+using System;
+using UnityEngine;
+
+namespace AfterHour.Core
+{
+    /// <summary>High-level state of a run. The simulation only advances in <see cref="Playing"/>.</summary>
+    public enum RunPhase { Title, Playing, LevelUp, Intermission, Shop, Chest, Paused, GameOver, Win }
+
+    /// <summary>Generic named sound / effect cue so audio and VFX stay decoupled from gameplay.</summary>
+    public enum Cue
+    {
+        None, PistolShot, KatanaSlash, KatanaHit, PlayerHurt, PlayerDeath, Dash, Bats, Mist, Surf,
+        Ult, Subwoofer, Hypnose, EnemyHit, EnemyDeath, EnemyAttack, BottleThrow, BottleShatter, TankStomp, Glowstick,
+        PickupCoin, PickupXp, PickupHeal, LevelUp, WaveStart, WaveClear, ShopBuy, ShopReroll, ChestOpen,
+        BossIntro, BossDisc, BossScratch, BossBass, BossCrowd, BossPhase, BossFlee, BossCoffin, BossDeath,
+        PartnerShot, PartnerDown, PartnerRespawn, UiClick, UiHover, Error, EliteSpawn, ShieldBreak, Split, Drop
+    }
+
+    /// <summary>
+    /// Per-arena event hub. The simulation raises events; visuals, audio, UI, stats and ML reward
+    /// shaping subscribe. Nothing that listens may change simulation state.
+    /// Why per arena (not static): arenas running side by side must not hear each other.
+    /// </summary>
+    public sealed class ArenaEvents
+    {
+        public event Action<RunPhase, RunPhase> PhaseChanged;              // old, new
+        public event Action<int> WaveStarted;                               // wave number (1-based)
+        public event Action<int> WaveCleared;
+        public event Action<SimEntity, DamageInfo, float> DamageDealt;     // victim, hit, applied
+        public event Action<SimEntity, DamageInfo> EntityKilled;           // victim, killing hit
+        public event Action<SimEntity> EntitySpawned;
+        public event Action<int> LevelUp;                                   // new level
+        public event Action<int, int> CurrencyChanged;                      // delta, total
+        public event Action<string> ItemBought;                             // item id
+        public event Action<Cue, Vector2> CueRaised;                        // sound / vfx cue at a sim position
+        public event Action<float, float> ShakeRequested;                   // intensity, duration
+        public event Action<string> Message;                                // localization key of a toast / banner
+        public event Action<int> BossPhaseChanged;
+        public event Action BeatTick;                                       // music beat (from the tempo clock)
+        public event Action DropTick;                                       // music drop
+
+        public void RaisePhase(RunPhase from, RunPhase to) => PhaseChanged?.Invoke(from, to);
+        public void RaiseWaveStarted(int w) => WaveStarted?.Invoke(w);
+        public void RaiseWaveCleared(int w) => WaveCleared?.Invoke(w);
+        public void RaiseDamage(SimEntity v, in DamageInfo h, float applied) => DamageDealt?.Invoke(v, h, applied);
+        public void RaiseKilled(SimEntity v, in DamageInfo h) => EntityKilled?.Invoke(v, h);
+        public void RaiseSpawned(SimEntity e) => EntitySpawned?.Invoke(e);
+        public void RaiseLevelUp(int lvl) => LevelUp?.Invoke(lvl);
+        public void RaiseCurrency(int delta, int total) => CurrencyChanged?.Invoke(delta, total);
+        public void RaiseItemBought(string id) => ItemBought?.Invoke(id);
+        public void RaiseCue(Cue c, Vector2 at) => CueRaised?.Invoke(c, at);
+        public void RaiseShake(float intensity, float duration) => ShakeRequested?.Invoke(intensity, duration);
+        public void RaiseMessage(string key) => Message?.Invoke(key);
+        public void RaiseBossPhase(int p) => BossPhaseChanged?.Invoke(p);
+        public void RaiseBeat() => BeatTick?.Invoke();
+        public void RaiseDrop() => DropTick?.Invoke();
+    }
+}

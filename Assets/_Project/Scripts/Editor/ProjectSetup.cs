@@ -1,0 +1,73 @@
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace AfterHour.Editor
+{
+    /// <summary>
+    /// One-click (and batch-mode) project configuration: URP asset + renderer, linear colour,
+    /// new Input System, player/build settings for the macOS app.
+    /// Why: the project must rebuild reproducibly from code (SPEC §5), not from hand-made settings.
+    /// Batch: -executeMethod AfterHour.Editor.ProjectSetup.Run
+    /// </summary>
+    public static class ProjectSetup
+    {
+        public const string SettingsDir = "Assets/_Project/Settings";
+        public const string UrpAssetPath = SettingsDir + "/AfterHour_URP.asset";
+        public const string RendererPath = SettingsDir + "/AfterHour_Renderer.asset";
+
+        [MenuItem("Tools/AfterHour/Setup Project Settings")]
+        public static void Run()
+        {
+            Directory.CreateDirectory(SettingsDir);
+            var urp = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(UrpAssetPath);
+            if (urp == null)
+            {
+                var renderer = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(renderer, RendererPath);
+                ResourceReloader.TryReloadAllNullIn(renderer, "Packages/com.unity.render-pipelines.universal");
+                urp = UniversalRenderPipelineAsset.Create(renderer);
+                AssetDatabase.CreateAsset(urp, UrpAssetPath);
+            }
+            urp.supportsHDR = true;
+            urp.msaaSampleCount = 4;
+            urp.renderScale = 1f;
+            urp.shadowDistance = 60f;
+            urp.supportsCameraDepthTexture = true;
+            urp.supportsCameraOpaqueTexture = false;
+            EditorUtility.SetDirty(urp);
+
+            GraphicsSettings.defaultRenderPipeline = urp;
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = urp;
+                QualitySettings.vSyncCount = 1;
+            }
+
+            PlayerSettings.colorSpace = ColorSpace.Linear;
+            PlayerSettings.companyName = "HTW Berlin – After Hour Team";
+            PlayerSettings.productName = "After Hour";
+            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "de.htw.afterhour");
+            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.defaultScreenWidth = 1920;
+            PlayerSettings.defaultScreenHeight = 1080;
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.runInBackground = true;
+            PlayerSettings.visibleInBackground = true;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            PlayerSettings.SplashScreen.show = false;
+            // new Input System only (enum: 0 old, 1 new, 2 both)
+            var so = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
+            var prop = so.FindProperty("activeInputHandler");
+            if (prop != null) { prop.intValue = 1; so.ApplyModifiedPropertiesWithoutUndo(); }
+
+            Time.fixedDeltaTime = 1f / 60f;
+            AssetDatabase.SaveAssets();
+            Debug.Log("[AfterHour] Project settings applied.");
+        }
+    }
+}
