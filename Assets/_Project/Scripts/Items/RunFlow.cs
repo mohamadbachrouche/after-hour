@@ -288,6 +288,7 @@ namespace AfterHour.Items
             {
                 var o = _chestOffers[index];
                 if (o.Slot == "q") Run.AbilityQ = o.AbilityId; else Run.AbilitySpace = o.AbilityId;
+                _a.Get<IPlayerInfo>()?.ResetAbilityCooldown(o.Slot);
                 _a.Events.RaiseCue(Cue.LevelUp, Vector2.zero);
             }
             _chestOffers.Clear();

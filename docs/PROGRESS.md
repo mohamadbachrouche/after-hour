@@ -41,7 +41,7 @@
 | PORT_PLAN.md from web game | sonnet | done |
 | Player body/weapons/abilities | sonnet | done, merged (12 EditMode tests) |
 | Vampires + wave director + modifiers | sonnet | done, merged (16 EditMode tests) |
-| Run flow + shop + level-up + pickups | sonnet | running |
+| Run flow + shop + level-up + pickups | sonnet | done, merged (41 EditMode tests) |
 | Boss Bvici | sonnet | done, merged (9 EditMode tests) |
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |

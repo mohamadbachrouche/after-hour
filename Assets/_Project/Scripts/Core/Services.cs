@@ -120,6 +120,8 @@ namespace AfterHour.Core
         /// <summary>Called by combat after a rewarded kill (Blutmond speed buff etc.).</summary>
         void OnKill(HostileBody victim);
         void ResetForWave();
+        /// <summary>Chest pick: the new ability in that slot is ready immediately ("q" or "space").</summary>
+        void ResetAbilityCooldown(string slot);
     }
 }
 

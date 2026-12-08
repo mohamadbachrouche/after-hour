@@ -40,7 +40,7 @@ namespace AfterHour.Tests
             public Vector2 AimPoint => Vector2.zero; public bool KingRed => false; public float EnemySpeedMul => 1;
             public PartnerOrder PartnerOrder => PartnerOrder.None; public HostileBody FocusTarget => null;
             public int Resets;
-            public void AddUlt(float p) { } public void OnKill(HostileBody v) { } public void ResetForWave() { Resets++; }
+            public void AddUlt(float p) { } public void OnKill(HostileBody v) { } public void ResetForWave() { Resets++; } public void ResetAbilityCooldown(string slot) { }
         }
         sealed class FakeWave : IWaveInfo
         {

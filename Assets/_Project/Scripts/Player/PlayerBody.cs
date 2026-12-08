@@ -222,6 +222,11 @@ namespace AfterHour.Player
         }
 
         /// <summary>Wave start: reset timed item effects, shield flags and floor shards.</summary>
+        public void ResetAbilityCooldown(string slot)
+        {
+            if (slot == "q") _qReady = 0f; else _spaceReady = 0f;
+        }
+
         public void ResetForWave()
         {
             _dropBassAt = _strobeAt = _kingAt = _discoAt = _fogAt = _shardAt = _poppersAt = _poppersUntil = _laserAt = 0f;
