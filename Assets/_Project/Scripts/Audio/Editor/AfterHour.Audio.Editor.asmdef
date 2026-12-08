@@ -1,0 +1,8 @@
+{
+  "name": "AfterHour.Audio.Editor",
+  "rootNamespace": "AfterHour.Audio.Editor",
+  "references": ["AfterHour"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "autoReferenced": true
+}
