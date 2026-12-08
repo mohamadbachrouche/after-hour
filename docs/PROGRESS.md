@@ -45,4 +45,4 @@
 | Boss Bvici | sonnet | done, merged (9 EditMode tests) |
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
-| AI partner (scripted brain, F/G/H) | sonnet | running |
+| AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |

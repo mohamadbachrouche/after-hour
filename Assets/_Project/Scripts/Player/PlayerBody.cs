@@ -141,7 +141,7 @@ namespace AfterHour.Player
             var a = Arena;
             float now = a.SimTime;
             if (a.Phase != RunPhase.Playing || Hp <= 0f) return false;
-            if (Invulnerable || now < _hurtUntil || Hidden) return false;
+            if (Invulnerable || now < _hurtUntil) return false;   // Darkroom (Hidden) only stops contact – callers check it, like the original
             var st = Stats; var t = Tun;
             if (a.Rng.Chance(st.dodge))
             {
