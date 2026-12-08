@@ -28,8 +28,8 @@
 - All gameplay merged; EditMode 101/101, PlayMode 5/5 (bot plays waves, boss wave, death, determinism). macOS build works (`tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`); autoplay screenshots via `-afterhourAutoplay -afterhourShots <dir>`.
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
-## In progress (parallel Sonnet workers in git worktrees, branches worktree-agent-*)
-- Audio (Scripts/Audio, tools/audio) · Partner (Scripts/Partner) · Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).
+## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
+- Localization EN/DE (Unity Localization, strings.csv) · Characters + toon shader · Club environment · Lighting/VFX/post · UI style · ML preparation (disabled).
 
 ## Exact next step
 - When workers report: review, merge each branch into main, resolve CORE_REQUESTS, wire HumanInputBrain into GameRoot, compile, run EditMode+PlayMode, then Milestone 2/3 commit+tag+push.
@@ -49,3 +49,9 @@
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
 | AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
+| Localization EN/DE | sonnet | running |
+| Characters + toon shader | sonnet | running |
+| Club environment | sonnet | running |
+| Lighting, VFX, post | sonnet | running |
+| UI style pass | sonnet | running |
+| ML preparation (disabled) | sonnet | running |
