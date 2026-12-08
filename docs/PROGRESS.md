@@ -42,7 +42,7 @@
 | Player body/weapons/abilities | sonnet | running |
 | Vampires + wave director + modifiers | sonnet | done, merged (16 EditMode tests) |
 | Run flow + shop + level-up + pickups | sonnet | running |
-| Boss Bvici | sonnet | running |
+| Boss Bvici | sonnet | done, merged (9 EditMode tests) |
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
 | AI partner (scripted brain, F/G/H) | sonnet | running |
