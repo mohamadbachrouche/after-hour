@@ -74,6 +74,11 @@ namespace AfterHour.Core
         int MaxAlive { get; }
         /// <summary>Localization keys of the modifiers of a wave (for the intermission screen).</summary>
         System.Collections.Generic.IReadOnlyList<string> ModifierKeys(int wave);
+        /// <summary>Wave event ids active in the current wave (blackout, rush, tankwave, glowparty).</summary>
+        System.Collections.Generic.IReadOnlyList<string> ActiveEvents { get; }
+        bool Blackout { get; }
+        /// <summary>Starts wave n (called by the run flow).</summary>
+        void StartWave(int wave);
     }
 
     /// <summary>The run's phase controller (start, waves, intermission, shop, level-up, chest, end).</summary>
@@ -106,9 +111,35 @@ namespace AfterHour.Core
         Vector2 AimPoint { get; }
         /// <summary>König der Tanzfläche: red ring active (+30 % damage).</summary>
         bool KingRed { get; }
+        /// <summary>Global vampire speed factor from player items (Strobo-Blendung: 0.5 while active).</summary>
+        float EnemySpeedMul { get; }
+        /// <summary>Last partner order given (F/G/H) and the player's current target for "focus".</summary>
+        PartnerOrder PartnerOrder { get; }
+        HostileBody FocusTarget { get; }
         void AddUlt(float points);
         /// <summary>Called by combat after a rewarded kill (Blutmond speed buff etc.).</summary>
         void OnKill(HostileBody victim);
         void ResetForWave();
+    }
+}
+
+namespace AfterHour.Core
+{
+    /// <summary>Creates/resets the heroes (player, partner) for a new run or a loaded run.</summary>
+    public interface IHeroSpawner
+    {
+        void ResetHeroes(bool fullHeal);
+    }
+
+    /// <summary>
+    /// Marks a static method <c>void Install(Arena arena)</c> that registers a feature's services and
+    /// systems in an arena. <see cref="ArenaBootstrap"/> finds them by reflection, so features stay
+    /// decoupled (each folder installs itself) and training arenas get exactly the same setup.
+    /// </summary>
+    [System.AttributeUsage(System.AttributeTargets.Method)]
+    public sealed class ArenaInstallerAttribute : System.Attribute
+    {
+        public readonly int Order;
+        public ArenaInstallerAttribute(int order = 0) { Order = order; }
     }
 }

@@ -38,6 +38,7 @@ namespace AfterHour.Core
         public event Action<int> BossPhaseChanged;
         public event Action<Vector2, float, float, bool, string> BlastStarted;   // centre, radius, duration, big, kind
         public event Action<string, Vector2, Vector2> AttackFx;             // fx id, from, to/dir (katana arcs, lasers, telegraphs)
+        public event Action<PartnerOrder> PartnerOrderGiven;
         public event Action BeatTick;                                       // music beat (from the tempo clock)
         public event Action DropTick;                                       // music drop
 
@@ -56,6 +57,7 @@ namespace AfterHour.Core
         public void RaiseBossPhase(int p) => BossPhaseChanged?.Invoke(p);
         public void RaiseBlast(Vector2 c, float r, float dur, bool big, string kind) => BlastStarted?.Invoke(c, r, dur, big, kind);
         public void RaiseAttackFx(string id, Vector2 a, Vector2 b) => AttackFx?.Invoke(id, a, b);
+        public void RaisePartnerOrder(PartnerOrder o) => PartnerOrderGiven?.Invoke(o);
         public void RaiseBeat() => BeatTick?.Invoke();
         public void RaiseDrop() => DropTick?.Invoke();
     }

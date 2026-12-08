@@ -37,7 +37,7 @@ namespace AfterHour.Core
         public ArenaGeometry Geometry { get; private set; }
         public Roster Roster { get; private set; }
         public RunPhase Phase { get; private set; } = RunPhase.Title;
-        /// <summary>Simulated seconds of active play (only advances while Playing).</summary>
+        /// <summary>Simulated seconds (advances while Playing or in Intermission).</summary>
         public float SimTime { get; private set; }
         /// <summary>Fixed ticks executed since the run started.</summary>
         public long TickCount { get; private set; }
@@ -123,7 +123,8 @@ namespace AfterHour.Core
         /// <summary>Advances the simulation by one fixed step (only while Playing).</summary>
         public void Step(float fixedDt)
         {
-            if (Phase != RunPhase.Playing) return;
+            // Intermission also ticks: the player walks around (shop, chest) while no vampires exist.
+            if (Phase != RunPhase.Playing && Phase != RunPhase.Intermission) return;
             float dt = fixedDt;
             SimTime += dt; TickCount++;
             Roster.TickAll(dt);
@@ -135,7 +136,7 @@ namespace AfterHour.Core
         {
             if (!_initialised) return;
             // interpolate views between fixed steps (purely visual)
-            float alpha = Phase == RunPhase.Playing && Time.fixedDeltaTime > 0f
+            float alpha = (Phase == RunPhase.Playing || Phase == RunPhase.Intermission) && Time.fixedDeltaTime > 0f
                 ? Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime) : 1f;
             Roster.SyncViews(alpha);
         }
