@@ -117,7 +117,7 @@ namespace AfterHour.UI
             UiKit.Stretch(c._inner.rectTransform, 9f);
             var v = UiKit.VBox(c._inner.transform, "Content", 8f, TextAnchor.UpperCenter);
             UiKit.Stretch(v, 12f);
-            bool small = h < 350f;
+            bool small = h < 450f;
             float iw = w - 48f;
             // name ribbon
             c._ribbon = UiKit.Sprite(v, "Ribbon", UiSprites.Pill, Color.gray);
@@ -126,14 +126,14 @@ namespace AfterHour.UI
             UiKit.Stretch(c._name.rectTransform); c._name.rectTransform.offsetMin = new Vector2(14, 6); c._name.rectTransform.offsetMax = new Vector2(-14, -2);
             c._name.enableAutoSizing = true; c._name.fontSizeMax = small ? 30 : 32; c._name.fontSizeMin = 18; c._name.textWrappingMode = TextWrappingModes.Normal;
             // icon medallion
-            float ms = small ? 84 : 112;
+            float ms = small ? 96 : 112;
             c._medal = UiKit.Sprite(v, "Medal", UiSprites.Badge, Color.gray); UiKit.FixedSize(c._medal, ms, ms); c._medalGo = c._medal.gameObject;
             c._icon = UiKit.Sprite(c._medal.transform, "Icon", UiSprites.Icon("star"), Color.white);
             c._icon.preserveAspect = true; UiKit.Stretch(c._icon.rectTransform, ms * 0.18f);
             c._tag = Add(v, 24, UiTheme.TextDim, 30, iw);
-            c._desc = Add(v, 24, UiTheme.Text, 60, iw); var dle = c._desc.GetComponent<LayoutElement>(); dle.flexibleHeight = 1f; dle.minHeight = 0; dle.preferredHeight = 0;
+            c._desc = Add(v, 24, UiTheme.Text, 60, iw); var dle = c._desc.GetComponent<LayoutElement>(); dle.flexibleHeight = 1f; dle.minHeight = 50; dle.preferredHeight = 50;
             c._desc.alignment = TextAlignmentOptions.Top; c._desc.enableAutoSizing = true; c._desc.fontSizeMax = 24; c._desc.fontSizeMin = 16;
-            c._stats = Add(v, 26, UiTheme.Good, small ? 40 : 100, iw); c._stats.richText = true;
+            c._stats = Add(v, 26, UiTheme.Good, small ? 60 : 100, iw); c._stats.richText = true;
             c._stats.alignment = TextAlignmentOptions.Center; c._stats.lineSpacing = -6f;
             c._stats.enableAutoSizing = true; c._stats.fontSizeMax = 26; c._stats.fontSizeMin = 16;
             // price button (token icon + amount)

@@ -20,7 +20,7 @@ namespace AfterHour.UI
         public static readonly Color TextDim = new Color(0.78f, 0.74f, 0.95f);
         public static readonly Color Panel = new Color(0.30f, 0.22f, 0.58f, 0.97f);
         public static readonly Color PanelDark = new Color(0.17f, 0.12f, 0.36f, 0.98f);
-        public static readonly Color Overlay = new Color(0.04f, 0.02f, 0.12f, 0.78f);
+        public static readonly Color Overlay = new Color(0.04f, 0.02f, 0.12f, 0.9f);
         public static readonly Color Button = new Color(1f, 0.30f, 0.38f, 1f);
         public static readonly Color ButtonGhost = new Color(0.45f, 0.42f, 0.95f, 1f);
         public static readonly Color ButtonGreen = new Color(0.25f, 0.85f, 0.4f, 1f);

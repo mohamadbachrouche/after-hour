@@ -389,13 +389,13 @@ namespace AfterHour.UI
             _itemsHead = UiKit.Label(lv, "", UiTheme.SizeH2 - 6, UiTheme.Gold, TextAlignmentOptions.Center); UiKit.FixedSize(_itemsHead.rectTransform, 680, 48);
             _grid = OwnedGrid.Create(lv, 690, 190, 70, 9);
             _items = UiKit.Label(lv, "", UiTheme.SizeSmall - 3, UiTheme.Text, TextAlignmentOptions.TopLeft); UiKit.FixedSize(_items.rectTransform, 690, 320);
-            _items.enableAutoSizing = true; _items.fontSizeMax = UiTheme.SizeSmall - 3; _items.fontSizeMin = 12;
+            _items.enableAutoSizing = true; _items.fontSizeMax = 28; _items.fontSizeMin = 12;
             // right: stats sheet
             var right = UiKit.Round(cols, "StatsPanel", UiTheme.PanelDark); UiKit.FixedSize(right, 740, 610);
             var rv = UiKit.VBox(right.transform, "Stats", 8f, TextAnchor.UpperCenter); UiKit.Stretch(rv, 22);
             _statsHead = UiKit.Label(rv, "", UiTheme.SizeH2 - 6, UiTheme.Gold, TextAlignmentOptions.Center); UiKit.FixedSize(_statsHead.rectTransform, 680, 48);
             _stats = UiKit.Label(rv, "", UiTheme.SizeSmall - 2, UiTheme.Text, TextAlignmentOptions.TopLeft); UiKit.FixedSize(_stats.rectTransform, 690, 520);
-            _stats.enableAutoSizing = true; _stats.fontSizeMax = UiTheme.SizeSmall - 2; _stats.fontSizeMin = 12; _stats.lineSpacing = -8f;
+            _stats.enableAutoSizing = true; _stats.fontSizeMax = 32; _stats.fontSizeMin = 12; _stats.lineSpacing = -8f;
             var row = UiKit.HBox(v, "Buttons", 20f);
             UiKit.MakeButton(row, "Resume", UiTheme.Button, () => Ctx.Flow?.TogglePause(), out _resume, 370, 82, 32);
             UiKit.MakeButton(row, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 370, 82, 32);
@@ -561,7 +561,7 @@ namespace AfterHour.UI
             UiKit.Stretch(fill.rectTransform);
             var area = UiKit.Rect(bg.transform, "HandleArea"); UiKit.Stretch(area, 0f); area.offsetMin = new Vector2(22, 0); area.offsetMax = new Vector2(-22, 0);
             var handle = UiKit.Sprite(area, "Handle", UiSprites.Badge, Color.white, true);
-            UiKit.Place(handle.rectTransform, new Vector2(0, 0.5f), Vector2.zero, new Vector2(60, 60));
+            handle.rectTransform.anchorMin = new Vector2(0, 0); handle.rectTransform.anchorMax = new Vector2(0, 1); handle.rectTransform.pivot = new Vector2(0.5f, 0.5f); handle.rectTransform.anchoredPosition = Vector2.zero; handle.rectTransform.sizeDelta = new Vector2(56, 16);
             slider = bg.gameObject.AddComponent<Slider>();
             slider.targetGraphic = handle; slider.fillRect = fill.rectTransform; slider.handleRect = handle.rectTransform; slider.direction = Slider.Direction.LeftToRight;
             slider.transition = Selectable.Transition.None;

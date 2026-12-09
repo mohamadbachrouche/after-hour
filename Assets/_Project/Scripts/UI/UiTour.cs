@@ -49,7 +49,7 @@ namespace AfterHour.UI
             _ui.OpenSettingsForTour(true); yield return Shot("settings", 0.8f); _ui.OpenSettingsForTour(false);
             _ui.StartRunForTour();
             yield return new WaitForSecondsRealtime(0.5f);
-            _a.Run.AddMarks(240); _a.Run.GainXp(3);
+            _a.Run.AddMarks(240); _a.Run.GainXp(_a.Run.XpNeeded + 1);
             yield return Shot("hud_wave1", 4f);
             flow.TogglePause(); yield return Shot("pause", 1.0f); flow.TogglePause();
             // intermission (with pending level-up -> level-up screen first)
@@ -66,6 +66,7 @@ namespace AfterHour.UI
             {
                 _a.Run.Wave = bossWave - 1; flow.ContinueToNextWave();
                 yield return Shot("hud_boss", 5f);
+                flow.TogglePause(); yield return Shot("pause_items", 1f); flow.TogglePause();
                 flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
                 for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; }
                 rf?.OpenChestNow(); yield return Shot("chest");
