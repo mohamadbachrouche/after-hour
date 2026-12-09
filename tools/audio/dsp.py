@@ -102,3 +102,22 @@ def fade_edges(x, ms=3.0):
         x[:n] *= r
         x[-n:] *= r[::-1]
     return x
+
+
+def lufs_approx(y):
+    """BS.1770-style K-weighted loudness (high shelf +4 dB @ 1.68 kHz, 38 Hz high-pass Q 0.5), ungated.
+    y has shape (channels, samples); returns approximate LUFS."""
+    A = 10 ** (4.0 / 40)
+    w0 = 2 * np.pi * 1681.0 / SR
+    cw, sw = np.cos(w0), np.sin(w0)
+    al = sw / 2 * np.sqrt(2)
+    b = np.array([A * ((A + 1) + (A - 1) * cw + 2 * np.sqrt(A) * al), -2 * A * ((A - 1) + (A + 1) * cw),
+                  A * ((A + 1) + (A - 1) * cw - 2 * np.sqrt(A) * al)])
+    a = np.array([(A + 1) - (A - 1) * cw + 2 * np.sqrt(A) * al, 2 * ((A - 1) - (A + 1) * cw),
+                  (A + 1) - (A - 1) * cw - 2 * np.sqrt(A) * al])
+    b, a = b / a[0], a / a[0]
+    tot = 0.0
+    for c in range(y.shape[0]):
+        z = filt(lfilter(b, a, y[c]), "highpass", 38.13, 0.5)
+        tot += float((z ** 2).mean())
+    return -0.691 + 10 * np.log10(tot + 1e-12)
