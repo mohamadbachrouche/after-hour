@@ -10,7 +10,7 @@
 | 3 | Shared config + wave modifiers | done (tag m3) |
 | 4 | Abilities, chests, boss, win, endless, pause | done (tag m4) |
 | 5 | AI partner | done (tag m5) |
-| 6 | Localization EN/DE | pending |
+| 6 | Localization EN/DE | done (tag m6) |
 | 7 | Graphics pass | pending |
 | 8 | Audio | done (tag m8) |
 | 9 | ML preparation (disabled) | pending |
@@ -49,7 +49,7 @@
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
 | AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
-| Localization EN/DE | sonnet | running |
+| Localization EN/DE | sonnet | done, merged (10 tests, 364 keys) |
 | Characters + toon shader | sonnet | running |
 | Club environment | sonnet | running |
 | Lighting, VFX, post | sonnet | running |
