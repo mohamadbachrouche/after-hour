@@ -75,6 +75,7 @@ namespace AfterHour.Art.Original
         {
             if (E == null) return;
             UpdatePos();
+            _img.Visible = A.Phase != RunPhase.GameOver;   // startDanceParty clears the bottles
             float k = Mathf.Clamp01((Fx.Now - BornAt) / _flight);
             _img.X = Pos.x; _img.Y = Pos.y - Lift; _img.Depth = 14000f; _img.AngleDeg = k * 720f; _img.Apply();
         }
@@ -202,7 +203,8 @@ namespace AfterHour.Art.Original
         public override void Tick(float dt)
         {
             if (E == null) return;
-            UpdatePos(); _img.X = Pos.x; _img.Y = Pos.y + 4f; _img.Depth = Pos.y; _img.Apply();
+            UpdatePos(); _img.Visible = A.Phase != RunPhase.GameOver;   // startDanceParty clears the shards
+            _img.X = Pos.x; _img.Y = Pos.y + 4f; _img.Depth = Pos.y; _img.Apply();
         }
     }
 }

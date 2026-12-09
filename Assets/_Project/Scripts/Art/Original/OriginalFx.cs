@@ -180,7 +180,14 @@ namespace AfterHour.Art.Original
 
         void OnFloatText(string key, int amount, Vector2 at, int rgb, float delay)
         {
-            string text = L(key, key); if (text.Contains("{0}")) text = string.Format(text, amount);
+            string text;
+            if (key.StartsWith("ticket:"))
+            {
+                // Afterhour-Ticket (L2591): "<value> <stat name>" of the free grey upgrade, e.g. "+5 Crit chance %"
+                var up = System.Array.Find(A.Config.Economy.upgrades, u => u.id == key.Substring(7));
+                text = up == null ? key : AfterHour.UI.UiContext.Signed(EconomyConfig.UpgradeValue(up, 0)) + " " + L("stat." + up.stat, up.stat);
+            }
+            else { text = L(key, key); if (text.Contains("{0}")) text = string.Format(text, amount); }
             FloatText(at.x, at.y, text, rgb, delay);
         }
 

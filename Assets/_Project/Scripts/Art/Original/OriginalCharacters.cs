@@ -20,6 +20,8 @@ namespace AfterHour.Art.Original
         public OriginalVisualFactory Factory { get; private set; }
         /// <summary>True during a blackout: vampire eyes are visible (setBlackout).</summary>
         public bool Blackout { get; private set; }
+        /// <summary>Beat position of the light clock (the dance party and the DJ move to it).</summary>
+        public double BeatPos => _lights != null ? _lights.BeatPos : 0.0;
         /// <summary>Visual of an entity, if it has one (tests, boss part).</summary>
         public OriginalVisual VisualOf(SimEntity e) { foreach (var v in Live) if (v != null && v.E == e) return v; return null; }
 
@@ -39,6 +41,7 @@ namespace AfterHour.Art.Original
             _cross = PGraphics.Create(Root, stage.Arena, 20000f, PBlend.Normal, "Crosshair");
             _cross.Visible = false;
             stage.Arena.Events.MarkRemoving += OnMarkRemoving;
+            stage.Arena.Events.PhaseChanged += OnPhase;
             _lights = stage.Get<OriginalLights>();
             if (_lights != null) { _lights.BlackoutChanged += OnBlackout; Blackout = _lights.Blackout; }
             if (Application.isPlaying) { Cursor.visible = false; _hidCursor = true; }
@@ -46,12 +49,40 @@ namespace AfterHour.Art.Original
 
         public void Detach()
         {
-            if (Stage != null && Stage.Arena != null && Stage.Arena.Events != null) Stage.Arena.Events.MarkRemoving -= OnMarkRemoving;
+            if (Stage != null && Stage.Arena != null && Stage.Arena.Events != null) { Stage.Arena.Events.MarkRemoving -= OnMarkRemoving; Stage.Arena.Events.PhaseChanged -= OnPhase; }
             if (_lights != null) _lights.BlackoutChanged -= OnBlackout;
             if (_hidCursor) Cursor.visible = true;
         }
 
         void OnBlackout(bool on) => Blackout = on;
+
+        void OnPhase(RunPhase from, RunPhase to) { if (to == RunPhase.GameOver) StartDanceParty(); }
+
+        /// <summary>
+        /// startDanceParty (L2708): every living vampire, sorted by y, walks to a grid in front of the DJ and dances (3 styles) to
+        /// the beat. Presentation only: the simulation is frozen in GameOver, so only the vampires' visuals move. Own RNG
+        /// (Phaser Between = floor(rnd*(max-min+1))+min), seeded from the arena seed.
+        /// </summary>
+        public int StartDanceParty()
+        {
+            var list = new List<VampireVisual>();
+            foreach (var v in Live) if (v is VampireVisual vv && !vv.Orphan && vv.CanDance) list.Add(vv);
+            var keys = new Dictionary<VampireVisual, float>();
+            foreach (var v in list) keys[v] = v.EntityY;
+            var idx = new Dictionary<VampireVisual, int>(); for (int i = 0; i < list.Count; i++) idx[list[i]] = i;
+            list.Sort((a, b) => { int c = keys[a].CompareTo(keys[b]); return c != 0 ? c : idx[a].CompareTo(idx[b]); });
+            var rng = new System.Random(unchecked(Stage.Arena.Seed * 31 + Stage.Arena.Run.Wave * 977 + 0xDA17));
+            int Between(int a, int b) => (int)System.Math.Floor(rng.NextDouble() * (b - a + 1) + a);
+            int n = list.Count, cols = Mathf.Max(5, Mathf.CeilToInt(Mathf.Sqrt(n * 2.5f)));
+            for (int i = 0; i < n; i++)
+            {
+                int row = i / cols, col = i % cols, nRow = Mathf.Min(cols, n - row * cols);
+                float x = 320f + (col - (nRow - 1) / 2f) * 24f + (row % 2 != 0 ? 12f : 0f) + Between(-3, 3);
+                float y = 112f + row * 18f + Between(-2, 2);
+                list[i].StartDance(x, y, Between(0, 2));
+            }
+            return n;
+        }
 
         void OnMarkRemoving(SimEntity mark, string reason) { if (mark != null) _markReason[mark] = reason; }
 

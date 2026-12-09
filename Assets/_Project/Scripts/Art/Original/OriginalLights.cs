@@ -71,9 +71,11 @@ namespace AfterHour.Art.Original
         /// <summary>True while the dark layer is shown (the vampires' eyes glow then).</summary>
         public bool Blackout => _blackout;
         public bool LightRed => _lightRed;
+        /// <summary>Beat position of the light clock (music position, or the free-running clock without music); the dance party moves to it.</summary>
+        public double BeatPos { get; private set; }
         /// <summary>Raised whenever the blackout turns on/off (the characters show eyes during it).</summary>
         public event Action<bool> BlackoutChanged;
-        /// <summary>When false the DJ sways no more (set by the boss presentation while Count 909 fights).</summary>
+        /// <summary>When false the DJ sways no more (set by <see cref="OriginalBoss"/>: only the decor state 'dj' sways, like bossDecor === 'dj').</summary>
         public bool DjSway = true;
 
         public void Attach(OriginalStage stage)
@@ -146,6 +148,7 @@ namespace AfterHour.Art.Original
                 int bpm = _a.Run != null && _a.Run.BpmPreset > 0 ? _a.Run.BpmPreset : 140;
                 pos = _clock * bpm / 60.0; _sec = OriginalArrangement.At(pos);
             }
+            BeatPos = pos;
             var phase = _a.Phase;
             bool live = phase == RunPhase.Playing || phase == RunPhase.Intermission || phase == RunPhase.Title || phase == RunPhase.Shop;
 
@@ -207,9 +210,6 @@ namespace AfterHour.Art.Original
         {
             var boss = _stage.Get<OriginalClub>()?.Boss;
             if (boss == null || !DjSway || !boss.Visible) return;
-            var wi = _a.Get<IWaveInfo>();
-            if (_a.Phase == RunPhase.Playing && wi != null && wi.IsBossWave) return;
-            if (_a.Roster != null && _a.Roster.Of(EntityKind.Boss).Count > 0) return;
             float side = beat % 2 == 0 ? 1f : -1f;
             float s = (float)Math.Sin(frac * Math.PI);
             boss.X = 320f + side * 2f * s;
