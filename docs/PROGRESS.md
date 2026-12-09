@@ -52,7 +52,7 @@
 | AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
 | Localization EN/DE | sonnet | done, merged (10 tests, 364 keys) |
 | Characters + toon shader | sonnet | running |
-| Club environment | sonnet | running |
+| Club environment | sonnet | done, merged (procedural, no external assets) |
 | Lighting, VFX, post | sonnet | running |
 | UI style pass | sonnet | running |
 | ML preparation (disabled) | sonnet | done, merged (11 tests; compiles with define on) |
