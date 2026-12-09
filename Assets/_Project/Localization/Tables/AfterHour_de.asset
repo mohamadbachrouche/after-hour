@@ -1,0 +1,1492 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: AfterHour_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 071532814d01a4ca2a3bf3ff667772c9, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 284155904
+    m_Localized: Fledermausschwarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933120
+    m_Localized: "1,2 s als Flederm\xE4use: unverwundbar, schneller, bei\xDFt jeden
+      Gegner im Weg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933121
+    m_Localized: Fledermausschwarm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933122
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933123
+    m_Localized: Kurzer, schneller Sprint, dabei unverwundbar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933124
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933125
+    m_Localized: Hypnose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933126
+    m_Localized: Alle Gegner um dich tanzen 2,5 s und greifen nicht an.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933127
+    m_Localized: Hypnose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933128
+    m_Localized: Nebelschritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933129
+    m_Localized: Teleport zum Mauszeiger, am Startpunkt bleibt verlangsamender Nebel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933130
+    m_Localized: Nebelschritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933131
+    m_Localized: Subwoofer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933132
+    m_Localized: "Wirf eine Box auf den Boden: 3 Bass-St\xF6\xDFe mit Schaden und
+      R\xFCcksto\xDF."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933133
+    m_Localized: Subwoofer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933134
+    m_Localized: Crowdsurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933135
+    m_Localized: Sprung zum Mauszeiger, in der Luft nicht treffbar, Druckwelle bei
+      der Landung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933136
+    m_Localized: Crowdsurf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933137
+    m_Localized: Druckwelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933138
+    m_Localized: "L\xE4dt sich durch Kills auf. Rote Druckwelle um dich, kurz unverwundbar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933139
+    m_Localized: Druckwelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933140
+    m_Localized: Welle {0} geschafft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933141
+    m_Localized: Welle {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933142
+    m_Localized: "Welle {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933143
+    m_Localized: BVICI RUFT DIE MENGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933144
+    m_Localized: BVICI FLIEHT IN SEINEN SARG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933145
+    m_Localized: BVICI LEGT AUF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933146
+    m_Localized: BVICI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933147
+    m_Localized: BVICI IST VERSTEINERT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933148
+    m_Localized: PHASE 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933149
+    m_Localized: Bvici, der Vampir-DJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933150
+    m_Localized: Behalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933151
+    m_Localized: "F\xE4higkeit [Q]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933152
+    m_Localized: 'Bewegung [Leertaste]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933153
+    m_Localized: "Nimm eine neue F\xE4higkeit oder behalte deine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933154
+    m_Localized: TRUHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933155
+    m_Localized: ENDLOS-MODUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933156
+    m_Localized: Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933157
+    m_Localized: Leucht-Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933158
+    m_Localized: Tank-Raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933159
+    m_Localized: Flaschenwerfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933160
+    m_Localized: "Blackout: das Licht f\xE4llt aus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933161
+    m_Localized: Das Licht geht aus. Du siehst sie kaum kommen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933162
+    m_Localized: "Glowstick-Party: \xFCberall Leucht-Raver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933163
+    m_Localized: 'Leucht-Raver dominieren: bunt, zerbrechlich, explosiv.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933164
+    m_Localized: "Ansturm: die Vampire str\xF6men schneller herein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933165
+    m_Localized: "K\xFCrzere Abst\xE4nde, gr\xF6\xDFere Gruppen, schnellere F\xFC\xDFe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933166
+    m_Localized: "Tank-Welle: schwere T\xFCrsteher auf der Tanzfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933167
+    m_Localized: "Fast nur gro\xDFe, langsame, sehr dicksch\xE4delige Raver."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933168
+    m_Localized: GEBLOCKT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933169
+    m_Localized: TRUHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933170
+    m_Localized: AUSGEWICHEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933171
+    m_Localized: LEVEL UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933172
+    m_Localized: Poppers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933173
+    m_Localized: ZWEITES LEBEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933174
+    m_Localized: ULT BEREIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933175
+    m_Localized: UNKAPUTTBAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933176
+    m_Localized: "Maus zielen, Linksklick schie\xDFen oder schlagen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933177
+    m_Localized: "Boss besiegt! \xD6ffne die Truhe f\xFCr eine neue F\xE4higkeit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933178
+    m_Localized: "WASD laufen \xB7 Maus zielen und angreifen \xB7 Leertaste Dash
+      \xB7 Q F\xE4higkeit \xB7 R Waffe \xB7 E Bar \xB7 F/G/H Partner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933179
+    m_Localized: "E: zwischen den Wellen die Bar \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933180
+    m_Localized: "Level-Up! W\xE4hle ein Upgrade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933181
+    m_Localized: WASD zum Laufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933182
+    m_Localized: 'F / G / H: Partner folgen, halten oder fokussieren lassen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933183
+    m_Localized: "Lauf \xFCber liegen gebliebenes Pfand, um es einzusammeln."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933184
+    m_Localized: "Q: Spezialf\xE4higkeit. Die Ult l\xE4dt durch Kills"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933185
+    m_Localized: 'R: zwischen Pistolen und Katana wechseln'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933186
+    m_Localized: "Gib deine Pfandmarken an der Bar aus und starte dann die n\xE4chste
+      Welle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933187
+    m_Localized: "Leertaste: Bewegungsf\xE4higkeit (Dash)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933188
+    m_Localized: "SO \xDCBERLEBST DU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933189
+    m_Localized: "Deine Ult ist bereit: dr\xFCck Q."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933190
+    m_Localized: Rechtsklick schickt die rote Welle (nur Katana)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933191
+    m_Localized: '{0} {1} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933192
+    m_Localized: '{0} bereit'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933193
+    m_Localized: BOSS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933194
+    m_Localized: "WASD laufen \xB7 Maus zielen \xB7 Linksklick angreifen \xB7 Rechtsklick
+      Welle \xB7 Q F\xE4higkeit \xB7 Leertaste Bewegung \xB7 R Waffe wechseln \xB7
+      F/G/H Partner-Befehle \xB7 Esc Pause"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933195
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933196
+    m_Localized: "Level {0} \xB7 +{1} Upgrade(s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933197
+    m_Localized: Leben {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933198
+    m_Localized: Pfandmarken {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933199
+    m_Localized: 'Musik aus [M]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933200
+    m_Localized: 'Musik an [M]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933201
+    m_Localized: Partner {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933202
+    m_Localized: Pausiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933203
+    m_Localized: Noch {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933204
+    m_Localized: Ult {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933205
+    m_Localized: 'Ult bereit [Q]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933206
+    m_Localized: Welle {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933207
+    m_Localized: "Welle {0} \xB7 Endlos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933208
+    m_Localized: Waffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933209
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933210
+    m_Localized: Pistolen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933211
+    m_Localized: +{0} Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933212
+    m_Localized: "N\xE4chste Welle [Leertaste]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933213
+    m_Localized: "N\xE4chste Welle:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933214
+    m_Localized: 'Bar [E]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933215
+    m_Localized: "E \xF6ffnet die Bar, Leertaste startet die n\xE4chste Welle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933216
+    m_Localized: Welle {0} geschafft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933217
+    m_Localized: 'Rechtsklick mit Katana: rote Welle als Fernangriff'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933218
+    m_Localized: Kick-Drum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933219
+    m_Localized: Beide Pistolen feuern gleichzeitig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933220
+    m_Localized: Doppelshot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933221
+    m_Localized: Jeder 4. Katana-Hieb trifft rundherum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933222
+    m_Localized: Drehteller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933223
+    m_Localized: "Kugeln prallen einmal von W\xE4nden und S\xE4ulen ab"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933224
+    m_Localized: Flipperautomat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933225
+    m_Localized: Kugeln fliegen durch alle Gegner in einer Linie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933226
+    m_Localized: Silberkugeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933227
+    m_Localized: Am Ende jedes Dashs landest du mit einer Schockwelle (8 Schaden)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933228
+    m_Localized: Stagedive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933229
+    m_Localized: 2 Dash-Ladungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933230
+    m_Localized: Turnschuhe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933231
+    m_Localized: 1 s nach der Ult eine zweite, halb so starke Welle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933232
+    m_Localized: "Echoger\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933233
+    m_Localized: Zerfallende Vampire explodieren (2 Schaden rundherum)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933234
+    m_Localized: Staubexplosion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933235
+    m_Localized: 'Alle 6 s blendet ein Strobo-Blitz: Gegner 1,5 s halb so schnell'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933236
+    m_Localized: Strobo-Blendung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933237
+    m_Localized: "Alle Shop-Preise \u221210 %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933238
+    m_Localized: "G\xE4steliste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933239
+    m_Localized: "Ged\xE4mpft, aber robust. Der Bass tut weniger weh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933240
+    m_Localized: "Ohrst\xF6psel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933241
+    m_Localized: Gratis, langweilig, erstaunlich gesund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933242
+    m_Localized: Leitungswasser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933243
+    m_Localized: "Besch\xE4ftigt den Kiefer und beschleunigt die Finger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933244
+    m_Localized: Kaugummi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933245
+    m_Localized: "Drinnen, nachts. Sieht weiter, l\xE4uft langsamer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933246
+    m_Localized: Sonnenbrille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933247
+    m_Localized: "Findet sich \xFCberall. Bringt ein bisschen Gl\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933248
+    m_Localized: Glitzer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933249
+    m_Localized: "Leicht auf den F\xFC\xDFen, leicht am Schwert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933250
+    m_Localized: "Handf\xE4cher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933251
+    m_Localized: "Beweis, dass du da warst. Und du sp\xFCrst es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933252
+    m_Localized: Eintrittsstempel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933253
+    m_Localized: "Schlecht f\xFCr dich, gut f\xFCr deinen Schlag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933254
+    m_Localized: Kippe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933255
+    m_Localized: Dein Mantel ist sicher. Dein Tempo weniger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933256
+    m_Localized: Garderobenmarke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933257
+    m_Localized: "Schwere H\xE4nde, schwerer R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933258
+    m_Localized: "T\xFCrsteher-Handschuhe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933259
+    m_Localized: "Pfand eilt zu dir, und etwas Gl\xFCck kommt mit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933260
+    m_Localized: "Pfandt\xFCte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933261
+    m_Localized: Billig und schneidend, aber ohne Deckung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933262
+    m_Localized: Pappe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933263
+    m_Localized: "Schnelle H\xE4nde, schnelle F\xFC\xDFe, zerbrechliches Herz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933264
+    m_Localized: Blue Punisher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933265
+    m_Localized: "Koffein f\xFCr den Abzugsfinger. Den Rest zahlt dein K\xF6rper
+      sp\xE4ter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933266
+    m_Localized: Club-Mate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933267
+    m_Localized: "F\xFCllt sich mit Zinsen und Gl\xFCck, zieht dich etwas runter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933268
+    m_Localized: Bauchtasche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933269
+    m_Localized: "Reichweite und Krits, aber das Katana f\xFChlt sich leichter an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933270
+    m_Localized: Laserpointer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933271
+    m_Localized: "Z\xE4h und eng. Nicht zum Rennen gemacht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933272
+    m_Localized: Lederharness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933273
+    m_Localized: "Ein Schluck f\xFCr jeden Biss, aber die Regeneration leidet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933274
+    m_Localized: Blutkonserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933275
+    m_Localized: "Solange du stillstehst: +6 R\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933276
+    m_Localized: Stammplatz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933277
+    m_Localized: "Alle 10 s bleibt eine Scherbe liegen: 10 Schaden f\xFCr den ersten
+      Gegner, der drauftritt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933278
+    m_Localized: Scherben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933279
+    m_Localized: "Alle 15 s f\xFCr 3 s: +40 % Tempo und Angriffstempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933280
+    m_Localized: Poppers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933281
+    m_Localized: Robust und stylisch, aber schwer an den Armen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933282
+    m_Localized: Lederjacke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933283
+    m_Localized: Haut zu wie ein Lkw, bewegt sich wie ein Faultier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933284
+    m_Localized: Keta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933285
+    m_Localized: "Pfand rein, Gl\xFCck und Zinsen raus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933286
+    m_Localized: Pfandautomat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933287
+    m_Localized: "Nach jeder Welle ein zuf\xE4lliges graues Level-Upgrade gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933288
+    m_Localized: Afterhour-Ticket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933289
+    m_Localized: 'Alle 8 s Nebel um dich: Gegner darin 2 s halb so schnell'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933290
+    m_Localized: Nebelmaschine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933291
+    m_Localized: "Lauter, schneller, aber du h\xF6rst weniger vom Raum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933292
+    m_Localized: "Kopfh\xF6rer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933293
+    m_Localized: "Alle 5 s schie\xDFen 8 Lichtstrahlen aus dir (je 8 Schaden)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933294
+    m_Localized: Discokugel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933295
+    m_Localized: "Geld und Gl\xFCck flie\xDFen. Zum K\xE4mpfen etwas zu beschwipst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933296
+    m_Localized: Champagner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933297
+    m_Localized: Der erste Treffer jeder Welle wird komplett geblockt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933298
+    m_Localized: Awareness-Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933299
+    m_Localized: "Du bist die Show. Die R\xFCstung weniger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933300
+    m_Localized: Headliner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933301
+    m_Localized: "Alle 3 s trifft ein Laser den n\xE4chsten Gegner (15 Schaden, durchbohrt
+      alles)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933302
+    m_Localized: Lasershow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933303
+    m_Localized: "Alle Shop-Preise \u221225 %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933304
+    m_Localized: "Goldene G\xE4steliste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933305
+    m_Localized: 'Einmal pro Welle bei 0 Leben: 3 s unverwundbar, dann weiter mit
+      1 Leben'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933306
+    m_Localized: Unkaputtbar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933307
+    m_Localized: "Dash l\xE4dt schneller nach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933308
+    m_Localized: Ventilator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933309
+    m_Localized: "Du weichst Treffern \xF6fter aus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933310
+    m_Localized: Tanzschritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933311
+    m_Localized: Mehr Schaden gegen Bvici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933312
+    m_Localized: Backstagepass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933313
+    m_Localized: Feuer, Gift, Strom und Heilig machen mehr Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933314
+    m_Localized: Neonfarbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933315
+    m_Localized: "Schwer, aber sch\xFCtzt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933316
+    m_Localized: Bikerkutte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933317
+    m_Localized: "Kugeln sto\xDFen Gegner deutlich weiter weg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933318
+    m_Localized: Bassbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933319
+    m_Localized: "Pfand fliegt dir aus gr\xF6\xDFerer Entfernung zu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933320
+    m_Localized: Greifzange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933321
+    m_Localized: "Die Ult l\xE4dt viel schneller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933322
+    m_Localized: Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933323
+    m_Localized: "Der Dash tr\xE4gt dich weiter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933324
+    m_Localized: Plateau-Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933325
+    m_Localized: "Gr\xF6\xDFere, st\xE4rkere Ult"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933326
+    m_Localized: Lautsprecherturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933327
+    m_Localized: Neon-Pink, sicher ist sicher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933328
+    m_Localized: Awareness-Weste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933329
+    m_Localized: "Krits treffen viel h\xE4rter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933330
+    m_Localized: Stahlkappen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933331
+    m_Localized: Einmal pro Run bei 0 Leben mit halbem Leben aufstehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933332
+    m_Localized: Notarztkoffer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933333
+    m_Localized: Jeder Katana-Hieb schickt eine rote Druckwelle los
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933334
+    m_Localized: "S\xE4gezahn-Synth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933335
+    m_Localized: "Jede 3. Salve feuert zus\xE4tzlich 8 Kugeln rundherum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933336
+    m_Localized: Feuerwerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933337
+    m_Localized: "Lebensraub z\xE4hlt doppelt, jeder Kill 3 s +15 % Tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933338
+    m_Localized: Blutmond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933339
+    m_Localized: Die Ult braucht nur 25 statt 40 Punkte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933340
+    m_Localized: Endlos-Loop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933341
+    m_Localized: Alle 8 s eine Druckwelle um dich (10 Schaden)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933342
+    m_Localized: Drop the Bass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933343
+    m_Localized: Nach einem Dash 1 s unsichtbar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933344
+    m_Localized: Darkroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933345
+    m_Localized: "Pistolen-Treffer setzen Gegner in Brand: 2 Schaden/s f\xFCr 3 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933346
+    m_Localized: Feuerzeug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933347
+    m_Localized: +50 % Pfand, liegengebliebenes Pfand verschwindet nicht mehr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933348
+    m_Localized: Goldene Pfandflasche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933349
+    m_Localized: "Wechselt alle 2 s: roter Ring +30 % Schaden \xB7 wei\xDFer Ring
+      +30 % Tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933350
+    m_Localized: "K\xF6nig der Tanzfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933351
+    m_Localized: Am Wellenende wird alles liegende Pfand automatisch eingesammelt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933352
+    m_Localized: Flaschensammler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933353
+    m_Localized: "Jede Salve +2 Sch\xFCsse im F\xE4cher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933354
+    m_Localized: Konfettikanone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933355
+    m_Localized: "Katana schl\xE4gt nach vorne und hinten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933356
+    m_Localized: Spiegelwand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933357
+    m_Localized: "Du dashst durch Gegner hindurch und bei\xDFt jeden (5 Schaden)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933358
+    m_Localized: Pogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933359
+    m_Localized: "1 kostenloses Neuw\xFCrfeln pro Shop-Besuch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933360
+    m_Localized: Stammgast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933361
+    m_Localized: "Neu w\xFCrfeln \xB7 {0} Pfand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933362
+    m_Localized: "W\xE4hle ein Upgrade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933363
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933364
+    m_Localized: Blackout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933365
+    m_Localized: Mehr Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933366
+    m_Localized: Elite-Vampire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933367
+    m_Localized: Mehr Elite-Vampire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933368
+    m_Localized: Endlos-Skalierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933369
+    m_Localized: Glowstick-Party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933370
+    m_Localized: Mehr Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933371
+    m_Localized: Keine Besonderheiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933372
+    m_Localized: Ansturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933373
+    m_Localized: Schneller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933374
+    m_Localized: Tank-Welle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933375
+    m_Localized: Eigenschaften
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933376
+    m_Localized: Mehr Eigenschaften
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933377
+    m_Localized: 'Neu: Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933378
+    m_Localized: 'Neu: Leucht-Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933379
+    m_Localized: 'Neu: Tank-Raver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933380
+    m_Localized: 'Neu: Flaschenwerfer'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933381
+    m_Localized: ENDLOS-MODUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933382
+    m_Localized: Neuer Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933383
+    m_Localized: "Erreicht: Welle {0} \xB7 Bestleistung: Welle {1} geschafft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933384
+    m_Localized: Du bist zu Staub zerfallen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127424
+    m_Localized: Run abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127425
+    m_Localized: Wirklich abbrechen? Der Run ist dann verloren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127426
+    m_Localized: Nein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127427
+    m_Localized: Ja, abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127428
+    m_Localized: Deine Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127429
+    m_Localized: 'Weiter [Esc]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127430
+    m_Localized: Schaden verursacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127431
+    m_Localized: Kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127432
+    m_Localized: Pfandmarken verdient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127433
+    m_Localized: Schaden erhalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127434
+    m_Localized: Werte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127435
+    m_Localized: PAUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127436
+    m_Localized: "Gew\xF6hnlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127437
+    m_Localized: "Ungew\xF6hnlich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127438
+    m_Localized: Selten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127439
+    m_Localized: "Legend\xE4r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127440
+    m_Localized: Mythisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127441
+    m_Localized: Lichter wechseln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127442
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127443
+    m_Localized: Effekte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127444
+    m_Localized: Bildschirm wackeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127445
+    m_Localized: Solo spielen (ohne Partner)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127446
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127447
+    m_Localized: Kaufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127448
+    m_Localized: "Zur\xFCck [E]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127449
+    m_Localized: 'Pfandmarken: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127450
+    m_Localized: "N\xE4chste Welle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127451
+    m_Localized: Deine Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127452
+    m_Localized: Zu wenig Pfandmarken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127453
+    m_Localized: "Neu w\xFCrfeln \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127454
+    m_Localized: Gekauft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127455
+    m_Localized: BAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127456
+    m_Localized: "R\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127457
+    m_Localized: Angriffstempo %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127458
+    m_Localized: Bossschaden %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127459
+    m_Localized: Krit-Chance %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127460
+    m_Localized: Krit-Schaden %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127461
+    m_Localized: Dash-Abklingzeit %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127462
+    m_Localized: Dash-Weite %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127463
+    m_Localized: Schaden %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127464
+    m_Localized: Ausweichen %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127465
+    m_Localized: Elementschaden %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127466
+    m_Localized: Zinsen %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127467
+    m_Localized: "R\xFCcksto\xDF %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127468
+    m_Localized: Lebensraub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127469
+    m_Localized: "Gl\xFCck %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127470
+    m_Localized: Magnet %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127471
+    m_Localized: Max. Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127472
+    m_Localized: Nahkampfschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127473
+    m_Localized: Reichweite %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127474
+    m_Localized: Fernschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127475
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127476
+    m_Localized: Tempo %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127477
+    m_Localized: Ult-Schaden %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127478
+    m_Localized: Ult-Aufladung %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127479
+    m_Localized: Ult-Radius %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127480
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127481
+    m_Localized: Weiterspielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127482
+    m_Localized: "Leicht \xB7 130 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127483
+    m_Localized: "Normal \xB7 140 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127484
+    m_Localized: "Mittel \xB7 150 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127485
+    m_Localized: "Schwer \xB7 160 BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127486
+    m_Localized: Schwierigkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127487
+    m_Localized: 'Sprache: Deutsch'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127488
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127489
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127490
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127491
+    m_Localized: Neuer Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127492
+    m_Localized: "Der Club nach Feierabend ist voller Vampire. Tanzen. Schie\xDFen.
+      \xDCberleben."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127493
+    m_Localized: AFTER HOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127494
+    m_Localized: "R\xFCstung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127495
+    m_Localized: Angriffstempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127496
+    m_Localized: Bossschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127497
+    m_Localized: Krit-Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127498
+    m_Localized: Krit-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127499
+    m_Localized: Dash-Abklingzeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127500
+    m_Localized: Dash-Weite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127501
+    m_Localized: Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127502
+    m_Localized: Ausweichen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127503
+    m_Localized: Elementschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127504
+    m_Localized: Zinsen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127505
+    m_Localized: "R\xFCcksto\xDF"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127506
+    m_Localized: Lebensraub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127507
+    m_Localized: "Gl\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127508
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127509
+    m_Localized: Max. Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127510
+    m_Localized: Nahkampfschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127511
+    m_Localized: Reichweite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127512
+    m_Localized: Fernschaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127513
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127514
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127515
+    m_Localized: Ult-Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127516
+    m_Localized: Ult-Aufladung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127517
+    m_Localized: Ult-Radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127518
+    m_Localized: Endlos weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127519
+    m_Localized: Neuer Run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127520
+    m_Localized: "Alle {0} Wellen \xFCberlebt \xB7 Pfandmarken: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127521
+    m_Localized: Run geschafft
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
