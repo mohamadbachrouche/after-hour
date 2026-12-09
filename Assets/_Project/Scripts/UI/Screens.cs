@@ -72,7 +72,8 @@ namespace AfterHour.UI
     /// <summary>Title screen: neon logo, difficulty chips, start / continue, language, settings.</summary>
     public sealed class StartScreen : UiScreen
     {
-        TextMeshProUGUI _title, _start, _cont, _lang, _settings, _diffLabel, _tagline;
+        TextMeshProUGUI _title, _start, _cont, _settings, _diffLabel, _tagline;
+        OptionSlider _lang;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         static readonly int[] Bpms = { 130, 140, 150, 160 };
@@ -121,7 +122,7 @@ namespace AfterHour.UI
             _contGo = c.gameObject;
             UiKit.MakeButton(v, "Start", UiTheme.Button, () => Ctx.StartRun?.Invoke(), out _start, 680, 124, 60);
             var bottom = UiKit.HBox(v, "Bottom", 20f);
-            UiKit.MakeButton(bottom, "Language", UiTheme.ButtonGhost, () => { Settings.Language = Settings.Language == "de" ? "en" : "de"; }, out _lang, 440, 76, UiTheme.SizeBody);
+            _lang = UiKit.OptionSlider(bottom, "Language", 440, 76, Settings.LanguageNames, () => Settings.LanguageIndex, i => Settings.Language = Settings.LanguageCodes[i], 32);
             UiKit.MakeButton(bottom, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 440, 76, UiTheme.SizeBody);
         }
 
@@ -132,7 +133,7 @@ namespace AfterHour.UI
             UiKit.SetText(_diffLabel, Loc.T("ui.difficulty"));
             UiKit.SetText(_start, Loc.T("ui.start"));
             UiKit.SetText(_cont, Loc.T("ui.continue"));
-            UiKit.SetText(_lang, Loc.T("ui.language"));
+            _lang.SetOptions(Settings.LanguageNames); _lang.Refresh();
             UiKit.SetText(_settings, Loc.T("ui.settings"));
             for (int i = 0; i < 4; i++)
             {
@@ -529,7 +530,8 @@ namespace AfterHour.UI
     /// <summary>Settings overlay (from the title screen or pause): volumes, toggles, language, difficulty, solo, club style.</summary>
     public sealed class SettingsScreen : UiScreen
     {
-        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _lang, _solo, _style, _track, _back;
+        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _solo, _langL, _styleL, _trackL, _back;
+        OptionSlider _lang, _style, _track;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         Image _shakeImg, _lightsImg, _soloImg;
@@ -541,7 +543,7 @@ namespace AfterHour.UI
         {
             var o = FullOverlay(canvas, "Settings", UiTheme.Overlay); Root = o.gameObject;
             var p = UiKit.Round(o.transform, "Panel", UiTheme.Panel, true);
-            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1460, 990));
+            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1460, 1040));
             UiKit.AddPop(p.rectTransform);
             var v = UiKit.VBox(p.transform, "Column", 14f, TextAnchor.UpperCenter); UiKit.Stretch(v, 30);
             _title = ScreenParts.Ribbon(v, UiTheme.ButtonGhost, 620, 100, 66);
@@ -550,11 +552,10 @@ namespace AfterHour.UI
             _shakeImg = UiKit.MakeButton(v, "Shake", UiTheme.ButtonGhost, () => { Settings.ScreenShake = !Settings.ScreenShake; Refresh(); }, out _shake, 760, 72, 32).GetComponent<Image>();
             _lightsImg = UiKit.MakeButton(v, "Lights", UiTheme.ButtonGhost, () => { Settings.Lights = !Settings.Lights; Refresh(); }, out _lights, 760, 72, 32).GetComponent<Image>();
             _soloImg = UiKit.MakeButton(v, "Solo", UiTheme.ButtonGhost, () => { Settings.PlaySolo = !Settings.PlaySolo; Refresh(); }, out _solo, 760, 72, 32).GetComponent<Image>();
-            // club style (switches live, also mid-run) + one of that style's three tracks (plays at the difficulty BPM)
-            var styleRow = UiKit.HBox(v, "StyleRow", 16f);
-            UiKit.MakeButton(styleRow, "Style", UiTheme.ButtonGhost, () => { Settings.Style = Settings.Style == AfterHour.Core.ClubTheme.Neon ? AfterHour.Core.ClubTheme.Bunker : AfterHour.Core.ClubTheme.Neon; Refresh(); }, out _style, 600, 72, 28);
-            UiKit.MakeButton(styleRow, "Track", UiTheme.ButtonGhost, () => { Settings.NextTrack(); Refresh(); }, out _track, 600, 72, 28);
-            UiKit.MakeButton(v, "Lang", UiTheme.ButtonGhost, () => { Settings.Language = Settings.Language == "de" ? "en" : "de"; }, out _lang, 760, 72, 32);
+            // language, club style (switches live, also mid-run) and one of that style's three tracks: segmented sliders
+            _langL = OptionRow(v, "LangRow", Settings.LanguageNames, () => Settings.LanguageIndex, i => Settings.Language = Settings.LanguageCodes[i], out _lang);
+            _styleL = OptionRow(v, "StyleRow", StyleLabels(), () => (int)Settings.Style, i => Settings.Style = (AfterHour.Core.ClubTheme)i, out _style);
+            _trackL = OptionRow(v, "TrackRow", TrackLabels(), () => System.Array.IndexOf(Settings.StyleTracks, Settings.Track), i => Settings.SetTrack(Settings.StyleTracks[i]), out _track);
             var row = UiKit.HBox(v, "Diff", 12f);
             for (int i = 0; i < 4; i++)
             {
@@ -564,6 +565,19 @@ namespace AfterHour.UI
             }
             UiKit.Gap(v, 4);
             UiKit.MakeButton(v, "Back", UiTheme.Button, () => Closed?.Invoke(), out _back, 480, 88, 38);
+        }
+
+        static string[] StyleLabels() => new[] { Loc.T("set.opt.neon"), Loc.T("set.opt.bunker") };
+        static string[] TrackLabels() { var t = Settings.StyleTracks; var r = new string[t.Length]; for (int i = 0; i < r.Length; i++) r[i] = Loc.T("music." + t[i]); return r; }
+
+        /// <summary>Row label on the left (like the volume rows) + a segmented slider on the right.</summary>
+        TextMeshProUGUI OptionRow(Transform parent, string name, string[] labels, System.Func<int> get, System.Action<int> set, out OptionSlider slider)
+        {
+            var row = UiKit.HBox(parent, name, 24f);
+            var label = UiKit.Label(row, "", UiTheme.SizeBody + 2, UiTheme.Text, TextAlignmentOptions.Right);
+            UiKit.FixedSize(label.rectTransform, 360, 56); label.textWrappingMode = TextWrappingModes.NoWrap;
+            slider = UiKit.OptionSlider(row, "Options", 640, 60, labels, get, set, UiTheme.SizeBody);
+            return label;
         }
 
         TextMeshProUGUI SliderRow(Transform parent, out Slider slider, UnityEngine.Events.UnityAction<float> onChange)
@@ -598,10 +612,9 @@ namespace AfterHour.UI
             UiKit.SetText(_shake, Loc.T("set.shake") + ": " + (Settings.ScreenShake ? on : off)); _shakeImg.color = Settings.ScreenShake ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_lights, Loc.T("set.lights") + ": " + (Settings.Lights ? on : off)); _lightsImg.color = Settings.Lights ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_solo, Loc.T("set.solo") + ": " + (Settings.PlaySolo ? on : off)); _soloImg.color = Settings.PlaySolo ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
-            string style = Loc.T(Settings.Style == AfterHour.Core.ClubTheme.Neon ? "set.style.neon" : "set.style.bunker");
-            UiKit.SetText(_style, Loc.T("set.style") + ": " + style);
-            UiKit.SetText(_track, Loc.T("set.track") + ": " + Loc.T("music." + Settings.Track));
-            UiKit.SetText(_lang, Loc.T("ui.language"));
+            UiKit.SetText(_langL, Loc.T("set.language")); _lang.SetOptions(Settings.LanguageNames); _lang.Refresh();
+            UiKit.SetText(_styleL, Loc.T("set.style")); _style.SetOptions(StyleLabels()); _style.Refresh();
+            UiKit.SetText(_trackL, Loc.T("set.track")); _track.SetOptions(TrackLabels()); _track.Refresh();
             UiKit.SetText(_back, Loc.T("ui.back"));
             for (int i = 0; i < 4; i++)
             {

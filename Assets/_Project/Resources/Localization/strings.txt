@@ -288,7 +288,10 @@ rarity.1,Uncommon,Ungewöhnlich
 rarity.2,Rare,Selten
 rarity.3,Legendary,Legendär
 rarity.4,Mythic,Mythisch
+set.language,Language,Sprache
 set.lights,Light show,Lichter wechseln
+set.opt.bunker,Bunker,Bunker
+set.opt.neon,Neon,Neon
 set.music,Music,Musik
 set.sfx,Effects,Effekte
 set.shake,Screen shake,Bildschirm wackeln
@@ -338,7 +341,6 @@ ui.diff.140,Normal · 140 BPM,Normal · 140 BPM
 ui.diff.150,Medium · 150 BPM,Mittel · 150 BPM
 ui.diff.160,Hard · 160 BPM,Schwer · 160 BPM
 ui.difficulty,Difficulty,Schwierigkeit
-ui.language,Language: English,Sprache: Deutsch
 ui.none,—,—
 ui.quit,Quit,Beenden
 ui.menu,Main menu,Hauptmenü

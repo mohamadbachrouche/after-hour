@@ -1346,10 +1346,6 @@ MonoBehaviour:
     m_Localized: Schwierigkeit
     m_Metadata:
       m_Items: []
-  - m_Id: 305127487
-    m_Localized: 'Sprache: Deutsch'
-    m_Metadata:
-      m_Items: []
   - m_Id: 305127488
     m_Localized: "\u2014"
     m_Metadata:
@@ -1529,6 +1525,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 159516044812294
     m_Localized: "Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816842629120
+    m_Localized: Sprache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816855212032
+    m_Localized: Bunker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816855212033
+    m_Localized: Neon
     m_Metadata:
       m_Items: []
   references:
