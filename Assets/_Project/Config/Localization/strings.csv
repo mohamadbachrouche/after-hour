@@ -1,0 +1,365 @@
+key,en,de
+ability.bats,Bat Swarm,Fledermausschwarm
+ability.bats.desc,"Turn into bats for 1.2 s: invulnerable, faster, and you bite everything in your way.","1,2 s als Fledermäuse: unverwundbar, schneller, beißt jeden Gegner im Weg."
+ability.bats.name,Bat Swarm,Fledermausschwarm
+ability.dash,Dash,Dash
+ability.dash.desc,"A short, fast sprint. You cannot be hit while it lasts.","Kurzer, schneller Sprint, dabei unverwundbar."
+ability.dash.name,Dash,Dash
+ability.hypnose,Hypnosis,Hypnose
+ability.hypnose.desc,Every enemy around you dances for 2.5 s and stops attacking.,"Alle Gegner um dich tanzen 2,5 s und greifen nicht an."
+ability.hypnose.name,Hypnosis,Hypnose
+ability.mist,Mist Step,Nebelschritt
+ability.mist.desc,Teleport to the cursor and leave a slowing mist cloud behind.,"Teleport zum Mauszeiger, am Startpunkt bleibt verlangsamender Nebel."
+ability.mist.name,Mist Step,Nebelschritt
+ability.subwoofer,Subwoofer,Subwoofer
+ability.subwoofer.desc,Drop a speaker on the floor: 3 bass hits with damage and knockback.,Wirf eine Box auf den Boden: 3 Bass-Stöße mit Schaden und Rückstoß.
+ability.subwoofer.name,Subwoofer,Subwoofer
+ability.surf,Crowd Surf,Crowdsurf
+ability.surf.desc,"Leap to the cursor, untouchable in the air, with a shockwave on landing.","Sprung zum Mauszeiger, in der Luft nicht treffbar, Druckwelle bei der Landung."
+ability.surf.name,Crowd Surf,Crowdsurf
+ability.ult,Shockwave,Druckwelle
+ability.ult.desc,Charges with kills. A red shockwave blasts around you and you are briefly invulnerable.,"Lädt sich durch Kills auf. Rote Druckwelle um dich, kurz unverwundbar."
+ability.ult.name,Shockwave,Druckwelle
+banner.cleared,Wave {0} cleared,Welle {0} geschafft
+banner.wave,Wave {0},Welle {0}
+banner.wave.boss,Wave {0} · {1},Welle {0} · {1}
+boss.crowd,COUNT 909 CALLS THE CROWD,COUNT 909 RUFT DIE MENGE
+boss.flees,COUNT 909 BOLTS FOR HIS COFFIN,COUNT 909 FLIEHT IN SEINEN SARG
+boss.intro,COUNT 909 DROPS THE BEAT,COUNT 909 LEGT AUF
+boss.name,COUNT 909,COUNT 909
+boss.petrified,COUNT 909 TURNED TO STONE,COUNT 909 IST VERSTEINERT
+boss.phase2,PHASE 2,PHASE 2
+boss.title,"Bvici, the vampire DJ","Bvici, der Vampir-DJ"
+chest.keep,Keep,Behalten
+chest.slot.q,Ability [Q],Fähigkeit [Q]
+chest.slot.space,Movement [Space],Bewegung [Leertaste]
+chest.sub,Grab a new ability or keep yours,Nimm eine neue Fähigkeit oder behalte deine
+chest.title,LOOT CRATE,TRUHE
+endless,ENDLESS MODE,ENDLOS-MODUS
+enemy.raver,Raver,Raver
+enemy.raver_glow,Glow Raver,Leucht-Raver
+enemy.raver_tank,Tank Raver,Tank-Raver
+enemy.raver_thrower,Bottle Thrower,Flaschenwerfer
+event.blackout,Blackout: the lights go out,Blackout: das Licht fällt aus
+event.blackout.desc,The lights die. You will barely see them coming.,Das Licht geht aus. Du siehst sie kaum kommen.
+event.glowparty,Glowstick party: glow ravers everywhere,Glowstick-Party: überall Leucht-Raver
+event.glowparty.desc,"Glow ravers dominate: shiny, fragile, explosive.","Leucht-Raver dominieren: bunt, zerbrechlich, explosiv."
+event.rush,Rush hour: vampires pour in faster,Ansturm: die Vampire strömen schneller herein
+event.rush.desc,"Shorter spawn gaps, bigger groups, faster feet.","Kürzere Abstände, größere Gruppen, schnellere Füße."
+event.tankwave,Tank wave: heavy bouncers on the floor,Tank-Welle: schwere Türsteher auf der Tanzfläche
+event.tankwave.desc,"Mostly big, slow, very hard-headed ravers.","Fast nur große, langsame, sehr dickschädelige Raver."
+float.block,BLOCKED,GEBLOCKT
+float.chest,LOOT CRATE,TRUHE
+float.dodge,DODGE,AUSGEWICHEN
+float.levelUp,LEVEL UP,LEVEL UP
+float.poppers,Poppers,Poppers
+float.secondLife,SECOND LIFE,ZWEITES LEBEN
+float.ultReady,ULT READY,ULT BEREIT
+float.unbreakable,UNBREAKABLE,UNKAPUTTBAR
+hint.aim,"Mouse to aim, left click to shoot or slash","Maus zielen, Linksklick schießen oder schlagen"
+hint.chest,Boss down! Open the crate for a new ability.,Boss besiegt! Öffne die Truhe für eine neue Fähigkeit.
+hint.controls,WASD move · Mouse aim and attack · Space dash · Q ability · R swap weapon · E bar · F/G/H partner,WASD laufen · Maus zielen und angreifen · Leertaste Dash · Q Fähigkeit · R Waffe · E Bar · F/G/H Partner
+hint.e,E: open the bar between waves,E: zwischen den Wellen die Bar öffnen
+hint.levelup,Level up! Pick one upgrade.,Level-Up! Wähle ein Upgrade.
+hint.move,WASD to move,WASD zum Laufen
+hint.partner,"F / G / H: tell your partner to follow, hold or focus","F / G / H: Partner folgen, halten oder fokussieren lassen"
+hint.pickup,Run over dropped Pfand bottles to collect them.,"Lauf über liegen gebliebenes Pfand, um es einzusammeln."
+hint.q,Q: special ability. The ult charges with kills,Q: Spezialfähigkeit. Die Ult lädt durch Kills
+hint.r,R: swap between pistols and katana,R: zwischen Pistolen und Katana wechseln
+hint.shop,"Spend your Pfand tokens in the bar, then start the next wave.",Gib deine Pfandmarken an der Bar aus und starte dann die nächste Welle.
+hint.space,Space: movement ability (dash),Leertaste: Bewegungsfähigkeit (Dash)
+hint.title,HOW TO SURVIVE,SO ÜBERLEBST DU
+hint.ult,Your ult is ready: press Q.,Deine Ult ist bereit: drück Q.
+hint.wave,Right click fires the red wave (katana only),Rechtsklick schickt die rote Welle (nur Katana)
+hud.ability.cd,{0} {1} s,{0} {1} s
+hud.ability.ready,{0} ready,{0} bereit
+hud.boss,BOSS,BOSS
+hud.help,WASD move · Mouse aim · Left click attack · Right click wave · Q ability · Space movement · R swap weapon · F/G/H partner orders · Esc pause,WASD laufen · Maus zielen · Linksklick angreifen · Rechtsklick Welle · Q Fähigkeit · Leertaste Bewegung · R Waffe wechseln · F/G/H Partner-Befehle · Esc Pause
+hud.level,Level {0},Level {0}
+hud.level.pending,Level {0} · +{1} upgrade(s),Level {0} · +{1} Upgrade(s)
+hud.life,Life {0} / {1},Leben {0} / {1}
+hud.marks,Pfand tokens {0},Pfandmarken {0}
+hud.music.off,Music off [M],Musik aus [M]
+hud.music.on,Music on [M],Musik an [M]
+hud.partner,Partner {0} / {1},Partner {0} / {1}
+hud.paused,Paused,Pausiert
+hud.remaining,{0} left,Noch {0}
+hud.ult,Ult {0} / {1},Ult {0} / {1}
+hud.ult.ready,Ult ready [Q],Ult bereit [Q]
+hud.wave,Wave {0} / {1},Welle {0} / {1}
+hud.wave.endless,Wave {0} · Endless,Welle {0} · Endlos
+hud.weapon,Weapon,Waffe
+hud.weapon.katana,Katana,Katana
+hud.weapon.pistol,Pistols,Pistolen
+inter.healed,+{0} life,+{0} Leben
+inter.next,Next wave [Space],Nächste Welle [Leertaste]
+inter.next.mods,Next wave:,Nächste Welle:
+inter.shop,Bar [E],Bar [E]
+inter.sub,"E opens the bar, Space starts the next wave.","E öffnet die Bar, Leertaste startet die nächste Welle."
+inter.title,Wave {0} cleared,Welle {0} geschafft
+item.b01.desc,Katana right click: red wave as a ranged attack,Rechtsklick mit Katana: rote Welle als Fernangriff
+item.b01.name,Kick Drum,Kick-Drum
+item.b02.desc,Both pistols fire at the same time,Beide Pistolen feuern gleichzeitig
+item.b02.name,Double Shot,Doppelshot
+item.b03.desc,Every 4th katana swing hits all around you,Jeder 4. Katana-Hieb trifft rundherum
+item.b03.name,Turntable,Drehteller
+item.b04.desc,Bullets bounce once off walls and pillars,Kugeln prallen einmal von Wänden und Säulen ab
+item.b04.name,Pinball Machine,Flipperautomat
+item.b05.desc,Bullets pierce every enemy in a line,Kugeln fliegen durch alle Gegner in einer Linie
+item.b05.name,Silver Bullets,Silberkugeln
+item.b06.desc,Every dash ends with a landing shockwave (8 damage),Am Ende jedes Dashs landest du mit einer Schockwelle (8 Schaden)
+item.b06.name,Stage Dive,Stagedive
+item.b07.desc,2 dash charges,2 Dash-Ladungen
+item.b07.name,Sneakers,Turnschuhe
+item.b08.desc,"1 s after the ult, a second wave at half strength","1 s nach der Ult eine zweite, halb so starke Welle"
+item.b08.name,Echo Unit,Echogerät
+item.b09.desc,Crumbling vampires explode (2 damage all around),Zerfallende Vampire explodieren (2 Schaden rundherum)
+item.b09.name,Dust Burst,Staubexplosion
+item.b10.desc,Every 6 s a strobe flash makes enemies half speed for 1.5 s,"Alle 6 s blendet ein Strobo-Blitz: Gegner 1,5 s halb so schnell"
+item.b10.name,Strobe Blind,Strobo-Blendung
+item.c01.desc,All bar prices -10%,Alle Shop-Preise −10 %
+item.c01.name,Guest List,Gästeliste
+item.c02.desc,"Muffled, but sturdy. The bass hurts less","Gedämpft, aber robust. Der Bass tut weniger weh"
+item.c02.name,Earplugs,Ohrstöpsel
+item.c03.desc,"Free, boring, surprisingly healthy","Gratis, langweilig, erstaunlich gesund"
+item.c03.name,Tap Water,Leitungswasser
+item.c04.desc,Keeps the jaw busy and the fingers quick,Beschäftigt den Kiefer und beschleunigt die Finger
+item.c04.name,Chewing Gum,Kaugummi
+item.c05.desc,"Indoors, at night. Sees further, moves slower","Drinnen, nachts. Sieht weiter, läuft langsamer"
+item.c05.name,Sunglasses,Sonnenbrille
+item.c06.desc,Gets everywhere. Brings a little luck,Findet sich überall. Bringt ein bisschen Glück
+item.c06.name,Glitter,Glitzer
+item.c07.desc,"Light on your feet, light on your sword","Leicht auf den Füßen, leicht am Schwert"
+item.c07.name,Hand Fan,Handfächer
+item.c08.desc,Proof you were here. And you feel it,"Beweis, dass du da warst. Und du spürst es"
+item.c08.name,Entry Stamp,Eintrittsstempel
+item.c09.desc,"Bad for you, good for your punch","Schlecht für dich, gut für deinen Schlag"
+item.c09.name,Cig Butt,Kippe
+item.c10.desc,"Your coat is safe. Your speed, less so",Dein Mantel ist sicher. Dein Tempo weniger
+item.c10.name,Coat Check Tag,Garderobenmarke
+item.c11.desc,"Heavy hands, heavy knockback","Schwere Hände, schwerer Rückstoß"
+item.c11.name,Bouncer Gloves,Türsteher-Handschuhe
+item.c12.desc,"Bottles rush to you, and a bit of luck comes with them","Pfand eilt zu dir, und etwas Glück kommt mit"
+item.c12.name,Pfand Bag,Pfandtüte
+item.c13.desc,"Cheap and cutting, but offers no cover","Billig und schneidend, aber ohne Deckung"
+item.c13.name,Cardboard,Pappe
+item.c14.desc,"Fast hands, fast feet, fragile heart","Schnelle Hände, schnelle Füße, zerbrechliches Herz"
+item.c14.name,Blue Punisher,Blue Punisher
+item.c15.desc,Caffeine for your trigger finger. Your body pays later,Koffein für den Abzugsfinger. Den Rest zahlt dein Körper später
+item.c15.name,Club-Mate,Club-Mate
+item.c16.desc,"Fills up with interest and luck, drags you down a bit","Füllt sich mit Zinsen und Glück, zieht dich etwas runter"
+item.c16.name,Fanny Pack,Bauchtasche
+item.c17.desc,"Reach and crits, but the katana feels lighter","Reichweite und Krits, aber das Katana fühlt sich leichter an"
+item.c17.name,Laser Pointer,Laserpointer
+item.c18.desc,Tough and tight. Not made for running,Zäh und eng. Nicht zum Rennen gemacht
+item.c18.name,Leather Harness,Lederharness
+item.c19.desc,"A sip for every bite, but your regeneration suffers","Ein Schluck für jeden Biss, aber die Regeneration leidet"
+item.c19.name,Blood Bag,Blutkonserve
+item.c20.desc,While you stand still: +6 armor,Solange du stillstehst: +6 Rüstung
+item.c20.name,Regular Spot,Stammplatz
+item.c21.desc,Every 10 s a shard stays on the floor: 10 damage to the first enemy to step on it,"Alle 10 s bleibt eine Scherbe liegen: 10 Schaden für den ersten Gegner, der drauftritt"
+item.c21.name,Shards,Scherben
+item.c22.desc,Every 15 s for 3 s: +40% speed and attack speed,Alle 15 s für 3 s: +40 % Tempo und Angriffstempo
+item.c22.name,Poppers,Poppers
+item.c23.desc,"Sturdy and stylish, but heavy on the arms","Robust und stylisch, aber schwer an den Armen"
+item.c23.name,Leather Jacket,Lederjacke
+item.c24.desc,"Hits like a truck, moves like a sloth","Haut zu wie ein Lkw, bewegt sich wie ein Faultier"
+item.c24.name,Keta,Keta
+item.c25.desc,"Pfand in, luck and interest out","Pfand rein, Glück und Zinsen raus"
+item.c25.name,Deposit Machine,Pfandautomat
+item.c26.desc,After every wave a random grey level-up for free,Nach jeder Welle ein zufälliges graues Level-Upgrade gratis
+item.c26.name,After-Hour Ticket,Afterhour-Ticket
+item.c27.desc,Every 8 s fog around you: enemies inside move at half speed for 2 s,Alle 8 s Nebel um dich: Gegner darin 2 s halb so schnell
+item.c27.name,Fog Machine,Nebelmaschine
+item.c28.desc,"Louder, faster, but you hear less of the room","Lauter, schneller, aber du hörst weniger vom Raum"
+item.c28.name,Headphones,Kopfhörer
+item.c29.desc,Every 5 s eight light beams shoot out of you (8 damage each),Alle 5 s schießen 8 Lichtstrahlen aus dir (je 8 Schaden)
+item.c29.name,Disco Ball,Discokugel
+item.c30.desc,Money and luck flow. You are a bit too tipsy to fight,Geld und Glück fließen. Zum Kämpfen etwas zu beschwipst
+item.c30.name,Champagne,Champagner
+item.c31.desc,The first hit of every wave is blocked completely,Der erste Treffer jeder Welle wird komplett geblockt
+item.c31.name,Awareness Team,Awareness-Team
+item.c32.desc,"You are the show. The armor, less so",Du bist die Show. Die Rüstung weniger
+item.c32.name,Headliner,Headliner
+item.c33.desc,"Every 3 s a laser hits the nearest enemy (15 damage, pierces everything)","Alle 3 s trifft ein Laser den nächsten Gegner (15 Schaden, durchbohrt alles)"
+item.c33.name,Laser Show,Lasershow
+item.c34.desc,All bar prices -25%,Alle Shop-Preise −25 %
+item.c34.name,Golden Guest List,Goldene Gästeliste
+item.c35.desc,"Once per wave at 0 life: 3 s invulnerable, then carry on with 1 life","Einmal pro Welle bei 0 Leben: 3 s unverwundbar, dann weiter mit 1 Leben"
+item.c35.name,Unbreakable,Unkaputtbar
+item.i_atem.desc,Dash recharges faster,Dash lädt schneller nach
+item.i_atem.name,Table Fan,Ventilator
+item.i_ausw.desc,You dodge hits more often,Du weichst Treffern öfter aus
+item.i_ausw.name,Dance Step,Tanzschritt
+item.i_boss.desc,More damage against Count 909,Mehr Schaden gegen Count 909
+item.i_boss.name,Backstage Pass,Backstagepass
+item.i_elem.desc,"Fire, poison, shock and holy deal more damage","Feuer, Gift, Strom und Heilig machen mehr Schaden"
+item.i_elem.name,Neon Paint,Neonfarbe
+item.i_jacke.desc,"Heavy, but it protects","Schwer, aber schützt"
+item.i_jacke.name,Biker Cut,Bikerkutte
+item.i_knock.desc,Bullets shove enemies much further back,Kugeln stoßen Gegner deutlich weiter weg
+item.i_knock.name,Bass Cabinet,Bassbox
+item.i_nase.desc,Pfand flies to you from further away,Pfand fliegt dir aus größerer Entfernung zu
+item.i_nase.name,Grabber Claw,Greifzange
+item.i_speedult.desc,The ult charges much faster,Die Ult lädt viel schneller
+item.i_speedult.name,Speed,Speed
+item.i_sprung.desc,Your dash carries you further,Der Dash trägt dich weiter
+item.i_sprung.name,Platform Boots,Plateau-Boots
+item.i_ultw.desc,"Bigger, stronger ult","Größere, stärkere Ult"
+item.i_ultw.name,Speaker Tower,Lautsprecherturm
+item.i_weste.desc,"Neon pink, better safe than sorry","Neon-Pink, sicher ist sicher"
+item.i_weste.name,Awareness Vest,Awareness-Weste
+item.i_wucht.desc,Crits hit much harder,Krits treffen viel härter
+item.i_wucht.name,Steel Toes,Stahlkappen
+item.l01.desc,Once per run at 0 life: get back up with half life,Einmal pro Run bei 0 Leben mit halbem Leben aufstehen
+item.l01.name,Paramedic Bag,Notarztkoffer
+item.l02.desc,Every katana swing sends out a red shockwave,Jeder Katana-Hieb schickt eine rote Druckwelle los
+item.l02.name,Sawtooth Synth,Sägezahn-Synth
+item.l03.desc,Every 3rd volley also fires 8 bullets all around,Jede 3. Salve feuert zusätzlich 8 Kugeln rundherum
+item.l03.name,Fireworks,Feuerwerk
+item.l04.desc,"Lifesteal counts double, every kill gives +15% speed for 3 s","Lebensraub zählt doppelt, jeder Kill 3 s +15 % Tempo"
+item.l04.name,Blood Moon,Blutmond
+item.l05.desc,The ult needs only 25 points instead of 40,Die Ult braucht nur 25 statt 40 Punkte
+item.l05.name,Endless Loop,Endlos-Loop
+item.l06.desc,Every 8 s a shockwave around you (10 damage),Alle 8 s eine Druckwelle um dich (10 Schaden)
+item.l06.name,Drop the Bass,Drop the Bass
+item.l07.desc,Invisible for 1 s after a dash,Nach einem Dash 1 s unsichtbar
+item.l07.name,Darkroom,Darkroom
+item.l08.desc,Pistol hits set enemies on fire: 2 damage/s for 3 s,Pistolen-Treffer setzen Gegner in Brand: 2 Schaden/s für 3 s
+item.l08.name,Lighter,Feuerzeug
+item.l09.desc,"+50% Pfand, dropped Pfand never disappears","+50 % Pfand, liegengebliebenes Pfand verschwindet nicht mehr"
+item.l09.name,Golden Deposit Bottle,Goldene Pfandflasche
+item.l10.desc,"Switches every 2 s: red ring +30% damage, white ring +30% speed",Wechselt alle 2 s: roter Ring +30 % Schaden · weißer Ring +30 % Tempo
+item.l10.name,King of the Dancefloor,König der Tanzfläche
+item.l11.desc,At the end of each wave all Pfand on the floor is collected for you,Am Wellenende wird alles liegende Pfand automatisch eingesammelt
+item.l11.name,Bottle Collector,Flaschensammler
+item.n01.desc,Every volley fires 2 extra shots in a fan,Jede Salve +2 Schüsse im Fächer
+item.n01.name,Confetti Cannon,Konfettikanone
+item.n03.desc,Katana slashes forwards and backwards,Katana schlägt nach vorne und hinten
+item.n03.name,Mirror Wall,Spiegelwand
+item.n08.desc,You dash through enemies and bite each one (5 damage),Du dashst durch Gegner hindurch und beißt jeden (5 Schaden)
+item.n08.name,Pogo,Pogo
+item.n09.desc,1 free reroll per bar visit,1 kostenloses Neuwürfeln pro Shop-Besuch
+item.n09.name,Regular,Stammgast
+level.reroll,Reroll · {0} Pfand,Neu würfeln · {0} Pfand
+level.sub,Choose an upgrade,Wähle ein Upgrade
+level.title,LEVEL {0},LEVEL {0}
+mod.blackout,Blackout,Blackout
+mod.dmg_up,Harder bites,Mehr Schaden
+mod.elites,Elite vampires,Elite-Vampire
+mod.elites_more,More elite vampires,Mehr Elite-Vampire
+mod.endless,Endless scaling,Endlos-Skalierung
+mod.glowparty,Glowstick party,Glowstick-Party
+mod.hp_up,Tougher vampires,Mehr Leben
+mod.none,Nothing special,Keine Besonderheiten
+mod.rush,Rush hour,Ansturm
+mod.speed_up,Faster vampires,Schneller
+mod.tankwave,Tank wave,Tank-Welle
+mod.traits,Special traits,Eigenschaften
+mod.traits_more,More special traits,Mehr Eigenschaften
+mod.unlock.raver,New: Raver,Neu: Raver
+mod.unlock.raver_glow,New: Glow Raver,Neu: Leucht-Raver
+mod.unlock.raver_tank,New: Tank Raver,Neu: Tank-Raver
+mod.unlock.raver_thrower,New: Bottle Thrower,Neu: Flaschenwerfer
+mode.endless,ENDLESS MODE,ENDLOS-MODUS
+over.new,New run,Neuer Run
+over.sub,Reached: wave {0} · Best: wave {1} cleared,Erreicht: Welle {0} · Bestleistung: Welle {1} geschafft
+over.title,You turned to dust,Du bist zu Staub zerfallen
+pause.abort,Abort run,Run abbrechen
+pause.abort.ask,Really abort? The run will be lost.,Wirklich abbrechen? Der Run ist dann verloren.
+pause.abort.no,No,Nein
+pause.abort.yes,"Yes, abort","Ja, abbrechen"
+pause.items,Your items,Deine Items
+pause.resume,Resume [Esc],Weiter [Esc]
+pause.stat.damage,Damage dealt,Schaden verursacht
+pause.stat.kills,Kills,Kills
+pause.stat.marks,Pfand tokens earned,Pfandmarken verdient
+pause.stat.taken,Damage taken,Schaden erhalten
+pause.stats,Stats,Werte
+pause.title,PAUSED,PAUSE
+rarity.0,Common,Gewöhnlich
+rarity.1,Uncommon,Ungewöhnlich
+rarity.2,Rare,Selten
+rarity.3,Legendary,Legendär
+rarity.4,Mythic,Mythisch
+set.lights,Light show,Lichter wechseln
+set.music,Music,Musik
+set.sfx,Effects,Effekte
+set.shake,Screen shake,Bildschirm wackeln
+set.solo,Play solo (no partner),Solo spielen (ohne Partner)
+set.title,Settings,Einstellungen
+shop.buy,Buy,Kaufen
+shop.close,Back [E],Zurück [E]
+shop.marks,Pfand tokens: {0},Pfandmarken: {0}
+shop.next,Next wave,Nächste Welle
+shop.owned,Your items,Deine Items
+shop.poor,Not enough Pfand tokens,Zu wenig Pfandmarken
+shop.reroll,Reroll · {0},Neu würfeln · {0}
+shop.sold,Sold,Gekauft
+shop.title,THE BAR,BAR
+stat.armor,Armor,Rüstung
+stat.atkSpeed,Attack speed %,Angriffstempo %
+stat.bossDmg,Boss damage %,Bossschaden %
+stat.crit,Crit chance %,Krit-Chance %
+stat.critDmg,Crit damage %,Krit-Schaden %
+stat.dashCdPct,Dash cooldown %,Dash-Abklingzeit %
+stat.dashDist,Dash distance %,Dash-Weite %
+stat.dmgPct,Damage %,Schaden %
+stat.dodge,Dodge %,Ausweichen %
+stat.elemPct,Element damage %,Elementschaden %
+stat.interest,Interest %,Zinsen %
+stat.knock,Knockback %,Rückstoß %
+stat.lifesteal,Lifesteal,Lebensraub
+stat.luck,Luck %,Glück %
+stat.magnet,Magnet %,Magnet %
+stat.maxHp,Max life,Max. Leben
+stat.meleeDmg,Melee damage,Nahkampfschaden
+stat.range,Range %,Reichweite %
+stat.rangedDmg,Ranged damage,Fernschaden
+stat.regen,Regeneration,Regeneration
+stat.speed,Speed %,Tempo %
+stat.ultDmg,Ult damage %,Ult-Schaden %
+stat.ultGain,Ult charge %,Ult-Aufladung %
+stat.ultRadius,Ult radius %,Ult-Radius %
+ui.back,Back,Zurück
+ui.continue,Continue,Weiterspielen
+ui.diff.130,Easy · 130 BPM,Leicht · 130 BPM
+ui.diff.140,Normal · 140 BPM,Normal · 140 BPM
+ui.diff.150,Medium · 150 BPM,Mittel · 150 BPM
+ui.diff.160,Hard · 160 BPM,Schwer · 160 BPM
+ui.difficulty,Difficulty,Schwierigkeit
+ui.language,Language: English,Sprache: Deutsch
+ui.none,—,—
+ui.quit,Quit,Beenden
+ui.settings,Settings,Einstellungen
+ui.start,New run,Neuer Run
+ui.tagline,The after-hour club is full of vampires. Dance. Shoot. Survive.,Der Club nach Feierabend ist voller Vampire. Tanzen. Schießen. Überleben.
+ui.title,AFTER HOUR,AFTER HOUR
+upgrade.armor,Armor,Rüstung
+upgrade.atkSpeed,Attack speed,Angriffstempo
+upgrade.bossDmg,Boss damage,Bossschaden
+upgrade.crit,Crit chance,Krit-Chance
+upgrade.critDmg,Crit damage,Krit-Schaden
+upgrade.dashCdPct,Dash cooldown,Dash-Abklingzeit
+upgrade.dashDist,Dash distance,Dash-Weite
+upgrade.dmgPct,Damage,Schaden
+upgrade.dodge,Dodge,Ausweichen
+upgrade.elemPct,Element damage,Elementschaden
+upgrade.interest,Interest,Zinsen
+upgrade.knock,Knockback,Rückstoß
+upgrade.lifesteal,Lifesteal,Lebensraub
+upgrade.luck,Luck,Glück
+upgrade.magnet,Magnet,Magnet
+upgrade.maxHp,Max life,Max. Leben
+upgrade.meleeDmg,Melee damage,Nahkampfschaden
+upgrade.range,Range,Reichweite
+upgrade.rangedDmg,Ranged damage,Fernschaden
+upgrade.regen,Regeneration,Regeneration
+upgrade.speed,Speed,Tempo
+upgrade.ultDmg,Ult damage,Ult-Schaden
+upgrade.ultGain,Ult charge,Ult-Aufladung
+upgrade.ultRadius,Ult radius,Ult-Radius
+win.endless,Continue endless,Endlos weiter
+win.new,New run,Neuer Run
+win.sub,Survived all {0} waves · Pfand tokens: {1},Alle {0} Wellen überlebt · Pfandmarken: {1}
+win.title,Run complete,Run geschafft

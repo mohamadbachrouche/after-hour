@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-08 23:15 (orchestrator session active)
+**Last heartbeat:** 2026-12-09 00:51 (orchestrator session active)
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
@@ -10,7 +10,7 @@
 | 3 | Shared config + wave modifiers | done (tag m3) |
 | 4 | Abilities, chests, boss, win, endless, pause | done (tag m4) |
 | 5 | AI partner | done (tag m5) |
-| 6 | Localization EN/DE | pending |
+| 6 | Localization EN/DE | done (tag m6) |
 | 7 | Graphics pass | pending |
 | 8 | Audio | done (tag m8) |
 | 9 | ML preparation (disabled) | pending |
@@ -28,8 +28,8 @@
 - All gameplay merged; EditMode 101/101, PlayMode 5/5 (bot plays waves, boss wave, death, determinism). macOS build works (`tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`); autoplay screenshots via `-afterhourAutoplay -afterhourShots <dir>`.
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
-## In progress (parallel Sonnet workers in git worktrees, branches worktree-agent-*)
-- Audio (Scripts/Audio, tools/audio) · Partner (Scripts/Partner) · Player (Scripts/Player) · Vampires+Waves (Scripts/Enemies, Scripts/Waves) · Run flow+economy (Scripts/Items) · Boss (Scripts/Boss) · Shell/UI/Art/SceneBuilder (Scripts/UI, Scripts/Art).
+## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
+- Localization EN/DE (Unity Localization, strings.csv) · Characters + toon shader · Club environment · Lighting/VFX/post · UI style · ML preparation (disabled).
 
 ## Exact next step
 - When workers report: review, merge each branch into main, resolve CORE_REQUESTS, wire HumanInputBrain into GameRoot, compile, run EditMode+PlayMode, then Milestone 2/3 commit+tag+push.
@@ -49,3 +49,9 @@
 | Shell: GameRoot, UI, greybox art, scene builder | sonnet | running |
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
 | AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
+| Localization EN/DE | sonnet | done, merged (10 tests, 364 keys) |
+| Characters + toon shader | sonnet | running |
+| Club environment | sonnet | running |
+| Lighting, VFX, post | sonnet | running |
+| UI style pass | sonnet | running |
+| ML preparation (disabled) | sonnet | running |
