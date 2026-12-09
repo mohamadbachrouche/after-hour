@@ -1,0 +1,21 @@
+{
+  "_doc": "Each scenario: name, steps[], shots (default ['full','canvas']). Step ops: {wait:ms} advance the fake clock; {eval:js} run in page; {click:selector}; {fill:[selector,text]}; {key:'Escape'} press; {keydown:'d'} / {keyup:'d'}; {move:[x,y]} mouse in #game-relative 640x360 game coordinates; {god:true} keep player hp full via interval.",
+  "scenarios": [
+    { "name": "start_screen", "steps": [ { "wait": 1500 } ] },
+    { "name": "settings_pause", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "wait": 1500 }, { "key": "Escape" }, { "wait": 400 } ] },
+    { "name": "wave1_3s", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 3000 } ] },
+    { "name": "wave5_mid", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(5)" }, { "wait": 12000 } ] },
+    { "name": "intermission", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 1500 }, { "eval": "CLUB.marks = 14; CLUB.endWave()" }, { "wait": 1500 } ] },
+    { "name": "shop_bar", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 1500 }, { "eval": "CLUB.marks = 60; CLUB.endWave()" }, { "wait": 1000 }, { "eval": "CLUB.openShop()" }, { "wait": 500 } ] },
+    { "name": "level_up", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 2000 }, { "eval": "CLUB.marks = 6; CLUB.pendingLevels = 1; CLUB.openLevelUp()" }, { "wait": 500 } ] },
+    { "name": "chest_after_boss", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(10)" }, { "wait": 5000 }, { "eval": "CLUB.defeatBoss()" }, { "wait": 7000 }, { "eval": "if (CLUB.state === 'levelup') CLUB.pickLevel(0)" }, { "wait": 800 } ] },
+    { "name": "chest_overlay", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(10)" }, { "wait": 5000 }, { "eval": "CLUB.defeatBoss()" }, { "wait": 7000 }, { "eval": "if (CLUB.state === 'levelup') CLUB.pickLevel(0)" }, { "wait": 800 }, { "eval": "CLUB.openChest()" }, { "wait": 500 } ] },
+    { "name": "boss_wave10", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(10)" }, { "wait": 6000 } ] },
+    { "name": "blackout", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(3)" }, { "wait": 4000 }, { "eval": "const o = CLUB.setBlackout.bind(CLUB); CLUB.setBlackout = () => o(true); CLUB.renderDark(); CLUB.setBlackout(true)" }, { "wait": 100 } ] },
+    { "name": "game_over", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(4)" }, { "wait": 3000 }, { "eval": "CLUB.gameOver()" }, { "wait": 2500 } ] },
+    { "name": "win", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 500 }, { "eval": "CLUB.jumpToWave(40)" }, { "wait": 1500 }, { "eval": "CLUB.marks = 123; CLUB.endWave()" }, { "wait": 1500 } ] },
+    { "name": "test_shop", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 1500 }, { "key": "Escape" }, { "wait": 300 }, { "click": "#btn-test" }, { "fill": ["#set-pass", "1234"] }, { "click": "#btn-pass" }, { "wait": 300 }, { "click": "#btn-testshop" }, { "wait": 500 } ] },
+    { "name": "abort_confirm", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 1500 }, { "key": "Escape" }, { "wait": 300 }, { "click": "#btn-abort" }, { "wait": 400 } ] },
+    { "name": "muschel_password", "steps": [ { "wait": 600 }, { "click": "#btn-start" }, { "god": true }, { "wait": 1500 }, { "key": "Escape" }, { "wait": 300 }, { "click": "#btn-muschel" }, { "wait": 400 } ] }
+  ]
+}

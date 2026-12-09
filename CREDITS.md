@@ -26,3 +26,11 @@ Pfand token, tracers, wave shot, vinyl disc, bottle, shards and chest are proced
 
 ## Music
 All 24 club music loops (`Assets/_Project/Audio/Music/`) are synthesised by `tools/audio/` (numpy/scipy), no samples, no third-party material.
+
+## Original theme (tools/original, Assets/_Project/Art/Original)
+- **Phaser 4.2.1** (MIT, https://phaser.io) - `tools/original/vendor/phaser.min.js`, downloaded unchanged from cdnjs; used only by the
+  reference capture/extraction tools to run Philipp's web game headlessly.
+- **Cascadia Mono** (Regular, Bold) by Microsoft, SIL Open Font License 1.1, release v2407.24 of https://github.com/microsoft/cascadia-code -
+  files and licence in `Assets/_Project/Art/Original/Fonts/`. Used because the original game's CSS font stack is
+  `ui-monospace, "Cascadia Mono", Consolas, monospace`.
+- All images in `Assets/_Project/Art/Original/` are extracted from Philipp's web game `reference/After_Hour.html` (the project's reference game).

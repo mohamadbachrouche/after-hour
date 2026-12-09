@@ -1,0 +1,10 @@
+[
+ {
+  "line": 2251,
+  "text": "for (const [n, [fx, fy, fw, fh]] of Object.entries(DECOR_FRAMES)) decorTex.add(n, 0, fx, fy, fw, fh);"
+ },
+ {
+  "line": 2331,
+  "text": "if (!this.textures.exists('ab_sub') && ICONS.r_i_knock) this.textures.addBase64('ab_sub', ICONS.r_i_knock);   // Subwoofer-Box"
+ }
+]
