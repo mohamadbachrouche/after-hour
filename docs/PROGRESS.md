@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 23:52 (tags m12–m16 + m13 done; running: M6 audio integration, M8 parity tooling + first pass)
+**Last heartbeat:** 2026-12-10 00:11 (M8 parity tooling + first pass merged 066d500, chest y+12 fix; waiting for M6 audio; then M8 final pass, M9 builds/bench, M10 report)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -25,7 +25,7 @@
 | Presentation spec ORIGINAL_PRESENTATION.md + PARITY.md (349 rows) | sonnet | done, merged |
 | Render original music + SFX (OfflineAudioContext) | sonnet | done, merged e805504 (tag m13) |
 | M6 audio integration | sonnet | running |
-| M8 parity tooling + first pass | sonnet | running |
+| M8 parity tooling + first pass | sonnet | done, merged 066d500 (SSIM UI 0.76 / static canvas 0.95, audio 0.986) |
 | M3 club decor + lights | sonnet | done, merged 8f2c40b |
 | M4a characters, pickups, FX, Core presentation events, ART_TODO_PHILIPP | sonnet | done, merged 40b7677 |
 | M4b boss choreography + dance party | sonnet | done, merged |
