@@ -57,7 +57,7 @@ namespace AfterHour.Art.Editor
             {
                 arena.Step(dt);
                 foreach (var e in rootGo.GetComponentsInChildren<SimEntity>()) e.SyncTransform(1f);
-                if (stage != null) stage.TickNow();
+                if (stage != null) stage.TickNow(dt);
             }
             // edit mode has no LateUpdate: rebuild graphics meshes and the camera placement by hand
             foreach (var g in rootGo.GetComponentsInChildren<PGraphics>()) g.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);

@@ -62,6 +62,12 @@ namespace AfterHour.Art.Original
             Renderer.sprite = _frameSprite;
         }
 
+        /// <summary>Shows an arbitrary sprite (e.g. a CPU-drawn canvas texture) instead of a library texture.</summary>
+        public void SetCustomSprite(Sprite s)
+        {
+            Key = null; _frameSprite = s; Renderer.sprite = s;
+        }
+
         /// <summary>Changes the origin (re-picks the cached sprite with that pivot).</summary>
         public void SetOrigin(float ox, float oy)
         {
@@ -84,6 +90,15 @@ namespace AfterHour.Art.Original
             t.position = Px.WorldSnapped(_arena, X, Y, Depth);
             t.rotation = Px.Flat * Quaternion.Euler(0f, 0f, -AngleDeg);
             t.localScale = new Vector3(FlipX ? -ScaleX : ScaleX, FlipY ? -ScaleY : ScaleY, 1f);
+            if ((FlipX || FlipY) && Renderer.sprite != null)
+            {
+                // Phaser mirrors the image inside its own box (origin unchanged); a negative scale mirrors about the pivot,
+                // so shift by (1-2*pivot)*size along the sprite axes to keep the box where it was
+                var sp = Renderer.sprite;
+                float sx = FlipX ? (1f - 2f * (sp.pivot.x / sp.rect.width)) * sp.rect.width / Px.PixelsPerUnit * ScaleX : 0f;
+                float sy = FlipY ? (1f - 2f * (sp.pivot.y / sp.rect.height)) * sp.rect.height / Px.PixelsPerUnit * ScaleY : 0f;
+                t.position += t.rotation * new Vector3(sx, sy, 0f);
+            }
             var c = Tint; c.a = Alpha * Tint.a;
             Renderer.color = c;
             if (_appliedBlend != Blend)
