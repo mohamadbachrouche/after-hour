@@ -32,7 +32,7 @@ namespace AfterHour.Art.Original
             _a.Events.AttackFx += OnAttackFx;
             _a.Events.CueRaised += OnCue;
             _a.Events.PhaseChanged += OnPhase;
-            if (_dir != null) { _dir.DecorChanged += OnDecor; Apply(_dir.Decor, false); }
+            if (_dir != null) { _dir.DecorChanged += OnDecor; ShowDecor(_dir.Decor, false); }
         }
 
         public void Detach()
@@ -42,10 +42,11 @@ namespace AfterHour.Art.Original
             if (_dir != null) _dir.DecorChanged -= OnDecor;
         }
 
-        void OnDecor(BossDecor d) => Apply(d, true);
+        void OnDecor(BossDecor d) => ShowDecor(d, true);
 
         // ------------------------------------------------------------------ decor states (bossDecor dj | leaving | fight | coffin | stone)
-        void Apply(BossDecor d, bool animate)
+        /// <summary>Shows a decor state (also used by tests and snapshots): DJ image visible / hidden, coffin walk, stone specks.</summary>
+        public void ShowDecor(BossDecor d, bool animate)
         {
             Decor = d;
             if (_lights != null) _lights.DjSway = d == BossDecor.Dj;
@@ -146,7 +147,7 @@ namespace AfterHour.Art.Original
                 var t = _tele[i];
                 float k = (now - t.T0) / Mathf.Max(0.01f, t.Dur);
                 if (t.G == null) { _tele.RemoveAt(i); continue; }
-                if (k >= 1f || !fighting || _a.Phase == RunPhase.GameOver) { _fx.Tw.Kill(t.G); Object.Destroy(t.G.gameObject); _tele.RemoveAt(i); continue; }
+                if (k >= 1f || !fighting || _a.Phase == RunPhase.GameOver) { _fx.Tw.Kill(t.G); t.G.Clear(); t.G.Visible = false; Object.Destroy(t.G.gameObject); _tele.RemoveAt(i); continue; }
                 if (t.Bass)
                 {
                     t.G.Clear();

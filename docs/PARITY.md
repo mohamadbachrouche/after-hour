@@ -138,34 +138,34 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | V19 | vampire | Bottle throw: marker ellipse + flight arc + 720 deg spin | L3185-3215 | todo |  |
 | V20 | vampire | Bottle landing sparks (8) | L3207 | todo |  |
 | V21 | vampire | Bottle sprite = black 5x9 box with brown bottle | L2365-2370 | todo |  |
-| V22 | vampire | Dance party grid + 3 dance styles | L2708-2751 | todo |  |
+| V22 | vampire | Dance party grid + 3 dance styles | L2708-2751 | done |  |
 | V23 | vampire | Damage number white / crit yellow | L3369 | todo |  |
 | V24 | vampire | Mark drop + hop tween | L3463-3467 | todo |  |
 | V25 | vampire | Spawn position jitter and exit telegraph | L3043-3057 | todo |  |
-| B01 | boss | DJ idle sprite at (320,66) with beat bob | L2210,3933-3937 | todo |  |
-| B02 | boss | Booth in front of DJ | L2211 | todo |  |
-| B03 | boss | Leaving coffin: fade + move 500 ms + coffin flash | L4245-4254 | todo |  |
-| B04 | boss | flashCoffin rectangle ADD | L4255-4259 | todo |  |
-| B05 | boss | Fight sprite spawn (320,42), invulnerable jump to floor | L4261-4345 | todo |  |
-| B06 | boss | Jump arc 40 px, depth switch at t>0.5 | L4326-4345 | todo |  |
-| B07 | boss | Landing shake + blastFx R50 0x7fd8ff | L4341-4343 | todo |  |
-| B08 | boss | Boss hit flash 70 ms + number with jitter | L4317-4320 | todo |  |
-| B09 | boss | Boss walks 50 px/s with flip | L4376-4390 | todo |  |
-| B10 | boss | Intro text COUNT 909 + shake 250 | L4302-4303 | todo |  |
-| B11 | boss | Disc throw: spinning vinyl boomerangs | L4409-4447 | todo |  |
-| B12 | boss | Bass-Drop telegraph ellipse (900 ms) | L4449-4465 | todo |  |
-| B13 | boss | Bass rings (blue 8px + white 2px, 420 px, 1.5 s) | L4476-4492 | todo |  |
-| B14 | boss | Fight 4 second ring after 450 ms | L4469 | todo |  |
-| B15 | boss | Scratch-Dash warning line | L4505-4519 | todo |  |
-| B16 | boss | Crowd-Call text + exit flashes | L4533-4545 | todo |  |
+| B01 | boss | DJ idle sprite at (320,66) with beat bob | L2210,3933-3937 | done |  |
+| B02 | boss | Booth in front of DJ | L2211 | done |  |
+| B03 | boss | Leaving coffin: fade + move 500 ms + coffin flash | L4245-4254 | done |  |
+| B04 | boss | flashCoffin rectangle ADD | L4255-4259 | done |  |
+| B05 | boss | Fight sprite spawn (320,42), invulnerable jump to floor | L4261-4345 | done |  |
+| B06 | boss | Jump arc 40 px, depth switch at t>0.5 | L4326-4345 | done |  |
+| B07 | boss | Landing shake + blastFx R50 0x7fd8ff | L4341-4343 | done |  |
+| B08 | boss | Boss hit flash 70 ms + number with jitter | L4317-4320 | done |  |
+| B09 | boss | Boss walks 50 px/s with flip | L4376-4390 | done |  |
+| B10 | boss | Intro text COUNT 909 + shake 250 | L4302-4303 | done |  |
+| B11 | boss | Disc throw: spinning vinyl boomerangs | L4409-4447 | done |  |
+| B12 | boss | Bass-Drop telegraph ellipse (900 ms) | L4449-4465 | done |  |
+| B13 | boss | Bass rings (blue 8px + white 2px, 420 px, 1.5 s) | L4476-4492 | done |  |
+| B14 | boss | Fight 4 second ring after 450 ms | L4469 | done |  |
+| B15 | boss | Scratch-Dash warning line | L4505-4519 | done |  |
+| B16 | boss | Crowd-Call text + exit flashes | L4533-4545 | done |  |
 | B17 | boss | Boss HP bar (HTML) | L4718-4722 | todo | see hud |
-| B18 | boss | Defeat fights 1-3: jump back, run to coffin, flash, fade | L4600-4637 | todo |  |
-| B19 | boss | Defeat wave 40: stone tint + 24 specks + statue stays | L4587-4599 | todo |  |
-| B20 | boss | Endless: statue fades, coffin flash | L4228-4241 | todo |  |
-| B21 | boss | 30 marks dropped at defeat | L4587 | todo |  |
+| B18 | boss | Defeat fights 1-3: jump back, run to coffin, flash, fade | L4600-4637 | done |  |
+| B19 | boss | Defeat wave 40: stone tint + 24 specks + statue stays | L4587-4599 | done |  |
+| B20 | boss | Endless: statue fades, coffin flash | L4228-4241 | done |  |
+| B21 | boss | 30 marks dropped at defeat | L4587 | done |  |
 | B22 | boss | Phase 2 visuals (dead code) | L4346-4358 | todo | do not implement |
-| B23 | boss | Chest after boss: gold crate + glow + TRUHE text | L4180-4186 | todo |  |
-| B24 | boss | Chest open on walk-in (within 20 px) | L4015 | todo |  |
+| B23 | boss | Chest after boss: gold crate + glow + TRUHE text | L4180-4186 | done |  |
+| B24 | boss | Chest open on walk-in (within 20 px) | L4015 | done |  |
 | F01 | fx | Blast ring (ellipse stroke x2 + fill) over dur | L3646-3660 | todo |  |
 | F02 | fx | Blast sparks 14 / 32 with colours and Quad.Out | L3662-3672 | todo |  |
 | F03 | fx | Big blast core circle + flash + shake | L3637-3645 | todo |  |

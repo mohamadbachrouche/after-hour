@@ -91,6 +91,33 @@ namespace AfterHour.Art.Editor
                 foreach (var e in rootGo.GetComponentsInChildren<SimEntity>()) e.SyncTransform(1f);
                 if (stage != null) stage.TickNow(dt);
             }
+            // -snapKillBoss <s>: defeat the fighting boss, then run <s> more seconds (flee into the coffin / petrify at wave 40)
+            // -snapGameOver <s>: the hero dies (phase GameOver), then run <s> more seconds (dance party)
+            void Advance(float secs)
+            {
+                int n = Mathf.RoundToInt(secs / dt);
+                for (int i = 0; i < n; i++)
+                {
+                    arena.Step(dt);
+                    foreach (var e in rootGo.GetComponentsInChildren<SimEntity>()) e.SyncTransform(1f);
+                    if (stage != null) stage.TickNow(dt);
+                }
+            }
+            if (float.TryParse(Arg("-snapKillBoss"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var kb))
+            {
+                var bd = arena.Get<AfterHour.Boss.BossDirector>();
+                if (bd != null && bd.Boss != null)
+                {
+                    bd.Boss.Invulnerable = false; bd.Boss.Mode = AfterHour.Boss.BossMode.Fighting;
+                    bd.Boss.TakeDamage(new DamageInfo { Amount = 1e9f });
+                }
+                Advance(kb);
+            }
+            if (float.TryParse(Arg("-snapGameOver"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var go))
+            {
+                arena.Get<IRunFlow>()?.GameOver();
+                Advance(go);
+            }
             if (Array.IndexOf(Environment.GetCommandLineArgs(), "-snapShowcase") >= 0)
             {
                 Showcase(arena);
