@@ -27,6 +27,12 @@ namespace AfterHour.UI
         public static Sprite Plain => Get("plain", () => RoundBox(64, 24, 0f, 0f, bevel: false, button: false, plain: true));
         /// <summary>Fully rounded plain capsule used as bar mask.</summary>
         public static Sprite PlainPill => Get("plainpill", () => RoundBox(64, 32, 0f, 0f, bevel: false, button: false, plain: true));
+        /// <summary>Thin neon edge ring with a faint inner glow (white, tint it); overlay on panels/chips for the bright edge line.</summary>
+        public static Sprite Edge => Get("edge", () => MakeRing(96, 28, 2f));
+        /// <summary>Same ring for capsules (chips, bars).</summary>
+        public static Sprite EdgePill => Get("edgepill", () => MakeRing(64, 32, 1.6f));
+        /// <summary>Radial soft haze (not sliced, stretches to an ellipse): background atmosphere.</summary>
+        public static Sprite Haze => Get("haze", MakeHaze);
         /// <summary>Soft glow halo (9-sliced).</summary>
         public static Sprite Glow => Get("glow", MakeGlow);
         /// <summary>Gradient fill for bars: bright top, darker bottom, top specular line.</summary>
@@ -93,7 +99,7 @@ namespace AfterHour.UI
                     Color c = new Color(0, 0, 0, 0);
                     // dark outline silhouette (also the dark bottom edge of a button)
                     float a0 = Cov(dOut);
-                    c = Over(c, new Color(0.10f, 0.06f, 0.20f, a0));
+                    c = Over(c, new Color(0.02f, 0.02f, 0.04f, a0));
                     // body: shifted up by 'edge' when it is a button, inset by 'outline'
                     float dBody = SdRoundBox(x, y, h, h + edge * 0.5f + outline * 0.25f, h - outline, h - edge * 0.5f - outline * 0.75f, Mathf.Max(2f, r - outline));
                     if (button)
@@ -124,6 +130,36 @@ namespace AfterHour.UI
             t.SetPixels(px); t.Apply(false, false);
             float b = Mathf.Ceil(r) + 2f;
             return Make(t, new Vector4(b, b, b, b), button ? "ui_button" : "ui_round");
+        }
+
+        static Sprite MakeRing(int size, float r, float width)
+        {
+            var t = NewTex(size, size); var px = new Color[size * size]; float h = size * 0.5f;
+            for (int yi = 0; yi < size; yi++)
+                for (int xi = 0; xi < size; xi++)
+                {
+                    float d = SdRoundBox(xi + 0.5f, yi + 0.5f, h, h, h - 1f, h - 1f, r);
+                    float a = Mathf.Clamp01(0.5f - d) * Mathf.Clamp01(d + width + 0.5f);
+                    if (d < -width) a = Mathf.Max(a, 0.2f * Mathf.Exp((d + width) / 5f) * Mathf.Clamp01(0.5f - d));
+                    px[yi * size + xi] = new Color(1, 1, 1, a);
+                }
+            t.SetPixels(px); t.Apply(false, false);
+            float b = Mathf.Ceil(r) + 2f;
+            return Make(t, new Vector4(b, b, b, b), "ui_edge");
+        }
+
+        static Sprite MakeHaze()
+        {
+            int size = 128; var t = NewTex(size, size); var px = new Color[size * size]; float h = size * 0.5f;
+            for (int yi = 0; yi < size; yi++)
+                for (int xi = 0; xi < size; xi++)
+                {
+                    float d = Mathf.Sqrt((xi + 0.5f - h) * (xi + 0.5f - h) + (yi + 0.5f - h) * (yi + 0.5f - h)) / h;
+                    float a = Mathf.Clamp01(1f - d); a = a * a * (3f - 2f * a);
+                    px[yi * size + xi] = new Color(1, 1, 1, a);
+                }
+            t.SetPixels(px); t.Apply(false, false);
+            return Make(t, Vector4.zero, "ui_haze");
         }
 
         static Sprite MakeGlow()
@@ -167,7 +203,7 @@ namespace AfterHour.UI
                     if (!badge) c = new Color(1, 1, 1, Cov(d));
                     else
                     {
-                        c = new Color(0.10f, 0.06f, 0.20f, Cov(d));
+                        c = new Color(0.02f, 0.02f, 0.04f, Cov(d));
                         float o = outline * sc;
                         float dIn = Mathf.Sqrt(x * x + y * y) - (R - o);
                         float ty = Mathf.Clamp01((y + R) / (2 * R));

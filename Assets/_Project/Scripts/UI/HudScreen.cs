@@ -43,7 +43,7 @@ namespace AfterHour.UI
             BuildBoss(root);
             BuildAbilities(root);
             BuildBannerAndToast(root);
-            var hc = UiKit.Sprite(root, "Help", UiSprites.Pill, new Color(0.17f, 0.12f, 0.36f, 0.9f));
+            var hc = UiKit.Sprite(root, "Help", UiSprites.Pill, UiTheme.PanelDark);
             UiKit.Place(hc.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(1600, 48)); _helpGo = hc.gameObject;
             _help = UiKit.Label(hc.transform, "", UiTheme.SizeSmall, UiTheme.Text, TextAlignmentOptions.Center); UiKit.Stretch(_help.rectTransform);
             _help.rectTransform.offsetMin = new Vector2(20, 5); _help.textWrappingMode = TextWrappingModes.NoWrap; _help.enableAutoSizing = true; _help.fontSizeMax = UiTheme.SizeSmall; _help.fontSizeMin = 12;
@@ -52,7 +52,7 @@ namespace AfterHour.UI
             _ultHint = UiKit.Label(uh.transform, "", 28, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_ultHint.rectTransform); _ultHint.rectTransform.offsetMin = new Vector2(12, 4);
             _ultHint.textWrappingMode = TextWrappingModes.NoWrap; _ultHint.enableAutoSizing = true; _ultHint.fontSizeMax = 28; _ultHint.fontSizeMin = 14;
             uh.gameObject.AddComponent<PopIn>(); _ultHintGo.SetActive(false);
-            var pc = UiKit.Sprite(root, "Paused", UiSprites.Button, new Color(0.62f, 0.3f, 1f));
+            var pc = UiKit.Sprite(root, "Paused", UiSprites.Button, UiTheme.Ribbon);
             UiKit.Place(pc.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(360, 84)); _pausedGo = pc.gameObject;
             _pausedLabel = UiKit.Label(pc.transform, "", 44, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_pausedLabel.rectTransform); _pausedLabel.rectTransform.offsetMin = new Vector2(8, 14);
             _pausedGo.SetActive(false);
@@ -111,7 +111,7 @@ namespace AfterHour.UI
         {
             var right = UiKit.VBox(root, "Right", 8f, TextAnchor.UpperRight);
             UiKit.Place(right, new Vector2(1, 1), new Vector2(-UiTheme.Margin, -UiTheme.Margin), new Vector2(420, 330));
-            UiKit.Chip(right, "WaveBadge", new Color(0.62f, 0.35f, 1f), 400, 60, "flame", out _wave, 32);
+            UiKit.Chip(right, "WaveBadge", UiTheme.Ribbon, 400, 60, "flame", out _wave, 32);
             _timer = UiKit.Label(right, "", 78, Color.white, TextAlignmentOptions.Right); UiKit.FixedSize(_timer.rectTransform, 400, 92);
             _timer.textWrappingMode = TextWrappingModes.NoWrap; _timer.enableAutoSizing = true; _timer.fontSizeMax = 78; _timer.fontSizeMin = 36;
             var mc = UiKit.Chip(right, "Marks", new Color(0.95f, 0.65f, 0.15f), 260, 58, "coin", out _marks, 34, TextAlignmentOptions.Right);
@@ -147,7 +147,7 @@ namespace AfterHour.UI
             UiKit.Stretch(s.Overlay.rectTransform, 5f);
             s.Overlay.type = Image.Type.Filled; s.Overlay.fillMethod = Image.FillMethod.Radial360; s.Overlay.fillOrigin = (int)Image.Origin360.Top; s.Overlay.fillClockwise = false; s.Overlay.fillAmount = 0f;
             s.Center = UiKit.Label(badge.transform, "", size > 100 ? 40 : 34, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(s.Center.rectTransform);
-            var chip = UiKit.Sprite(holder, "Key", UiSprites.Chip, new Color(0.25f, 0.18f, 0.5f));
+            var chip = UiKit.Sprite(holder, "Key", UiSprites.Chip, UiTheme.Steel);
             UiKit.Place(chip.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -size + 22), new Vector2(key.Length > 2 ? 110 : 56, 38));
             s.Key = UiKit.Label(chip.transform, key, 24, UiTheme.Text, TextAlignmentOptions.Center); UiKit.Stretch(s.Key.rectTransform); s.Key.rectTransform.offsetMin = new Vector2(0, 2);
             s.Caption = UiKit.Label(holder, "", 22, UiTheme.Text, TextAlignmentOptions.Top);
@@ -165,7 +165,7 @@ namespace AfterHour.UI
         {
             var bc = UiKit.Rect(root, "BannerHolder"); UiKit.Place(bc, new Vector2(0.5f, 0.5f), new Vector2(0, 230), new Vector2(1400, 160)); _bannerGo = bc.gameObject;
             _slam = bc.gameObject.AddComponent<BannerSlam>();
-            _bannerRibbon = UiKit.Sprite(bc, "Ribbon", UiSprites.Button, new Color(0.62f, 0.3f, 1f)); UiKit.Stretch(_bannerRibbon.rectTransform);
+            _bannerRibbon = UiKit.Sprite(bc, "Ribbon", UiSprites.Button, UiTheme.Ribbon); UiKit.Stretch(_bannerRibbon.rectTransform);
             var glow = UiKit.GlowImage(bc, "Glow", new Color(1, 1, 1, 0.3f), 2f); UiKit.Stretch(glow.rectTransform, -50); glow.transform.SetAsFirstSibling();
             _banner = UiKit.Label(bc, "", UiTheme.SizeBanner, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_banner.rectTransform, 14);
             _banner.rectTransform.offsetMin = new Vector2(30, 24); _banner.rectTransform.offsetMax = new Vector2(-30, -8);
@@ -184,7 +184,7 @@ namespace AfterHour.UI
             {
                 var wi = Ctx.Waves;
                 bool boss = wi != null ? wi.IsBossWave : Ctx.Config.Waves.IsBossWave(w);
-                ShowBanner(boss ? "banner.wave.boss" : "banner.wave", boss ? new Color(0.95f, 0.15f, 0.35f) : new Color(0.62f, 0.3f, 1f), w, Loc.T("boss.name"));
+                ShowBanner(boss ? "banner.wave.boss" : "banner.wave", boss ? new Color(0.95f, 0.15f, 0.35f) : UiTheme.Ribbon, w, Loc.T("boss.name"));
             };
             ev.WaveCleared += w => ShowBanner("banner.cleared", new Color(0.2f, 0.8f, 0.4f), w);
             ev.Message += key => { _toastKey = key; _toastUntil = Time.unscaledTime + 2.5f; };

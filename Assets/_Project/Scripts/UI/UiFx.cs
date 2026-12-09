@@ -45,6 +45,23 @@ namespace AfterHour.UI
         }
     }
 
+    /// <summary>
+    /// Shows the cyan accent strip on dark-steel (secondary) buttons only: hides it when the button is tinted
+    /// by a bright colour (primary / on) or the neutral "off" grey, so toggle states stay readable.
+    /// </summary>
+    public sealed class SteelAccent : MonoBehaviour
+    {
+        public Image Strip; Image _host;
+        void Awake() { _host = GetComponent<Image>(); }
+        void LateUpdate()
+        {
+            if (Strip == null || _host == null) return;
+            var c = _host.color;
+            bool steel = c.b - c.r > 0.04f && c.b < 0.5f;
+            if (Strip.enabled != steel) Strip.enabled = steel;
+        }
+    }
+
     /// <summary>Button feel: hover grow, press squash, release bounce. Spring on unscaled time.</summary>
     public sealed class ButtonFx : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
     {
