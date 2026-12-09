@@ -119,6 +119,7 @@ namespace AfterHour.Items
                 Run.Picks.Add(new UpgradePick(up.id, 0));
                 Run.Recalc();
                 SyncBodyHp(old, false);
+                if (Player?.Body != null) _a.Events.RaiseFloatText("ticket:" + up.id, 0, Player.Body.Position + new Vector2(0f, -44f), 0xff6ad5, 1.3f);   // presentation only (L2591)
             }
             var pickups = _a.Get<IPickupFactory>();
             pickups?.ClearHazards();
@@ -299,6 +300,7 @@ namespace AfterHour.Items
                 var o = _chestOffers[index];
                 if (o.Slot == "q") Run.AbilityQ = o.AbilityId; else Run.AbilitySpace = o.AbilityId;
                 _a.Get<IPlayerInfo>()?.ResetAbilityCooldown(o.Slot);
+                if (Player?.Body != null) _a.Events.RaiseFloatText("ability." + o.AbilityId, 0, Player.Body.Position + new Vector2(0f, -30f), 0xffd628);   // presentation only (L4212)
                 _a.Events.RaiseCue(Cue.LevelUp, Vector2.zero);
             }
             _chestOffers.Clear();

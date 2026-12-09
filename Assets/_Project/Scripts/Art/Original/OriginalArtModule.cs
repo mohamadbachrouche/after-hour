@@ -57,6 +57,7 @@ namespace AfterHour.Art.Original
             Add(new OriginalLights());
             Add(new OriginalFx());            // characters, pickups, projectiles and generic effects (spec sections e, f)
             Add(new OriginalCharacters());
+            Add(new OriginalBoss());          // Count 909: DJ / coffin / statue choreography and attack telegraphs
         }
 
         void Add(IPart p)
