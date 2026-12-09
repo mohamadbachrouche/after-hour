@@ -29,7 +29,7 @@
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
-- Lighting/VFX/post · Props art.
+- Props art.
 - Then: screenshot tour worker (all screens EN/DE, each vampire type, elite, boss, shop, level-up, chest, intermission, pause, win, game over, settings), benchmark (wave 1 + wave 30 via `-afterhourBenchmark`), polish/perf (m10), report (m11).
 
 ## Exact next step
@@ -37,7 +37,7 @@
 - If this session died: check `git worktree list` and `git branch -a` for worker branches; merge the finished ones (compile after each).
 
 ## Open problems
-- none
+- Perf dips (~20-35 fps) seen only while other Unity processes ran in parallel; re-measure with nothing else running (`-afterhourFps`, `-afterhourDiag`, `-afterhourBenchmark`).
 
 ## Worker / model log
 | Task | Model | Result |
@@ -54,6 +54,6 @@
 | Characters + toon shader | sonnet | done, merged (7 Quaternius CC0 models, legacy anims) |
 | Props art (tokens, bullets, discs, chest) | sonnet | running |
 | Club environment | sonnet | done, merged (procedural, no external assets) |
-| Lighting, VFX, post | sonnet | running |
+| Lighting, VFX, post | sonnet | done, merged |
 | UI style pass | sonnet | done, merged (UI tour: -afterhourUiTour) |
 | ML preparation (disabled) | sonnet | done, merged (11 tests; compiles with define on) |
