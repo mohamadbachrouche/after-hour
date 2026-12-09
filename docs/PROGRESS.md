@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 15:00 (Original-theme run, milestone 1)
+**Last heartbeat:** 2026-12-09 16:10 (Original-theme run, M1 done-ish, M2/M3 in progress)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -9,12 +9,18 @@
 | 1 | Setup (private repo, 3d-brawl-stars + 3d-final pushed/verified, resume task `after-hour-original-resume` hourly, Playwright chromium installed, plan) | in progress |
 | 2–10 | see ORIGINAL_THEME_PLAN.md | pending |
 
+## Original run – done so far
+- M1: repo private; branch `3d-brawl-stars` + tag `3d-final` pushed and verified on GitHub; resume task; Playwright chromium; docs/ORIGINAL_THEME_PLAN.md; capture runner tools/original/capture.py (16 scenarios → docs/parity/original/).
+- M2 (images): 16 ASSETS + 114 ICONS + 113 decor frames + 8 generated textures extracted (Assets/_Project/Art/Original, manifest.json); Cascadia Mono fonts; Phaser 4.2.1 vendored for the harness.
+- M3 foundation (commit cfeb8be): 3D presentation + ThemePrefs removed; gamma colour space; CameraRig = 640x360 RT pixel camera with FIT letterbox; PImage/PGraphics (Phaser image/graphics); OriginalSpriteLibrary (Tools/AfterHour/Build Original Sprite Library); OriginalStage parts; OriginalClub static club; snapshot tool `AH_GFX=1 tools/unity.sh snap -quit -executeMethod AfterHour.Art.Editor.OriginalSnapshot.Run -afterhourNoAudio -snapOut <png> -snapSeconds 4 [-snapWave N]`. EditMode 123/123, PlayMode 17/17 (3 ThemeTests deleted).
+
 ## Original run – exact next step
-- Workers running: presentation spec + PARITY.md; capture harness + image extraction; audio rendering.
+- Waiting for workers: presentation spec docs/ORIGINAL_PRESENTATION.md + docs/PARITY.md; audio renders (tools/original/audio). Then: club decor/lights worker (M3), characters/FX worker (M4), UI worker (M5), audio integration (M6). Generated music (Audio/Music Neon/Bunker) and tools/audio/make_audio*.py are still in the tree: delete when the original music is integrated.
 
 ## Original run – worker / model log
 | Task | Model | Result |
 |---|---|---|
+| Image extraction + texture dump + capture runner | sonnet | done, merged (9bb813e) |
 
 ---
 # (previous run, 3D port – archived on branch 3d-brawl-stars)

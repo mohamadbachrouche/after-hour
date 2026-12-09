@@ -43,7 +43,9 @@ namespace AfterHour.Art
             {
                 name = "OriginalCanvas", filterMode = FilterMode.Point, antiAliasing = 1, useMipMap = false, autoGenerateMips = false,
             };
-            Target.Create();
+            // batch mode without a graphics device (tests, bots): no canvas to render into
+            bool gfx = SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+            if (gfx) Target.Create();
             Camera.orthographic = true;
             Camera.orthographicSize = Px.H * arena.WorldScale * 0.5f;
             Camera.nearClipPlane = 0.05f; Camera.farClipPlane = 100f;
@@ -51,7 +53,8 @@ namespace AfterHour.Art
             Camera.backgroundColor = PageBackground;           // Phaser backgroundColor '#0d0d10'
             Camera.allowMSAA = false; Camera.allowHDR = false;
             Camera.transparencySortMode = TransparencySortMode.Orthographic;
-            Camera.targetTexture = Target;
+            Camera.targetTexture = gfx ? Target : null;
+            if (!gfx) Camera.enabled = false;
             Camera.depth = 0;
 
             // a camera that only clears the real screen (the letterbox bars) – everything else is the canvas image
