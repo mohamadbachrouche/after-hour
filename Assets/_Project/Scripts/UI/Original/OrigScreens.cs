@@ -79,7 +79,7 @@ namespace AfterHour.UI
                 int bpm = Bpms[i];
                 _diff[i] = Btn(row, "", () => { Settings.Bpm = bpm; Refresh(); }, true);
             }
-            _diff[4] = Btn(row, "", null, true); _diff[4].SetDisabled(true);       // Original Tempo = own songs (later milestone)
+            _diff[4] = Btn(row, "", () => { Settings.OriginalTempo = true; Refresh(); }, true);   // Original Tempo: random track per pass, game tempo follows it
             var srow = MRow(o, "Songs");
             _songs = Btn(srow, "", null, true); _songs.SetDisabled(true);
             var brow = MRow(o, "Buttons");
@@ -100,8 +100,9 @@ namespace AfterHour.UI
         public override void Refresh()
         {
             OK.SetText(_title, Loc.T("ui.title"));
-            for (int i = 0; i < 4; i++) { OK.SetText(_diff[i].Label, Loc.T("ui.diff." + Bpms[i])); _diff[i].On = Settings.Bpm == Bpms[i]; }
+            for (int i = 0; i < 4; i++) { OK.SetText(_diff[i].Label, Loc.T("ui.diff." + Bpms[i])); _diff[i].On = !Settings.OriginalTempo && Settings.FixedBpm == Bpms[i]; }
             OK.SetText(_diff[4].Label, Loc.T("ui.diff.orig"));
+            _diff[4].On = Settings.OriginalTempo;
             OK.SetText(_songs.Label, Loc.T("ui.songs.pick"));
             OK.SetText(_start.Label, Loc.T("ui.start"));
             OK.SetText(_langLabel, Loc.T("set.language") + ":");

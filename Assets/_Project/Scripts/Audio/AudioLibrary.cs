@@ -4,78 +4,94 @@ using UnityEngine;
 
 namespace AfterHour.Audio
 {
-    /// <summary>Kind of a song section; the lights and shake react to it (reference section().kind).</summary>
-    public enum SectionKind { Intro, Normal, Buildup, Drop, Breakdown }
-
-    /// <summary>One arrangement section as written to the club_&lt;bpm&gt;.json sidecar by tools/audio/make_audio.py.</summary>
+    /// <summary>One arrangement part of a rendered track (sidecar <c>parts[]</c>): kind normal/breakdown/buildup/drop, name, bars.</summary>
     [Serializable]
-    public sealed class MusicSection
+    public sealed class MusicPart
     {
-        public int startBeat;
-        public int lengthBeats;
         public string kind;
         public string name;
+        public int startBar;
+        public int bars;
+        public float startSec;
+    }
 
-        public SectionKind Kind => MusicSidecar.ParseKind(kind);
+    /// <summary>The original's <c>Music.section()</c> at the start of one beat (sidecar <c>beats[]</c>); used by tests to cross-check the parts.</summary>
+    [Serializable]
+    public sealed class MusicBeat
+    {
+        public string kind;
+        public string name;
+        public float prog;
+        public int dropId;
+        public int buId;
+        public bool silent;
     }
 
     /// <summary>
-    /// Parsed sidecar of a music loop: tempo, length and sections. The sections tile the loop exactly,
-    /// so the beat clock can map any time to a section without looking at the audio.
+    /// Parsed sidecar (<c>Original/Music/&lt;track&gt;_&lt;bpm&gt;.json</c>) of one of Philipp's rendered tracks: tempo,
+    /// length and the 68-bar arrangement (Groove 16, Bridge 8, Build-up 8, Drop 16, Bridge 8, Build-up 4, Drop 8).
+    /// The parts tile the loop exactly, so the clock maps any time to a part without looking at the audio.
     /// </summary>
     [Serializable]
     public sealed class MusicSidecar
     {
+        public string track;
         public int bpm;
-        public string style;
-        public int beatsPerBar = 4;
-        public int totalBeats;
-        public float loopSeconds;
         public int sampleRate;
-        public MusicSection[] sections;
+        public int channels;
+        public int lengthSamples;
+        public float lengthSec;
+        public int totalBars;
+        public MusicPart[] parts;
+        public MusicBeat[] beats;
 
-        public static SectionKind ParseKind(string k)
-        {
-            switch ((k ?? "").ToLowerInvariant())
-            {
-                case "intro": return SectionKind.Intro;
-                case "buildup": return SectionKind.Buildup;
-                case "drop": return SectionKind.Drop;
-                case "breakdown": return SectionKind.Breakdown;
-                default: return SectionKind.Normal;
-            }
-        }
+        public int TotalBeats => totalBars * 4;
+        public double BeatSec => 60.0 / Math.Max(1, bpm);
+        public double LoopSeconds => lengthSec > 0f ? lengthSec : TotalBeats * BeatSec;
 
         public static MusicSidecar Parse(string json) => JsonUtility.FromJson<MusicSidecar>(json);
 
-        /// <summary>The original CLUB_PARTS arrangement (68 bars) for a tempo; used when no sidecar is available.</summary>
+        /// <summary>The original CLUB_PARTS arrangement (68 bars) at a tempo; used when no sidecar is available (no clip → the clock still runs).</summary>
         public static MusicSidecar Default(int bpm)
         {
-            var s = new MusicSidecar { bpm = bpm, style = "default", beatsPerBar = 4, totalBeats = 272 };
-            s.loopSeconds = s.totalBeats * 60f / bpm;
+            var s = new MusicSidecar { track = "default", bpm = bpm, sampleRate = 44100, channels = 2, totalBars = 68 };
+            s.lengthSec = (float)(s.TotalBeats * 60.0 / bpm);
             string[] kinds = { "normal", "breakdown", "buildup", "drop", "normal", "buildup", "drop" };
+            string[] names = { "Groove", "Bridge", "Build-up", "Drop", "Bridge", "Build-up", "Drop" };
             int[] bars = { 16, 8, 8, 16, 8, 4, 8 };
-            s.sections = new MusicSection[kinds.Length];
+            s.parts = new MusicPart[kinds.Length];
             int b = 0;
             for (int i = 0; i < kinds.Length; i++)
             {
-                s.sections[i] = new MusicSection { startBeat = b, lengthBeats = bars[i] * 4, kind = kinds[i], name = kinds[i] };
-                b += bars[i] * 4;
+                s.parts[i] = new MusicPart { kind = kinds[i], name = names[i], startBar = b, bars = bars[i], startSec = (float)(b * 4 * 60.0 / bpm) };
+                b += bars[i];
             }
             return s;
         }
     }
 
     /// <summary>
-    /// ScriptableObject (Resources/AudioLibrary) listing every generated clip: SFX by id and the
-    /// music loops with their sidecar JSON by club theme, track and BPM preset (2 themes x 3 tracks x 4 BPMs). Built by the editor tool in Audio/Editor so the
-    /// runtime needs no AssetDatabase and the clips are included in builds.
+    /// ScriptableObject (Resources/AudioLibrary) indexing every clip the game plays: SFX by id (Philipp's rendered
+    /// sounds from Audio/Original/Sfx, the Unity-only sounds from Audio/Sfx) and his four music tracks with their
+    /// sidecar JSON (Audio/Original/Music). Built by the editor tool in Audio/Editor so the runtime needs no
+    /// AssetDatabase and the clips are included in builds. Non-chosen original variants (<c>name__X.ogg</c>) are not indexed.
     /// </summary>
     public sealed class AudioLibrary : ScriptableObject
     {
         [Serializable] public struct SfxEntry { public string id; public AudioClip clip; }
-        /// <summary>One music loop: a track of a club theme ("bunker" / "neon") rendered at one BPM preset.</summary>
-        [Serializable] public struct MusicEntry { public int bpm; public string theme; public string track; public AudioClip clip; public TextAsset sidecar; }
+        /// <summary>One music track: a rendered arrangement at its own tempo (130 hardhouse, 140 trance, 150 acid, 160 hardtechno).</summary>
+        [Serializable] public struct MusicEntry { public int bpm; public string track; public AudioClip clip; public TextAsset sidecar; }
+
+        /// <summary>The original's TRACK_BPMS: one track per tempo.</summary>
+        public static readonly int[] TrackBpms = { 130, 140, 150, 160 };
+        /// <summary>File stem of the track of each tempo (ClubAudio.makeTrack: 130 HardHouse, 140 Trance, 150 Acid, 160 HardTechno).</summary>
+        public static readonly string[] TrackNames = { "hardhouse", "trance", "acid", "hardtechno" };
+
+        public static string TrackNameOf(int bpm)
+        {
+            int i = Array.IndexOf(TrackBpms, bpm);
+            return i >= 0 ? TrackNames[i] : "acid";   // makeTrack: any other tempo plays the Acid track
+        }
 
         public List<SfxEntry> Sfx = new List<SfxEntry>();
         public List<MusicEntry> Music = new List<MusicEntry>();
@@ -100,33 +116,15 @@ namespace AfterHour.Audio
             return id != null && _sfxById.TryGetValue(id, out var c) ? c : null;
         }
 
-        public const string NeonTheme = "neon", BunkerTheme = "bunker";
-
-        /// <summary>The three selectable tracks of each club theme (files Music/&lt;Theme&gt;/&lt;track&gt;_&lt;bpm&gt;.ogg).</summary>
-        public static readonly string[] BunkerTracks = { "warehouse", "deep", "industrial" };
-        public static readonly string[] NeonTracks = { "trance", "hardhouse", "acid" };
-        public static string[] TracksOf(string theme) => theme == NeonTheme ? NeonTracks : BunkerTracks;
-        /// <summary>Default track per theme: the one the default difficulty (140) played before tracks were selectable.</summary>
-        public static string DefaultTrack(string theme) => TracksOf(theme)[0];
-
-        /// <summary>Bunker default track for a BPM preset.</summary>
-        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar) => TryGetMusic(bpm, BunkerTheme, null, out clip, out sidecar);
-
-        /// <summary>Track of a theme at a BPM preset; a missing track falls back to another track of that theme.</summary>
-        public bool TryGetMusic(int bpm, string theme, string track, out AudioClip clip, out MusicSidecar sidecar)
+        /// <summary>The track of a tempo (any tempo not in <see cref="TrackBpms"/> plays Acid like the original). False when the library has no clip for it.</summary>
+        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar)
         {
-            theme = string.IsNullOrEmpty(theme) ? BunkerTheme : theme;
-            int found = -1;
+            string name = TrackNameOf(bpm);
             for (int i = 0; i < Music.Count; i++)
             {
-                if (Music[i].bpm != bpm || Music[i].theme != theme || Music[i].clip == null) continue;
-                if (found < 0) found = i;
-                if (track == null || Music[i].track == track) { found = i; break; }
-            }
-            if (found >= 0)
-            {
-                clip = Music[found].clip;
-                sidecar = Music[found].sidecar != null ? MusicSidecar.Parse(Music[found].sidecar.text) : MusicSidecar.Default(bpm);
+                if (Music[i].track != name || Music[i].clip == null) continue;
+                clip = Music[i].clip;
+                sidecar = Music[i].sidecar != null ? MusicSidecar.Parse(Music[i].sidecar.text) : MusicSidecar.Default(Music[i].bpm);
                 return true;
             }
             clip = null; sidecar = MusicSidecar.Default(bpm);
