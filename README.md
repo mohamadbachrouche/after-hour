@@ -1,5 +1,7 @@
 # After Hour
 
+> **Archived 3D version (Neon/Bunker themes). Active development is on main with Philipp's original pixel-art look.**
+
 A top-down vampire survival game set in a Berlin techno club, rebuilt in **Unity 6** from our original Phaser web game.
 HTW Berlin · Unternehmenssoftware group project.
 
