@@ -23,7 +23,7 @@ namespace AfterHour.UI
         GameObject _partnerGo, _bossGo, _bannerGo, _helpGo;
         CanvasGroup _bannerCg, _helpCg;
         Box _gear; Image _gearIcon;
-        string _bannerText; float _bannerStart = -10f;
+        string _lastTimer, _bannerText; float _bannerStart = -10f;
         float _playTime, _helpAlpha = 1f; bool _helpHidden;
         const float BannerSeconds = 2.2f, HelpHideAfter = 12f;
 
@@ -157,6 +157,9 @@ namespace AfterHour.UI
         }
 
         /// <summary>HUD.banner(text): restarts the 2.2 s CSS animation.</summary>
+        /// <summary>Parity tour: the help line fades 12 s after a page load in the original, so every scenario starts with it visible.</summary>
+        public void ResetHelpForTour() { _playTime = 0f; _helpHidden = false; _helpAlpha = 1f; }
+
         public void Banner(string text) { _bannerText = text; _bannerStart = Time.unscaledTime; OK.SetText(_banner, text); }
 
         /// <summary>Called ~10x per second by <see cref="UIRoot"/> while visible.</summary>
@@ -222,19 +225,22 @@ namespace AfterHour.UI
             int bpm = Settings.Bpm;
             OK.SetText(_wave, (endless ? Loc.T("hud.wave.endless", w) : Loc.T("hud.wave", w, a.Config.Waves.totalWaves)) + " · " + bpm + " BPM");
             string timer = "0:30";
-            if (a.Phase == RunPhase.Title || a.Phase == RunPhase.GameOver || a.Phase == RunPhase.Win) timer = "0:30";
+            if (a.Phase == RunPhase.Title) { timer = "0:30"; _lastTimer = null; }
             else if (wave != null)
             {
-                if (wave.IsBossWave && a.Phase == RunPhase.Playing) timer = Loc.T("hud.boss");
+                if (wave.IsBossWave) timer = Loc.T("hud.boss");           // the original leaves 'BOSS' in the timer until the next wave starts
                 else if (wave.TimeLeft > 0.01f) { int s = Mathf.CeilToInt(wave.TimeLeft); timer = (s / 60) + ":" + (s % 60).ToString("00"); }
                 else timer = Loc.T("hud.remaining", a.Get<IVampireFactory>()?.AliveCount ?? 0);
             }
+            // game over / win keep the last value of the wave (the original never resets the timer text there)
+            if (a.Phase == RunPhase.GameOver || a.Phase == RunPhase.Win) timer = _lastTimer ?? timer; else _lastTimer = timer;
             OK.SetText(_timer, timer);
             OK.SetText(_marks, Loc.T("hud.marks", run.Marks));
             OK.SetText(_music, Loc.T(Settings.MusicMuted ? "hud.music.off" : "hud.music.on"));
             // boss bar
             HostileBody boss = a.Roster.Of(EntityKind.Boss).Count > 0 ? a.Roster.Of(EntityKind.Boss)[0] as HostileBody : null;
-            bool showBoss = boss != null && boss.IsAlive && boss.Hp > 0;
+            // the original hides the boss bar when the wave ends / the run is over (endWave, gameOver, win call showBoss(false))
+            bool showBoss = boss != null && boss.IsAlive && boss.Hp > 0 && (a.Phase == RunPhase.Playing || a.Phase == RunPhase.Paused);
             OK.SetActive(_bossGo, showBoss);
             if (showBoss)
             {
@@ -242,7 +248,9 @@ namespace AfterHour.UI
                 OK.SetText(_bossName, Loc.T("boss.name"));
                 OK.SetText(_bossNum, Mathf.CeilToInt(boss.Hp) + " / " + Mathf.CeilToInt(boss.MaxHp));
             }
-            OK.SetText(_help, Loc.T("hud.help"));
+            var help = Loc.T("hud.help");
+            if (partner == null) help = help.Replace(" · F G H Partner", "").Replace(" · F G H partner", "");   // solo / Classic: no partner keys
+            OK.SetText(_help, help);
         }
 
         static float EaseOut(float x) => 1f - Mathf.Pow(1f - Mathf.Clamp01(x), 2.2f);

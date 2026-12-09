@@ -85,6 +85,7 @@ namespace AfterHour.UI
         {
             ToTitle(); yield return null;
             _ui.StartRunForTour();
+            if (_ui.Hud != null) _ui.Hud.ResetHelpForTour();
             _god = god;
             yield return null;
         }
@@ -120,7 +121,6 @@ namespace AfterHour.UI
             var stage = FindFirstObjectByType<OriginalStage>();
             _lights = stage != null ? stage.Get<OriginalLights>() : null;
             Settings.Language = "de";
-            Settings.MusicMuted = true;   // no sound needed for stills (volumes stay as the user set them)
 
             if (On("start_screen")) { ToTitle(); yield return Wait(1.5f); yield return Shot("start_screen"); }
 
@@ -146,7 +146,11 @@ namespace AfterHour.UI
             bool chestA = On("chest_after_boss"), chestB = On("chest_overlay");
             if (chestA || chestB)
             {
-                yield return Begin(true); yield return Wait(0.5f); Jump(10); yield return Wait(5f); DefeatBoss(); yield return Wait(7f);
+                yield return Begin(true); yield return Wait(0.5f); Jump(10); yield return Wait(5f);
+                // the intermission opens the chest when the hero stands within chestRadius of it; the original measures from y + 12, the
+                // sim from the body position, so the hero (parked right below the chest) is nudged down 12 px to stay outside like in the web capture
+                var hb = _a.Get<IPlayerInfo>()?.Body; if (hb != null) hb.Position += new Vector2(0f, 12f);
+                DefeatBoss(); yield return Wait(7f);
                 for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { Flow.PickLevelUp(0); yield return null; }
                 yield return Wait(0.8f);
                 if (chestA) yield return Shot("chest_after_boss");
@@ -183,7 +187,7 @@ namespace AfterHour.UI
             }
 
             ToTitle();
-            Settings.Language = "en"; Settings.MusicMuted = false;
+            Settings.Language = "en";
             foreach (var k in new[] { "bpm", "run", "test", "muschel" }) PlayerPrefs.DeleteKey("afterhour." + k);
             PlayerPrefs.Save();
             Application.Quit();
