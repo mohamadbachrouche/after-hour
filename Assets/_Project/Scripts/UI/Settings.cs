@@ -49,6 +49,10 @@ namespace AfterHour.UI
             }
         }
         public static event Action PresetChanged;
+        /// <summary>Test mode of the original (password 1234): jump to a wave, test shop. Persisted like clubSettings.test.</summary>
+        public static bool TestMode { get => PlayerPrefs.GetInt(P + "test", 0) == 1; set { PlayerPrefs.SetInt(P + "test", value ? 1 : 0); Changed?.Invoke(); } }
+        /// <summary>Frau Muschel (auto-aim of the original). UI state only: the simulation has no hook for it yet.</summary>
+        public static bool Muschel { get => PlayerPrefs.GetInt(P + "muschel", 0) == 1; set { PlayerPrefs.SetInt(P + "muschel", value ? 1 : 0); Changed?.Invoke(); } }
         /// <summary>Difficulty as BPM preset: 130 / 140 / 150 / 160.</summary>
         public static int Bpm { get => _bpm; set { _bpm = value; Save("bpm", value); } }
         /// <summary>M key; not persisted.</summary>

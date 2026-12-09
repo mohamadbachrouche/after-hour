@@ -9,9 +9,10 @@ namespace AfterHour.UI
 {
     /// <summary>
     /// Debug aid for screenshots: with <c>-afterhourUiTour -afterhourShots &lt;dir&gt;</c> it walks through every
-    /// screen (title, settings, HUD, boss HUD, pause, intermission, shop, level-up, chest, game over, win)
-    /// and saves one PNG per screen, then quits. It drives the run like a player (IRunFlow) and only pokes
-    /// run numbers (marks/xp/wave) to get interesting states. Never active without the flag.
+    /// screen of the HTML-style UI (start, settings, HUD, pause, level-up, intermission, shop, chest, boss HUD, test
+    /// shop, game over, win) and saves one PNG per screen, then quits. Options: <c>-afterhourLang de|en</c>,
+    /// <c>-afterhourTourWave n</c>. It drives the run like a player (IRunFlow) and only pokes run numbers
+    /// (marks/xp/wave) to get interesting states. Never active without the flag.
     /// </summary>
     public sealed class UiTour : MonoBehaviour
     {
@@ -44,20 +45,20 @@ namespace AfterHour.UI
         {
             yield return new WaitForSecondsRealtime(1.5f);
             var flow = _a.Get<IRunFlow>(); var rf = _a.Get<RunFlow>();
-            // options for the report: -afterhourLang de|en (whole tour in one language), -afterhourTourWave n
-            // (the intermission shows the modifiers of wave n+1)
             string lang = AutoplayDirector.Arg("-afterhourLang") ?? "en";
             int.TryParse(AutoplayDirector.Arg("-afterhourTourWave"), out int tourWave);
             Settings.Language = lang;
-            yield return Shot("title");
-            if (lang == "en") { Settings.Language = "de"; yield return Shot("title_de", 0.5f); Settings.Language = "en"; }
+            yield return Shot("start");
             _ui.OpenSettingsForTour(true); yield return Shot("settings", 0.8f); _ui.OpenSettingsForTour(false);
             _ui.StartRunForTour();
             yield return new WaitForSecondsRealtime(0.5f);
+            yield return Shot("wave1", 2.5f);
             _a.Run.AddMarks(240); _a.Run.GainXp(_a.Run.XpNeeded + 1);
-            yield return Shot("hud_wave1", 4f);
-            flow.TogglePause(); yield return Shot("pause", 1.0f); flow.TogglePause();
-            // intermission (with pending level-up -> level-up screen first)
+            flow.TogglePause(); yield return Shot("pause", 1.0f);
+            Settings.TestMode = true; yield return Shot("pause_test", 0.6f);
+            _ui.OpenTestShopForTour(true); yield return Shot("testshop", 1.0f); _ui.OpenTestShopForTour(false);
+            Settings.TestMode = false;
+            flow.TogglePause();
             if (tourWave > 0) _a.Run.Wave = tourWave;
             flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
             if (_a.Phase == RunPhase.LevelUp) { yield return Shot("levelup"); for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; } }
@@ -65,13 +66,12 @@ namespace AfterHour.UI
             flow.OpenShop(); yield return Shot("shop");
             flow.Buy(0); yield return Shot("shop_bought", 0.6f);
             flow.CloseShop();
-            // boss wave: HUD with boss bar, then chest
             int bossWave = 0;
             for (int w = 1; w < 80; w++) if (_a.Config.Waves.IsBossWave(w)) { bossWave = w; break; }
             if (bossWave > 0)
             {
                 _a.Run.Wave = bossWave - 1; flow.ContinueToNextWave();
-                yield return Shot("hud_boss", 5f);
+                yield return Shot("boss", 5f);
                 flow.TogglePause(); yield return Shot("pause_items", 1f); flow.TogglePause();
                 flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
                 for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; }
