@@ -11,3 +11,8 @@ All models by **Quaternius** (https://quaternius.com), licence **CC0 1.0**, sour
 Business Man (player), SWAT (partner), Hoodie Character (raver), Punk (glowstick raver), Adventurer (thrower),
 Zombie (tank), Man in Suit (boss Bvici). Recoloured with the project's own toon shader; sunglasses, glowsticks,
 bottle, headphones, cape and guns are procedural.
+
+## UI
+- **Lilita One** (display font for all UI text) by Juan Montoreano, SIL Open Font License 1.1.
+  Source: https://github.com/google/fonts/tree/main/ofl/lilitaone - files in `Assets/_Project/Art/UI/Fonts/` (licence text: `OFL.txt`).
+- All UI panels, buttons, bars and icons are generated procedurally in code (`Scripts/UI/UiSprites.cs`), no third-party art.

@@ -54,7 +54,12 @@ namespace AfterHour.UI
             arena.Events.PhaseChanged += (a, b) => ApplyPhase();
             Settings.Changed += OnSettingsChanged;
             ApplyPhase();
+            if (UiTour.Requested) UiTour.Attach(this);
         }
+
+        /// <summary>Debug tour hooks (UiTour only).</summary>
+        public void OpenSettingsForTour(bool open) { _settingsOpen = open; ApplyPhase(); }
+        public void StartRunForTour() { StartRun(); }
 
         void OnDestroy() { Settings.Changed -= OnSettingsChanged; }
 

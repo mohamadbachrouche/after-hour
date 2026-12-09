@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace AfterHour.UI
 {
     /// <summary>
-    /// Tiny uGUI factory: builds panels, labels, buttons and bars from code using <see cref="UiTheme"/>.
-    /// Why: the whole UI is created at runtime (no prefabs yet), so a style pass only touches the theme
-    /// or this class.
+    /// Tiny uGUI factory: builds rounded panels, chunky labels, 3D buttons, bars, icons and chips from code
+    /// using <see cref="UiTheme"/> and <see cref="UiSprites"/>. Why: the whole UI is created at runtime
+    /// (no prefabs), so the style lives here and in the theme; screens only compose these pieces.
     /// </summary>
     public static class UiKit
     {
@@ -33,6 +33,7 @@ namespace AfterHour.UI
             r.anchoredPosition = pos; r.sizeDelta = size;
         }
 
+        /// <summary>Flat plain panel (full-screen overlays, invisible layout containers).</summary>
         public static Image Panel(Transform parent, string name, Color color)
         {
             var r = Rect(parent, name);
@@ -41,31 +42,69 @@ namespace AfterHour.UI
             return img;
         }
 
+        /// <summary>Image with a sprite (9-sliced when the sprite has borders), tinted by <paramref name="color"/>.</summary>
+        public static Image Sprite(Transform parent, string name, Sprite sprite, Color color, bool raycast = false)
+        {
+            var r = Rect(parent, name);
+            var img = r.gameObject.AddComponent<Image>();
+            img.sprite = sprite; img.color = color; img.raycastTarget = raycast;
+            img.type = sprite != null && sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 1f;
+            return img;
+        }
+
+        /// <summary>Rounded purple panel with dark outline and bright rim.</summary>
+        public static Image Round(Transform parent, string name, Color tint, bool raycast = false) => Sprite(parent, name, UiSprites.Panel, tint, raycast);
+
+        /// <summary>Icon image by <see cref="UiSprites.Icon"/> name, fixed size when used in layouts.</summary>
+        /// <summary>Soft glow halo image; <paramref name="spread"/> scales how far the falloff reaches (bigger = softer).</summary>
+        public static Image GlowImage(Transform parent, string name, Color color, float spread = 3f)
+        {
+            var g = Sprite(parent, name, UiSprites.Glow, color);
+            g.pixelsPerUnitMultiplier = 1f / spread;
+            return g;
+        }
+
+        public static Image Icon(Transform parent, string icon, float size, string name = "Icon")
+        {
+            var img = Sprite(parent, name, UiSprites.Icon(icon), Color.white);
+            img.preserveAspect = true;
+            FixedSize(img, size, size);
+            return img;
+        }
+
+        public static void SetIcon(Image img, string icon) { if (img != null) { var s = UiSprites.Icon(icon); if (img.sprite != s) img.sprite = s; } }
+
         public static TextMeshProUGUI Label(Transform parent, string text, int size, Color color,
             TextAlignmentOptions align = TextAlignmentOptions.Left, FontStyles style = FontStyles.Normal)
         {
             var r = Rect(parent, "Text");
             var t = r.gameObject.AddComponent<TextMeshProUGUI>();
             if (UiTheme.Font != null) t.font = UiTheme.Font;
-            t.text = text; t.fontSize = size; t.color = color; t.alignment = align; t.fontStyle = style;
+            // the display font has one weight; Bold would only smear the SDF, so keep italic only
+            t.text = text; t.fontSize = size; t.color = color; t.alignment = align; t.fontStyle = (style & FontStyles.Italic);
             t.raycastTarget = false; t.textWrappingMode = TextWrappingModes.Normal; t.overflowMode = TextOverflowModes.Overflow;
+            t.characterSpacing = 1f;
             return t;
         }
 
-        /// <summary>Button with a centred label; returns the Button, label via <paramref name="label"/>.</summary>
+        /// <summary>Chunky 3D button with a centred label, hover/press squash; returns the Button, label via <paramref name="label"/>.</summary>
         public static Button MakeButton(Transform parent, string name, Color color, UnityAction onClick, out TextMeshProUGUI label,
             float width = 420f, float height = 72f, int size = UiTheme.SizeBody)
         {
-            var img = Panel(parent, name, color);
+            var img = Sprite(parent, name, UiSprites.Button, color, true);
             var le = img.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = width; le.preferredHeight = height; le.minWidth = width; le.minHeight = height;
             var b = img.gameObject.AddComponent<Button>();
-            b.targetGraphic = img;
-            var cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f); cb.pressedColor = new Color(0.7f, 0.7f, 0.7f);
-            cb.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.8f); b.colors = cb;
+            b.targetGraphic = img; b.transition = Selectable.Transition.ColorTint;
+            var cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(1.12f, 1.12f, 1.12f); cb.pressedColor = new Color(0.82f, 0.82f, 0.88f);
+            cb.selectedColor = Color.white; cb.disabledColor = new Color(0.55f, 0.55f, 0.6f, 0.9f); cb.colorMultiplier = 1f; cb.fadeDuration = 0.05f; b.colors = cb;
             if (onClick != null) b.onClick.AddListener(onClick);
-            label = Label(img.transform, "", size, UiTheme.Text, TextAlignmentOptions.Center, FontStyles.Bold);
+            img.gameObject.AddComponent<ButtonFx>();
+            label = Label(img.transform, "", size, UiTheme.Text, TextAlignmentOptions.Center);
             Stretch(label.rectTransform, 8f);
+            label.rectTransform.offsetMin = new Vector2(10f, 14f); label.rectTransform.offsetMax = new Vector2(-10f, -4f);   // clear of the 3D lip
+            label.textWrappingMode = TextWrappingModes.NoWrap; label.enableAutoSizing = true; label.fontSizeMin = size * 0.6f; label.fontSizeMax = size;
             return b;
         }
 
@@ -90,27 +129,65 @@ namespace AfterHour.UI
 
         public static void FixedSize(Component c, float w, float h)
         {
-            var le = c.GetComponent<LayoutElement>() ?? c.gameObject.AddComponent<LayoutElement>();
+            var le = c.GetComponent<LayoutElement>(); if (le == null) le = c.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = w; le.preferredHeight = h; le.minWidth = w; le.minHeight = h;
         }
 
         public static void Gap(Transform parent, float h) { var r = Rect(parent, "Gap"); FixedSize(r, 1, h); }
 
-        /// <summary>Horizontal bar with a left-anchored fill; set fill with <see cref="SetBar"/>.</summary>
+        /// <summary>
+        /// Rounded bar: dark pill with outline, inner mask, glossy gradient fill. Returns the fill image
+        /// (set it with <see cref="SetBar"/>); <see cref="BarRoot"/> gives the whole bar for show/hide.
+        /// </summary>
         public static Image Bar(Transform parent, string name, Color fill, float width, float height)
         {
-            var back = Panel(parent, name, UiTheme.BarBack);
+            var back = Sprite(parent, name, UiSprites.Pill, UiTheme.BarBack);
             FixedSize(back, width, height);
-            var f = Panel(back.transform, "Fill", fill);
-            f.raycastTarget = false;
+            var inner = Sprite(back.transform, "Inner", UiSprites.PlainPill, Color.white);
+            Stretch(inner.rectTransform, 3.5f);
+            var m = inner.gameObject.AddComponent<Mask>(); m.showMaskGraphic = false;
+            var f = Sprite(inner.transform, "Fill", UiSprites.BarFill, fill);
             Stretch(f.rectTransform);
             f.rectTransform.pivot = new Vector2(0, 0.5f);
             return f;
         }
 
+        public static GameObject BarRoot(Image fill) => fill.transform.parent.parent.gameObject;
+
         public static void SetBar(Image fill, float t)
         {
             fill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(t), 1f);
+        }
+
+        /// <summary>Round coloured badge (circle with outline) with a centred label (e.g. level number).</summary>
+        public static Image BadgeCircle(Transform parent, string name, Color color, float size, out TextMeshProUGUI label, int fontSize)
+        {
+            var b = Sprite(parent, name, UiSprites.Badge, color);
+            FixedSize(b, size, size);
+            label = Label(b.transform, "", fontSize, UiTheme.Text, TextAlignmentOptions.Center);
+            Stretch(label.rectTransform); label.textWrappingMode = TextWrappingModes.NoWrap;
+            return b;
+        }
+
+        /// <summary>Pill-shaped chip with optional icon and text, for HUD counters and modifier chips.</summary>
+        public static Image Chip(Transform parent, string name, Color color, float width, float height, string icon, out TextMeshProUGUI label, int fontSize,
+            TextAlignmentOptions align = TextAlignmentOptions.Center)
+        {
+            var c = Sprite(parent, name, UiSprites.Pill, color);
+            FixedSize(c, width, height);
+            float pad = height * 0.22f; float x = pad + 2f;
+            if (icon != null)
+            {
+                var ic = Sprite(c.transform, "Icon", UiSprites.Icon(icon), Color.white);
+                ic.preserveAspect = true; float s = height * 1.05f;
+                Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(pad - 4f, 0), new Vector2(s, s));
+                x = pad + s - 2f;
+            }
+            label = Label(c.transform, "", fontSize, UiTheme.Text, align);
+            Stretch(label.rectTransform);
+            label.rectTransform.offsetMin = new Vector2(x, 2f); label.rectTransform.offsetMax = new Vector2(-pad, 0f);
+            label.textWrappingMode = TextWrappingModes.NoWrap; label.enableAutoSizing = true; label.fontSizeMax = fontSize; label.fontSizeMin = fontSize * 0.55f;
+            return c;
         }
 
         public static void SetText(TMP_Text t, string s)
@@ -121,6 +198,12 @@ namespace AfterHour.UI
         public static void SetActive(GameObject go, bool on)
         {
             if (go != null && go.activeSelf != on) go.SetActive(on);
+        }
+
+        /// <summary>Adds the open animation (overshoot scale-in, unscaled time) to a screen's content root.</summary>
+        public static PopIn AddPop(Component c, float delay = 0f, float from = 0.6f)
+        {
+            var p = c.gameObject.AddComponent<PopIn>(); p.Delay = delay; p.From = from; return p;
         }
     }
 }
