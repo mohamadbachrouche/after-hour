@@ -26,7 +26,8 @@ namespace AfterHour.UI
         readonly BotRunDecider _decider = new BotRunDecider { ContinueEndlessAfterWin = true };
         float _nextShot, _start;
         int _shotIndex;
-        bool _god, _jumped, _showcase, _showcaseDone;
+        bool _god, _jumped, _showcase, _showcaseDone, _diag;
+        float _nextDiag;
         float _showcaseAt;
         int _startWave;
         string _benchFile;
@@ -58,6 +59,7 @@ namespace AfterHour.UI
             _benchFile = Arg("-afterhourBenchmark");
             _benchSeconds = ArgF("-afterhourBenchSeconds", _benchSeconds);
             if (_benchFile != null) _god = true;
+            _diag = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourDiag") >= 0;
             _showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourShowcase") >= 0;
             if (_showcase) _god = true;
         }
@@ -120,6 +122,18 @@ namespace AfterHour.UI
         {
             if (Arena == null || !Arena.IsInitialised) return;
             if (!_jumped && _startWave > 1 && Arena.Phase == RunPhase.Playing) { _jumped = true; JumpToWave(_startWave); }
+            if (_diag && Time.realtimeSinceStartup > _nextDiag)
+            {
+                _nextDiag = Time.realtimeSinceStartup + 5f;
+                var sb = new System.Text.StringBuilder("[AfterHour] DIAG ");
+                sb.Append("t=").Append((int)(Time.realtimeSinceStartup - _start)).Append(" phase=").Append(Arena.Phase).Append(" wave=").Append(Arena.Run.Wave);
+                foreach (EntityKind k in Enum.GetValues(typeof(EntityKind))) sb.Append(' ').Append(k).Append('=').Append(Arena.Roster.Count(k));
+                sb.Append(" gos=").Append(FindObjectsByType<Transform>(FindObjectsSortMode.None).Length);
+                sb.Append(" sched=").Append(Arena.Scheduler.Pending);
+                sb.Append(" monoMB=").Append(UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() / (1024 * 1024));
+                sb.Append(" dt=").Append((Time.unscaledDeltaTime * 1000f).ToString("F1"));
+                Debug.Log(sb.ToString());
+            }
             if (_showcase && !_showcaseDone && Arena.Phase == RunPhase.Playing && Arena.SimTime > 2.5f) { _showcaseDone = true; Showcase(); }
             if (_god) { var b = Arena.Get<IPlayerInfo>()?.Body; if (b != null && b.Hp > 0) b.Hp = b.MaxHp; }
             if (_benchFile != null)
