@@ -174,6 +174,24 @@ namespace AfterHour.Tests.PlayMode
             Assert.AreEqual(n0 + 2, _audio.PlayCount, "continue endless plays waveclear");
         }
 
+        /// <summary>The shell hands the light show the playing track's position (OriginalStage.Music) once a run has started.</summary>
+        [UnityTest]
+        public IEnumerator ShellWiresTheMusicPositionIntoTheLights()
+        {
+            var go = new GameObject("GameRoot");
+            var root = go.AddComponent<AfterHour.UI.GameRoot>();
+            root.Autoplay = true; root.Seed = 5;
+            yield return null;
+            var stage = root.Art.GetComponentInChildren<AfterHour.Art.Original.OriginalStage>();
+            Assert.IsNotNull(stage, "Original stage");
+            Assert.IsNotNull(stage.Music, "OriginalStage.Music is wired");
+            yield return new WaitForSecondsRealtime(1f);
+            var m = stage.MusicNow;
+            Assert.IsTrue(m.Running, "music is running during the autoplay run");
+            Assert.AreEqual(root.Audio.Music.CurrentBpm, m.Bpm);
+            Object.Destroy(go);
+        }
+
         [UnityTest]
         public IEnumerator SfxVolumeZeroIsSilent()
         {
