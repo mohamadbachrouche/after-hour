@@ -204,9 +204,11 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 |---|---|---|---|
 | Wave 1, vSync off | **787** | **494** | 4 |
 | Wave 29, vSync off | **331** | **230** | 40 |
-| Wave 1, vSync on (normal setting) | 59.9 | 47 | 4 |
+| Wave 1, vSync on, window in front | 59.9 | 47.8 | 4 |
+| Wave 29, vSync on, window in front | 59.9 | 46.9 | 41 |
+| Wave 29, vSync on, window in background | 48.4 | 12.0 | 40 |
 
-The real frame cost is about 3 ms at wave 29. The vSync-on numbers were measured while the game window was in the background behind the Claude app; macOS then throttles presentation and shows dips to ~12 fps in long runs. All numbers in `docs/bench/`. In a normal foreground window the game is vSync-locked at 60 fps.
+The real frame cost is about 3 ms at wave 29. With the game as the front window and the screen on, it holds 60 fps from wave 1 to wave 29 (40 s runs, 2,400 frames each). The ~12 fps dips seen in the first overnight run only happen when the window sits behind another app, because macOS then throttles its presentation. All numbers are in `docs/bench/`.
 
 **Run it yourself:**
 

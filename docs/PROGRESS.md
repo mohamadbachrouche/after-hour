@@ -36,7 +36,7 @@
 - Possible follow-ups: Windows build, own-MP3 beat/drop detection (stretch), Mixamo dance clips, tank model, interest line in intermission, ML training.
 
 ## Open problems
-- Resolved: vSync dips were macOS throttling of a background window (uncapped: 331 fps avg / 230 fps 1% low at wave 29).
+- Resolved: vSync dips were macOS throttling of a background window (uncapped: 331 fps avg / 230 fps 1% low at wave 29). Re-tested 2026-12-09 with the window in front and the screen on: 59.9 fps avg, 1% low 47 (wave 1) and 46.9 (wave 29).
 
 ## Worker / model log
 | Task | Model | Result |

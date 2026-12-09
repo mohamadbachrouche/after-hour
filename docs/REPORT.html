@@ -456,14 +456,26 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>40</td>
 </tr>
 <tr>
-<td>Wave 1, vSync on (normal setting)</td>
+<td>Wave 1, vSync on, window in front</td>
 <td>59.9</td>
-<td>47</td>
+<td>47.8</td>
 <td>4</td>
+</tr>
+<tr>
+<td>Wave 29, vSync on, window in front</td>
+<td>59.9</td>
+<td>46.9</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Wave 29, vSync on, window in background</td>
+<td>48.4</td>
+<td>12.0</td>
+<td>40</td>
 </tr>
 </tbody>
 </table>
-<p>The real frame cost is about 3 ms at wave 29. The vSync-on numbers were measured while the game window was in the background behind the Claude app; macOS then throttles presentation and shows dips to ~12 fps in long runs. All numbers in <code>docs/bench/</code>. In a normal foreground window the game is vSync-locked at 60 fps.</p>
+<p>The real frame cost is about 3 ms at wave 29. With the game as the front window and the screen on, it holds 60 fps from wave 1 to wave 29 (40 s runs, 2,400 frames each). The ~12 fps dips seen in the first overnight run only happen when the window sits behind another app, because macOS then throttles its presentation. All numbers are in <code>docs/bench/</code>.</p>
 <p><strong>Run it yourself:</strong></p>
 <pre><code class="language-bash">tools/test.sh EditMode
 </code></pre>
