@@ -31,6 +31,10 @@ namespace AfterHour.Audio
         Arena _arena;
         AudioLibrary _lib;
         string _selection;
+        // the Neon loops are mastered ~1.5 dB quieter than the Bunker loops (measured, tools/audio/analyse_music.py):
+        // level-match so switching styles does not change the loudness
+        const float NeonGain = 1.19f;
+        static float ThemeGain => ThemePrefs.IsNeon ? NeonGain : 1f;
         static string CurrentTheme => ThemePrefs.IsNeon ? AudioLibrary.NeonTheme : AudioLibrary.BunkerTheme;
         State _state;
         int _bpm;
@@ -123,7 +127,7 @@ namespace AfterHour.Audio
             }
 
             _duck = Mathf.MoveTowards(_duck, _duckTarget, dt / DuckFadeSeconds);
-            float vol = AudioPrefs.MusicOn ? AudioPrefs.MusicVolume * Mathf.Lerp(1f, DuckedVolume, _duck) : 0f;
+            float vol = AudioPrefs.MusicOn ? AudioPrefs.MusicVolume * ThemeGain * Mathf.Lerp(1f, DuckedVolume, _duck) : 0f;
             _lp.cutoffFrequency = Mathf.Exp(Mathf.Lerp(Mathf.Log(NormalCutoff), Mathf.Log(DuckedCutoff), _duck));
 
             if (_state == State.Scratching)

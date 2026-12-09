@@ -90,9 +90,13 @@ namespace AfterHour.UI
                 for (int i = 0; i < _probeBuf.Length; i++) { float v = _probeBuf[i]; sum += v * v; if (Mathf.Abs(v) > peak) peak = Mathf.Abs(v); }
             }
             float rms = Mathf.Sqrt((float)(sum / (2 * _probeBuf.Length)));
-            int playing = 0;
-            foreach (var src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None)) if (src.isPlaying) playing++;
-            Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} phase={Arena.Phase}");
+            int playing = 0; string music = "-";
+            foreach (var src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+            {
+                if (src.isPlaying) playing++;
+                if (src.loop && src.isPlaying && src.clip != null) music = src.clip.name;   // the music source is the only looping one
+            }
+            Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} music={music} phase={Arena.Phase}");
         }
 
         /// <summary>Gives the run a build roughly matching wave n, then starts that wave.</summary>

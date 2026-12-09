@@ -112,6 +112,7 @@ namespace AfterHour.UI
 
         void StartAutoplay()
         {
+            ApplyStartSettings();   // the run flow is installed now (the first call in Boot ran before InstallAll)
             var flow = Arena.Get<IRunFlow>();
             if (flow != null) flow.StartNewRun();
             else Arena.SetPhase(RunPhase.Playing);     // no run flow installed: still tick the empty arena
