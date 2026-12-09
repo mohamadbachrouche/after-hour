@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 17:30 (workers running: M3 club/lights, M4a characters/FX, M5 UI, M2 audio render; M7 core done 9b3502c)
+**Last heartbeat:** 2026-12-09 22:51 (M3 decor+lights merged 8f2c40b; M4a, M5, audio render resumed after usage-limit pause)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -24,7 +24,7 @@
 | Image extraction + texture dump + capture runner | sonnet | done, merged (9bb813e) |
 | Presentation spec ORIGINAL_PRESENTATION.md + PARITY.md (349 rows) | sonnet | done, merged |
 | Render original music + SFX (OfflineAudioContext) | sonnet | running |
-| M3 club decor + lights | sonnet | running |
+| M3 club decor + lights | sonnet | done, merged 8f2c40b |
 | M4a characters, pickups, FX, Core presentation events, ART_TODO_PHILIPP | sonnet | running |
 | M5 UI 1:1 (uGUI, cqw) | sonnet | running |
 | M7 boss name, Classic preset, armchair (+tests) | opus (orchestrator) | done 9b3502c |
