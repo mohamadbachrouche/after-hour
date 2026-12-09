@@ -1523,19 +1523,239 @@ MonoBehaviour:
     m_Key: set.opt.neon
     m_Metadata:
       m_Items: []
-  - m_Id: 332355100205056
+  - m_Id: 332566107250688
+    m_Key: chest.replaces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027904
+    m_Key: hud.order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027905
+    m_Key: hud.order.focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027906
+    m_Key: hud.order.follow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027907
+    m_Key: hud.order.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027908
+    m_Key: hud.order.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027909
+    m_Key: inter.noregen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027910
+    m_Key: inter.regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027911
+    m_Key: level.reroll.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027912
+    m_Key: level.sub.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027913
+    m_Key: pause.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027914
+    m_Key: pause.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027915
+    m_Key: set.jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027916
+    m_Key: set.jump.go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027917
+    m_Key: set.levelupgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027918
+    m_Key: set.muschel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027919
+    m_Key: set.muschel.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027920
+    m_Key: set.muschel.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027921
+    m_Key: set.pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027922
+    m_Key: set.pass.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027923
+    m_Key: set.rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027924
+    m_Key: set.songs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027925
+    m_Key: set.test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027926
+    m_Key: set.test.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027927
+    m_Key: set.testshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027928
+    m_Key: shop.bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027929
+    m_Key: shop.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027930
+    m_Key: shop.noitems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027931
+    m_Key: shop.once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027932
+    m_Key: shop.reroll.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027933
+    m_Key: stat.perwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027934
+    m_Key: stat.shots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027935
+    m_Key: stat.slashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027936
+    m_Key: testshop.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027937
+    m_Key: testshop.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027938
+    m_Key: testshop.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027939
+    m_Key: testshop.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027940
+    m_Key: testshop.ups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027941
+    m_Key: tip.armor.less
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027942
+    m_Key: tip.armor.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027943
+    m_Key: tip.atkSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027944
+    m_Key: tip.crit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027945
+    m_Key: tip.dmgPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027946
+    m_Key: tip.interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027947
+    m_Key: tip.lifesteal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027948
+    m_Key: tip.luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027949
+    m_Key: tip.maxHp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027950
+    m_Key: tip.meleeDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027951
+    m_Key: tip.range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027952
+    m_Key: tip.rangedDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027953
+    m_Key: tip.regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027954
+    m_Key: tip.regen.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027955
+    m_Key: tip.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027956
+    m_Key: ui.diff.orig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027957
+    m_Key: ui.songs.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505035091968
     m_Key: float.interest
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176576
+  - m_Id: 335505051869184
     m_Key: float.pfand
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176577
+  - m_Id: 335505051869185
     m_Key: float.pfandLost
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176578
+  - m_Id: 335505051869186
     m_Key: float.regen
     m_Metadata:
       m_Items: []

@@ -150,11 +150,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933151
-    m_Localized: "F\xE4higkeit [Q]"
+    m_Localized: Q
     m_Metadata:
       m_Items: []
   - m_Id: 300933152
-    m_Localized: 'Bewegung [Leertaste]'
+    m_Localized: Leertaste
     m_Metadata:
       m_Items: []
   - m_Id: 300933153
@@ -325,8 +325,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 300933194
     m_Localized: "WASD laufen \xB7 Maus zielen \xB7 Linksklick angreifen \xB7 Rechtsklick
-      Welle \xB7 Q F\xE4higkeit \xB7 Leertaste Bewegung \xB7 R Waffe wechseln \xB7
-      F/G/H Partner-Befehle \xB7 Esc Pause"
+      Welle \xB7 Q F\xE4higkeit \xB7 Leertaste Bewegung \xB7 R / Mausrad Waffe \xB7
+      F G H Partner \xB7 Esc Pause"
     m_Metadata:
       m_Items: []
   - m_Id: 300933195
@@ -334,7 +334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933196
-    m_Localized: "Level {0} \xB7 +{1} Upgrade(s)"
+    m_Localized: "Level {0} \xB7 +{1} Upgrade"
     m_Metadata:
       m_Items: []
   - m_Id: 300933197
@@ -366,11 +366,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933204
-    m_Localized: Ult {0} / {1}
+    m_Localized: '{0} {1} / {2}'
     m_Metadata:
       m_Items: []
   - m_Id: 300933205
-    m_Localized: 'Ult bereit [Q]'
+    m_Localized: '{0} bereit [Q]'
     m_Metadata:
       m_Items: []
   - m_Id: 300933206
@@ -406,11 +406,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933214
-    m_Localized: 'Bar [E]'
+    m_Localized: 'Shop [E]'
     m_Metadata:
       m_Items: []
   - m_Id: 300933215
-    m_Localized: "E \xF6ffnet die Bar, Leertaste startet die n\xE4chste Welle."
+    m_Localized: "E \xF6ffnet den Shop, Leertaste startet die n\xE4chste Welle."
     m_Metadata:
       m_Items: []
   - m_Id: 300933216
@@ -1143,7 +1143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127436
-    m_Localized: "Gew\xF6hnlich"
+    m_Localized: "H\xE4ufig"
     m_Metadata:
       m_Items: []
   - m_Id: 305127437
@@ -1179,7 +1179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127445
-    m_Localized: Solo spielen (ohne Partner)
+    m_Localized: Allein spielen
     m_Metadata:
       m_Items: []
   - m_Id: 305127446
@@ -1187,7 +1187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127447
-    m_Localized: Kaufen
+    m_Localized: "Kaufen \xB7 {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 305127448
@@ -1227,47 +1227,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127457
-    m_Localized: Angriffstempo %
+    m_Localized: Angriffstempo
     m_Metadata:
       m_Items: []
   - m_Id: 305127458
-    m_Localized: Bossschaden %
+    m_Localized: Schaden gegen Count 909
     m_Metadata:
       m_Items: []
   - m_Id: 305127459
-    m_Localized: Krit-Chance %
+    m_Localized: Krit-Chance
     m_Metadata:
       m_Items: []
   - m_Id: 305127460
-    m_Localized: Krit-Schaden %
+    m_Localized: Krit-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127461
-    m_Localized: Dash-Abklingzeit %
+    m_Localized: Dash-Abklingzeit
     m_Metadata:
       m_Items: []
   - m_Id: 305127462
-    m_Localized: Dash-Weite %
+    m_Localized: Dash-Weite
     m_Metadata:
       m_Items: []
   - m_Id: 305127463
-    m_Localized: Schaden %
+    m_Localized: Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127464
-    m_Localized: Ausweichen %
+    m_Localized: Ausweichen
     m_Metadata:
       m_Items: []
   - m_Id: 305127465
-    m_Localized: Elementschaden %
+    m_Localized: Elementschaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127466
-    m_Localized: Zinsen %
+    m_Localized: Zinsen
     m_Metadata:
       m_Items: []
   - m_Id: 305127467
-    m_Localized: "R\xFCcksto\xDF %"
+    m_Localized: "R\xFCcksto\xDF"
     m_Metadata:
       m_Items: []
   - m_Id: 305127468
@@ -1275,11 +1275,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127469
-    m_Localized: "Gl\xFCck %"
+    m_Localized: "Gl\xFCck"
     m_Metadata:
       m_Items: []
   - m_Id: 305127470
-    m_Localized: Magnet %
+    m_Localized: Pfand-Anziehung
     m_Metadata:
       m_Items: []
   - m_Id: 305127471
@@ -1287,15 +1287,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127472
-    m_Localized: Nahkampfschaden
+    m_Localized: Katana-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127473
-    m_Localized: Reichweite %
+    m_Localized: Reichweite
     m_Metadata:
       m_Items: []
   - m_Id: 305127474
-    m_Localized: Fernschaden
+    m_Localized: Pistolen-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127475
@@ -1303,19 +1303,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127476
-    m_Localized: Tempo %
+    m_Localized: Geschwindigkeit
     m_Metadata:
       m_Items: []
   - m_Id: 305127477
-    m_Localized: Ult-Schaden %
+    m_Localized: Ult-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127478
-    m_Localized: Ult-Aufladung %
+    m_Localized: Ult-Ladung
     m_Metadata:
       m_Items: []
   - m_Id: 305127479
-    m_Localized: Ult-Radius %
+    m_Localized: Ult-Radius
     m_Metadata:
       m_Items: []
   - m_Id: 305127480
@@ -1323,7 +1323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127481
-    m_Localized: Weiterspielen
+    m_Localized: Weiterspielen (nach Welle {0})
     m_Metadata:
       m_Items: []
   - m_Id: 305127482
@@ -1380,7 +1380,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127496
-    m_Localized: Bossschaden
+    m_Localized: Schaden gegen Count 909
     m_Metadata:
       m_Items: []
   - m_Id: 305127497
@@ -1428,7 +1428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127508
-    m_Localized: Magnet
+    m_Localized: Pfand-Anziehung
     m_Metadata:
       m_Items: []
   - m_Id: 305127509
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127510
-    m_Localized: Nahkampfschaden
+    m_Localized: Katana-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127511
@@ -1444,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127512
-    m_Localized: Fernschaden
+    m_Localized: Pistolen-Schaden
     m_Metadata:
       m_Items: []
   - m_Id: 305127513
@@ -1452,7 +1452,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127514
-    m_Localized: Tempo
+    m_Localized: Geschwindigkeit
     m_Metadata:
       m_Items: []
   - m_Id: 305127515
@@ -1460,7 +1460,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127516
-    m_Localized: Ult-Aufladung
+    m_Localized: Ult-Ladung
     m_Metadata:
       m_Items: []
   - m_Id: 305127517
@@ -1528,7 +1528,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 168816842629120
-    m_Localized: Sprache
+    m_Localized: Sprache / Language
     m_Metadata:
       m_Items: []
   - m_Id: 168816855212032
@@ -1539,19 +1539,241 @@ MonoBehaviour:
     m_Localized: Neon
     m_Metadata:
       m_Items: []
-  - m_Id: 332355100205056
+  - m_Id: 332566107250688
+    m_Localized: "{0} \xB7 ersetzt {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027904
+    m_Localized: Befehl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027905
+    m_Localized: Fokus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027906
+    m_Localized: Folgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027907
+    m_Localized: Halten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027908
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027909
+    m_Localized: Keine Regeneration.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027910
+    m_Localized: 'Regeneration: +{0} Leben.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027911
+    m_Localized: "Neu w\xFCrfeln \xB7 gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027912
+    m_Localized: "Noch {0} Upgrades zu w\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027913
+    m_Localized: Noch keine Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027914
+    m_Localized: Sonstiges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027915
+    m_Localized: Zu Welle springen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027916
+    m_Localized: Springen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027917
+    m_Localized: Level-Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027918
+    m_Localized: Frau Muschel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027919
+    m_Localized: Frau Muschel aus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027920
+    m_Localized: Falsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027921
+    m_Localized: Passwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027922
+    m_Localized: Falsches Passwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027923
+    m_Localized: Regeln / Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027924
+    m_Localized: "Songs w\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027925
+    m_Localized: Testmodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027926
+    m_Localized: Testmodus aus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027927
+    m_Localized: Test-Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027928
+    m_Localized: '{0} gekauft'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027929
+    m_Localized: gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027930
+    m_Localized: Noch keine Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027931
+    m_Localized: Einmaliger Effekt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027932
+    m_Localized: "Neu w\xFCrfeln \xB7 gratis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027933
+    m_Localized: / Welle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027934
+    m_Localized: "Sch\xFCsse/s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027935
+    m_Localized: Hiebe/s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027936
+    m_Localized: Alle entfernen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027937
+    m_Localized: Pfand-Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027938
+    m_Localized: "Alles gratis \xB7 Level-Upgrades: Seltenheit anklicken zum Hinzuf\xFCgen,
+      \u2212 entfernt eins \xB7 Items: Klick kauft oder entfernt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027939
+    m_Localized: Test-Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027940
+    m_Localized: Level-Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027941
+    m_Localized: Du nimmst {0} % weniger Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027942
+    m_Localized: Du nimmst {0} % mehr Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027943
+    m_Localized: "Angriffe pro Sekunde mit der Waffe, die du gerade tr\xE4gst (R
+      wechselt)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027944
+    m_Localized: Chance auf doppelten Schaden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027945
+    m_Localized: "Erh\xF6ht jeden Schaden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027946
+    m_Localized: Am Wellenende bekommst du so viel Prozent deiner Pfandmarken dazu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027947
+    m_Localized: Chance pro Treffer, 1 Leben zu heilen (max. 10 pro Sekunde)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027948
+    m_Localized: Mehr Pfand-Drops und seltenere Items und Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027949
+    m_Localized: Maximales Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027950
+    m_Localized: "Zus\xE4tzlicher Schaden pro Katana-Hieb"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027951
+    m_Localized: "Reichweite der Waffe, die du gerade tr\xE4gst (R wechselt)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027952
+    m_Localized: "Zus\xE4tzlicher Schaden pro Kugel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027953
+    m_Localized: Nach jeder Welle heilst du {0} Leben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027954
+    m_Localized: Keine Heilung nach den Wellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027955
+    m_Localized: "Wie schnell du l\xE4ufst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027956
+    m_Localized: Original Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027957
+    m_Localized: "Eigene Songs w\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505035091968
     m_Localized: +{0} Zinsen
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176576
+  - m_Id: 335505051869184
     m_Localized: +{0} Pfand
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176577
+  - m_Id: 335505051869185
     m_Localized: "\u2212{0} Pfand verschwunden"
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176578
+  - m_Id: 335505051869186
     m_Localized: +{0} Leben
     m_Metadata:
       m_Items: []

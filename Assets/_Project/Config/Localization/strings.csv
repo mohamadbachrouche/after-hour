@@ -31,8 +31,9 @@ boss.petrified,COUNT 909 IS PETRIFIED,COUNT 909 IST VERSTEINERT
 boss.phase2,PHASE 2,PHASE 2
 boss.title,"Count 909, the vampire DJ","Count 909, der Vampir-DJ"
 chest.keep,Keep,Behalten
-chest.slot.q,Ability [Q],Fähigkeit [Q]
-chest.slot.space,Movement [Space],Bewegung [Leertaste]
+chest.replaces,{0} · replaces {1},{0} · ersetzt {1}
+chest.slot.q,Q,Q
+chest.slot.space,Space,Leertaste
 chest.sub,Grab a new ability or keep yours,Nimm eine neue Fähigkeit oder behalte deine
 chest.title,LOOT CRATE,TRUHE
 endless,ENDLESS MODE,ENDLOS-MODUS
@@ -78,18 +79,23 @@ hint.wave,Right click fires the red wave (katana only),Rechtsklick schickt die r
 hud.ability.cd,{0} {1} s,{0} {1} s
 hud.ability.ready,{0} ready,{0} bereit
 hud.boss,BOSS,BOSS
-hud.help,WASD move · Mouse aim · Left click attack · Right click wave · Q ability · Space movement · R swap weapon · F/G/H partner orders · Esc pause,WASD laufen · Maus zielen · Linksklick angreifen · Rechtsklick Welle · Q Fähigkeit · Leertaste Bewegung · R Waffe wechseln · F/G/H Partner-Befehle · Esc Pause
+hud.help,WASD move · Mouse aim · Left click attack · Right click wave · Q ability · Space movement · R / mouse wheel weapon · F G H partner · Esc pause,WASD laufen · Maus zielen · Linksklick angreifen · Rechtsklick Welle · Q Fähigkeit · Leertaste Bewegung · R / Mausrad Waffe · F G H Partner · Esc Pause
 hud.level,Level {0},Level {0}
-hud.level.pending,Level {0} · +{1} upgrade(s),Level {0} · +{1} Upgrade(s)
+hud.level.pending,Level {0} · +{1} Upgrade,Level {0} · +{1} Upgrade
 hud.life,Life {0} / {1},Leben {0} / {1}
 hud.marks,Pfand tokens {0},Pfandmarken {0}
 hud.music.off,Music off [M],Musik aus [M]
 hud.music.on,Music on [M],Musik an [M]
+hud.order,Order,Befehl
+hud.order.focus,Focus,Fokus
+hud.order.follow,Follow,Folgen
+hud.order.hold,Hold,Halten
+hud.order.none,—,—
 hud.partner,Partner {0} / {1},Partner {0} / {1}
 hud.paused,Paused,Pausiert
 hud.remaining,{0} left,Noch {0}
-hud.ult,Ult {0} / {1},Ult {0} / {1}
-hud.ult.ready,Ult ready [Q],Ult bereit [Q]
+hud.ult,{0} {1} / {2},{0} {1} / {2}
+hud.ult.ready,{0} ready [Q],{0} bereit [Q]
 hud.wave,Wave {0} / {1},Welle {0} / {1}
 hud.wave.endless,Wave {0} · Endless,Welle {0} · Endlos
 hud.weapon,Weapon,Waffe
@@ -98,8 +104,10 @@ hud.weapon.pistol,Pistols,Pistolen
 inter.healed,+{0} life,+{0} Leben
 inter.next,Next wave [Space],Nächste Welle [Leertaste]
 inter.next.mods,Next wave:,Nächste Welle:
-inter.shop,Bar [E],Bar [E]
-inter.sub,"E opens the bar, Space starts the next wave.","E öffnet die Bar, Leertaste startet die nächste Welle."
+inter.noregen,No regeneration.,Keine Regeneration.
+inter.regen,Regeneration: +{0} life.,Regeneration: +{0} Leben.
+inter.shop,Shop [E],Shop [E]
+inter.sub,"E opens the shop, Space starts the next wave.","E öffnet den Shop, Leertaste startet die nächste Welle."
 inter.title,Wave {0} cleared,Welle {0} geschafft
 item.b01.desc,Katana right click: red wave as a ranged attack,Rechtsklick mit Katana: rote Welle als Fernangriff
 item.b01.name,Kick Drum,Kick-Drum
@@ -246,7 +254,9 @@ item.n08.name,Pogo,Pogo
 item.n09.desc,1 free reroll per bar visit,1 kostenloses Neuwürfeln pro Shop-Besuch
 item.n09.name,Regular,Stammgast
 level.reroll,Reroll · {0} Pfand,Neu würfeln · {0} Pfand
+level.reroll.free,Reroll · free,Neu würfeln · gratis
 level.sub,Choose an upgrade,Wähle ein Upgrade
+level.sub.more,{0} more upgrades to pick,Noch {0} Upgrades zu wählen
 level.title,LEVEL {0},LEVEL {0}
 mod.blackout,Blackout,Blackout
 mod.dmg_up,Harder bites,Mehr Schaden
@@ -279,7 +289,9 @@ pause.abort,Abort run,Run abbrechen
 pause.abort.ask,Really abort? The run will be lost.,Wirklich abbrechen? Der Run ist dann verloren.
 pause.abort.no,No,Nein
 pause.abort.yes,"Yes, abort","Ja, abbrechen"
+pause.empty,No upgrades yet,Noch keine Upgrades
 pause.items,Your items,Deine Items
+pause.more,Other,Sonstiges
 pause.resume,Resume [Esc],Weiter [Esc]
 pause.stat.damage,Damage dealt,Schaden verursacht
 pause.stat.kills,Kills,Kills
@@ -287,74 +299,117 @@ pause.stat.marks,Pfand tokens earned,Pfandmarken verdient
 pause.stat.taken,Damage taken,Schaden erhalten
 pause.stats,Stats,Werte
 pause.title,PAUSED,PAUSE
-rarity.0,Common,Gewöhnlich
+rarity.0,Common,Häufig
 rarity.1,Uncommon,Ungewöhnlich
 rarity.2,Rare,Selten
 rarity.3,Legendary,Legendär
 rarity.4,Mythic,Mythisch
-set.language,Language,Sprache
+set.jump,Jump to wave,Zu Welle springen
+set.jump.go,Jump,Springen
+set.language,Sprache / Language,Sprache / Language
+set.levelupgrade,Level upgrade,Level-Upgrade
 set.lights,Light show,Lichter wechseln
+set.muschel,Frau Muschel,Frau Muschel
+set.muschel.off,Frau Muschel off,Frau Muschel aus
+set.muschel.wrong,Wrong,Falsch
+set.music,Music,Musik
 set.opt.bunker,Bunker,Bunker
 set.opt.neon,Neon,Neon
-set.music,Music,Musik
+set.pass,Password,Passwort
+set.pass.wrong,Wrong password,Falsches Passwort
+set.rules,Regeln / Rules,Regeln / Rules
 set.sfx,Effects,Effekte
 set.shake,Screen shake,Bildschirm wackeln
-set.solo,Play solo (no partner),Solo spielen (ohne Partner)
+set.solo,Play solo,Allein spielen
+set.songs,Choose songs,Songs wählen
 set.style,Club style,Club-Stil
 set.style.bunker,Bunker (techno),Bunker (Techno)
 set.style.neon,Neon (original),Neon (Original)
+set.test,Test mode,Testmodus
+set.test.off,Test mode off,Testmodus aus
+set.testshop,Test shop,Test-Shop
 set.title,Settings,Einstellungen
 set.track,Track,Track
-shop.buy,Buy,Kaufen
+shop.bought,{0} bought,{0} gekauft
+shop.buy,Buy · {0},Kaufen · {0}
 shop.close,Back [E],Zurück [E]
+shop.free,free,gratis
 shop.marks,Pfand tokens: {0},Pfandmarken: {0}
 shop.next,Next wave,Nächste Welle
+shop.noitems,No items yet,Noch keine Items
+shop.once,One-time effect,Einmaliger Effekt
 shop.owned,Your items,Deine Items
 shop.poor,Not enough Pfand tokens,Zu wenig Pfandmarken
 shop.reroll,Reroll · {0},Neu würfeln · {0}
+shop.reroll.free,Reroll · free,Neu würfeln · gratis
 shop.sold,Sold,Gekauft
-shop.title,THE BAR,BAR
+shop.title,BAR,BAR
 stat.armor,Armor,Rüstung
-stat.atkSpeed,Attack speed %,Angriffstempo %
-stat.bossDmg,Boss damage %,Bossschaden %
-stat.crit,Crit chance %,Krit-Chance %
-stat.critDmg,Crit damage %,Krit-Schaden %
-stat.dashCdPct,Dash cooldown %,Dash-Abklingzeit %
-stat.dashDist,Dash distance %,Dash-Weite %
-stat.dmgPct,Damage %,Schaden %
-stat.dodge,Dodge %,Ausweichen %
-stat.elemPct,Element damage %,Elementschaden %
-stat.interest,Interest %,Zinsen %
-stat.knock,Knockback %,Rückstoß %
+stat.atkSpeed,Attack speed,Angriffstempo
+stat.bossDmg,Damage vs Count 909,Schaden gegen Count 909
+stat.crit,Crit chance,Krit-Chance
+stat.critDmg,Crit damage,Krit-Schaden
+stat.dashCdPct,Dash cooldown,Dash-Abklingzeit
+stat.dashDist,Dash distance,Dash-Weite
+stat.dmgPct,Damage,Schaden
+stat.dodge,Dodge,Ausweichen
+stat.elemPct,Element damage,Elementschaden
+stat.interest,Interest,Zinsen
+stat.knock,Knockback,Rückstoß
 stat.lifesteal,Lifesteal,Lebensraub
-stat.luck,Luck %,Glück %
-stat.magnet,Magnet %,Magnet %
-stat.maxHp,Max life,Max. Leben
-stat.meleeDmg,Melee damage,Nahkampfschaden
-stat.range,Range %,Reichweite %
-stat.rangedDmg,Ranged damage,Fernschaden
+stat.luck,Luck,Glück
+stat.magnet,Pfand attraction,Pfand-Anziehung
+stat.maxHp,Max. life,Max. Leben
+stat.meleeDmg,Katana damage,Katana-Schaden
+stat.perwave,/ wave,/ Welle
+stat.range,Range,Reichweite
+stat.rangedDmg,Pistol damage,Pistolen-Schaden
 stat.regen,Regeneration,Regeneration
-stat.speed,Speed %,Tempo %
-stat.ultDmg,Ult damage %,Ult-Schaden %
-stat.ultGain,Ult charge %,Ult-Aufladung %
-stat.ultRadius,Ult radius %,Ult-Radius %
+stat.shots,shots/s,Schüsse/s
+stat.slashes,slashes/s,Hiebe/s
+stat.speed,Speed,Geschwindigkeit
+stat.ultDmg,Ult damage,Ult-Schaden
+stat.ultGain,Ult charge,Ult-Ladung
+stat.ultRadius,Ult radius,Ult-Radius
+testshop.all,Remove all,Alle entfernen
+testshop.items,Pfand items,Pfand-Items
+testshop.sub,"Everything free · Level upgrades: click a rarity to add, − removes one · Items: click buys or removes","Alles gratis · Level-Upgrades: Seltenheit anklicken zum Hinzufügen, − entfernt eins · Items: Klick kauft oder entfernt"
+testshop.title,Test shop,Test-Shop
+testshop.ups,Level upgrades,Level-Upgrades
+tip.armor.less,You take {0} % less damage,Du nimmst {0} % weniger Schaden
+tip.armor.more,You take {0} % more damage,Du nimmst {0} % mehr Schaden
+tip.atkSpeed,Attacks per second with the weapon you are holding (R swaps),"Angriffe pro Sekunde mit der Waffe, die du gerade trägst (R wechselt)"
+tip.crit,Chance for double damage,Chance auf doppelten Schaden
+tip.dmgPct,Increases all damage,Erhöht jeden Schaden
+tip.interest,At the end of a wave you get this percentage of your Pfand tokens on top,Am Wellenende bekommst du so viel Prozent deiner Pfandmarken dazu
+tip.lifesteal,Chance per hit to heal 1 life (max. 10 per second),"Chance pro Treffer, 1 Leben zu heilen (max. 10 pro Sekunde)"
+tip.luck,More Pfand drops and rarer items and upgrades,Mehr Pfand-Drops und seltenere Items und Upgrades
+tip.maxHp,Maximum life,Maximales Leben
+tip.meleeDmg,Extra damage per katana slash,Zusätzlicher Schaden pro Katana-Hieb
+tip.range,Range of the weapon you are holding (R swaps),"Reichweite der Waffe, die du gerade trägst (R wechselt)"
+tip.rangedDmg,Extra damage per bullet,Zusätzlicher Schaden pro Kugel
+tip.regen,After every wave you heal {0} life,Nach jeder Welle heilst du {0} Leben
+tip.regen.none,No healing after the waves,Keine Heilung nach den Wellen
+tip.speed,How fast you run,Wie schnell du läufst
 ui.back,Back,Zurück
-ui.continue,Continue,Weiterspielen
+ui.continue,Continue (after wave {0}),Weiterspielen (nach Welle {0})
 ui.diff.130,Easy · 130 BPM,Leicht · 130 BPM
 ui.diff.140,Normal · 140 BPM,Normal · 140 BPM
 ui.diff.150,Medium · 150 BPM,Mittel · 150 BPM
 ui.diff.160,Hard · 160 BPM,Schwer · 160 BPM
+ui.diff.orig,Original tempo,Original Tempo
 ui.difficulty,Difficulty,Schwierigkeit
+ui.menu,Main menu,Hauptmenü
 ui.none,—,—
 ui.quit,Quit,Beenden
-ui.menu,Main menu,Hauptmenü
 ui.settings,Settings,Einstellungen
+ui.songs.pick,Choose own songs,Eigene Songs wählen
 ui.start,New run,Neuer Run
 ui.tagline,The after-hour club is full of vampires. Dance. Shoot. Survive.,Der Club nach Feierabend ist voller Vampire. Tanzen. Schießen. Überleben.
 ui.title,AFTER HOUR,AFTER HOUR
 upgrade.armor,Armor,Rüstung
 upgrade.atkSpeed,Attack speed,Angriffstempo
-upgrade.bossDmg,Boss damage,Bossschaden
+upgrade.bossDmg,Damage vs Count 909,Schaden gegen Count 909
 upgrade.crit,Crit chance,Krit-Chance
 upgrade.critDmg,Crit damage,Krit-Schaden
 upgrade.dashCdPct,Dash cooldown,Dash-Abklingzeit
@@ -366,15 +421,15 @@ upgrade.interest,Interest,Zinsen
 upgrade.knock,Knockback,Rückstoß
 upgrade.lifesteal,Lifesteal,Lebensraub
 upgrade.luck,Luck,Glück
-upgrade.magnet,Magnet,Magnet
-upgrade.maxHp,Max life,Max. Leben
-upgrade.meleeDmg,Melee damage,Nahkampfschaden
+upgrade.magnet,Pfand attraction,Pfand-Anziehung
+upgrade.maxHp,Max. life,Max. Leben
+upgrade.meleeDmg,Katana damage,Katana-Schaden
 upgrade.range,Range,Reichweite
-upgrade.rangedDmg,Ranged damage,Fernschaden
+upgrade.rangedDmg,Pistol damage,Pistolen-Schaden
 upgrade.regen,Regeneration,Regeneration
-upgrade.speed,Speed,Tempo
+upgrade.speed,Speed,Geschwindigkeit
 upgrade.ultDmg,Ult damage,Ult-Schaden
-upgrade.ultGain,Ult charge,Ult-Aufladung
+upgrade.ultGain,Ult charge,Ult-Ladung
 upgrade.ultRadius,Ult radius,Ult-Radius
 win.endless,Continue endless,Endlos weiter
 win.new,New run,Neuer Run

@@ -19,7 +19,7 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | R11 | render | Missing-texture box for Scherben (original bug) | L3249 | todo | decision: use bbroken_N |
 | R12 | render | Spritesheets/animations: none (static frames only) | L2200 | todo | no anim clips needed |
 | R13 | render | Text rendering in-world: monospace bold 10px, black stroke 3 | L3621-3626 | todo | Cascadia Mono |
-| R14 | render | Fonts: HUD stack ui-monospace/Cascadia Mono | L8 | todo |  |
+| R14 | render | Fonts: HUD stack ui-monospace/Cascadia Mono | L8 | done |  |
 | R15 | render | Pause freezes tweens and timers of presentation | L2830-2850 | todo |  |
 | C01 | club | Base floor image 640x360 at (0,0), depth -10000 | L2209 | todo | contains bar, coffin, speakers, EXIT signs, stage |
 | C02 | club | DJ booth image (236,56) depth -5000 | L2211 | todo |  |
@@ -158,7 +158,7 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | B14 | boss | Fight 4 second ring after 450 ms | L4469 | done |  |
 | B15 | boss | Scratch-Dash warning line | L4505-4519 | done |  |
 | B16 | boss | Crowd-Call text + exit flashes | L4533-4545 | done |  |
-| B17 | boss | Boss HP bar (HTML) | L4718-4722 | todo | see hud |
+| B17 | boss | Boss HP bar (HTML) | L4718-4722 | done | see hud |
 | B18 | boss | Defeat fights 1-3: jump back, run to coffin, flash, fade | L4600-4637 | done |  |
 | B19 | boss | Defeat wave 40: stone tint + 24 specks + statue stays | L4587-4599 | done |  |
 | B20 | boss | Endless: statue fades, coffin flash | L4228-4241 | done |  |
@@ -180,7 +180,7 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | F12 | fx | Mark loss fade 600 ms + text | L2610-2615 | todo | event missing |
 | F13 | fx | Interest / regen / Afterhour texts | L2591,2620,2652 | todo | event missing |
 | F14 | fx | Level-up text | L2919 | todo |  |
-| F15 | fx | Banner animation (DOM) | L25-26 | todo | see hud |
+| F15 | fx | Banner animation (DOM) | L25-26 | done | see hud |
 | K01 | pickup | Mark coin 7x7 pixel art (generated) | L2360-2364 | todo |  |
 | K02 | pickup | Mark spawn hop (160 ms yoyo) | L3466 | todo |  |
 | K03 | pickup | Mark magnet radius 42*(1+magnet), 200 px/s | L3469-3478 | todo |  |
@@ -195,93 +195,93 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | K12 | pickup | Wave shot sprite 14x24 | L2371-2377 | todo |  |
 | K13 | pickup | Disc sprite 11x11 | L2378-2383 | todo |  |
 | K14 | pickup | Spark pixels px (2x2) / px1 (1x1) | L2353-2358 | todo |  |
-| H01 | hud | HP bar + label "Leben n / max" | L4642-4645 | todo |  |
-| H02 | hud | Weapon row "Waffe Pistolen [Q]" | L4641,L183-192 | todo |  |
-| H03 | hud | Dash bar + label ("<name> bereit" / "x.x s") | L4668-4673 | todo |  |
-| H04 | hud | Ult/Q bar + label (ready glow) | L4646-4650,4674-4681 | todo |  |
-| H05 | hud | XP bar + label "Level n · +n Upgrades" | L4683-4687 | todo |  |
-| H06 | hud | Wave label "Welle n / 40 · 140 BPM" / Endlos | L4712 | todo |  |
-| H07 | hud | Timer m:ss, "Noch n", "BOSS" | L4713-4717,2576 | todo |  |
-| H08 | hud | Marks row "Pfandmarken n" blue | L4682 | todo |  |
-| H09 | hud | Music hint "Musik an [M]" | L4723 | todo |  |
-| H10 | hud | Gear button (SVG) top right | L200-202 | todo |  |
-| H11 | hud | Boss bar (name, hp text, gradient fill) | L4718-4722,203-206 | todo |  |
-| H12 | hud | Banner (4cqw, red glow, 2.2 s keyframes) | L4724-4730,25-26 | todo |  |
-| H13 | hud | Help line + fade after 12 s | L208,2066 | todo |  |
-| H14 | hud | HUD text shadow, fonts, cqw sizes | L11-33 | todo |  |
-| H15 | hud | Dash/ult bar colours (ready states) | L16-22 | todo |  |
-| H16 | hud | Touch HUD (not needed on desktop) | L34-53,172-182 | todo | mark out of scope |
-| H17 | hud | Error box (not needed) | L4971-4986 | todo | Debug.LogError |
-| S01 | ui-start | Title "AFTER HOUR" | L335-336 | todo |  |
-| S02 | ui-start | Difficulty row 5 buttons with BPM subtitle | L337-343,2038-2046 | todo |  |
-| S03 | ui-start | Selected difficulty highlight (.on) | L108-109 | todo |  |
-| S04 | ui-start | Own songs row + status | L344-348 | todo | milestone 9 |
-| S05 | ui-start | Weiterspielen button with wave number | L2030-2036 | todo | if save exists |
-| S06 | ui-start | Neuer Run button | L349-351 | todo |  |
-| S07 | ui-start | Start overlay backdrop and button styles | L56-69 | todo |  |
-| S08 | ui-start | Click sound ui | L2054-2056 | todo |  |
-| I01 | ui-inter | Intermission panel "Welle n geschafft" | L4732-4736,210-217 | todo |  |
-| I02 | ui-inter | Regeneration sentence variants | L4734 | todo |  |
-| I03 | ui-inter | Buttons Shop [E] / Nächste Welle [Leertaste] | L212-216 | todo |  |
-| I04 | ui-inter | Panel style (centred, red border) | L68-75 | todo |  |
-| U01 | ui-level | Level overlay title "LEVEL n" | L4688-4689 | todo |  |
-| U02 | ui-level | Subtitle "Wähle ein Upgrade" / "Noch n Upgrades zu wählen" | L4690 | todo |  |
-| U03 | ui-level | Upgrade cards: 4-column grid 84cqw | L84-92 | todo |  |
-| U04 | ui-level | Card: icon, name, rarity (colour), value | L4693-4706 | todo |  |
-| U05 | ui-level | Card hover lift | L88-90 | todo |  |
-| U06 | ui-level | Reroll button "Neu würfeln · n Pfand / gratis" | L4707-4708 | todo |  |
-| U07 | ui-level | Message "Zu wenig Pfandmarken" | L4993 | todo |  |
-| U08 | ui-level | Rarity colours table | L1793-1799 | todo |  |
-| X01 | ui-shop | Shop title BAR + marks line | L231-235 | todo |  |
-| X02 | ui-shop | 4 item cards grid | L76-80,4921-4950 | todo |  |
-| X03 | ui-shop | Card content: icon, name, rarity, desc, stat lines, "Einmaliger Effekt" | L4930-4940 | todo |  |
-| X04 | ui-shop | Buy button: Kaufen · price / gratis / Gekauft | L4941-4950 | todo |  |
-| X05 | ui-shop | Sold card opacity 0.4 | L78 | todo |  |
-| X06 | ui-shop | Message line (poor / bought) | L4952 | todo |  |
-| X07 | ui-shop | Reroll button cost | L4953-4954 | todo |  |
-| X08 | ui-shop | Zurück [E] / Nächste Welle buttons | L236-241 | todo |  |
-| X09 | ui-shop | Owned items strip with x n and title tooltip | L4955-4972 | todo |  |
-| X10 | ui-shop | Stat lines green/red | L4745-4754 | todo |  |
-| T01 | ui-chest | Chest overlay title TRUHE + hint | L218-220,4651-4652 | todo |  |
-| T02 | ui-chest | 2 ability cards (gold border, "Q · ersetzt X") | L4651-4666 | todo |  |
-| T03 | ui-chest | Behalten button | L222 | todo |  |
-| T04 | ui-chest | Ability descriptions and cooldown suffix | L2180-2193 | todo |  |
-| Q01 | ui-pause | Pause overlay layout + title "Einstellungen" | L275-281 | todo |  |
-| Q02 | ui-pause | Items panel (left) with 5-col tiles, dashed level-upgrade tiles | L4820-4868 | todo |  |
-| Q03 | ui-pause | Item tooltip (name, rarity, desc, stat lines) | L4850-4866 | todo |  |
-| Q04 | ui-pause | Level-upgrade tooltip "Level-Upgrade" | L4830-4846 | todo |  |
-| Q05 | ui-pause | Empty list "Noch keine Upgrades" | L4867 | todo |  |
-| Q06 | ui-pause | Stat sheet (right) values formatting | L4755-4810 | todo |  |
-| Q07 | ui-pause | Stat sheet colouring up/down | L4777-4782 | todo |  |
-| Q08 | ui-pause | Stat tooltips (German texts) | L4786-4802 | todo |  |
-| Q09 | ui-pause | Sonstiges section for extra stats | L4803-4810 | todo |  |
-| Q10 | ui-pause | Weiter [Esc] / Run abbrechen buttons | L303-306 | todo |  |
-| Q11 | ui-pause | Abort confirm row | L315-320 | todo |  |
-| Q12 | ui-pause | Run abbrechen hidden before start | L4814 | todo |  |
-| G01 | ui-settings | Music volume slider (0-100 step 5, default 100) | L255-259 | todo |  |
-| G02 | ui-settings | Effects volume slider (default 35) | L255-259 | todo |  |
-| G03 | ui-settings | Checkbox Bildschirm wackeln | L286 | todo |  |
-| G04 | ui-settings | Checkbox Lichter wechseln | L287 | todo |  |
-| G05 | ui-settings | Songs wählen / Nächster Song / Eigene Musik aus | L268-274 | todo | own songs, milestone 9 |
-| G06 | ui-settings | BPM input, ÷2, ×2, Tap | L275-281 | todo |  |
-| G07 | ui-settings | Music map strip (test mode) | L282-285 | todo |  |
-| G08 | ui-settings | Testmodus button + password row (1234) | L288-296 | todo |  |
-| G09 | ui-settings | Zu Welle springen + Springen + Test-Shop | L297-302 | todo |  |
-| G10 | ui-settings | Frau Muschel button + password (ich bin ein loser) | L307-314 | todo |  |
-| G11 | ui-settings | Muschel active state purple | L141-148 | todo |  |
-| G12 | ui-settings | Language option (new, DE/EN) | - | todo | area new |
-| W01 | ui-win | Win overlay "Run geschafft" | L249-253 | todo |  |
-| W02 | ui-win | Marks count and buttons Endlos weiter / Neuer Run | L250-253 | todo |  |
-| W03 | ui-win | ENDLOS-MODUS banner | L4234 | todo |  |
-| O01 | ui-over | Game over title "Du bist zu Staub zerfallen" | L245 | todo |  |
-| O02 | ui-over | Reached/best line | L246 | todo |  |
-| O03 | ui-over | Neuer Run button | L247 | todo |  |
-| O04 | ui-over | Dance party behind overlay | L2708 | todo |  |
-| Z01 | ui-test | Test shop overlay title + subtitle | L321-326 | todo |  |
-| Z02 | ui-test | Level-upgrade grid (ucard, -, +values coloured) | L4874-4896 | todo |  |
-| Z03 | ui-test | Item grid (tcard, 7 columns, owned ring) | L4897-4918 | todo |  |
-| Z04 | ui-test | Alle entfernen / Zurück buttons | L331-334 | todo |  |
-| Z05 | ui-test | Test mode effects (10x damage, free, equal rarities) | L2863,2868 | todo |  |
+| H01 | hud | HP bar + label "Leben n / max" | L4642-4645 | done |  |
+| H02 | hud | Weapon row "Waffe Pistolen [Q]" | L4641,L183-192 | done |  |
+| H03 | hud | Dash bar + label ("<name> bereit" / "x.x s") | L4668-4673 | done |  |
+| H04 | hud | Ult/Q bar + label (ready glow) | L4646-4650,4674-4681 | done |  |
+| H05 | hud | XP bar + label "Level n · +n Upgrades" | L4683-4687 | done |  |
+| H06 | hud | Wave label "Welle n / 40 · 140 BPM" / Endlos | L4712 | done |  |
+| H07 | hud | Timer m:ss, "Noch n", "BOSS" | L4713-4717,2576 | done |  |
+| H08 | hud | Marks row "Pfandmarken n" blue | L4682 | done |  |
+| H09 | hud | Music hint "Musik an [M]" | L4723 | done |  |
+| H10 | hud | Gear button (SVG) top right | L200-202 | done |  |
+| H11 | hud | Boss bar (name, hp text, gradient fill) | L4718-4722,203-206 | done |  |
+| H12 | hud | Banner (4cqw, red glow, 2.2 s keyframes) | L4724-4730,25-26 | done |  |
+| H13 | hud | Help line + fade after 12 s | L208,2066 | done |  |
+| H14 | hud | HUD text shadow, fonts, cqw sizes | L11-33 | done |  |
+| H15 | hud | Dash/ult bar colours (ready states) | L16-22 | done |  |
+| H16 | hud | Touch HUD (not needed on desktop) | L34-53,172-182 | n/a (placeholder / not needed) | mark out of scope |
+| H17 | hud | Error box (not needed) | L4971-4986 | n/a (placeholder / not needed) | Debug.LogError |
+| S01 | ui-start | Title "AFTER HOUR" | L335-336 | done |  |
+| S02 | ui-start | Difficulty row 5 buttons with BPM subtitle | L337-343,2038-2046 | done |  |
+| S03 | ui-start | Selected difficulty highlight (.on) | L108-109 | done |  |
+| S04 | ui-start | Own songs row + status | L344-348 | n/a (placeholder / not needed) | milestone 9 |
+| S05 | ui-start | Weiterspielen button with wave number | L2030-2036 | done | if save exists |
+| S06 | ui-start | Neuer Run button | L349-351 | done |  |
+| S07 | ui-start | Start overlay backdrop and button styles | L56-69 | done |  |
+| S08 | ui-start | Click sound ui | L2054-2056 | done |  |
+| I01 | ui-inter | Intermission panel "Welle n geschafft" | L4732-4736,210-217 | done |  |
+| I02 | ui-inter | Regeneration sentence variants | L4734 | done |  |
+| I03 | ui-inter | Buttons Shop [E] / Nächste Welle [Leertaste] | L212-216 | done |  |
+| I04 | ui-inter | Panel style (centred, red border) | L68-75 | done |  |
+| U01 | ui-level | Level overlay title "LEVEL n" | L4688-4689 | done |  |
+| U02 | ui-level | Subtitle "Wähle ein Upgrade" / "Noch n Upgrades zu wählen" | L4690 | done |  |
+| U03 | ui-level | Upgrade cards: 4-column grid 84cqw | L84-92 | done |  |
+| U04 | ui-level | Card: icon, name, rarity (colour), value | L4693-4706 | done |  |
+| U05 | ui-level | Card hover lift | L88-90 | done |  |
+| U06 | ui-level | Reroll button "Neu würfeln · n Pfand / gratis" | L4707-4708 | done |  |
+| U07 | ui-level | Message "Zu wenig Pfandmarken" | L4993 | done |  |
+| U08 | ui-level | Rarity colours table | L1793-1799 | done |  |
+| X01 | ui-shop | Shop title BAR + marks line | L231-235 | done |  |
+| X02 | ui-shop | 4 item cards grid | L76-80,4921-4950 | done |  |
+| X03 | ui-shop | Card content: icon, name, rarity, desc, stat lines, "Einmaliger Effekt" | L4930-4940 | done |  |
+| X04 | ui-shop | Buy button: Kaufen · price / gratis / Gekauft | L4941-4950 | done |  |
+| X05 | ui-shop | Sold card opacity 0.4 | L78 | done |  |
+| X06 | ui-shop | Message line (poor / bought) | L4952 | done |  |
+| X07 | ui-shop | Reroll button cost | L4953-4954 | done |  |
+| X08 | ui-shop | Zurück [E] / Nächste Welle buttons | L236-241 | done |  |
+| X09 | ui-shop | Owned items strip with x n and title tooltip | L4955-4972 | done |  |
+| X10 | ui-shop | Stat lines green/red | L4745-4754 | done |  |
+| T01 | ui-chest | Chest overlay title TRUHE + hint | L218-220,4651-4652 | done |  |
+| T02 | ui-chest | 2 ability cards (gold border, "Q · ersetzt X") | L4651-4666 | done |  |
+| T03 | ui-chest | Behalten button | L222 | done |  |
+| T04 | ui-chest | Ability descriptions and cooldown suffix | L2180-2193 | done |  |
+| Q01 | ui-pause | Pause overlay layout + title "Einstellungen" | L275-281 | done |  |
+| Q02 | ui-pause | Items panel (left) with 5-col tiles, dashed level-upgrade tiles | L4820-4868 | done |  |
+| Q03 | ui-pause | Item tooltip (name, rarity, desc, stat lines) | L4850-4866 | done |  |
+| Q04 | ui-pause | Level-upgrade tooltip "Level-Upgrade" | L4830-4846 | done |  |
+| Q05 | ui-pause | Empty list "Noch keine Upgrades" | L4867 | done |  |
+| Q06 | ui-pause | Stat sheet (right) values formatting | L4755-4810 | done |  |
+| Q07 | ui-pause | Stat sheet colouring up/down | L4777-4782 | done |  |
+| Q08 | ui-pause | Stat tooltips (German texts) | L4786-4802 | done |  |
+| Q09 | ui-pause | Sonstiges section for extra stats | L4803-4810 | done |  |
+| Q10 | ui-pause | Weiter [Esc] / Run abbrechen buttons | L303-306 | done |  |
+| Q11 | ui-pause | Abort confirm row | L315-320 | done |  |
+| Q12 | ui-pause | Run abbrechen hidden before start | L4814 | done |  |
+| G01 | ui-settings | Music volume slider (0-100 step 5, default 100) | L255-259 | done |  |
+| G02 | ui-settings | Effects volume slider (default 35) | L255-259 | done |  |
+| G03 | ui-settings | Checkbox Bildschirm wackeln | L286 | done |  |
+| G04 | ui-settings | Checkbox Lichter wechseln | L287 | done |  |
+| G05 | ui-settings | Songs wählen / Nächster Song / Eigene Musik aus | L268-274 | done | own songs, milestone 9 |
+| G06 | ui-settings | BPM input, ÷2, ×2, Tap | L275-281 | done |  |
+| G07 | ui-settings | Music map strip (test mode) | L282-285 | done |  |
+| G08 | ui-settings | Testmodus button + password row (1234) | L288-296 | done |  |
+| G09 | ui-settings | Zu Welle springen + Springen + Test-Shop | L297-302 | done |  |
+| G10 | ui-settings | Frau Muschel button + password (ich bin ein loser) | L307-314 | done |  |
+| G11 | ui-settings | Muschel active state purple | L141-148 | done |  |
+| G12 | ui-settings | Language option (new, DE/EN) | - | done | area new |
+| W01 | ui-win | Win overlay "Run geschafft" | L249-253 | done |  |
+| W02 | ui-win | Marks count and buttons Endlos weiter / Neuer Run | L250-253 | done |  |
+| W03 | ui-win | ENDLOS-MODUS banner | L4234 | done |  |
+| O01 | ui-over | Game over title "Du bist zu Staub zerfallen" | L245 | done |  |
+| O02 | ui-over | Reached/best line | L246 | done |  |
+| O03 | ui-over | Neuer Run button | L247 | done |  |
+| O04 | ui-over | Dance party behind overlay | L2708 | done |  |
+| Z01 | ui-test | Test shop overlay title + subtitle | L321-326 | done |  |
+| Z02 | ui-test | Level-upgrade grid (ucard, -, +values coloured) | L4874-4896 | done |  |
+| Z03 | ui-test | Item grid (tcard, 7 columns, owned ring) | L4897-4918 | done |  |
+| Z04 | ui-test | Alle entfernen / Zurück buttons | L331-334 | done |  |
+| Z05 | ui-test | Test mode effects (10x damage, free, equal rarities) | L2863,2868 | done |  |
 | M01 | music | Hard House 130 BPM track (render) | L830-925 | todo | offline render |
 | M02 | music | Trance 140 BPM track | L927-1012 | todo |  |
 | M03 | music | Acid 150 BPM track | L364-607 | todo |  |

@@ -100,6 +100,7 @@ namespace AfterHour.UI
 
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();
+            UI.Rig = Rig;
             UI.transform.SetParent(transform, false);
             UI.BeforeStartRun = ApplyStartSettings;
             UI.Init(Arena);

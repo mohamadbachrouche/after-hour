@@ -150,11 +150,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933151
-    m_Localized: 'Ability [Q]'
+    m_Localized: Q
     m_Metadata:
       m_Items: []
   - m_Id: 300933152
-    m_Localized: 'Movement [Space]'
+    m_Localized: Space
     m_Metadata:
       m_Items: []
   - m_Id: 300933153
@@ -324,8 +324,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 300933194
     m_Localized: "WASD move \xB7 Mouse aim \xB7 Left click attack \xB7 Right click
-      wave \xB7 Q ability \xB7 Space movement \xB7 R swap weapon \xB7 F/G/H partner
-      orders \xB7 Esc pause"
+      wave \xB7 Q ability \xB7 Space movement \xB7 R / mouse wheel weapon \xB7 F
+      G H partner \xB7 Esc pause"
     m_Metadata:
       m_Items: []
   - m_Id: 300933195
@@ -333,7 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933196
-    m_Localized: "Level {0} \xB7 +{1} upgrade(s)"
+    m_Localized: "Level {0} \xB7 +{1} Upgrade"
     m_Metadata:
       m_Items: []
   - m_Id: 300933197
@@ -365,11 +365,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933204
-    m_Localized: Ult {0} / {1}
+    m_Localized: '{0} {1} / {2}'
     m_Metadata:
       m_Items: []
   - m_Id: 300933205
-    m_Localized: 'Ult ready [Q]'
+    m_Localized: '{0} ready [Q]'
     m_Metadata:
       m_Items: []
   - m_Id: 300933206
@@ -405,11 +405,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933214
-    m_Localized: 'Bar [E]'
+    m_Localized: 'Shop [E]'
     m_Metadata:
       m_Items: []
   - m_Id: 300933215
-    m_Localized: E opens the bar, Space starts the next wave.
+    m_Localized: E opens the shop, Space starts the next wave.
     m_Metadata:
       m_Items: []
   - m_Id: 300933216
@@ -1177,7 +1177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127445
-    m_Localized: Play solo (no partner)
+    m_Localized: Play solo
     m_Metadata:
       m_Items: []
   - m_Id: 305127446
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127447
-    m_Localized: Buy
+    m_Localized: "Buy \xB7 {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 305127448
@@ -1217,7 +1217,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127455
-    m_Localized: THE BAR
+    m_Localized: BAR
     m_Metadata:
       m_Items: []
   - m_Id: 305127456
@@ -1225,47 +1225,47 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127457
-    m_Localized: Attack speed %
+    m_Localized: Attack speed
     m_Metadata:
       m_Items: []
   - m_Id: 305127458
-    m_Localized: Boss damage %
+    m_Localized: Damage vs Count 909
     m_Metadata:
       m_Items: []
   - m_Id: 305127459
-    m_Localized: Crit chance %
+    m_Localized: Crit chance
     m_Metadata:
       m_Items: []
   - m_Id: 305127460
-    m_Localized: Crit damage %
+    m_Localized: Crit damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127461
-    m_Localized: Dash cooldown %
+    m_Localized: Dash cooldown
     m_Metadata:
       m_Items: []
   - m_Id: 305127462
-    m_Localized: Dash distance %
+    m_Localized: Dash distance
     m_Metadata:
       m_Items: []
   - m_Id: 305127463
-    m_Localized: Damage %
+    m_Localized: Damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127464
-    m_Localized: Dodge %
+    m_Localized: Dodge
     m_Metadata:
       m_Items: []
   - m_Id: 305127465
-    m_Localized: Element damage %
+    m_Localized: Element damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127466
-    m_Localized: Interest %
+    m_Localized: Interest
     m_Metadata:
       m_Items: []
   - m_Id: 305127467
-    m_Localized: Knockback %
+    m_Localized: Knockback
     m_Metadata:
       m_Items: []
   - m_Id: 305127468
@@ -1273,27 +1273,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127469
-    m_Localized: Luck %
+    m_Localized: Luck
     m_Metadata:
       m_Items: []
   - m_Id: 305127470
-    m_Localized: Magnet %
+    m_Localized: Pfand attraction
     m_Metadata:
       m_Items: []
   - m_Id: 305127471
-    m_Localized: Max life
+    m_Localized: Max. life
     m_Metadata:
       m_Items: []
   - m_Id: 305127472
-    m_Localized: Melee damage
+    m_Localized: Katana damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127473
-    m_Localized: Range %
+    m_Localized: Range
     m_Metadata:
       m_Items: []
   - m_Id: 305127474
-    m_Localized: Ranged damage
+    m_Localized: Pistol damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127475
@@ -1301,19 +1301,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127476
-    m_Localized: Speed %
+    m_Localized: Speed
     m_Metadata:
       m_Items: []
   - m_Id: 305127477
-    m_Localized: Ult damage %
+    m_Localized: Ult damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127478
-    m_Localized: Ult charge %
+    m_Localized: Ult charge
     m_Metadata:
       m_Items: []
   - m_Id: 305127479
-    m_Localized: Ult radius %
+    m_Localized: Ult radius
     m_Metadata:
       m_Items: []
   - m_Id: 305127480
@@ -1321,7 +1321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127481
-    m_Localized: Continue
+    m_Localized: Continue (after wave {0})
     m_Metadata:
       m_Items: []
   - m_Id: 305127482
@@ -1377,7 +1377,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127496
-    m_Localized: Boss damage
+    m_Localized: Damage vs Count 909
     m_Metadata:
       m_Items: []
   - m_Id: 305127497
@@ -1425,15 +1425,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127508
-    m_Localized: Magnet
+    m_Localized: Pfand attraction
     m_Metadata:
       m_Items: []
   - m_Id: 305127509
-    m_Localized: Max life
+    m_Localized: Max. life
     m_Metadata:
       m_Items: []
   - m_Id: 305127510
-    m_Localized: Melee damage
+    m_Localized: Katana damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127511
@@ -1441,7 +1441,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 305127512
-    m_Localized: Ranged damage
+    m_Localized: Pistol damage
     m_Metadata:
       m_Items: []
   - m_Id: 305127513
@@ -1525,7 +1525,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 168816842629120
-    m_Localized: Language
+    m_Localized: Sprache / Language
     m_Metadata:
       m_Items: []
   - m_Id: 168816855212032
@@ -1536,19 +1536,241 @@ MonoBehaviour:
     m_Localized: Neon
     m_Metadata:
       m_Items: []
-  - m_Id: 332355100205056
+  - m_Id: 332566107250688
+    m_Localized: "{0} \xB7 replaces {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027904
+    m_Localized: Order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027905
+    m_Localized: Focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027906
+    m_Localized: Follow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027907
+    m_Localized: Hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027908
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027909
+    m_Localized: No regeneration.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027910
+    m_Localized: 'Regeneration: +{0} life.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027911
+    m_Localized: "Reroll \xB7 free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027912
+    m_Localized: '{0} more upgrades to pick'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027913
+    m_Localized: No upgrades yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027914
+    m_Localized: Other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027915
+    m_Localized: Jump to wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027916
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027917
+    m_Localized: Level upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027918
+    m_Localized: Frau Muschel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027919
+    m_Localized: Frau Muschel off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027920
+    m_Localized: Wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027921
+    m_Localized: Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027922
+    m_Localized: Wrong password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027923
+    m_Localized: Regeln / Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027924
+    m_Localized: Choose songs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027925
+    m_Localized: Test mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027926
+    m_Localized: Test mode off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027927
+    m_Localized: Test shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027928
+    m_Localized: '{0} bought'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027929
+    m_Localized: free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027930
+    m_Localized: No items yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027931
+    m_Localized: One-time effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027932
+    m_Localized: "Reroll \xB7 free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027933
+    m_Localized: / wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027934
+    m_Localized: shots/s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027935
+    m_Localized: slashes/s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027936
+    m_Localized: Remove all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027937
+    m_Localized: Pfand items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027938
+    m_Localized: "Everything free \xB7 Level upgrades: click a rarity to add, \u2212
+      removes one \xB7 Items: click buys or removes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027939
+    m_Localized: Test shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027940
+    m_Localized: Level upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027941
+    m_Localized: You take {0} % less damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027942
+    m_Localized: You take {0} % more damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027943
+    m_Localized: Attacks per second with the weapon you are holding (R swaps)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027944
+    m_Localized: Chance for double damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027945
+    m_Localized: Increases all damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027946
+    m_Localized: At the end of a wave you get this percentage of your Pfand tokens
+      on top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027947
+    m_Localized: Chance per hit to heal 1 life (max. 10 per second)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027948
+    m_Localized: More Pfand drops and rarer items and upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027949
+    m_Localized: Maximum life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027950
+    m_Localized: Extra damage per katana slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027951
+    m_Localized: Range of the weapon you are holding (R swaps)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027952
+    m_Localized: Extra damage per bullet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027953
+    m_Localized: After every wave you heal {0} life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027954
+    m_Localized: No healing after the waves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027955
+    m_Localized: How fast you run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027956
+    m_Localized: Original tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332566124027957
+    m_Localized: Choose own songs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505035091968
     m_Localized: +{0} interest
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176576
+  - m_Id: 335505051869184
     m_Localized: +{0} deposit
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176577
+  - m_Id: 335505051869185
     m_Localized: "\u2212{0} deposit gone"
     m_Metadata:
       m_Items: []
-  - m_Id: 332355121176578
+  - m_Id: 335505051869186
     m_Localized: +{0} HP
     m_Metadata:
       m_Items: []
