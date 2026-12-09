@@ -26,7 +26,7 @@ On Windows use `py -m http.server 8000`.
 tick "This file will be played in the browser"). GitHub Pages also works, but this repo is private and Pages for private
 repos needs a paid plan: use a separate public repo that only contains the WebGL files.
 
-Handy URL options: `?autoplay=1` (the bot plays by itself, good for demos), `&theme=neon` or `&theme=bunker`, `?debug`.
+Handy URL options: `?autoplay=1` (the bot plays by itself, good for demos) and `&theme=neon` or `&theme=bunker`.
 Your settings and best score are stored in the browser.
 
 ## C. Build it yourself
