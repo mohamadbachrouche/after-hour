@@ -211,6 +211,28 @@ namespace AfterHour.UI
             return c;
         }
 
+        /// <summary>
+        /// Discrete segmented slider (all option labels on the track, draggable knob snapping to stops, click to jump,
+        /// arrow keys step). <paramref name="get"/> returns the selected index, <paramref name="set"/> receives the new one.
+        /// Call Refresh() after the value changed elsewhere and SetOptions(labels) after a language/theme change.
+        /// </summary>
+        public static OptionSlider OptionSlider(Transform parent, string name, float width, float height, string[] optionLabels,
+            Func<int> get, Action<int> set, int fontSize = UiTheme.SizeBody)
+        {
+            var bg = Sprite(parent, name, UiSprites.Pill, UiTheme.BarBack, true);
+            FixedSize(bg, width, height);
+            bg.rectTransform.sizeDelta = new Vector2(width, height);
+            AddEdge(bg, UiSprites.EdgePill, new Color(UiTheme.EdgeCyan.r, UiTheme.EdgeCyan.g, UiTheme.EdgeCyan.b, 0.4f));
+            var knob = Sprite(bg.transform, "Knob", UiSprites.Pill, UiTheme.Accent);
+            knob.rectTransform.anchorMin = knob.rectTransform.anchorMax = knob.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            knob.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var lab = Label(knob.transform, "", fontSize, UiTheme.Text, TextAlignmentOptions.Center);
+            lab.rectTransform.anchorMin = lab.rectTransform.anchorMax = lab.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            var s = bg.gameObject.AddComponent<OptionSlider>();
+            s.Init(knob.rectTransform, lab, fontSize, get, set, optionLabels);
+            return s;
+        }
+
         public static void SetText(TMP_Text t, string s)
         {
             if (t != null && t.text != s) t.text = s;

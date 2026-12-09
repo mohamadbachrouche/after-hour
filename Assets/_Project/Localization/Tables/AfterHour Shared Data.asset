@@ -1331,10 +1331,6 @@ MonoBehaviour:
     m_Key: ui.difficulty
     m_Metadata:
       m_Items: []
-  - m_Id: 305127487
-    m_Key: ui.language
-    m_Metadata:
-      m_Items: []
   - m_Id: 305127488
     m_Key: ui.none
     m_Metadata:
@@ -1513,6 +1509,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 159516044812294
     m_Key: ui.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816842629120
+    m_Key: set.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816855212032
+    m_Key: set.opt.bunker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 168816855212033
+    m_Key: set.opt.neon
     m_Metadata:
       m_Items: []
   m_Metadata:

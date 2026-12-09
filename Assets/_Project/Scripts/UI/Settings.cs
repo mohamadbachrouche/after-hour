@@ -49,6 +49,18 @@ namespace AfterHour.UI
             AfterHour.Audio.AudioPrefs.SetTrack(ThemeKey, tracks[(i + 1) % tracks.Length]);
             Changed?.Invoke();
         }
+        /// <summary>Selects a track of the active style by name; the music swaps right away.</summary>
+        public static void SetTrack(string track)
+        {
+            AfterHour.Audio.AudioPrefs.SetTrack(ThemeKey, track);
+            Changed?.Invoke();
+        }
+        /// <summary>The three track ids of the active club style, in slider order.</summary>
+        public static string[] StyleTracks => AfterHour.Audio.AudioLibrary.TracksOf(ThemeKey);
+        /// <summary>Selectable languages: code + native name (shown in its own language on the slider).</summary>
+        public static readonly string[] LanguageCodes = { "en", "de" };
+        public static readonly string[] LanguageNames = { "English", "Deutsch" };
+        public static int LanguageIndex => System.Math.Max(0, System.Array.IndexOf(LanguageCodes, _lang));
         public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
         static void Save(string k, float v) { PlayerPrefs.SetFloat(P + k, v); Changed?.Invoke(); }
