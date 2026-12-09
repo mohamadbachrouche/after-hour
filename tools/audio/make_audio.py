@@ -1,7 +1,9 @@
 """After Hour audio generator. Run from the repo root:
-    uv run --with numpy --with scipy python tools/audio/make_audio.py [--sfx-only|--music-only] [--bpm 140]
+    uv run --with numpy --with scipy --with soundfile python tools/audio/make_audio.py [--sfx-only|--music-only] [--track deep] [--bpm 140]
+(everything incl. the Neon set: uv run --with numpy --with scipy --with soundfile python tools/audio/make_music_all.py)
 
-Writes Assets/_Project/Audio/Music/club_<bpm>.wav (+ .json sidecar) and Assets/_Project/Audio/Sfx/<id>.wav.
+Writes Assets/_Project/Audio/Music/Bunker/<track>_<bpm>.ogg (+ .json sidecar; tracks warehouse/deep/industrial at
+130/140/150/160 BPM = 12 loops) and Assets/_Project/Audio/Sfx/<id>.wav.
 The game is set in a Berlin techno club, so all four music presets are dark warehouse techno
 (CLUB_PARTS arrangement kept: 68 bars, 272 beats, seamless loop):
   130 deep / hypnotic   round kick, reverberant rumble bass between the kicks, dubby minor chord stab with
@@ -66,13 +68,13 @@ ACID_PART_PAT = [0, 1, 0, 2, 3, 3, 2]
 
 # per-preset recipe. kick: f0, f1 (Hz), pitch tau, amp tau, drive, length; hats: swing; duck depths
 STYLES = {
-    130: dict(name="deep", root=33, swing=0.13, kick=(130, 50, 0.030, 0.16, 1.6, 0.55), rumble=1.25, rtau=0.42,
+    "deep": dict(name="deep", root=33, swing=0.13, kick=(130, 50, 0.030, 0.16, 1.6, 0.55), rumble=1.25, rtau=0.42,
               hat=0.7, clap=0.55, oh=0.6, stab=True, riff=False, acid=False, perc="sparse", crushperc=False),
-    140: dict(name="warehouse", root=31, swing=0.0, kick=(260, 50, 0.022, 0.10, 2.6, 0.42), rumble=1.0, rtau=0.34,
+    "warehouse": dict(name="warehouse", root=31, swing=0.0, kick=(260, 50, 0.022, 0.10, 2.6, 0.42), rumble=1.0, rtau=0.34,
               hat=1.0, clap=1.0, oh=1.0, stab=False, riff=True, acid=False, perc="metal", crushperc=False),
-    150: dict(name="acid", root=27, swing=0.0, kick=(250, 48, 0.022, 0.10, 2.6, 0.40), rumble=0.9, rtau=0.30,
+    "acid": dict(name="acid", root=27, swing=0.0, kick=(250, 48, 0.022, 0.10, 2.6, 0.40), rumble=0.9, rtau=0.30,
               hat=0.9, clap=0.9, oh=0.9, stab=False, riff=False, acid=True, perc="metal", crushperc=False),
-    160: dict(name="industrial", root=33, swing=0.0, kick=(320, 52, 0.020, 0.12, 5.0, 0.40), rumble=1.1, rtau=0.28,
+    "industrial": dict(name="industrial", root=33, swing=0.0, kick=(320, 52, 0.020, 0.12, 5.0, 0.40), rumble=1.1, rtau=0.28,
               hat=0.7, clap=0.9, oh=0.8, stab=False, riff=False, acid=False, perc="crush", crushperc=True),
 }
 
@@ -83,9 +85,10 @@ def pan_gains(p):
 
 
 class Track:
-    def __init__(self, bpm, seed):
+    def __init__(self, bpm, style, seed):
         self.bpm = bpm
-        self.st = STYLES[bpm]
+        self.style = style
+        self.st = STYLES[style]
         self.rng = np.random.default_rng(seed)
         self.STEP = 60.0 / bpm / 4
         self.BAR = self.STEP * 16
@@ -144,7 +147,7 @@ class Track:
         click = filt(self.noise(n), "highpass", 2500) * np.exp(-tt / 0.003) * 0.35
         ramp = 1 - np.exp(-tt / 0.0004)
         x = drive((body + click) * 1.0, drv) if drv > 1.2 else body + click
-        if self.bpm == 130:
+        if self.style == "deep":
             x = drive(body * 1.2, 1.4) + click * 0.5
         x *= ramp
         x *= np.minimum((ln - tt) / 0.05, 1.0)
@@ -320,7 +323,7 @@ class Track:
                 self.put(self.hats, self.hat_sample(False, 1), t, 0.22 * st["hat"], pan=0.3)
             if st["perc"] != "crush" and bi % 2 == 1 and step == 6:
                 self.put(self.perc, self.metal_sample(420), t, 0.18, pan=-0.4)
-            if self.bpm == 150 and ACID[1][step] is not None and bi >= 2:
+            if self.style == "acid" and ACID[1][step] is not None and bi >= 2:
                 self.acid_note(sec, bar, step, t, "breakdown", prog)
             if st["stab"] and step in (3, 10) and bi % 2 == 0:
                 self.stab_ev.append((t, bar, 0.8))
@@ -342,7 +345,7 @@ class Track:
                 self.put(self.hats, self.hat_sample(True, 0), t, 0.35 + 0.4 * p, pan=0.2)
             if step % 2 == 1 or p > 0.5:
                 self.put(self.hats, self.hat_sample(False, step % 3), t, 0.3 + 0.4 * p, pan=-0.2)
-            if bpm == 150 and step % 2 == 0:
+            if self.style == "acid" and step % 2 == 0:
                 self.acid_note(sec, bar, step, t, "buildup", p)
             if st["riff"] and p > 0.15 and step in (3, 6, 10, 14):
                 self.riff_ev.append((t, 0, False, "buildup", p))
@@ -694,14 +697,14 @@ class Track:
         # ---- level matching on the drop region (post duck)
         K = 0.27
         kick *= K / rms(kick)
-        rum *= {130: 0.12, 140: 0.10, 150: 0.09, 160: 0.11}[self.bpm] / rms(rum)
-        hv = {130: 0.095, 140: 0.10, 150: 0.095, 160: 0.07}[self.bpm]
+        rum *= {"deep": 0.12, "warehouse": 0.10, "acid": 0.09, "industrial": 0.11}[self.style] / rms(rum)
+        hv = {"deep": 0.095, "warehouse": 0.10, "acid": 0.095, "industrial": 0.07}[self.style]
         hats *= hv / rms(hats)
-        clapb *= {130: 0.06, 140: 0.10, 150: 0.09, 160: 0.11}[self.bpm] / rms(clapb)
+        clapb *= {"deep": 0.06, "warehouse": 0.10, "acid": 0.09, "industrial": 0.11}[self.style] / rms(clapb)
         perc_rms = rms(percd)
-        percd *= ({130: 0.05, 140: 0.06, 150: 0.055, 160: 0.09}[self.bpm]) / perc_rms
+        percd *= ({"deep": 0.05, "warehouse": 0.06, "acid": 0.055, "industrial": 0.09}[self.style]) / perc_rms
         if rms(music) > 1e-6:
-            mr = {130: 0.060, 140: 0.080, 150: 0.075, 160: 0.050}[self.bpm]
+            mr = {"deep": 0.060, "warehouse": 0.080, "acid": 0.075, "industrial": 0.050}[self.style]
             tonal_in_drop = rms(music)
             music *= mr / tonal_in_drop
         fx *= 0.6 / (np.abs(fx).max() + 1e-9) if np.abs(fx).max() > 0 else 1.0
@@ -775,29 +778,35 @@ class Track:
 
 
 TARGET_LUFS = -9.0
+THEME = "bunker"
+TRACKS = ["warehouse", "deep", "industrial"]
+BPMS = [130, 140, 150, 160]
+BASE_BPM = {"warehouse": 140, "deep": 130, "industrial": 160}   # original tempo of each track = seed of the pre-existing loop
 
 
-def make_music(bpm):
-    tr = Track(bpm, seed=1000 + bpm)
+def make_music(track, bpm, outdir=None):
+    """Render one Bunker loop to <outdir>/<track>_<bpm>.ogg + .json."""
+    from musicio import write_loop
+    tr = Track(bpm, track, seed=1000 + BASE_BPM[track] + (0 if bpm == BASE_BPM[track] else bpm))
     tr.build()
     st = tr.mix()
-    d = os.path.join(OUT, "Music")
-    os.makedirs(d, exist_ok=True)
-    wavfile.write(os.path.join(d, f"club_{bpm}.wav"), SR, (np.clip(st, -1, 1) * 32767).astype(np.int16))
-    with open(os.path.join(d, f"club_{bpm}.json"), "w") as f:
-        json.dump(tr.sidecar(), f, indent=2)
-    print(f"club_{bpm}: {tr.N / SR:.1f}s, peak {np.max(np.abs(st)):.3f}, rms {np.sqrt((st ** 2).mean()):.3f}, "
-          f"LUFS~{lufs_approx(st.T):.1f}")
+    sc = tr.sidecar()
+    sc["track"], sc["theme"] = track, THEME
+    write_loop(outdir or os.path.join(OUT, "Music", "Bunker"), f"{track}_{bpm}", st, sc)
+    print(f"bunker/{track}_{bpm}: {tr.N / SR:.1f}s, peak {np.max(np.abs(st)):.3f}, rms {np.sqrt((st ** 2).mean()):.3f}, "
+          f"LUFS~{lufs_approx(st.T):.1f}", flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sfx-only", action="store_true")
     ap.add_argument("--music-only", action="store_true")
+    ap.add_argument("--track", default="")
     ap.add_argument("--bpm", type=int, default=0)
     a = ap.parse_args()
     if not a.music_only:
         make_sfx.main(os.path.join(OUT, "Sfx"))
     if not a.sfx_only:
-        for b in ([a.bpm] if a.bpm else [130, 140, 150, 160]):
-            make_music(b)
+        for t in ([a.track] if a.track else TRACKS):
+            for b in ([a.bpm] if a.bpm else BPMS):
+                make_music(t, b)
