@@ -1,0 +1,1484 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: AfterHour Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: AfterHour
+  m_TableCollectionNameGuidString: 071532814d01a4ca2a3bf3ff667772c9
+  m_Entries:
+  - m_Id: 284155904
+    m_Key: ability.bats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933120
+    m_Key: ability.bats.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933121
+    m_Key: ability.bats.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933122
+    m_Key: ability.dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933123
+    m_Key: ability.dash.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933124
+    m_Key: ability.dash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933125
+    m_Key: ability.hypnose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933126
+    m_Key: ability.hypnose.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933127
+    m_Key: ability.hypnose.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933128
+    m_Key: ability.mist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933129
+    m_Key: ability.mist.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933130
+    m_Key: ability.mist.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933131
+    m_Key: ability.subwoofer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933132
+    m_Key: ability.subwoofer.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933133
+    m_Key: ability.subwoofer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933134
+    m_Key: ability.surf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933135
+    m_Key: ability.surf.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933136
+    m_Key: ability.surf.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933137
+    m_Key: ability.ult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933138
+    m_Key: ability.ult.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933139
+    m_Key: ability.ult.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933140
+    m_Key: banner.cleared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933141
+    m_Key: banner.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933142
+    m_Key: banner.wave.boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933143
+    m_Key: boss.crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933144
+    m_Key: boss.flees
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933145
+    m_Key: boss.intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933146
+    m_Key: boss.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933147
+    m_Key: boss.petrified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933148
+    m_Key: boss.phase2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933149
+    m_Key: boss.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933150
+    m_Key: chest.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933151
+    m_Key: chest.slot.q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933152
+    m_Key: chest.slot.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933153
+    m_Key: chest.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933154
+    m_Key: chest.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933155
+    m_Key: endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933156
+    m_Key: enemy.raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933157
+    m_Key: enemy.raver_glow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933158
+    m_Key: enemy.raver_tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933159
+    m_Key: enemy.raver_thrower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933160
+    m_Key: event.blackout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933161
+    m_Key: event.blackout.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933162
+    m_Key: event.glowparty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933163
+    m_Key: event.glowparty.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933164
+    m_Key: event.rush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933165
+    m_Key: event.rush.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933166
+    m_Key: event.tankwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933167
+    m_Key: event.tankwave.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933168
+    m_Key: float.block
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933169
+    m_Key: float.chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933170
+    m_Key: float.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933171
+    m_Key: float.levelUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933172
+    m_Key: float.poppers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933173
+    m_Key: float.secondLife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933174
+    m_Key: float.ultReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933175
+    m_Key: float.unbreakable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933176
+    m_Key: hint.aim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933177
+    m_Key: hint.chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933178
+    m_Key: hint.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933179
+    m_Key: hint.e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933180
+    m_Key: hint.levelup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933181
+    m_Key: hint.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933182
+    m_Key: hint.partner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933183
+    m_Key: hint.pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933184
+    m_Key: hint.q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933185
+    m_Key: hint.r
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933186
+    m_Key: hint.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933187
+    m_Key: hint.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933188
+    m_Key: hint.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933189
+    m_Key: hint.ult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933190
+    m_Key: hint.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933191
+    m_Key: hud.ability.cd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933192
+    m_Key: hud.ability.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933193
+    m_Key: hud.boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933194
+    m_Key: hud.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933195
+    m_Key: hud.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933196
+    m_Key: hud.level.pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933197
+    m_Key: hud.life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933198
+    m_Key: hud.marks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933199
+    m_Key: hud.music.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933200
+    m_Key: hud.music.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933201
+    m_Key: hud.partner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933202
+    m_Key: hud.paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933203
+    m_Key: hud.remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933204
+    m_Key: hud.ult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933205
+    m_Key: hud.ult.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933206
+    m_Key: hud.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933207
+    m_Key: hud.wave.endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933208
+    m_Key: hud.weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933209
+    m_Key: hud.weapon.katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933210
+    m_Key: hud.weapon.pistol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933211
+    m_Key: inter.healed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933212
+    m_Key: inter.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933213
+    m_Key: inter.next.mods
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933214
+    m_Key: inter.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933215
+    m_Key: inter.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933216
+    m_Key: inter.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933217
+    m_Key: item.b01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933218
+    m_Key: item.b01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933219
+    m_Key: item.b02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933220
+    m_Key: item.b02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933221
+    m_Key: item.b03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933222
+    m_Key: item.b03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933223
+    m_Key: item.b04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933224
+    m_Key: item.b04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933225
+    m_Key: item.b05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933226
+    m_Key: item.b05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933227
+    m_Key: item.b06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933228
+    m_Key: item.b06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933229
+    m_Key: item.b07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933230
+    m_Key: item.b07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933231
+    m_Key: item.b08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933232
+    m_Key: item.b08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933233
+    m_Key: item.b09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933234
+    m_Key: item.b09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933235
+    m_Key: item.b10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933236
+    m_Key: item.b10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933237
+    m_Key: item.c01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933238
+    m_Key: item.c01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933239
+    m_Key: item.c02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933240
+    m_Key: item.c02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933241
+    m_Key: item.c03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933242
+    m_Key: item.c03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933243
+    m_Key: item.c04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933244
+    m_Key: item.c04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933245
+    m_Key: item.c05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933246
+    m_Key: item.c05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933247
+    m_Key: item.c06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933248
+    m_Key: item.c06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933249
+    m_Key: item.c07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933250
+    m_Key: item.c07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933251
+    m_Key: item.c08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933252
+    m_Key: item.c08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933253
+    m_Key: item.c09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933254
+    m_Key: item.c09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933255
+    m_Key: item.c10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933256
+    m_Key: item.c10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933257
+    m_Key: item.c11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933258
+    m_Key: item.c11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933259
+    m_Key: item.c12.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933260
+    m_Key: item.c12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933261
+    m_Key: item.c13.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933262
+    m_Key: item.c13.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933263
+    m_Key: item.c14.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933264
+    m_Key: item.c14.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933265
+    m_Key: item.c15.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933266
+    m_Key: item.c15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933267
+    m_Key: item.c16.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933268
+    m_Key: item.c16.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933269
+    m_Key: item.c17.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933270
+    m_Key: item.c17.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933271
+    m_Key: item.c18.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933272
+    m_Key: item.c18.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933273
+    m_Key: item.c19.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933274
+    m_Key: item.c19.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933275
+    m_Key: item.c20.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933276
+    m_Key: item.c20.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933277
+    m_Key: item.c21.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933278
+    m_Key: item.c21.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933279
+    m_Key: item.c22.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933280
+    m_Key: item.c22.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933281
+    m_Key: item.c23.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933282
+    m_Key: item.c23.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933283
+    m_Key: item.c24.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933284
+    m_Key: item.c24.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933285
+    m_Key: item.c25.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933286
+    m_Key: item.c25.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933287
+    m_Key: item.c26.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933288
+    m_Key: item.c26.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933289
+    m_Key: item.c27.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933290
+    m_Key: item.c27.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933291
+    m_Key: item.c28.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933292
+    m_Key: item.c28.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933293
+    m_Key: item.c29.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933294
+    m_Key: item.c29.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933295
+    m_Key: item.c30.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933296
+    m_Key: item.c30.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933297
+    m_Key: item.c31.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933298
+    m_Key: item.c31.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933299
+    m_Key: item.c32.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933300
+    m_Key: item.c32.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933301
+    m_Key: item.c33.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933302
+    m_Key: item.c33.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933303
+    m_Key: item.c34.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933304
+    m_Key: item.c34.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933305
+    m_Key: item.c35.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933306
+    m_Key: item.c35.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933307
+    m_Key: item.i_atem.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933308
+    m_Key: item.i_atem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933309
+    m_Key: item.i_ausw.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933310
+    m_Key: item.i_ausw.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933311
+    m_Key: item.i_boss.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933312
+    m_Key: item.i_boss.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933313
+    m_Key: item.i_elem.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933314
+    m_Key: item.i_elem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933315
+    m_Key: item.i_jacke.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933316
+    m_Key: item.i_jacke.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933317
+    m_Key: item.i_knock.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933318
+    m_Key: item.i_knock.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933319
+    m_Key: item.i_nase.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933320
+    m_Key: item.i_nase.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933321
+    m_Key: item.i_speedult.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933322
+    m_Key: item.i_speedult.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933323
+    m_Key: item.i_sprung.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933324
+    m_Key: item.i_sprung.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933325
+    m_Key: item.i_ultw.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933326
+    m_Key: item.i_ultw.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933327
+    m_Key: item.i_weste.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933328
+    m_Key: item.i_weste.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933329
+    m_Key: item.i_wucht.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933330
+    m_Key: item.i_wucht.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933331
+    m_Key: item.l01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933332
+    m_Key: item.l01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933333
+    m_Key: item.l02.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933334
+    m_Key: item.l02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933335
+    m_Key: item.l03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933336
+    m_Key: item.l03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933337
+    m_Key: item.l04.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933338
+    m_Key: item.l04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933339
+    m_Key: item.l05.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933340
+    m_Key: item.l05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933341
+    m_Key: item.l06.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933342
+    m_Key: item.l06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933343
+    m_Key: item.l07.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933344
+    m_Key: item.l07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933345
+    m_Key: item.l08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933346
+    m_Key: item.l08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933347
+    m_Key: item.l09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933348
+    m_Key: item.l09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933349
+    m_Key: item.l10.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933350
+    m_Key: item.l10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933351
+    m_Key: item.l11.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933352
+    m_Key: item.l11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933353
+    m_Key: item.n01.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933354
+    m_Key: item.n01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933355
+    m_Key: item.n03.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933356
+    m_Key: item.n03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933357
+    m_Key: item.n08.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933358
+    m_Key: item.n08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933359
+    m_Key: item.n09.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933360
+    m_Key: item.n09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933361
+    m_Key: level.reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933362
+    m_Key: level.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933363
+    m_Key: level.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933364
+    m_Key: mod.blackout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933365
+    m_Key: mod.dmg_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933366
+    m_Key: mod.elites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933367
+    m_Key: mod.elites_more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933368
+    m_Key: mod.endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933369
+    m_Key: mod.glowparty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933370
+    m_Key: mod.hp_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933371
+    m_Key: mod.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933372
+    m_Key: mod.rush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933373
+    m_Key: mod.speed_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933374
+    m_Key: mod.tankwave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933375
+    m_Key: mod.traits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933376
+    m_Key: mod.traits_more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933377
+    m_Key: mod.unlock.raver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933378
+    m_Key: mod.unlock.raver_glow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933379
+    m_Key: mod.unlock.raver_tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933380
+    m_Key: mod.unlock.raver_thrower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933381
+    m_Key: mode.endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933382
+    m_Key: over.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933383
+    m_Key: over.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 300933384
+    m_Key: over.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127424
+    m_Key: pause.abort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127425
+    m_Key: pause.abort.ask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127426
+    m_Key: pause.abort.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127427
+    m_Key: pause.abort.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127428
+    m_Key: pause.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127429
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127430
+    m_Key: pause.stat.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127431
+    m_Key: pause.stat.kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127432
+    m_Key: pause.stat.marks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127433
+    m_Key: pause.stat.taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127434
+    m_Key: pause.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127435
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127436
+    m_Key: rarity.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127437
+    m_Key: rarity.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127438
+    m_Key: rarity.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127439
+    m_Key: rarity.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127440
+    m_Key: rarity.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127441
+    m_Key: set.lights
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127442
+    m_Key: set.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127443
+    m_Key: set.sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127444
+    m_Key: set.shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127445
+    m_Key: set.solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127446
+    m_Key: set.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127447
+    m_Key: shop.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127448
+    m_Key: shop.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127449
+    m_Key: shop.marks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127450
+    m_Key: shop.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127451
+    m_Key: shop.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127452
+    m_Key: shop.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127453
+    m_Key: shop.reroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127454
+    m_Key: shop.sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127455
+    m_Key: shop.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127456
+    m_Key: stat.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127457
+    m_Key: stat.atkSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127458
+    m_Key: stat.bossDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127459
+    m_Key: stat.crit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127460
+    m_Key: stat.critDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127461
+    m_Key: stat.dashCdPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127462
+    m_Key: stat.dashDist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127463
+    m_Key: stat.dmgPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127464
+    m_Key: stat.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127465
+    m_Key: stat.elemPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127466
+    m_Key: stat.interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127467
+    m_Key: stat.knock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127468
+    m_Key: stat.lifesteal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127469
+    m_Key: stat.luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127470
+    m_Key: stat.magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127471
+    m_Key: stat.maxHp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127472
+    m_Key: stat.meleeDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127473
+    m_Key: stat.range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127474
+    m_Key: stat.rangedDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127475
+    m_Key: stat.regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127476
+    m_Key: stat.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127477
+    m_Key: stat.ultDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127478
+    m_Key: stat.ultGain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127479
+    m_Key: stat.ultRadius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127480
+    m_Key: ui.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127481
+    m_Key: ui.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127482
+    m_Key: ui.diff.130
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127483
+    m_Key: ui.diff.140
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127484
+    m_Key: ui.diff.150
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127485
+    m_Key: ui.diff.160
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127486
+    m_Key: ui.difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127487
+    m_Key: ui.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127488
+    m_Key: ui.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127489
+    m_Key: ui.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127490
+    m_Key: ui.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127491
+    m_Key: ui.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127492
+    m_Key: ui.tagline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127493
+    m_Key: ui.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127494
+    m_Key: upgrade.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127495
+    m_Key: upgrade.atkSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127496
+    m_Key: upgrade.bossDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127497
+    m_Key: upgrade.crit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127498
+    m_Key: upgrade.critDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127499
+    m_Key: upgrade.dashCdPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127500
+    m_Key: upgrade.dashDist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127501
+    m_Key: upgrade.dmgPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127502
+    m_Key: upgrade.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127503
+    m_Key: upgrade.elemPct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127504
+    m_Key: upgrade.interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127505
+    m_Key: upgrade.knock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127506
+    m_Key: upgrade.lifesteal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127507
+    m_Key: upgrade.luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127508
+    m_Key: upgrade.magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127509
+    m_Key: upgrade.maxHp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127510
+    m_Key: upgrade.meleeDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127511
+    m_Key: upgrade.range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127512
+    m_Key: upgrade.rangedDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127513
+    m_Key: upgrade.regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127514
+    m_Key: upgrade.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127515
+    m_Key: upgrade.ultDmg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127516
+    m_Key: upgrade.ultGain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127517
+    m_Key: upgrade.ultRadius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127518
+    m_Key: win.endless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127519
+    m_Key: win.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127520
+    m_Key: win.sub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305127521
+    m_Key: win.title
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4609456412619964440
+  references:
+    version: 2
+    RefIds:
+    - rid: 4609456412619964440
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796774135859

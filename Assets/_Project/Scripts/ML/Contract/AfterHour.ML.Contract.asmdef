@@ -1,0 +1,8 @@
+{
+  "name": "AfterHour.ML.Contract",
+  "rootNamespace": "AfterHour.ML",
+  "references": ["AfterHour"],
+  "includePlatforms": [],
+  "autoReferenced": true,
+  "defineConstraints": []
+}

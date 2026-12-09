@@ -1,6 +1,6 @@
 {
   "name": "AfterHour.Tests.EditMode",
-  "references": ["AfterHour","AfterHour.Editor","UnityEngine.TestRunner","UnityEditor.TestRunner","Unity.Localization","Unity.Localization.Editor"],
+  "references": ["AfterHour","AfterHour.ML.Contract","AfterHour.Editor","UnityEngine.TestRunner","UnityEditor.TestRunner","Unity.Localization","Unity.Localization.Editor"],
   "includePlatforms": ["Editor"],
   "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll"],
