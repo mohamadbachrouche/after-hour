@@ -26,7 +26,8 @@ namespace AfterHour.Editor
                 scenes = scenes,
                 locationPathName = "Builds/Mac/AfterHour.app",
                 target = BuildTarget.StandaloneOSX,
-                options = BuildOptions.None,
+                // AH_DEV=1 → development build (profiler markers for the -afterhourDiag hitch log)
+                options = System.Environment.GetEnvironmentVariable("AH_DEV") == "1" ? BuildOptions.Development : BuildOptions.None,
             };
             var report = BuildPipeline.BuildPlayer(opts);
             Debug.Log($"[AfterHour] Build {report.summary.result}: {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalErrors} errors, {report.summary.totalTime}");

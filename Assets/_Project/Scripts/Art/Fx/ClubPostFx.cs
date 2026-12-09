@@ -72,6 +72,7 @@ namespace AfterHour.Art.Fx
             {
                 var data = rig.Camera.GetUniversalAdditionalCameraData();
                 data.renderPostProcessing = true;
+                data.antialiasing = AntialiasingMode.FastApproximateAntialiasing;   // MSAA is off for performance
             }
             var clubProfile = LoadOrBuild("ClubVolume", ConfigureClub, p => p.TryGet(out Bloom _) && p.TryGet(out ChromaticAberration _));
             _club = MakeVolume("ClubVolume", clubProfile, 10f, 1f);

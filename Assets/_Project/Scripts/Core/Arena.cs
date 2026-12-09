@@ -49,6 +49,11 @@ namespace AfterHour.Core
         public RunState Run { get; private set; }
         public SimScheduler Scheduler { get; private set; }
 
+        /// <summary>Diagnostics only: wall-clock ms spent in Step since the last read (see AutoplayDirector).</summary>
+        public double StepMsAccum;
+        public int StepCountAccum;
+        readonly System.Diagnostics.Stopwatch _sw = new System.Diagnostics.Stopwatch();
+
         readonly List<IArenaSystem> _systems = new List<IArenaSystem>();
         readonly Dictionary<Type, object> _services = new Dictionary<Type, object>();
         bool _initialised;
@@ -126,10 +131,12 @@ namespace AfterHour.Core
             // Intermission also ticks: the player walks around (shop, chest) while no vampires exist.
             if (Phase != RunPhase.Playing && Phase != RunPhase.Intermission) return;
             float dt = fixedDt;
+            _sw.Restart();
             SimTime += dt; TickCount++;
             Roster.TickAll(dt);
             for (int i = 0; i < _systems.Count; i++) _systems[i].SimTick(dt);
             Roster.Cleanup();
+            StepMsAccum += _sw.Elapsed.TotalMilliseconds; StepCountAccum++;
         }
 
         void Update()

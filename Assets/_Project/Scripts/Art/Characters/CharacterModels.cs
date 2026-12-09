@@ -70,7 +70,7 @@ namespace AfterHour.Art
             var animator = model.GetComponentInChildren<Animator>(true);
             if (animator != null) { animator.runtimeAnimatorController = null; animator.enabled = false; }
             var anim = model.GetComponentInChildren<Animation>(true);
-            if (anim != null) { anim.playAutomatically = false; anim.animatePhysics = false; }
+            if (anim != null) { anim.playAutomatically = false; anim.animatePhysics = false; anim.cullingType = AnimationCullingType.BasedOnRenderers; }
 
             var cm = new CharacterModel { Root = root, Pivot = pivot, Anim = anim, Role = role, Elite = elite };
             ApplyMaterials(model, role, elite);

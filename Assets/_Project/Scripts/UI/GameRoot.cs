@@ -75,9 +75,12 @@ namespace AfterHour.UI
             Art.Attach(Arena, Rig);
 
             // audio listens to events only (music clock raises presentation-only beat/drop events)
-            Audio = new GameObject("Audio").AddComponent<AfterHour.Audio.AudioDirector>();
-            Audio.transform.SetParent(transform, false);
-            Audio.Bind(Arena);
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourNoAudio") < 0)   // A/B perf switch
+            {
+                Audio = new GameObject("Audio").AddComponent<AfterHour.Audio.AudioDirector>();
+                Audio.transform.SetParent(transform, false);
+                Audio.Bind(Arena);
+            }
 
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();

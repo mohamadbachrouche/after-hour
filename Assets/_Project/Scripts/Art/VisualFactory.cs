@@ -14,6 +14,11 @@ namespace AfterHour.Art
     {
         /// <summary>Returns a new object named "Visual" (not yet parented), or null for "no visual".</summary>
         GameObject Create(SimEntity entity, Arena arena);
+        /// <summary>
+        /// The entity is about to be destroyed: a pooling factory may take its visual back (reparent it and
+        /// return true). Wrapping factories must forward to their inner factory. Default: not pooled.
+        /// </summary>
+        bool Release(SimEntity entity, GameObject visual) => false;
     }
 
     /// <summary>Shared URP Lit materials, one per colour (and emissive variant), created once and cached.</summary>

@@ -19,9 +19,10 @@ namespace AfterHour.Art.Fx
             if (System.Array.IndexOf(args, "-afterhourNoFx") >= 0) return;       // A/B switch for performance checks
             root.transform.SetParent(art.transform, false);
             var state = art.gameObject.GetComponent<ClubLightingState>() ?? art.gameObject.AddComponent<ClubLightingState>();
-            root.AddComponent<ClubLighting>().Attach(arena, rig, state);
-            root.AddComponent<ClubPostFx>().Attach(arena, rig);
-            root.AddComponent<ClubVfx>().Attach(arena);
+            // A/B switches for performance checks: -afterhourNoLights / -afterhourNoPost / -afterhourNoVfx
+            if (System.Array.IndexOf(args, "-afterhourNoLights") < 0) root.AddComponent<ClubLighting>().Attach(arena, rig, state);
+            if (System.Array.IndexOf(args, "-afterhourNoPost") < 0) root.AddComponent<ClubPostFx>().Attach(arena, rig);
+            if (System.Array.IndexOf(args, "-afterhourNoVfx") < 0) root.AddComponent<ClubVfx>().Attach(arena);
         }
     }
 }

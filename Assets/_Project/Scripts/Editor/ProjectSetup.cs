@@ -32,10 +32,14 @@ namespace AfterHour.Editor
                 AssetDatabase.CreateAsset(urp, UrpAssetPath);
             }
             urp.supportsHDR = true;
-            urp.msaaSampleCount = 4;
+            // performance budget for a MacBook Air M3 at 1920 px (60 fps): no MSAA (FXAA on the camera),
+            // one shadow cascade, short shadow distance, max 4 additional lights per object
+            urp.msaaSampleCount = 1;
             urp.renderScale = 1f;
-            urp.shadowDistance = 60f;
-            urp.supportsCameraDepthTexture = true;
+            urp.shadowDistance = 40f;
+            urp.shadowCascadeCount = 1;
+            urp.maxAdditionalLightsCount = 4;
+            urp.supportsCameraDepthTexture = false;   // nothing samples scene depth; saves a depth copy
             urp.supportsCameraOpaqueTexture = false;
             EditorUtility.SetDirty(urp);
 
@@ -48,6 +52,10 @@ namespace AfterHour.Editor
             }
 
             PlayerSettings.colorSpace = ColorSpace.Linear;
+            // ~50 skinned characters on screen in late waves: skin on the GPU (compute), not the CPU
+            PlayerSettings.gpuSkinning = true;
+            PlayerSettings.graphicsJobs = true;
+            PlayerSettings.enableFrameTimingStats = true;   // CPU/GPU frame timings for the -afterhourDiag log
             PlayerSettings.companyName = "HTW Berlin – After Hour Team";
             PlayerSettings.productName = "After Hour";
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "de.htw.afterhour");

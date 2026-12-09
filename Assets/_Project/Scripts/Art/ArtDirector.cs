@@ -49,6 +49,7 @@ namespace AfterHour.Art
             ArtModules.RunAll(arena, rig, this);
             if (!SkipGreyboxClub) BuildClub();
             arena.Events.EntitySpawned += OnSpawned;
+            arena.Events.EntityRemoved += OnRemoved;
             arena.Events.DamageDealt += OnDamage;
             // entities that already exist (heroes spawned by installers)
             foreach (EntityKind k in System.Enum.GetValues(typeof(EntityKind)))
@@ -61,7 +62,7 @@ namespace AfterHour.Art
 
         void OnDestroy()
         {
-            if (_arena != null && _arena.Events != null) { _arena.Events.EntitySpawned -= OnSpawned; _arena.Events.DamageDealt -= OnDamage; }
+            if (_arena != null && _arena.Events != null) { _arena.Events.EntitySpawned -= OnSpawned; _arena.Events.EntityRemoved -= OnRemoved; _arena.Events.DamageDealt -= OnDamage; }
         }
 
         // ------------------------------------------------------------------ entities
@@ -80,6 +81,19 @@ namespace AfterHour.Art
             {
                 if (!_warned) { _warned = true; Debug.LogWarning("[AfterHour] visual creation failed (gameplay continues): " + ex.Message); }
             }
+        }
+
+        /// <summary>Lets a pooling factory recycle the visual before the entity's GameObject is destroyed.</summary>
+        void OnRemoved(SimEntity e)
+        {
+            if (e == null || !_handles.TryGetValue(e, out var h)) return;
+            if (h.Renderers != null) for (int i = 0; i < h.Renderers.Length; i++) if (h.Renderers[i] != null) h.Renderers[i].SetPropertyBlock(null);
+            _handles.Remove(e);
+            _flashing.Remove(h);
+            var vis = e.transform.Find("Visual");
+            if (vis == null || Factory == null) return;
+            try { Factory.Release(e, vis.gameObject); }
+            catch (System.Exception ex) { Debug.LogWarning("[AfterHour] visual release failed: " + ex.Message); }
         }
 
         void OnDamage(SimEntity victim, DamageInfo hit, float applied)
@@ -136,9 +150,17 @@ namespace AfterHour.Art
             }
         }
 
+        /// <summary>Max new floating numbers per rendered frame: each one rebuilds a TMP mesh, and late waves
+        /// produce dozens of hits per frame. Crits and hero damage always show.</summary>
+        const int MaxNumbersPerFrame = 3;
+        int _numFrame = -1, _numsThisFrame;
+
         void ShowNumber(SimEntity victim, float applied, bool crit)
         {
             if (_nums == null) return;
+            if (_numFrame != Time.frameCount) { _numFrame = Time.frameCount; _numsThisFrame = 0; }
+            if (_numsThisFrame >= MaxNumbersPerFrame && !crit && victim.Team != Team.Heroes) return;
+            _numsThisFrame++;
             int i = _numNext; _numNext = (_numNext + 1) % PoolSize;
             var t = _nums[i]; if (t == null) return;
             int v = Mathf.Clamp(Mathf.RoundToInt(applied), 0, 999);

@@ -51,6 +51,50 @@ namespace AfterHour.Art
             }
         }
 
+        // ---------------- pooling of vampire models (instantiating skinned models mid-wave causes hitches)
+        readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Stack<CharacterModel>> _pool = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.Stack<CharacterModel>>();
+        readonly System.Collections.Generic.Dictionary<GameObject, CharacterModel> _models = new System.Collections.Generic.Dictionary<GameObject, CharacterModel>();
+        Transform _poolRoot;
+
+        static bool Pooled(string role) => role == CharacterModels.Raver || role == CharacterModels.RaverGlow || role == CharacterModels.RaverTank || role == CharacterModels.RaverThrower;
+        static string PoolKey(string role, bool elite) => elite ? role + "+e" : role;
+
+        Transform PoolRoot()
+        {
+            if (_poolRoot == null) { var go = new GameObject("CharacterPool"); go.SetActive(false); Object.DontDestroyOnLoad(go); _poolRoot = go.transform; }
+            return _poolRoot;
+        }
+
+        /// <summary>Builds models ahead of time (at load) so waves never instantiate skinned meshes.</summary>
+        public void Prewarm(string role, bool elite, int count)
+        {
+            var key = PoolKey(role, elite);
+            if (!_pool.TryGetValue(key, out var st)) _pool[key] = st = new System.Collections.Generic.Stack<CharacterModel>();
+            for (int i = 0; i < count; i++)
+            {
+                var cm = CharacterModels.Build(_lib, role, elite);
+                if (cm == null) return;
+                cm.Root.transform.SetParent(PoolRoot(), false);
+                _models[cm.Root] = cm;
+                st.Push(cm);
+            }
+        }
+
+        public bool Release(SimEntity e, GameObject visual)
+        {
+            if (visual != null && _models.TryGetValue(visual, out var cm) && Pooled(cm.Role))
+            {
+                var anim = visual.GetComponent<CharacterAnimator>();
+                if (anim != null) Object.Destroy(anim);
+                visual.transform.SetParent(PoolRoot(), false);
+                var key = PoolKey(cm.Role, cm.Elite);
+                if (!_pool.TryGetValue(key, out var st)) _pool[key] = st = new System.Collections.Generic.Stack<CharacterModel>();
+                st.Push(cm);
+                return true;
+            }
+            return _fallback != null && _fallback.Release(e, visual);
+        }
+
         public GameObject Create(SimEntity e, Arena arena)
         {
             string role = RoleOf(e.VisualKey ?? "");
@@ -59,7 +103,13 @@ namespace AfterHour.Art
                 try
                 {
                     bool elite = e is VampireBody v ? v.Elite : (e.Kind == EntityKind.Vampire && e.VisualScale > 1.2f && role != CharacterModels.RaverTank);
-                    var cm = CharacterModels.Build(_lib, role, elite);
+                    CharacterModel cm = null;
+                    if (Pooled(role) && _pool.TryGetValue(PoolKey(role, elite), out var st) && st.Count > 0) cm = st.Pop();
+                    else
+                    {
+                        cm = CharacterModels.Build(_lib, role, elite);
+                        if (cm != null) _models[cm.Root] = cm;
+                    }
                     if (cm != null && cm.Anim != null)
                     {
                         cm.Root.AddComponent<CharacterAnimator>().Setup(cm, e, arena, Hub, KindOf(role));
@@ -82,11 +132,17 @@ namespace AfterHour.Art
         [ArtModule(10)]
         static void Attach(Arena arena, CameraRig rig, ArtDirector art)
         {
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-afterhourNoChars") >= 0) return;   // A/B perf switch
             var lib = CharacterLibrary.Load();
             if (lib == null || lib.Entries.Count == 0) { Debug.LogWarning("[AfterHour] CharacterLibrary missing (Tools > AfterHour > Build Character Library); using primitives."); return; }
             if (!ToonMaterials.Available) Debug.LogWarning("[AfterHour] AfterHour/Toon material templates missing; characters use fallback materials.");
             var factory = new ModelVisualFactory(art.Factory, lib, arena);
             art.Factory = factory;
+            // prewarm the pool so mid-wave spawns never instantiate skinned models
+            factory.Prewarm(CharacterModels.Raver, false, 16); factory.Prewarm(CharacterModels.RaverGlow, false, 10);
+            factory.Prewarm(CharacterModels.RaverTank, false, 10); factory.Prewarm(CharacterModels.RaverThrower, false, 10);
+            factory.Prewarm(CharacterModels.Raver, true, 3); factory.Prewarm(CharacterModels.RaverGlow, true, 3);
+            factory.Prewarm(CharacterModels.RaverTank, true, 3); factory.Prewarm(CharacterModels.RaverThrower, true, 3);
             var go = new GameObject("BossBooth");
             go.transform.SetParent(art.transform, false);
             go.AddComponent<BossBoothDecor>().Attach(arena, lib, factory.Hub);

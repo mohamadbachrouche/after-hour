@@ -13,6 +13,7 @@ namespace AfterHour.Art.Props
         [ArtModule(15)]
         static void Attach(Arena a, CameraRig rig, ArtDirector art)
         {
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-afterhourNoProps") >= 0) return;   // A/B perf switch
             art.Factory = new PropVisualFactory(art.Factory);
         }
     }
@@ -26,6 +27,9 @@ namespace AfterHour.Art.Props
     {
         readonly IVisualFactory _inner;
         public PropVisualFactory(IVisualFactory inner) { _inner = inner ?? new PrimitiveVisualFactory(); }
+
+        /// <summary>Props are cheap and not pooled; forward so the character factory can recycle its models.</summary>
+        public bool Release(SimEntity e, GameObject visual) => _inner.Release(e, visual);
 
         static readonly Color Gold = new Color(1f, 0.78f, 0.14f);
         static readonly Color Blue = new Color(0.2f, 0.45f, 1f);

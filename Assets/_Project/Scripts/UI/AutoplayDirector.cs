@@ -28,6 +28,13 @@ namespace AfterHour.UI
         int _shotIndex;
         bool _god, _jumped, _showcase, _showcaseDone, _diag;
         float _nextDiag;
+        readonly FrameTiming[] _ft = new FrameTiming[1];
+        static readonly string[] Markers = { "PlayerLoop", "FixedUpdate.ScriptRunBehaviourFixedUpdate", "Update.ScriptRunBehaviourUpdate", "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+            "PreLateUpdate.DirectorUpdateAnimationBegin", "PostLateUpdate.UpdateAllRenderers", "PostLateUpdate.FinishFrameRendering", "Gfx.WaitForPresentOnGfxThread", "GC.Collect",
+            "PreLateUpdate.UpdateCanvasRectTransform", "PostLateUpdate.PlayerUpdateCanvases", "UGUI.Rendering.UpdateBatches", "Canvas.SendWillRenderCanvases", "PostLateUpdate.UpdateAudio",
+            "Update.DirectorUpdate", "PreUpdate.PhysicsUpdate", "FixedUpdate.PhysicsFixedUpdate", "Physics.Processing", "Physics2D.Simulate", "PostLateUpdate.UpdateSubstance", "Initialization.PlayerUpdateTime",
+            "WaitForTargetFPS", "Semaphore.WaitForSignal", "Gfx.WaitForGfxCommandsFromMainThread", "PostLateUpdate.PresentAfterDraw", "Inl_RenderCameraStack", "RenderPipelineManager.DoRenderLoop_Internal()" };
+        Unity.Profiling.ProfilerRecorder[] _rec;
         float _showcaseAt;
         int _startWave;
         string _benchFile;
@@ -51,6 +58,7 @@ namespace AfterHour.UI
             QuitAfter = ArgF("-afterhourQuitAfter", QuitAfter);
             TimeScale = ArgF("-afterhourTimeScale", TimeScale);
             Time.timeScale = TimeScale;
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourNoVsync") >= 0) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1; }
             if (!string.IsNullOrEmpty(ShotDir)) Directory.CreateDirectory(ShotDir);
             _start = Time.realtimeSinceStartup;
             _nextShot = 2f;
@@ -122,6 +130,26 @@ namespace AfterHour.UI
         {
             if (Arena == null || !Arena.IsInitialised) return;
             if (!_jumped && _startWave > 1 && Arena.Phase == RunPhase.Playing) { _jumped = true; JumpToWave(_startWave); }
+            if (_diag)
+            {
+                FrameTimingManager.CaptureFrameTimings();
+                uint n = FrameTimingManager.GetLatestTimings(1, _ft);
+                double step = Arena.StepMsAccum; int steps = Arena.StepCountAccum; Arena.StepMsAccum = 0; Arena.StepCountAccum = 0;
+                if (_rec == null)
+                {
+                    _rec = new Unity.Profiling.ProfilerRecorder[Markers.Length];
+                    for (int i = 0; i < Markers.Length; i++) _rec[i] = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Internal, Markers[i]);
+                }
+                if (Time.unscaledDeltaTime > 0.04f && Time.realtimeSinceStartup - _start > 3f)
+                {
+                    var sbm = new System.Text.StringBuilder("[AfterHour] MARKERS");
+                    for (int i = 0; i < _rec.Length; i++) if (_rec[i].Valid && _rec[i].LastValue > 2_000_000) sbm.Append(' ').Append(Markers[i]).Append('=').Append((_rec[i].LastValue / 1e6).ToString("F1"));
+                    Debug.Log(sbm.ToString());
+                }
+                if (Time.unscaledDeltaTime > 0.04f && Time.realtimeSinceStartup - _start > 3f)
+                    Debug.Log($"[AfterHour] HITCH {Time.unscaledDeltaTime * 1000f:F0} ms t={Time.realtimeSinceStartup - _start:F1} alive={Arena.Roster.Count(EntityKind.Vampire)} sim={step:F1}ms/{steps} steps " +
+                              (n > 0 ? $"cpuMain={_ft[0].cpuMainThreadFrameTime:F1} cpuRender={_ft[0].cpuRenderThreadFrameTime:F1} gpu={_ft[0].gpuFrameTime:F1}" : "no-frametiming"));
+            }
             if (_diag && Time.realtimeSinceStartup > _nextDiag)
             {
                 _nextDiag = Time.realtimeSinceStartup + 5f;

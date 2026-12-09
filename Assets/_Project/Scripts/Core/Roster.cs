@@ -75,6 +75,7 @@ namespace AfterHour.Core
                     if (e == null) { list.RemoveAt(i); continue; }
                     if (!e.Removed) continue;
                     list.RemoveAt(i);
+                    _arena.Events.RaiseRemoved(e);
                     DestroyGo(e.gameObject);
                 }
             }
@@ -86,7 +87,7 @@ namespace AfterHour.Core
             for (int k = 0; k < _byKind.Length; k++)
             {
                 if (keepHeroes && (k == (int)EntityKind.Player || k == (int)EntityKind.Partner)) continue;
-                foreach (var e in _byKind[k]) if (e != null) DestroyGo(e.gameObject);
+                foreach (var e in _byKind[k]) if (e != null) { _arena.Events.RaiseRemoved(e); DestroyGo(e.gameObject); }
                 _byKind[k].Clear();
             }
             _pendingAdd.Clear();

@@ -29,6 +29,8 @@ namespace AfterHour.Core
         public event Action<SimEntity, DamageInfo, float> DamageDealt;     // victim, hit, applied
         public event Action<SimEntity, DamageInfo> EntityKilled;           // victim, killing hit
         public event Action<SimEntity> EntitySpawned;
+        /// <summary>Raised right before a removed entity's GameObject is destroyed (art can recycle its visual).</summary>
+        public event Action<SimEntity> EntityRemoved;
         public event Action<int> LevelUp;                                   // new level
         public event Action<int, int> CurrencyChanged;                      // delta, total
         public event Action<string> ItemBought;                             // item id
@@ -48,6 +50,7 @@ namespace AfterHour.Core
         public void RaiseDamage(SimEntity v, in DamageInfo h, float applied) => DamageDealt?.Invoke(v, h, applied);
         public void RaiseKilled(SimEntity v, in DamageInfo h) => EntityKilled?.Invoke(v, h);
         public void RaiseSpawned(SimEntity e) => EntitySpawned?.Invoke(e);
+        public void RaiseRemoved(SimEntity e) => EntityRemoved?.Invoke(e);
         public void RaiseLevelUp(int lvl) => LevelUp?.Invoke(lvl);
         public void RaiseCurrency(int delta, int total) => CurrencyChanged?.Invoke(delta, total);
         public void RaiseItemBought(string id) => ItemBought?.Invoke(id);
