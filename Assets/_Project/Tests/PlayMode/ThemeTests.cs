@@ -11,7 +11,7 @@ namespace AfterHour.Tests.PlayMode
     /// <summary>
     /// Both club styles boot and play: Neon (the frozen overnight build) and Bunker (Berlin techno restyle). For each
     /// theme the shell must build that theme's club + lighting, play that theme's music set, and dress the vampires
-    /// accordingly (Bunker vampires wear procedural capes, Neon ravers do not; the boss had a cape in both). Restores the player's style preference.
+    /// accordingly (both styles: every vampire wears a procedural cape). Restores the player's style preference.
     /// </summary>
     public class ThemeTests
     {
@@ -95,8 +95,8 @@ namespace AfterHour.Tests.PlayMode
             Assert.AreSame(expected, src.clip, "music set follows the theme");
             Assert.IsTrue(src.isPlaying, "music playing");
 
-            // regular vampires (models named after their role) wear capes only in the Bunker theme;
-            // the boss on the DJ booth had a cape in the overnight build too, so it is not counted
+            // regular vampires (models named after their role) wear capes in both themes;
+            // the boss on the DJ booth is not counted
             bool anyCape = false;
             foreach (var t in _go.GetComponentsInChildren<Transform>(true))
             {
@@ -105,7 +105,7 @@ namespace AfterHour.Tests.PlayMode
                     if (p.name.StartsWith("raver")) { anyCape = true; break; }
                 if (anyCape) break;
             }
-            Assert.AreEqual(!neon, anyCape, "vampire capes");
+            Assert.IsTrue(anyCape, "vampire capes (" + (neon ? "Neon" : "Bunker") + ")");
         }
     }
 }

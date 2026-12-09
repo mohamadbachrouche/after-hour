@@ -88,6 +88,7 @@ namespace AfterHour.Art
             if (anim != null) { anim.playAutomatically = false; anim.animatePhysics = false; anim.cullingType = AnimationCullingType.BasedOnRenderers; }
 
             var cm = new CharacterModel { Root = root, Pivot = pivot, Anim = anim, Role = role, Elite = elite };
+            if (IsVampire(role)) VampireClothing.Cover(model.transform);   // long sleeves + trousers instead of bare skin
             ApplyMaterials(model, role, elite);
             Normalise(model.transform, cm, HeightOf(role));
             float bulk = BulkOf(role);
@@ -187,6 +188,8 @@ namespace AfterHour.Art
                 case "Eyebrows": if (role != RaverTank) return L(C(0.05f, 0.04f, 0.05f)); break;
             }
             bool hero = role == Player || role == Partner;
+            if (m == VampireClothing.SleeveName) return L(SleeveColor(role));
+            if (m == VampireClothing.LegName) return L(TrouserColor(role));
             switch (role)
             {
                 case Player:
@@ -289,6 +292,21 @@ namespace AfterHour.Art
             return L(c);
         }
 
+        /// <summary>Colour of the long sleeves / torso cover: the jacket colour of the role.</summary>
+        static Color SleeveColor(string role)
+        {
+            switch (role)
+            {
+                case RaverThrower: return C(0.32f, 0.03f, 0.06f);
+                case RaverTank: return C(0.03f, 0.03f, 0.035f);
+                case Boss: return Blood;
+                default: return VampBlack;
+            }
+        }
+
+        /// <summary>Colour of the trouser legs.</summary>
+        static Color TrouserColor(string role) => role == RaverTank || role == Boss ? VampBlack : VampCloth;
+
         // ------------------------------------------------------------------ accessories
         static Mesh _cube, _cylinder, _sphere;
 
@@ -368,7 +386,7 @@ namespace AfterHour.Art
         {
             var eyeMat = ToonMaterials.Get(new Color(1f, 0.08f, 0.08f), new ToonStyle { Rim = Color.white, RimStrength = 0.2f, Outline = Color.black, OutlineWidth = 0f, Emission = new Color(6f, 0.25f, 0.2f), Bands = -1f }, ToonKind.Emissive);
             var fangMat = ToonMaterials.Get(new Color(1f, 1f, 1f), new ToonStyle { Rim = Color.white, RimStrength = 0.3f, Outline = Color.black, OutlineWidth = 0f, Emission = new Color(0.6f, 0.6f, 0.6f), Bands = -1f }, ToonKind.Emissive);
-            var outer = ToonMaterials.Get(VampBlack, new ToonStyle { Rim = VampRim, RimStrength = 0.9f, Outline = new Color(0.1f, 0f, 0.02f), OutlineWidth = 2.6f, Emission = Color.black, Bands = -1f }, ToonKind.Char);
+            var outer = ToonMaterials.Get(VampBlack, new ToonStyle { Rim = VampRim, RimStrength = 0.9f, Outline = cm.Elite ? Gold : new Color(0.1f, 0f, 0.02f), OutlineWidth = cm.Elite ? 3f : 2.6f, Emission = Color.black, Bands = -1f }, ToonKind.Char);
             var lining = ToonMaterials.Get(BloodBright, new ToonStyle { Rim = new Color(1.6f, 0.2f, 0.2f), RimStrength = 0.8f, Outline = new Color(0.1f, 0f, 0.02f), OutlineWidth = 0f, Emission = new Color(0.25f, 0f, 0.02f), Bands = -1f }, ToonKind.Char);
             Vector3 up = Vector3.up, fwd = Vector3.forward, right = Vector3.right;
 
@@ -387,85 +405,9 @@ namespace AfterHour.Art
                 Part(PrimitiveType.Cube, "FangR", head, mouth + right * L * 0.07f, Quaternion.identity, fs, fangMat);
             }
 
-            var chest = Bone(model, "Chest") ?? Bone(model, "Torso") ?? Bone(model, "Spine");
-            var neck = Bone(model, "Neck") ?? chest;
-            if (chest == null) return;
             float capeLen = role == RaverGlow ? 0.34f : role == RaverTank ? 0.55f : role == Boss ? 0.52f : 0.5f;
             float capeW = role == RaverTank ? 0.36f : role == Boss ? 0.34f : role == RaverGlow ? 0.26f : 0.32f;
-            float k = H;
-            // cape hangs from the shoulders behind the back (models face +z); lining sits just in front of the outer layer
-            Vector3 top = chest.position + Vector3.back * k * 0.08f + up * k * 0.035f;
-            var capeRot = Quaternion.Euler(14f, 0f, 0f);   // +x tilt: the hem flares out behind the legs
-            var capeGo = new GameObject("Cape");
-            capeGo.AddComponent<MeshFilter>().sharedMesh = CapeMesh();
-            capeGo.AddComponent<MeshRenderer>().sharedMaterials = new[] { outer, lining };
-            capeGo.transform.SetPositionAndRotation(top, capeRot);
-            capeGo.transform.localScale = new Vector3(capeW, capeLen, capeW) * k;
-            capeGo.transform.SetParent(chest, true);
-            cm.Cape = capeGo.transform;
-            // high collar: two panels flaring out and up behind the neck (the classic Dracula silhouette from above)
-            if (neck != null)
-            {
-                Vector3 nb = neck.position + Vector3.back * k * 0.045f + up * k * 0.0f;
-                for (int sd = -1; sd <= 1; sd += 2)
-                {
-                    var rot = Quaternion.Euler(20f, sd * 28f, sd * -22f);
-                    Vector3 p = nb + right * sd * k * 0.055f + up * k * 0.03f;
-                    Part(PrimitiveType.Cube, "Collar", neck, p, rot, new Vector3(0.08f, 0.09f, 0.012f) * k, outer);
-                    Part(PrimitiveType.Cube, "CollarLining", neck, p + rot * Vector3.forward * 0.008f * k, rot, new Vector3(0.07f, 0.08f, 0.006f) * k, lining);
-                }
-            }
-        }
-
-        static Mesh _capeMesh;
-
-        /// <summary>
-        /// Unit cape (hangs from the origin down to y = -1, bottom width 1): narrow at the shoulders, flaring and wrapping
-        /// around the back (-z), with a pointed scalloped hem. Two submeshes: 0 = outside (faces -z), 1 = blood-red lining.
-        /// Built once and shared by every vampire.
-        /// </summary>
-        static Mesh CapeMesh()
-        {
-            if (_capeMesh != null) return _capeMesh;
-            const int nx = 8, ny = 6;
-            const float topW = 0.5f, bulge = 0.22f, flare = 0.18f, hem = 0.12f, liningGap = 0.01f;
-            int row = nx + 1, n = row * (ny + 1);
-            var v = new Vector3[n * 2];
-            for (int j = 0; j <= ny; j++)
-            {
-                float t = j / (float)ny;
-                float w = Mathf.Lerp(topW, 1f, Mathf.Sqrt(t));
-                for (int i = 0; i <= nx; i++)
-                {
-                    float u = i / (float)nx * 2f - 1f;                       // -1..1 across
-                    float y = -t;
-                    if (j == ny && (i % 2) == 0) y -= hem;                   // points of the hem
-                    float z = -bulge * (1f - u * u) * (0.45f + 0.55f * t) - flare * t * t;
-                    v[j * row + i] = new Vector3(u * w * 0.5f, y, z);
-                    v[n + j * row + i] = new Vector3(u * w * 0.5f, y, z + liningGap);
-                }
-            }
-            var outerTris = new int[nx * ny * 6];
-            var innerTris = new int[nx * ny * 6];
-            int o = 0;
-            for (int j = 0; j < ny; j++)
-                for (int i = 0; i < nx; i++)
-                {
-                    int a = j * row + i, b = a + 1, c = a + row, d = c + 1;
-                    // outside faces -z (away from the back)
-                    outerTris[o] = a; outerTris[o + 1] = b; outerTris[o + 2] = c;
-                    outerTris[o + 3] = b; outerTris[o + 4] = d; outerTris[o + 5] = c;
-                    innerTris[o] = n + a; innerTris[o + 1] = n + c; innerTris[o + 2] = n + b;
-                    innerTris[o + 3] = n + b; innerTris[o + 4] = n + c; innerTris[o + 5] = n + d;
-                    o += 6;
-                }
-            var m = new Mesh { name = "VampireCape", vertices = v, subMeshCount = 2 };
-            m.SetTriangles(outerTris, 0);
-            m.SetTriangles(innerTris, 1);
-            m.RecalculateNormals();
-            m.RecalculateBounds();
-            _capeMesh = m;
-            return m;
+            VampireClothing.AddCloak(model, cm, H, capeLen, capeW, outer, lining);
         }
 
         /// <summary>Centre of the hand in bind pose (between the wrist and the middle finger root).</summary>

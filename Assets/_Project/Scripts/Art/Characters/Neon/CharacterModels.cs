@@ -9,13 +9,15 @@ namespace AfterHour.Art.Neon
     /// imported materials by cached AfterHour/Toon materials (palette per role: heroes cyan rim, vampires pale skin +
     /// emissive red eyes + role colour, elites brighter with a gold outline), normalises the height and attaches the
     /// procedural accessories (sunglasses, glowsticks, bottle, headphones, cape, guns). Presentation only.
-    /// Neon theme: frozen copy of this file as it was in the overnight build (commit 027b323), selected by
-    /// <see cref="AfterHour.Core.ThemePrefs"/>. Keep it unchanged so the original look stays available.
+    /// Neon theme: copy of this file as it was in the overnight build (commit 027b323), selected by
+    /// <see cref="AfterHour.Core.ThemePrefs"/>. Only the vampires changed since (user request): long sleeves + trousers in the
+    /// role colours (<see cref="VampireClothing.Cover"/>) and a cloak with a neon lining; everything else is the overnight look.
     /// </summary>
     public static class CharacterModels
     {
         public const string Player = "player", Partner = "partner", Raver = "raver", RaverGlow = "raver_glow",
             RaverThrower = "raver_thrower", RaverTank = "raver_tank", Boss = "boss";
+        static bool IsVampire(string role) => role == Raver || role == RaverGlow || role == RaverThrower || role == RaverTank || role == Boss;
         public static readonly string[] AllRoles = { Player, Partner, Raver, RaverGlow, RaverThrower, RaverTank, Boss };
 
         struct Look { public Color Color; public Color Emission; public bool Emissive; public bool Map; }
@@ -62,6 +64,7 @@ namespace AfterHour.Art.Neon
             if (anim != null) { anim.playAutomatically = false; anim.animatePhysics = false; anim.cullingType = AnimationCullingType.BasedOnRenderers; }
 
             var cm = new CharacterModel { Root = root, Pivot = pivot, Anim = anim, Role = role, Elite = elite };
+            if (IsVampire(role) && role != RaverTank) VampireClothing.Cover(model.transform);   // long sleeves + trousers (tank = robot atlas, no skin)
             ApplyMaterials(model, role, elite);
             Normalise(model.transform, cm, HeightOf(role));
             AddAccessories(model.transform, cm, role, elite);
@@ -154,6 +157,8 @@ namespace AfterHour.Art.Neon
                 case "Eyebrows": return L(role == Boss || role == Partner || role == Player ? C(0.08f, 0.06f, 0.06f) : C(0.12f, 0.06f, 0.18f));
             }
             bool hero = role == Player || role == Partner;
+            if (m == VampireClothing.SleeveName) return L(SleeveColor(role));
+            if (m == VampireClothing.LegName) return L(TrouserColor(role));
             switch (role)
             {
                 case Player:
@@ -243,6 +248,43 @@ namespace AfterHour.Art.Neon
             return L(c);
         }
 
+        /// <summary>Sleeves / torso cover: the top colour of the role (kept colourful).</summary>
+        static Color SleeveColor(string role)
+        {
+            switch (role)
+            {
+                case RaverGlow: return C(0.14f, 0.62f, 0.3f);
+                case RaverThrower: return C(1f, 0.48f, 0.06f);
+                case Boss: return C(0.3f, 0.07f, 0.5f);
+                default: return C(0.5f, 0.16f, 0.85f);
+            }
+        }
+
+        /// <summary>Trouser legs: the dark trouser colour of the role.</summary>
+        static Color TrouserColor(string role)
+        {
+            switch (role)
+            {
+                case RaverGlow: return C(0.08f, 0.3f, 0.35f);
+                case RaverThrower: return C(0.32f, 0.17f, 0.08f);
+                case Boss: return C(0.15f, 0.05f, 0.27f);
+                default: return C(0.2f, 0.17f, 0.45f);
+            }
+        }
+
+        /// <summary>Neon colour of the cloak lining per role (purple raver, green glowstick, orange thrower, red tank, magenta boss).</summary>
+        static Color LiningColor(string role)
+        {
+            switch (role)
+            {
+                case RaverGlow: return C(0.25f, 1f, 0.45f);
+                case RaverThrower: return C(1f, 0.48f, 0.06f);
+                case RaverTank: return C(1f, 0.15f, 0.2f);
+                case Boss: return C(0.8f, 0.15f, 1f);
+                default: return C(0.62f, 0.2f, 1f);
+            }
+        }
+
         // ------------------------------------------------------------------ accessories
         static Mesh _cube, _cylinder, _sphere;
 
@@ -309,9 +351,9 @@ namespace AfterHour.Art.Neon
                     break;
                 case Boss:
                     if (head != null) AddHeadphones(head, headC, L);
-                    AddCape(model, cm, H, elite);
                     break;
             }
+            if (IsVampire(role)) AddNeonCloak(model, cm, role, H, elite);
         }
 
         /// <summary>Centre of the hand in bind pose (between the wrist and the middle finger root).</summary>
@@ -380,14 +422,15 @@ namespace AfterHour.Art.Neon
             }
         }
 
-        static void AddCape(Transform model, CharacterModel cm, float H, bool elite)
+        /// <summary>Cloak + collar (shared mesh): near-black outside, lining in the role's neon colour, gold outline for elites.</summary>
+        static void AddNeonCloak(Transform model, CharacterModel cm, string role, float H, bool elite)
         {
-            var torso = Bone(model, "Chest") ?? Bone(model, "Torso");
-            if (torso == null) return;
-            var mat = ToonMaterials.Get(new Color(0.22f, 0.04f, 0.38f), new ToonStyle { Rim = new Color(1.5f, 0.4f, 1.6f), RimStrength = 1f, Outline = new Color(0.05f, 0f, 0.08f), OutlineWidth = 3f, Emission = new Color(0.04f, 0f, 0.08f), Bands = -1f }, ToonKind.Char);
-            Vector3 p = torso.position + Vector3.back * H * 0.07f + Vector3.down * H * 0.11f;   // behind the torso (models face +z)
-            var q = Part(PrimitiveType.Cube, "Cape", torso, p, Quaternion.Euler(-8f, 0f, 0f), new Vector3(0.2f, 0.4f, 0.02f) * H, mat);
-            cm.Cape = q;
+            Color lc = LiningColor(role);
+            var outer = ToonMaterials.Get(C(0.05f, 0.03f, 0.09f), new ToonStyle { Rim = lc * 1.5f, RimStrength = 1f, Outline = elite ? Gold : new Color(0.05f, 0f, 0.08f), OutlineWidth = elite ? 3f : 2.6f, Emission = Color.black, Bands = -1f }, ToonKind.Char);
+            var lining = ToonMaterials.Get(lc, new ToonStyle { Rim = lc * 1.5f, RimStrength = 0.8f, Outline = Color.black, OutlineWidth = 0f, Emission = lc * 0.25f, Bands = -1f }, ToonKind.Char);
+            float capeLen = role == RaverGlow ? 0.34f : role == RaverTank ? 0.55f : role == Boss ? 0.52f : 0.5f;
+            float capeW = role == RaverTank ? 0.36f : role == Boss ? 0.34f : role == RaverGlow ? 0.26f : 0.32f;
+            VampireClothing.AddCloak(model, cm, H, capeLen, capeW, outer, lining);
         }
 
         // ------------------------------------------------------------------ hit materials
