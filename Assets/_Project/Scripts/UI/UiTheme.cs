@@ -23,6 +23,8 @@ namespace AfterHour.UI
         public static readonly Color Panel = new Color(0.17f, 0.18f, 0.22f, 0.97f);          // graphite
         public static readonly Color PanelDark = new Color(0.085f, 0.09f, 0.12f, 0.97f);      // near-black steel
         public static readonly Color Overlay = new Color(0.025f, 0.03f, 0.045f, 0.9f);
+        public static readonly Color OverlayLose = new Color(0.11f, 0.025f, 0.05f, 0.93f);    // game over: graphite with a red cast
+        public static readonly Color OverlayWin = new Color(0.025f, 0.09f, 0.085f, 0.93f);     // win: graphite with a teal cast
         public static readonly Color Button = new Color(0.93f, 0.13f, 0.36f, 1f);             // primary: red-magenta
         public static readonly Color ButtonGhost = new Color(0.25f, 0.27f, 0.33f, 1f);        // secondary: dark steel (cyan strip added by UiKit)
         public static readonly Color ButtonGreen = new Color(0.04f, 0.60f, 0.54f, 1f);        // "on" / positive: teal

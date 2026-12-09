@@ -469,7 +469,7 @@ namespace AfterHour.UI
         TextMeshProUGUI _title, _sub, _new, _settings, _menu;
         protected override void Build(Transform canvas)
         {
-            var o = FullOverlay(canvas, "GameOver", new Color(0.18f, 0.02f, 0.10f, 0.92f)); Root = o.gameObject;
+            var o = FullOverlay(canvas, "GameOver", UiTheme.OverlayLose); Root = o.gameObject;
             var v = UiKit.VBox(o.transform, "Column", 22f); UiKit.Stretch(v);
             UiKit.AddPop(v, 0f, 0.5f);
             var skull = UiKit.Icon(v, "skull", 200); skull.gameObject.AddComponent<Bob>().Amp = 8;
@@ -501,7 +501,7 @@ namespace AfterHour.UI
         TextMeshProUGUI _title, _sub, _endless, _new, _settings, _menu;
         protected override void Build(Transform canvas)
         {
-            var o = FullOverlay(canvas, "Win", new Color(0.04f, 0.14f, 0.10f, 0.92f)); Root = o.gameObject;
+            var o = FullOverlay(canvas, "Win", UiTheme.OverlayWin); Root = o.gameObject;
             var v = UiKit.VBox(o.transform, "Column", 22f); UiKit.Stretch(v);
             UiKit.AddPop(v, 0f, 0.5f);
             var star = UiKit.Icon(v, "star", 210); var sb = star.gameObject.AddComponent<Bob>(); sb.Amp = 10; sb.Rot = 6f;
@@ -539,7 +539,7 @@ namespace AfterHour.UI
 
         protected override void Build(Transform canvas)
         {
-            var o = FullOverlay(canvas, "Settings", new Color(0.04f, 0.02f, 0.12f, 0.9f)); Root = o.gameObject;
+            var o = FullOverlay(canvas, "Settings", UiTheme.Overlay); Root = o.gameObject;
             var p = UiKit.Round(o.transform, "Panel", UiTheme.Panel, true);
             UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1460, 990));
             UiKit.AddPop(p.rectTransform);
