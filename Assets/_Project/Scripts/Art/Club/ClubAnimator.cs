@@ -22,17 +22,16 @@ namespace AfterHour.Art.Club
         public Transform[] Puffs; public Renderer[] PuffRenderers; public Vector3 PuffOrigin, PuffDir;
 
         // ---- tuning
-        const float TileIdle = 0.10f, TileLit = 0.5f, TextureHz = 22f, FreeBeat = 0.4615f;
+        const float TileIdle = 0.025f, TileLit = 0.32f, TextureHz = 22f, FreeBeat = 0.4615f;
+        // red / cold-white only: the Berlin look has no rainbow
         static readonly Color[] Pal =
         {
-            new Color(1f, 0.12f, 0.62f), new Color(0.1f, 0.85f, 1f), new Color(0.55f, 0.2f, 1f), new Color(0.15f, 0.35f, 1f),
+            new Color(1f, 0.08f, 0.1f), new Color(0.85f, 0.92f, 1f), new Color(0.7f, 0.04f, 0.06f), new Color(0.55f, 0.6f, 0.7f),
         };
 
-        // dance floor avoids purple/cyan/white so vampires, hero and partner stay readable on it
-        static readonly Color[] TilePal =
-        {
-            new Color(1f, 0.12f, 0.55f), new Color(0.1f, 0.35f, 1f), new Color(0.05f, 0.85f, 0.6f), new Color(1f, 0.55f, 0.1f),
-        };
+        // dance floor light grid: deep red, white only on the drop
+        static readonly Color[] TilePal = { new Color(1f, 0.05f, 0.07f), new Color(0.8f, 0.03f, 0.05f) };
+        static readonly Color DropWhite = new Color(0.9f, 0.95f, 1f);
 
         float _lastBeat = -10f, _lastDrop = -10f, _nextTex, _bar, _barTarget;
         int _beat;
@@ -115,7 +114,7 @@ namespace AfterHour.Art.Club
                     bool lit;
                     switch (mode)
                     {
-                        case 0: lit = ((x + y + _beat) & 1) == 0; break;
+                        case 0: lit = ((y + _beat) % 4) == 0; break;
                         case 1: lit = ((x + _beat) % 5) == 0 || ((y + _beat) % 4) == 0; break;
                         default: lit = Hash(x, y, _beat) % 3 == 0; break;
                     }
@@ -123,8 +122,9 @@ namespace AfterHour.Art.Club
                     float b = TileIdle + (lit ? TileLit * (0.4f + 0.6f * pulse) : 0f);
                     if (dropK > 0f)
                     {
-                        col = TilePal[Hash(x, y, _beat) % (uint)TilePal.Length];
-                        b = Mathf.Max(b, dropK * (0.55f + 0.35f * ((Hash(x, y, _beat >> 1) & 1) == 0 ? 1f : 0f)));
+                        bool white = (Hash(x, y, _beat >> 1) & 3) == 0;
+                        col = white ? DropWhite : TilePal[Hash(x, y, _beat) % (uint)TilePal.Length];
+                        b = Mathf.Max(b, dropK * (white ? 0.55f : 0.4f));
                     }
                     _tilePx[y * TilesX + x] = new Color(col.r * b, col.g * b, col.b * b, 1f);
                 }
@@ -137,7 +137,7 @@ namespace AfterHour.Art.Club
             {
                 float t = ((i + _beat * 2) % 7) / 7f;
                 var c = Pal[(i / 7 + _beat) % Pal.Length];
-                float b = t < 0.32f ? 0.45f + 0.55f * pulse : 0.07f;
+                float b = t < 0.32f ? 0.4f + 0.55f * pulse : 0.05f;
                 _ledPx[i] = new Color(c.r * b, c.g * b, c.b * b, 1f);
             }
             LedTex.SetPixels32(_ledPx); LedTex.Apply(false);
@@ -154,8 +154,8 @@ namespace AfterHour.Art.Club
                 for (int y = 0; y < h; y++)
                 {
                     Color c;
-                    if (y < top) { float k = y / (float)(h - 1); c = k < 0.5f ? Color.Lerp(Pal[1], Pal[0], k * 2f) : Color.Lerp(Pal[0], new Color(1f, 0.9f, 0.3f), (k - 0.5f) * 2f); c *= 0.85f; }
-                    else c = new Color(0.07f, 0.03f, 0.14f);
+                    if (y < top) { float k = y / (float)(h - 1); c = k < 0.7f ? Color.Lerp(Pal[2], Pal[0], k / 0.7f) : Color.Lerp(Pal[0], Pal[1], (k - 0.7f) / 0.3f); c *= 0.8f; }
+                    else c = new Color(0.05f, 0.02f, 0.02f);
                     _eqPx[y * w + x] = c;
                 }
             }
@@ -178,17 +178,17 @@ namespace AfterHour.Art.Club
             {
                 _flash[i] = Mathf.Max(0f, _flash[i] - dt);
                 bool flashing = _flash[i] > 0f, on = ((int)(now * 12f) & 1) == 0;
-                Color sign = flashing ? (on ? new Color(3.2f, 3.4f, 3.2f, 1f) : new Color(0.25f, 0.5f, 0.3f, 1f)) : new Color(1.35f, 1.5f, 1.35f, 1f);
+                Color sign = flashing ? (on ? new Color(3.2f, 3.2f, 3.4f, 1f) : new Color(0.3f, 0.3f, 0.35f, 1f)) : new Color(1.1f, 1.1f, 1.1f, 1f);
                 float glow = flashing ? (on ? 0.9f : 0.25f) : 0.1f + 0.03f * Mathf.Sin(now * 2f + i);
                 ExitSign[i].SetColor(BaseColor, sign);
-                ExitGlow[i].SetColor(BaseColor, new Color(0.2f, 1f, 0.4f, glow));
+                ExitGlow[i].SetColor(BaseColor, new Color(1f, 0.12f, 0.08f, glow * 0.6f));
             }
         }
 
         void UpdateBar(float now, float dt)
         {
             _bar = Mathf.MoveTowards(_bar, _barTarget, dt * 2.5f);
-            if (BarGlow != null) BarGlow.SetColor(BaseColor, new Color(1f, 0.45f, 0.85f, _bar * (0.5f + 0.1f * Mathf.Sin(now * 3f))));
+            if (BarGlow != null) BarGlow.SetColor(BaseColor, new Color(1f, 0.5f, 0.2f, _bar * (0.5f + 0.1f * Mathf.Sin(now * 3f))));
             if (BarSign != null) { float k = 1.15f + _bar * 1.1f + 0.1f * Mathf.Sin(now * 9f); BarSign.SetColor(BaseColor, new Color(k, k, k, 1f)); }
         }
 
@@ -202,7 +202,7 @@ namespace AfterHour.Art.Club
                 Puffs[i].position = PuffOrigin + PuffDir * (k * 5f) + Vector3.up * (0.4f + k * 1.1f) + new Vector3(0, 0, Mathf.Sin(now * 0.7f + i) * 0.4f);
                 Puffs[i].localScale = Vector3.one * (1.6f + k * 3.4f);
                 Puffs[i].rotation = CameraTransform.rotation;
-                _mpb.SetColor(BaseColor, new Color(0.75f, 0.55f, 1f, 0.16f * Mathf.Sin(k * Mathf.PI)));
+                _mpb.SetColor(BaseColor, new Color(0.7f, 0.75f, 0.85f, 0.11f * Mathf.Sin(k * Mathf.PI)));
                 PuffRenderers[i].SetPropertyBlock(_mpb);
             }
         }
