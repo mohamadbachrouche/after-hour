@@ -5,7 +5,7 @@ namespace AfterHour.UI
 {
     /// <summary>
     /// Player settings persisted in PlayerPrefs (music/sfx volume, shake, lights, language, difficulty BPM,
-    /// "play solo", club style). Presentation-only static (docs/ASSUMPTIONS.md A4): simulation never reads it,
+    /// "play solo", rules preset). Presentation-only static (docs/ASSUMPTIONS.md A4): simulation never reads it,
     /// except the shell which applies partner/tempo choices when a run starts.
     /// </summary>
     public static class Settings
@@ -26,6 +26,29 @@ namespace AfterHour.UI
         public static bool ScreenShake { get => _shake; set { _shake = value; Save("shake", value ? 1 : 0); } }
         public static bool Lights { get => _lights; set { _lights = value; Save("lights", value ? 1 : 0); } }
         public static bool PlaySolo { get => _solo; set { _solo = value; Save("solo", value ? 1 : 0); PlayerPrefs.SetInt("afterhour.partner", value ? 0 : 1); } }
+        /// <summary>
+        /// Rules preset: AfterHour (current rules, default) or Classic (Philipp's original rules, no partner, German).
+        /// Command line <c>-afterhourPreset classic|afterhour</c> overrides it. The shell applies it to the config at
+        /// boot; a change reloads the game scene (<see cref="PresetChanged"/>).
+        /// </summary>
+        public static AfterHour.Core.RulesPreset Preset
+        {
+            get
+            {
+                var a = Environment.GetCommandLineArgs();
+                for (int i = 0; i < a.Length - 1; i++) if (a[i] == "-afterhourPreset") return AfterHour.Core.RulesPresets.Parse(a[i + 1]);
+                return AfterHour.Core.RulesPresets.Parse(PlayerPrefs.GetString(P + "preset", "afterhour"));
+            }
+            set
+            {
+                if (value == Preset) return;
+                PlayerPrefs.SetString(P + "preset", AfterHour.Core.RulesPresets.Id(value));
+                if (value == AfterHour.Core.RulesPreset.Classic) Language = "de";   // the original is German
+                PlayerPrefs.Save();
+                PresetChanged?.Invoke();
+            }
+        }
+        public static event Action PresetChanged;
         /// <summary>Difficulty as BPM preset: 130 / 140 / 150 / 160.</summary>
         public static int Bpm { get => _bpm; set { _bpm = value; Save("bpm", value); } }
         /// <summary>M key; not persisted.</summary>

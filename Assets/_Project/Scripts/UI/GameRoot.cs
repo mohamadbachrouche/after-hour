@@ -39,6 +39,18 @@ namespace AfterHour.UI
         public CameraRig Rig { get; private set; }
         public UIRoot UI { get; private set; }
         public bool Booted { get; private set; }
+        /// <summary>Rules preset this arena was built with.</summary>
+        public RulesPreset Preset { get; private set; }
+
+        /// <summary>A new rules preset needs a fresh config: reload the scene (only from menus, never mid-fight).</summary>
+        void ReloadForPreset()
+        {
+            Settings.PresetChanged -= ReloadForPreset;
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (Application.isPlaying && scene.buildIndex >= 0) UnityEngine.SceneManagement.SceneManager.LoadScene(scene.buildIndex);
+        }
+
+        void OnDestroy() { Settings.PresetChanged -= ReloadForPreset; }
 
         HeroBody _brainBody;
 
@@ -52,6 +64,9 @@ namespace AfterHour.UI
             if (WebLaunch.Autoplay) Autoplay = true;   // WebGL: ?autoplay=1
 
             var cfg = Config != null ? Config.Build() : GameConfig.Defaults();
+            Preset = Settings.Preset;
+            RulesPresets.Apply(cfg, Preset);   // Classic = the original web-game rules
+            Settings.PresetChanged += ReloadForPreset;
             var go = new GameObject("Arena");
             go.transform.SetParent(transform, false);
             Arena = go.AddComponent<Arena>();
@@ -105,7 +120,7 @@ namespace AfterHour.UI
             if (Arena.Run != null) Arena.Run.BpmPreset = Settings.Bpm;
             var flow = Arena.Get<AfterHour.Items.RunFlow>();
             if (flow != null) flow.Bpm = Settings.Bpm;                       // RunFlow applies tempo on StartNewRun
-            Arena.Get<AfterHour.Partner.PartnerSpawner>()?.SetEnabled(!Settings.PlaySolo);
+            Arena.Get<AfterHour.Partner.PartnerSpawner>()?.SetEnabled(!Settings.PlaySolo && Preset != RulesPreset.Classic);
         }
 
         void StartAutoplay()

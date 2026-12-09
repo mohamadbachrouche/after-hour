@@ -8,7 +8,7 @@ namespace AfterHour.Boss
     public enum BossMode { Jumping, Fighting, Leaving, Statue }
 
     /// <summary>
-    /// The boss "Bvici" (Count 909) while he is fighting: HP, contact damage, movement and the execution
+    /// The boss "Count 909" while he is fighting: HP, contact damage, movement and the execution
     /// of the attacks (discs, scratch dash, bass drop, crowd call) that his <see cref="IBossBrain"/> chooses.
     /// Damage arrives through ICombat.DamageHostile (which does not kill bosses), so this body checks
     /// for HP 0 itself and tells the <see cref="BossDirector"/> via <see cref="Defeated"/>.

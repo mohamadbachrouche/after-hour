@@ -96,6 +96,9 @@ namespace AfterHour.Core
         public Vector2[] pillars = { new Vector2(135, 108), new Vector2(135, 210), new Vector2(472, 108), new Vector2(472, 210) };
         public Rect barZone = new Rect(515, 90, 97, 202);
         public Vector2 sofaPos = new Vector2(13, 150), armchairPos = new Vector2(45, 114);
+        /// <summary>Armchair position of the original (ARMCHAIR); the AfterHour preset moves it one 32 px floor tile right
+        /// (arena.json armchairPos + box "armchair"), the Classic preset moves it back.</summary>
+        public Vector2 origArmchairPos = new Vector2(45, 114);
         public float lampY = 13f, axis = 323f;
         public float[] lampX = { 163, 203, 243, 283, 323, 363, 403, 443, 483 };
         /// <summary>Clamp rectangle for ability targets (x 20..620, y 30..334).</summary>
@@ -319,11 +322,11 @@ namespace AfterHour.Core
     }
 
     // =====================================================================================
-    /// <summary>Boss "Bvici" (Count 909 in the web code): fights at waves 10/20/30/40.</summary>
+    /// <summary>Boss "Count 909" (the original name; the 3D port called him Bvici): fights at waves 10/20/30/40.</summary>
     [Serializable]
     public class BossConfig
     {
-        public string displayName = "Bvici";
+        public string displayName = "Count 909";
         public float[] hp = { 300, 550, 850, 1300 };
         public float[] dmgMul = { 1f, 1.2f, 1.4f, 1.6f };
         public float[] pace = { 1f, 0.85f, 0.72f, 0.6f };

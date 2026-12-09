@@ -93,16 +93,7 @@ namespace AfterHour.Editor
             return sum;
         }
 
-        /// <summary>Turns the new wave rules back into the original web-game rules.</summary>
-        static void MakeOriginal(GameConfig c)
-        {
-            var w = c.Waves;
-            w.maxAliveBase = w.origMaxAliveBase; w.maxAlivePerWave = w.origMaxAlivePerWave;
-            w.typeUnlockWave = (int[])w.origTypeUnlockWave.Clone();
-            w.xpMul = 1; w.marksMul = 1; w.rewardMulEarly = 1;
-            foreach (var b in w.bands) { b.hpMul = 1; b.dmgMul = 1; b.speedMul = 1; b.eliteChance = 0; b.traitChance = 0; b.typeWeightMul = new float[] { 1, 1, 1, 1 }; }
-            w.endlessEliteChancePerWave = 0; w.endlessHpPerWave = 0;
-            w.events = new WaveEventDef[0];
-        }
+        /// <summary>Turns the new wave rules back into the original web-game rules (the Classic preset).</summary>
+        static void MakeOriginal(GameConfig c) => RulesPresets.Apply(c, RulesPreset.Classic);
     }
 }

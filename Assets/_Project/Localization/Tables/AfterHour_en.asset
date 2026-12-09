@@ -118,23 +118,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933143
-    m_Localized: BVICI CALLS THE CROWD
+    m_Localized: COUNT 909 CALLS THE CROWD
     m_Metadata:
       m_Items: []
   - m_Id: 300933144
-    m_Localized: BVICI BOLTS FOR HIS COFFIN
+    m_Localized: COUNT 909 FLEES TO HIS COFFIN
     m_Metadata:
       m_Items: []
   - m_Id: 300933145
-    m_Localized: BVICI DROPS THE BEAT
+    m_Localized: COUNT 909 DROPS THE BEAT
     m_Metadata:
       m_Items: []
   - m_Id: 300933146
-    m_Localized: BVICI
+    m_Localized: COUNT 909
     m_Metadata:
       m_Items: []
   - m_Id: 300933147
-    m_Localized: BVICI TURNED TO STONE
+    m_Localized: COUNT 909 IS PETRIFIED
     m_Metadata:
       m_Items: []
   - m_Id: 300933148
@@ -142,7 +142,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933149
-    m_Localized: Bvici, the vampire DJ
+    m_Localized: Count 909, the vampire DJ
     m_Metadata:
       m_Items: []
   - m_Id: 300933150
@@ -796,7 +796,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 300933311
-    m_Localized: More damage against Bvici
+    m_Localized: More damage against Count 909
     m_Metadata:
       m_Items: []
   - m_Id: 300933312

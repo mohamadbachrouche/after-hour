@@ -23,13 +23,13 @@ ability.ult.name,Shockwave,Druckwelle
 banner.cleared,Wave {0} cleared,Welle {0} geschafft
 banner.wave,Wave {0},Welle {0}
 banner.wave.boss,Wave {0} · {1},Welle {0} · {1}
-boss.crowd,BVICI CALLS THE CROWD,BVICI RUFT DIE MENGE
-boss.flees,BVICI BOLTS FOR HIS COFFIN,BVICI FLIEHT IN SEINEN SARG
-boss.intro,BVICI DROPS THE BEAT,BVICI LEGT AUF
-boss.name,BVICI,BVICI
-boss.petrified,BVICI TURNED TO STONE,BVICI IST VERSTEINERT
+boss.crowd,COUNT 909 CALLS THE CROWD,COUNT 909 RUFT DIE MENGE
+boss.flees,COUNT 909 FLEES TO HIS COFFIN,COUNT 909 FLIEHT IN SEINEN SARG
+boss.intro,COUNT 909 DROPS THE BEAT,COUNT 909 LEGT AUF
+boss.name,COUNT 909,COUNT 909
+boss.petrified,COUNT 909 IS PETRIFIED,COUNT 909 IST VERSTEINERT
 boss.phase2,PHASE 2,PHASE 2
-boss.title,"Bvici, the vampire DJ","Bvici, der Vampir-DJ"
+boss.title,"Count 909, the vampire DJ","Count 909, der Vampir-DJ"
 chest.keep,Keep,Behalten
 chest.slot.q,Ability [Q],Fähigkeit [Q]
 chest.slot.space,Movement [Space],Bewegung [Leertaste]
@@ -191,7 +191,7 @@ item.i_atem.desc,Dash recharges faster,Dash lädt schneller nach
 item.i_atem.name,Table Fan,Ventilator
 item.i_ausw.desc,You dodge hits more often,Du weichst Treffern öfter aus
 item.i_ausw.name,Dance Step,Tanzschritt
-item.i_boss.desc,More damage against Bvici,Mehr Schaden gegen Bvici
+item.i_boss.desc,More damage against Count 909,Mehr Schaden gegen Count 909
 item.i_boss.name,Backstage Pass,Backstagepass
 item.i_elem.desc,"Fire, poison, shock and holy deal more damage","Feuer, Gift, Strom und Heilig machen mehr Schaden"
 item.i_elem.name,Neon Paint,Neonfarbe
