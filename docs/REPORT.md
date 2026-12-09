@@ -315,7 +315,7 @@ tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac
 | Lilita One font | Juan Montoreano, Google Fonts | SIL OFL 1.1 |
 | Club environment, props, VFX, UI sprites and icons, posters, textures | procedural, made for this project | own work |
 | Toon shader, FX shader | written for this project | own work |
-| Music (4 loops) and 43 SFX | synthesised offline by `tools/audio/make_audio.py`, recreating the web game's WebAudio synths | own work |
+| Music (4 loops) and 43 SFX | synthesised offline by `tools/audio/make_audio.py` (music: four dark Berlin-warehouse techno presets, 130 deep / 140 peak-time / 150 acid / 160 industrial; SFX: the web game's WebAudio synths) | own work |
 
 Details are in `CREDITS.md`. No paid assets and no Mixamo files are in the repository.
 
