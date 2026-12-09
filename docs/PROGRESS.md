@@ -13,7 +13,7 @@
 | 6 | Localization EN/DE | done (tag m6) |
 | 7 | Graphics pass | pending |
 | 8 | Audio | done (tag m8) |
-| 9 | ML preparation (disabled) | pending |
+| 9 | ML preparation (disabled) | done (tag m9) |
 | 10 | Polish, performance, macOS build | pending |
 | 11 | Testing + report | pending |
 
@@ -54,4 +54,4 @@
 | Club environment | sonnet | running |
 | Lighting, VFX, post | sonnet | running |
 | UI style pass | sonnet | running |
-| ML preparation (disabled) | sonnet | running |
+| ML preparation (disabled) | sonnet | done, merged (11 tests; compiles with define on) |
