@@ -16,6 +16,9 @@ namespace AfterHour.Editor
         public static void BuildMac()
         {
             SceneBuilder.BuildAll();
+            // Unity Localization string tables live in Addressables: build that content into the player
+            UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent(out var addr);
+            if (!string.IsNullOrEmpty(addr.Error)) Debug.LogError("[AfterHour] Addressables build failed: " + addr.Error);
             UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.ARM64;
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             var opts = new BuildPlayerOptions
