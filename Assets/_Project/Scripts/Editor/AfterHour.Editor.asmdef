@@ -1,7 +1,23 @@
 {
   "name": "AfterHour.Editor",
   "rootNamespace": "AfterHour.Editor",
-  "references": ["AfterHour","Unity.InputSystem","Unity.TextMeshPro","Unity.Localization","Unity.Localization.Editor","Unity.Cinemachine","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Universal.Editor","Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.Core.Editor","Unity.ResourceManager"],
-  "includePlatforms": ["Editor"],
+  "references": [
+    "AfterHour",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Unity.Localization",
+    "Unity.Localization.Editor",
+    "Unity.Cinemachine",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.Editor",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Core.Editor",
+    "Unity.ResourceManager",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "autoReferenced": true
 }
