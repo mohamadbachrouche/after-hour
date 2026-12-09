@@ -1,0 +1,79 @@
+using System;
+using System.Collections;
+using System.IO;
+using AfterHour.Core;
+using AfterHour.Items;
+using UnityEngine;
+
+namespace AfterHour.UI
+{
+    /// <summary>
+    /// Debug aid for screenshots: with <c>-afterhourUiTour -afterhourShots &lt;dir&gt;</c> it walks through every
+    /// screen (title, settings, HUD, boss HUD, pause, intermission, shop, level-up, chest, game over, win)
+    /// and saves one PNG per screen, then quits. It drives the run like a player (IRunFlow) and only pokes
+    /// run numbers (marks/xp/wave) to get interesting states. Never active without the flag.
+    /// </summary>
+    public sealed class UiTour : MonoBehaviour
+    {
+        public const string Flag = "-afterhourUiTour";
+        public static bool Requested { get { foreach (var a in Environment.GetCommandLineArgs()) if (a == Flag) return true; return false; } }
+
+        UIRoot _ui; Arena _a; string _dir; int _n;
+
+        public static void Attach(UIRoot ui)
+        {
+            var t = ui.gameObject.AddComponent<UiTour>(); t._ui = ui; t._a = ui.Arena;
+        }
+
+        void Start()
+        {
+            _dir = AutoplayDirector.Arg("-afterhourShots") ?? Path.Combine(Application.persistentDataPath, "uitour");
+            Directory.CreateDirectory(_dir);
+            StartCoroutine(Run());
+        }
+
+        IEnumerator Shot(string name, float wait = 1.4f)
+        {
+            yield return new WaitForSecondsRealtime(wait);
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(_dir, $"{_n++:00}_{name}.png"));
+            yield return new WaitForSecondsRealtime(0.4f);
+        }
+
+        IEnumerator Run()
+        {
+            yield return new WaitForSecondsRealtime(1.5f);
+            var flow = _a.Get<IRunFlow>(); var rf = _a.Get<RunFlow>();
+            yield return Shot("title");
+            Settings.Language = "de"; yield return Shot("title_de", 0.5f); Settings.Language = "en";
+            _ui.OpenSettingsForTour(true); yield return Shot("settings", 0.8f); _ui.OpenSettingsForTour(false);
+            _ui.StartRunForTour();
+            yield return new WaitForSecondsRealtime(0.5f);
+            _a.Run.AddMarks(240); _a.Run.GainXp(3);
+            yield return Shot("hud_wave1", 4f);
+            flow.TogglePause(); yield return Shot("pause", 1.0f); flow.TogglePause();
+            // intermission (with pending level-up -> level-up screen first)
+            flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
+            if (_a.Phase == RunPhase.LevelUp) { yield return Shot("levelup"); for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; } }
+            yield return Shot("intermission");
+            flow.OpenShop(); yield return Shot("shop");
+            flow.Buy(0); yield return Shot("shop_bought", 0.6f);
+            flow.CloseShop();
+            // boss wave: HUD with boss bar, then chest
+            int bossWave = 0;
+            for (int w = 1; w < 80; w++) if (_a.Config.Waves.IsBossWave(w)) { bossWave = w; break; }
+            if (bossWave > 0)
+            {
+                _a.Run.Wave = bossWave - 1; flow.ContinueToNextWave();
+                yield return Shot("hud_boss", 5f);
+                flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
+                for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; }
+                rf?.OpenChestNow(); yield return Shot("chest");
+                flow.PickChest(-1);
+            }
+            flow.GameOver(); yield return Shot("gameover");
+            _a.SetPhase(RunPhase.Win); yield return Shot("win");
+            Application.Quit();
+        }
+    }
+}

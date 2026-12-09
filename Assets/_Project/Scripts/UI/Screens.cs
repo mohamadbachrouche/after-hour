@@ -72,7 +72,7 @@ namespace AfterHour.UI
     /// <summary>Title screen: neon logo, difficulty chips, start / continue, language, settings.</summary>
     public sealed class StartScreen : UiScreen
     {
-        TextMeshProUGUI _title, _start, _cont, _lang, _settings, _diffLabel;
+        TextMeshProUGUI _title, _start, _cont, _lang, _settings, _diffLabel, _tagline;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         static readonly int[] Bpms = { 130, 140, 150, 160 };
@@ -94,14 +94,16 @@ namespace AfterHour.UI
             var v = UiKit.VBox(o.transform, "Column", 16f);
             UiKit.Stretch(v);
             UiKit.AddPop(v, 0f, 0.7f);
-            var logoHolder = UiKit.Rect(v, "Logo"); UiKit.FixedSize(logoHolder, 1400, 300);
-            var glow = UiKit.Sprite(logoHolder, "Glow", UiSprites.Glow, new Color(1f, 0.25f, 0.65f, 0.55f));
+            var logoHolder = UiKit.Rect(v, "Logo"); UiKit.FixedSize(logoHolder, 1400, 270);
+            var glow = UiKit.GlowImage(logoHolder, "Glow", new Color(1f, 0.25f, 0.65f, 0.75f), 3.5f);
             UiKit.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1300, 330)); glow.gameObject.AddComponent<Pulse>().Speed = 2.2f;
             _title = UiKit.Label(logoHolder, "", 210, Color.white, TextAlignmentOptions.Center);
             UiKit.Stretch(_title.rectTransform); _title.textWrappingMode = TextWrappingModes.NoWrap; _title.characterSpacing = 6f;
             _title.enableVertexGradient = true;
             _title.colorGradient = new VertexGradient(new Color(1f, 0.95f, 0.5f), new Color(1f, 0.95f, 0.5f), new Color(1f, 0.3f, 0.65f), new Color(0.75f, 0.3f, 1f));
             var bob = logoHolder.gameObject.AddComponent<Bob>(); bob.Amp = 7; bob.Speed = 1.8f; bob.Rot = 1.2f;
+            _tagline = UiKit.Label(v, "", UiTheme.SizeBody, UiTheme.Text, TextAlignmentOptions.Center);
+            UiKit.FixedSize(_tagline.rectTransform, 1500, 44); _tagline.textWrappingMode = TextWrappingModes.NoWrap;
             _diffLabel = UiKit.Label(v, "", UiTheme.SizeBody, UiTheme.TextDim, TextAlignmentOptions.Center);
             UiKit.FixedSize(_diffLabel.rectTransform, 600, 40);
             var row = UiKit.HBox(v, "Diff", 16f);
@@ -123,6 +125,7 @@ namespace AfterHour.UI
         public override void Refresh()
         {
             UiKit.SetText(_title, Loc.T("ui.title"));
+            UiKit.SetText(_tagline, Loc.T("ui.tagline"));
             UiKit.SetText(_diffLabel, Loc.T("ui.difficulty"));
             UiKit.SetText(_start, Loc.T("ui.start"));
             UiKit.SetText(_cont, Loc.T("ui.continue"));
@@ -152,7 +155,7 @@ namespace AfterHour.UI
         {
             var dim = FullOverlay(canvas, "Intermission", new Color(0.04f, 0.02f, 0.12f, 0.35f)); Root = dim.gameObject;
             var p = UiKit.Round(dim.transform, "Panel", UiTheme.Panel, true);
-            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(1240, 760));
+            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(1260, 840));
             UiKit.AddPop(p.rectTransform);
             var v = UiKit.VBox(p.transform, "Column", 14f, TextAnchor.UpperCenter);
             UiKit.Stretch(v, 34);
@@ -162,12 +165,13 @@ namespace AfterHour.UI
             UiKit.Chip(info, "Marks", new Color(0.95f, 0.65f, 0.15f), 250, 56, "coin", out _marks, 32);
             _sub = UiKit.Label(v, "", UiTheme.SizeSmall + 2, UiTheme.TextDim, TextAlignmentOptions.Center); UiKit.FixedSize(_sub.rectTransform, 1100, 34);
             _modsHead = UiKit.Label(v, "", UiTheme.SizeH2 - 4, UiTheme.Gold, TextAlignmentOptions.Center); UiKit.FixedSize(_modsHead.rectTransform, 1000, 50);
-            var grid = UiKit.Rect(v, "Mods"); UiKit.FixedSize(grid, 1120, 160);
+            var grid = UiKit.Rect(v, "Mods"); UiKit.FixedSize(grid, 1140, 210);
             var gl = grid.gameObject.AddComponent<GridLayoutGroup>();
-            gl.cellSize = new Vector2(350, 66); gl.spacing = new Vector2(14, 12); gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3; gl.childAlignment = TextAnchor.UpperCenter;
+            gl.cellSize = new Vector2(360, 96); gl.spacing = new Vector2(14, 12); gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3; gl.childAlignment = TextAnchor.UpperCenter;
             for (int i = 0; i < MaxChips; i++)
             {
-                _chip[i] = UiKit.Chip(grid, "Mod" + i, Color.gray, 350, 66, "star", out _chipText[i], 28);
+                _chip[i] = UiKit.Chip(grid, "Mod" + i, Color.gray, 360, 96, "star", out _chipText[i], 28);
+                _chipText[i].textWrappingMode = TextWrappingModes.Normal; _chipText[i].fontSizeMin = 14;
                 _chipIcon[i] = _chip[i].transform.Find("Icon").GetComponent<Image>();
                 _chip[i].gameObject.AddComponent<PopIn>().Delay = 0.1f + 0.06f * i;
             }
@@ -198,7 +202,9 @@ namespace AfterHour.UI
                 var st = key == "mod.none" ? ("check", UiTheme.ButtonGreen) : UiSprites.ModifierStyle(key);
                 _chip[i].color = Color.Lerp(st.Item2, Color.black, 0.18f);
                 UiKit.SetIcon(_chipIcon[i], st.Item1);
-                UiKit.SetText(_chipText[i], Loc.T(key));
+                string txt = Loc.T(key);
+                if (key.StartsWith("event.") && Loc.Has(key + ".desc")) txt += "\n<size=62%><color=#E6DEFF>" + Loc.T(key + ".desc") + "</color></size>";
+                UiKit.SetText(_chipText[i], txt);
             }
             UiKit.SetText(_shop, Loc.T("inter.shop"));
             UiKit.SetText(_next, Loc.T("inter.next"));
@@ -230,7 +236,7 @@ namespace AfterHour.UI
             UiKit.MakeButton(btns, "Reroll", UiTheme.ButtonGhost, () => { if (!(Ctx.Flow?.RerollShop() ?? false)) _lastMsg = Loc.T("shop.poor"); else _lastMsg = ""; Refresh(); }, out _reroll, 440, 78, 32);
             UiKit.MakeButton(btns, "Close", UiTheme.ButtonGhost, () => Ctx.Flow?.CloseShop(), out _close, 340, 78, 32);
             UiKit.MakeButton(btns, "Next", UiTheme.Button, () => Ctx.Flow?.ContinueToNextWave(), out _next, 420, 78, 32);
-            _ownedHead = UiKit.Label(v, "", UiTheme.SizeSmall, UiTheme.TextDim, TextAlignmentOptions.Center); UiKit.FixedSize(_ownedHead.rectTransform, 800, 28);
+            _ownedHead = UiKit.Label(v, "", UiTheme.SizeSmall, UiTheme.TextDim, TextAlignmentOptions.Center); UiKit.FixedSize(_ownedHead.rectTransform, 1700, 28);
             _owned = OwnedGrid.Create(v, 1700, 76, 64, 24);
         }
 
@@ -267,7 +273,7 @@ namespace AfterHour.UI
             UiKit.SetText(_reroll, Loc.T("shop.reroll", view?.ShopRerollCost ?? 0));
             UiKit.SetText(_close, Loc.T("shop.close"));
             UiKit.SetText(_next, Loc.T("shop.next"));
-            UiKit.SetText(_ownedHead, Loc.T("shop.owned"));
+            UiKit.SetText(_ownedHead, Loc.T("shop.owned") + "   -   " + Loc.T("hint.shop"));
             _owned.Set(Ctx, Ctx.Run.Owned);
         }
     }
@@ -276,7 +282,7 @@ namespace AfterHour.UI
     public sealed class LevelScreen : UiScreen
     {
         const int Slots = 4;
-        TextMeshProUGUI _title, _sub, _reroll;
+        TextMeshProUGUI _title, _sub, _reroll, _hint;
         readonly Card[] _cards = new Card[Slots];
 
         protected override void Build(Transform canvas)
@@ -288,7 +294,7 @@ namespace AfterHour.UI
             _sub = UiKit.Label(v, "", UiTheme.SizeBody + 4, UiTheme.TextDim, TextAlignmentOptions.Center); UiKit.FixedSize(_sub.rectTransform, 900, 44);
             var row = UiKit.HBox(v, "Cards", 22f);
             for (int i = 0; i < Slots; i++) _cards[i] = Card.Create(row, 400, 400, 0.07f * i);
-            UiKit.Gap(v, 10);
+            _hint = UiKit.Label(v, "", UiTheme.SizeSmall + 2, UiTheme.Gold, TextAlignmentOptions.Center); UiKit.FixedSize(_hint.rectTransform, 1400, 34);
             UiKit.MakeButton(v, "Reroll", UiTheme.ButtonGhost, () => { Ctx.Flow?.RerollLevelUp(); Refresh(); }, out _reroll, 520, 84, 34);
         }
 
@@ -297,6 +303,7 @@ namespace AfterHour.UI
             var cfg = Ctx.Config; var view = Ctx.Shop;
             UiKit.SetText(_title, Loc.T("level.title", Ctx.Run.Level));
             UiKit.SetText(_sub, Loc.T("level.sub"));
+            UiKit.SetText(_hint, Loc.T("hint.levelup"));
             for (int i = 0; i < Slots; i++)
             {
                 int idx = i;
@@ -316,7 +323,7 @@ namespace AfterHour.UI
     public sealed class ChestScreen : UiScreen
     {
         const int Slots = 2;
-        TextMeshProUGUI _title, _sub, _keep;
+        TextMeshProUGUI _title, _sub, _keep, _hint;
         readonly Card[] _cards = new Card[Slots];
 
         protected override void Build(Transform canvas)
@@ -326,7 +333,8 @@ namespace AfterHour.UI
             _title = ScreenParts.Ribbon(v, new Color(1f, 0.6f, 0.15f), 860, 120, 76);
             _sub = UiKit.Label(v, "", UiTheme.SizeBody + 4, UiTheme.TextDim, TextAlignmentOptions.Center); UiKit.FixedSize(_sub.rectTransform, 1100, 46);
             var row = UiKit.HBox(v, "Cards", 40f);
-            for (int i = 0; i < Slots; i++) _cards[i] = Card.Create(row, 460, 360, 0.1f * i);
+            for (int i = 0; i < Slots; i++) _cards[i] = Card.Create(row, 460, 400, 0.1f * i);
+            _hint = UiKit.Label(v, "", UiTheme.SizeSmall + 2, UiTheme.Gold, TextAlignmentOptions.Center); UiKit.FixedSize(_hint.rectTransform, 1400, 34);
             UiKit.MakeButton(v, "Keep", UiTheme.ButtonGhost, () => Ctx.Flow?.PickChest(-1), out _keep, 460, 84, 34);
         }
 
@@ -336,12 +344,13 @@ namespace AfterHour.UI
             UiKit.SetText(_title, Loc.T("chest.title"));
             UiKit.SetText(_sub, Loc.T("chest.sub"));
             UiKit.SetText(_keep, Loc.T("chest.keep"));
+            UiKit.SetText(_hint, Loc.T("hint.chest"));
             for (int i = 0; i < Slots; i++)
             {
                 int idx = i;
                 if (view == null || view.ChestOffers == null || i >= view.ChestOffers.Count) { _cards[i].Set(Color.gray, Loc.T("ui.none"), "", "", "", "", false, null); continue; }
                 var o = view.ChestOffers[i];
-                _cards[i].Set(UiTheme.Rarity(cfg, 3), Ctx.AbilityName(o.AbilityId), Loc.T(o.IsSpaceSlot ? "chest.slot.space" : "chest.slot.q"), "", "", "", true, () => Ctx.Flow?.PickChest(idx),
+                _cards[i].Set(UiTheme.Rarity(cfg, 3), Loc.T("ability." + o.AbilityId + ".name"), Loc.T(o.IsSpaceSlot ? "chest.slot.space" : "chest.slot.q"), Loc.T("ability." + o.AbilityId + ".desc"), "", "", true, () => Ctx.Flow?.PickChest(idx),
                     UiSprites.AbilityIcon(o.AbilityId), 3);
             }
         }
@@ -351,8 +360,18 @@ namespace AfterHour.UI
     public sealed class PauseScreen : UiScreen
     {
         TextMeshProUGUI _title, _itemsHead, _items, _statsHead, _stats, _resume, _settings, _abort, _ask, _yes, _no;
+        TextMeshProUGUI _quit;
         GameObject _confirm, _abortGo;
         OwnedGrid _grid;
+
+        static void QuitGame()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
 
         protected override void Build(Transform canvas)
         {
@@ -378,10 +397,11 @@ namespace AfterHour.UI
             _stats = UiKit.Label(rv, "", UiTheme.SizeSmall - 2, UiTheme.Text, TextAlignmentOptions.TopLeft); UiKit.FixedSize(_stats.rectTransform, 690, 520);
             _stats.enableAutoSizing = true; _stats.fontSizeMax = UiTheme.SizeSmall - 2; _stats.fontSizeMin = 12; _stats.lineSpacing = -8f;
             var row = UiKit.HBox(v, "Buttons", 20f);
-            UiKit.MakeButton(row, "Resume", UiTheme.Button, () => Ctx.Flow?.TogglePause(), out _resume, 420, 82, 34);
-            UiKit.MakeButton(row, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 420, 82, 34);
-            var ab = UiKit.MakeButton(row, "Abort", UiTheme.ButtonGhost, () => { _confirm.SetActive(true); _abortGo.SetActive(false); }, out _abort, 420, 82, 34);
+            UiKit.MakeButton(row, "Resume", UiTheme.Button, () => Ctx.Flow?.TogglePause(), out _resume, 370, 82, 32);
+            UiKit.MakeButton(row, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 370, 82, 32);
+            var ab = UiKit.MakeButton(row, "Abort", UiTheme.ButtonGhost, () => { _confirm.SetActive(true); _abortGo.SetActive(false); }, out _abort, 370, 82, 32);
             _abortGo = ab.gameObject;
+            UiKit.MakeButton(row, "Quit", UiTheme.ButtonDisabled, QuitGame, out _quit, 300, 82, 34);
             var cf = UiKit.HBox(v, "Confirm", 20f); _confirm = cf.gameObject; UiKit.FixedSize(cf, 1400, 82);
             _ask = UiKit.Label(cf, "", UiTheme.SizeBody, UiTheme.Text, TextAlignmentOptions.Center); UiKit.FixedSize(_ask.rectTransform, 700, 60);
             UiKit.MakeButton(cf, "Yes", UiTheme.Button, () => Ctx.QuitRun?.Invoke(), out _yes, 300, 72, 30);
@@ -412,6 +432,7 @@ namespace AfterHour.UI
             UiKit.SetText(_resume, Loc.T("pause.resume"));
             UiKit.SetText(_settings, Loc.T("ui.settings"));
             UiKit.SetText(_abort, Loc.T("pause.abort"));
+            UiKit.SetText(_quit, Loc.T("ui.quit"));
             UiKit.SetText(_ask, Loc.T("pause.abort.ask"));
             UiKit.SetText(_yes, Loc.T("pause.abort.yes"));
             UiKit.SetText(_no, Loc.T("pause.abort.no"));

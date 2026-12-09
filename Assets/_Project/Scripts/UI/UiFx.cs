@@ -146,12 +146,15 @@ namespace AfterHour.UI
     public sealed class Bob : MonoBehaviour
     {
         public float Amp = 8f, Speed = 2f, Rot = 0f;
-        Vector2 _home; bool _init;
-        void OnEnable() { var r = (RectTransform)transform; if (!_init) { _home = r.anchoredPosition; _init = true; } }
+        Vector2 _last;
+        void OnEnable() { _last = Vector2.zero; }
+        void OnDisable() { _last = Vector2.zero; }
         void Update()
         {
+            // apply only the change of the offset so layout groups may move the rect meanwhile
             var r = (RectTransform)transform; float t = Time.unscaledTime * Speed;
-            r.anchoredPosition = _home + new Vector2(0, Mathf.Sin(t) * Amp);
+            var off = new Vector2(0, Mathf.Sin(t) * Amp);
+            r.anchoredPosition += off - _last; _last = off;
             if (Rot != 0f) r.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(t * 0.7f) * Rot);
         }
     }

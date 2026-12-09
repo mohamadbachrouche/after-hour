@@ -132,12 +132,12 @@ namespace AfterHour.UI
             for (int yi = 0; yi < size; yi++)
                 for (int xi = 0; xi < size; xi++)
                 {
-                    float d = SdRoundBox(xi + 0.5f, yi + 0.5f, h, h, h * 0.52f, h * 0.52f, 14f);
-                    float a = Mathf.Clamp01(1f - d / (h * 0.48f)); a = a * a * a;
+                    float d = SdRoundBox(xi + 0.5f, yi + 0.5f, h, h, h * 0.08f, h * 0.08f, h * 0.06f);
+                    float a = Mathf.Clamp01(1f - d / (h * 0.92f)); a = a * a;
                     px[yi * size + xi] = new Color(1, 1, 1, d < 0 ? 1f : a);
                 }
             t.SetPixels(px); t.Apply(false, false);
-            return Make(t, new Vector4(56, 56, 56, 56), "ui_glow");
+            return Make(t, new Vector4(60, 60, 60, 60), "ui_glow");
         }
 
         static Sprite MakeBarFill()
@@ -364,6 +364,8 @@ namespace AfterHour.UI
                 case "mod.tankwave": return ("shield", new Color(0.4f, 0.65f, 1f));
                 case "mod.glowparty": return ("drop", new Color(0.4f, 1f, 0.7f));
             }
+            if (key.StartsWith("event.")) return ModifierStyle("mod." + key.Substring(6));
+            if (key.StartsWith("mod.unlock.")) return ("skull", new Color(0.75f, 0.4f, 1f));
             return ("star", new Color(0.7f, 0.7f, 0.8f));
         }
     }

@@ -57,6 +57,14 @@ namespace AfterHour.UI
         public static Image Round(Transform parent, string name, Color tint, bool raycast = false) => Sprite(parent, name, UiSprites.Panel, tint, raycast);
 
         /// <summary>Icon image by <see cref="UiSprites.Icon"/> name, fixed size when used in layouts.</summary>
+        /// <summary>Soft glow halo image; <paramref name="spread"/> scales how far the falloff reaches (bigger = softer).</summary>
+        public static Image GlowImage(Transform parent, string name, Color color, float spread = 3f)
+        {
+            var g = Sprite(parent, name, UiSprites.Glow, color);
+            g.pixelsPerUnitMultiplier = 1f / spread;
+            return g;
+        }
+
         public static Image Icon(Transform parent, string icon, float size, string name = "Icon")
         {
             var img = Sprite(parent, name, UiSprites.Icon(icon), Color.white);

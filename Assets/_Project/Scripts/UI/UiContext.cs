@@ -103,7 +103,7 @@ namespace AfterHour.UI
             var holder = UiKit.Rect(parent, "CardSlot"); UiKit.FixedSize(holder, w, h);
             var root = UiKit.Rect(holder, "Card"); UiKit.Stretch(root); c.Root = root.gameObject;
             var fx = c.Root.AddComponent<CardFx>(); fx.Delay = delay;
-            c._glow = UiKit.Sprite(root, "Glow", UiSprites.Glow, Color.white);
+            c._glow = UiKit.GlowImage(root, "Glow", Color.white, 1f);
             UiKit.Stretch(c._glow.rectTransform, -44f);
             c._glow.gameObject.AddComponent<Pulse>().ScaleAmp = 0.03f;
             c._frame = UiKit.Sprite(root, "Frame", UiSprites.Panel, Color.gray, true);

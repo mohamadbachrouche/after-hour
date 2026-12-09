@@ -32,7 +32,8 @@ namespace AfterHour.UI
         float _bannerUntil, _toastUntil, _playTime;
         string _bannerKey, _toastKey; object[] _bannerArgs;
         int _lastMarks = -1, _lastLevel = -1, _lastHp = -1;
-        bool _bannerShown, _toastShown;
+        bool _bannerShown, _toastShown, _ultReady, _wave1;
+        TextMeshProUGUI _ultHint, _pausedLabel; GameObject _ultHintGo, _pausedGo; float _ultHintShown;
 
         protected override void Build(Transform canvas)
         {
@@ -42,8 +43,19 @@ namespace AfterHour.UI
             BuildBoss(root);
             BuildAbilities(root);
             BuildBannerAndToast(root);
-            _help = UiKit.Label(root, "", UiTheme.SizeSmall - 2, UiTheme.TextDim, TextAlignmentOptions.Center);
-            UiKit.Place(_help.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(1800, 32)); _helpGo = _help.gameObject;
+            var hc = UiKit.Sprite(root, "Help", UiSprites.Pill, new Color(0.17f, 0.12f, 0.36f, 0.9f));
+            UiKit.Place(hc.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(1600, 48)); _helpGo = hc.gameObject;
+            _help = UiKit.Label(hc.transform, "", UiTheme.SizeSmall, UiTheme.Text, TextAlignmentOptions.Center); UiKit.Stretch(_help.rectTransform);
+            _help.rectTransform.offsetMin = new Vector2(20, 5); _help.textWrappingMode = TextWrappingModes.NoWrap; _help.enableAutoSizing = true; _help.fontSizeMax = UiTheme.SizeSmall; _help.fontSizeMin = 12;
+            var uh = UiKit.Sprite(root, "UltHint", UiSprites.Pill, new Color(1f, 0.4f, 0.55f, 0.95f));
+            UiKit.Place(uh.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 260), new Vector2(520, 56)); _ultHintGo = uh.gameObject;
+            _ultHint = UiKit.Label(uh.transform, "", 28, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_ultHint.rectTransform); _ultHint.rectTransform.offsetMin = new Vector2(12, 4);
+            _ultHint.textWrappingMode = TextWrappingModes.NoWrap; _ultHint.enableAutoSizing = true; _ultHint.fontSizeMax = 28; _ultHint.fontSizeMin = 14;
+            uh.gameObject.AddComponent<PopIn>(); _ultHintGo.SetActive(false);
+            var pc = UiKit.Sprite(root, "Paused", UiSprites.Button, new Color(0.62f, 0.3f, 1f));
+            UiKit.Place(pc.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(360, 84)); _pausedGo = pc.gameObject;
+            _pausedLabel = UiKit.Label(pc.transform, "", 44, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_pausedLabel.rectTransform); _pausedLabel.rectTransform.offsetMin = new Vector2(8, 14);
+            _pausedGo.SetActive(false);
         }
 
         void BuildTopLeft(RectTransform root)
@@ -123,7 +135,7 @@ namespace AfterHour.UI
         {
             var s = new Slot();
             var holder = UiKit.Rect(parent, name);
-            UiKit.Place(holder, new Vector2(0.5f, 0), new Vector2(x, 66), new Vector2(size, size + 70)); s.Go = holder.gameObject;
+            UiKit.Place(holder, new Vector2(0.5f, 0), new Vector2(x, 66), new Vector2(size, size + 90)); s.Go = holder.gameObject;
             s.Glow = UiKit.Sprite(holder, "Glow", UiSprites.Circle, new Color(1f, 0.9f, 0.4f, 0.55f));
             UiKit.Place(s.Glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 0), new Vector2(size + 36, size + 36));
             s.Glow.rectTransform.anchoredPosition = new Vector2(0, 18); s.Glow.gameObject.AddComponent<Pulse>().ScaleAmp = 0.1f;
@@ -135,10 +147,10 @@ namespace AfterHour.UI
             s.Overlay.type = Image.Type.Filled; s.Overlay.fillMethod = Image.FillMethod.Radial360; s.Overlay.fillOrigin = (int)Image.Origin360.Top; s.Overlay.fillClockwise = false; s.Overlay.fillAmount = 0f;
             s.Center = UiKit.Label(badge.transform, "", size > 100 ? 40 : 34, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(s.Center.rectTransform);
             var chip = UiKit.Sprite(holder, "Key", UiSprites.Chip, new Color(0.25f, 0.18f, 0.5f));
-            UiKit.Place(chip.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -size + 14), new Vector2(key.Length > 2 ? 110 : 56, 38));
+            UiKit.Place(chip.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -size + 22), new Vector2(key.Length > 2 ? 110 : 56, 38));
             s.Key = UiKit.Label(chip.transform, key, 24, UiTheme.Text, TextAlignmentOptions.Center); UiKit.Stretch(s.Key.rectTransform); s.Key.rectTransform.offsetMin = new Vector2(0, 2);
             s.Caption = UiKit.Label(holder, "", 22, UiTheme.Text, TextAlignmentOptions.Top);
-            UiKit.Place(s.Caption.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -size - 8), new Vector2(240, 30)); s.Caption.textWrappingMode = TextWrappingModes.NoWrap;
+            UiKit.Place(s.Caption.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -size - 30), new Vector2(240, 30)); s.Caption.textWrappingMode = TextWrappingModes.NoWrap;
             return s;
         }
 
@@ -153,7 +165,7 @@ namespace AfterHour.UI
             var bc = UiKit.Rect(root, "BannerHolder"); UiKit.Place(bc, new Vector2(0.5f, 0.5f), new Vector2(0, 230), new Vector2(1400, 160)); _bannerGo = bc.gameObject;
             _slam = bc.gameObject.AddComponent<BannerSlam>();
             _bannerRibbon = UiKit.Sprite(bc, "Ribbon", UiSprites.Button, new Color(0.62f, 0.3f, 1f)); UiKit.Stretch(_bannerRibbon.rectTransform);
-            var glow = UiKit.Sprite(bc, "Glow", UiSprites.Glow, new Color(1, 1, 1, 0.25f)); UiKit.Stretch(glow.rectTransform, -50); glow.transform.SetAsFirstSibling();
+            var glow = UiKit.GlowImage(bc, "Glow", new Color(1, 1, 1, 0.3f), 2f); UiKit.Stretch(glow.rectTransform, -50); glow.transform.SetAsFirstSibling();
             _banner = UiKit.Label(bc, "", UiTheme.SizeBanner, Color.white, TextAlignmentOptions.Center); UiKit.Stretch(_banner.rectTransform, 14);
             _banner.rectTransform.offsetMin = new Vector2(30, 24); _banner.rectTransform.offsetMax = new Vector2(-30, -8);
             _banner.textWrappingMode = TextWrappingModes.NoWrap; _banner.enableAutoSizing = true; _banner.fontSizeMax = UiTheme.SizeBanner; _banner.fontSizeMin = 36;
@@ -254,7 +266,11 @@ namespace AfterHour.UI
                 UiKit.SetText(_bossName, Loc.T("boss.name"));
                 UiKit.SetText(_bossLabel, Mathf.CeilToInt(boss.Hp) + " / " + Mathf.CeilToInt(boss.MaxHp));
             }
-            UiKit.SetText(_help, Loc.T("hud.help"));
+            UiKit.SetText(_help, Loc.T("hint.controls"));
+            UiKit.SetText(_ultHint, Loc.T("hint.ult"));
+            UiKit.SetText(_pausedLabel, Loc.T("hud.paused"));
+            _ultReady = run.AbilityQ == "ult" && (stats != null ? stats.ultCost : a.Config.Tuning.ultCost) <= (info != null ? info.UltPoints : run.UltPoints);
+            _wave1 = run.Wave <= 1;
         }
 
         void RefreshSpace(IPlayerInfo info, RunState run)
@@ -297,8 +313,11 @@ namespace AfterHour.UI
         {
             float now = Time.unscaledTime;
             if (phase == RunPhase.Playing) _playTime += dt;
-            UiKit.SetActive(_helpGo, _playTime < 12f && phase == RunPhase.Playing);
-            bool b = now < _bannerUntil && _bannerKey != null;
+            UiKit.SetActive(_helpGo, _wave1 && phase == RunPhase.Playing);
+            UiKit.SetActive(_ultHintGo, _ultReady && phase == RunPhase.Playing && _playTime < 600f && _ultHintShown < 3f);
+            if (_ultReady && phase == RunPhase.Playing) _ultHintShown += dt; else if (!_ultReady) _ultHintShown = 0f;
+            UiKit.SetActive(_pausedGo, phase == RunPhase.Paused);
+            bool b = now < _bannerUntil && _bannerKey != null && phase == RunPhase.Playing;
             UiKit.SetActive(_bannerGo, b);
             if (b)
             {
