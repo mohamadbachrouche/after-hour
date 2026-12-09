@@ -104,6 +104,7 @@ namespace AfterHour.Player
             _dashHits.Clear();
             _decoy = Position;
             Arena.Events.RaiseCue(Cue.Dash, Position);
+            Arena.Events.RaiseStateFx(this, "dash", Tun.dashDuration * Stats.dashDist);   // presentation only
         }
 
         void DashCut()
@@ -153,10 +154,12 @@ namespace AfterHour.Player
             var at = Position;
             var st = Stats; var c = Abil;
             Arena.Events.RaiseCue(Cue.Subwoofer, at);
+            Arena.Events.RaiseAttackFx("subwoofer_box", at, new Vector2(c.subwooferPulses * c.subwooferPulseGap + 0.3f, c.subwooferPulses));   // presentation only: box lifetime, pulse count
             for (int k = 0; k < c.subwooferPulses; k++)
                 Arena.Scheduler.After(k * c.subwooferPulseGap, () =>
                 {
                     if (Arena.Phase != RunPhase.Playing) return;
+                    Arena.Events.RaiseAttackFx("subwoofer_pulse", at, at);   // presentation only
                     Arena.Get<ICombat>()?.Blast(at, c.subwooferRadius * st.ultRadius, c.subwooferDamage * st.ultDmg, 0.26f, false, HitKind.Sub);
                 }, SchedTag.Player);
         }
@@ -172,6 +175,7 @@ namespace AfterHour.Player
                 if (!(list[i] is HostileBody e) || !e.IsAlive || e.Spawning) continue;
                 if ((e.Position - Position).magnitude >= R) continue;
                 e.HypnoUntil = now + Abil.hypnoseTime;
+                Arena.Events.RaiseStateFx(e, "hypnose", Abil.hypnoseTime);   // presentation only
                 e.Velocity = Vector2.zero;
             }
         }
@@ -182,6 +186,7 @@ namespace AfterHour.Player
             _batsUntil = now + Abil.batsTime;
             _batHits.Clear();
             Arena.Events.RaiseCue(Cue.Bats, Position);
+            Arena.Events.RaiseStateFx(this, "bats", Abil.batsTime);   // presentation only
         }
 
         void BatBite()
@@ -206,6 +211,7 @@ namespace AfterHour.Player
             Arena.Events.RaiseCue(Cue.Mist, origin);
             ApplyFog(origin, Abil.mistRadius, now + Abil.mistSlowTime);
             Position = target; Velocity = Vector2.zero;
+            Arena.Events.RaiseStateFx(this, "mist", 0.2f);   // presentation only
         }
 
         void ApplyFog(Vector2 at, float radius, float until)
