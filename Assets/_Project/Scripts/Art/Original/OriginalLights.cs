@@ -70,6 +70,10 @@ namespace AfterHour.Art.Original
 
         /// <summary>True while the dark layer is shown (the vampires' eyes glow then).</summary>
         public bool Blackout => _blackout;
+        /// <summary>Test/parity hook: keeps the blackout on for the whole wave.</summary>
+        public bool PinBlackout;
+        /// <summary>Test/parity hook: draws the dark layer now.</summary>
+        public void ForceBlackoutNow() { RenderDark(); SetBlackout(true); }
         public bool LightRed => _lightRed;
         /// <summary>Beat position of the light clock (music position, or the free-running clock without music); the dance party moves to it.</summary>
         public double BeatPos { get; private set; }
@@ -288,6 +292,7 @@ namespace AfterHour.Art.Original
         {
             bool wave = _a.Phase == RunPhase.Playing;
             bool dark = wave && (kind == "normal" || kind == "drop") && beat >= _allRedUntil && beat % BlackoutEvery == BlackoutEvery - 1;
+            if (wave && PinBlackout) dark = true;                              // parity tour: the web capture pins the blackout
             if (wave && _eventDark && beat >= _allRedUntil) dark = true;      // Unity wave event "blackout": dark all wave long
             if (dark) RenderDark();
             SetBlackout(dark);

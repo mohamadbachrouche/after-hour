@@ -128,6 +128,11 @@ namespace AfterHour.UI
             _muschel = Btn(m, "", () => { if (Settings.Muschel) { Settings.Muschel = false; } else _muschelPass.SetActive(!_muschelPass.activeSelf); Refresh(); }, true, 1.4f);
         }
 
+        /// <summary>Parity/tour hook: shows the "Run abbrechen?" confirmation row.</summary>
+        public void TourShowConfirm() { _confirm.SetActive(true); _actions.SetActive(false); }
+        /// <summary>Parity/tour hook: shows the Frau-Muschel password field (as after a click on her button).</summary>
+        public void TourShowMuschelPassword() { _muschelPass.SetActive(true); }
+
         void OnTestClicked()
         {
             if (Settings.TestMode) { Settings.TestMode = false; _testPass.SetActive(false); Refresh(); }
@@ -340,7 +345,7 @@ namespace AfterHour.UI
             var o = Overlay(gameRoot, "TestShop", 0.8f, TextAnchor.UpperCenter, 2f);
             _h1 = OK.Label(o, "", 2.6f, OrigColors.RedLight, true);
             _sub = OK.Label(o, "", 1.2f, OrigColors.Muted);
-            var sv = OK.Rect(o, "Scroll"); var sr = sv.gameObject.AddComponent<ScrollRect>(); OK.Le(sv, 92f, 42f, 0, 0);
+            var sv = OK.Rect(o, "Scroll"); var sr = sv.gameObject.AddComponent<ScrollRect>(); OK.Le(sv, 92.6f, 42f, 0, 0);
             var view = OK.Rect(sv, "Viewport"); OK.Fill(view); view.gameObject.AddComponent<RectMask2D>();
             var content = OK.Rect(view, "Content"); content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(0.5f, 1);
             content.offsetMin = content.offsetMax = Vector2.zero;
@@ -373,7 +378,7 @@ namespace AfterHour.UI
             _sig = sb.ToString();
             for (int i = _ups.childCount - 1; i >= 0; i--) Object.Destroy(_ups.GetChild(i).gameObject);
             for (int i = _items.childCount - 1; i >= 0; i--) Object.Destroy(_items.GetChild(i).gameObject);
-            const float W = 90.6f;
+            const float W = 92f;
             RectTransform row = null; int n = 0;
             foreach (var up in eco.upgrades)
             {
@@ -395,7 +400,7 @@ namespace AfterHour.UI
                     UB(btns, "+" + OrigFmt.Num(EconomyConfig.UpgradeValue(u, tier)), OrigColors.RarityColor(tier), () => { run.Picks.Add(new UpgradePick(u.id, tr)); run.Recalc(); _sig = ""; Refresh(); });
                 }
             }
-            var list = new List<ItemDef>(eco.items); list.Sort((a, b) => a.rarity.CompareTo(b.rarity));
+            var list = new List<ItemDef>(System.Linq.Enumerable.OrderBy(eco.items, it0 => it0.rarity));   // stable like Array.sort in the original
             n = 0;
             foreach (var it in list)
             {

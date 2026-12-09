@@ -74,6 +74,7 @@ namespace AfterHour.UI
             Arena.Initialise(cfg, Seed);
             ApplyStartSettings();
             ArenaBootstrap.InstallAll(Arena);
+            if (Preset == RulesPreset.Classic) { var ps = Arena.Get<AfterHour.Partner.PartnerSpawner>(); if (ps != null) ps.ForceEnabled = false; }   // Classic: no partner on the title screen either
 
             var cam = Camera.main;
             if (cam == null)
