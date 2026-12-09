@@ -14,6 +14,7 @@ namespace AfterHour.UI
     /// <c>-afterhourQuitAfter &lt;s&gt;</c>, <c>-afterhourTimeScale &lt;x&gt;</c>,
     /// <c>-afterhourStartWave &lt;n&gt;</c> (jump to a wave with a matching late-run build),
     /// <c>-afterhourGod</c> (player cannot die – for screenshots/benchmarks),
+    /// <c>-afterhourShowcase</c> (all vampire types + elites lined up),
     /// <c>-afterhourBenchmark &lt;file.json&gt;</c> + <c>-afterhourBenchSeconds &lt;s&gt;</c> (fps average and 1 % low).
     /// Presentation-side only: it calls IRunFlow like a player would.
     /// </summary>
@@ -25,7 +26,8 @@ namespace AfterHour.UI
         readonly BotRunDecider _decider = new BotRunDecider { ContinueEndlessAfterWin = true };
         float _nextShot, _start;
         int _shotIndex;
-        bool _god, _jumped;
+        bool _god, _jumped, _showcase, _showcaseDone;
+        float _showcaseAt;
         int _startWave;
         string _benchFile;
         float _benchSeconds = 30f, _benchWarmup = 4f;
@@ -56,6 +58,8 @@ namespace AfterHour.UI
             _benchFile = Arg("-afterhourBenchmark");
             _benchSeconds = ArgF("-afterhourBenchSeconds", _benchSeconds);
             if (_benchFile != null) _god = true;
+            _showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourShowcase") >= 0;
+            if (_showcase) _god = true;
         }
 
         /// <summary>Gives the run a build roughly matching wave n, then starts that wave.</summary>
@@ -71,6 +75,30 @@ namespace AfterHour.UI
             if (body != null) { body.MaxHp = run.Stats.maxHp; body.Hp = body.MaxHp; }
             foreach (var v in new System.Collections.Generic.List<SimEntity>(Arena.Roster.Of(EntityKind.Vampire))) Arena.Get<ICombat>()?.Kill((HostileBody)v, false);
             flow.StartWave(n);
+        }
+
+        /// <summary>
+        /// Report helper (-afterhourShowcase): clears the floor and lines up every vampire type, normal
+        /// and elite, hypnotised (they dance) so one screenshot shows all silhouettes side by side.
+        /// </summary>
+        void Showcase()
+        {
+            var factory = Arena.Get<IVampireFactory>();
+            if (factory == null) return;
+            foreach (var v in new System.Collections.Generic.List<SimEntity>(Arena.Roster.Of(EntityKind.Vampire))) Arena.Get<ICombat>()?.Kill((HostileBody)v, false);
+            string[] types = { "raver", "raver_glow", "raver_tank", "raver_thrower" };
+            for (int i = 0; i < types.Length; i++)
+                for (int e = 0; e < 2; e++)
+                {
+                    var o = VampireSpawnOptions.Default;
+                    if (e == 1) { o.Elite = true; o.Scale = Arena.Config.Waves.eliteScale; o.HpMul = 50; }
+                    else o.HpMul = 50;
+                    var pos = new Vector2(200 + i * 80, 160 + e * 70);
+                    var h = factory.SpawnVampire(types[i], pos, o);
+                    if (h != null) h.HypnoUntil = Arena.SimTime + 999f;
+                }
+            var body = Arena.Get<IPlayerInfo>()?.Body;
+            if (body != null) body.Position = new Vector2(320, 300);
         }
 
         void FinishBenchmark()
@@ -92,6 +120,7 @@ namespace AfterHour.UI
         {
             if (Arena == null || !Arena.IsInitialised) return;
             if (!_jumped && _startWave > 1 && Arena.Phase == RunPhase.Playing) { _jumped = true; JumpToWave(_startWave); }
+            if (_showcase && !_showcaseDone && Arena.Phase == RunPhase.Playing && Arena.SimTime > 2.5f) { _showcaseDone = true; Showcase(); }
             if (_god) { var b = Arena.Get<IPlayerInfo>()?.Body; if (b != null && b.Hp > 0) b.Hp = b.MaxHp; }
             if (_benchFile != null)
             {
