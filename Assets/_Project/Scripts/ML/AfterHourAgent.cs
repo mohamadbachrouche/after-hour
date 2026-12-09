@@ -1,0 +1,111 @@
+using Unity.MLAgents;
+using Unity.MLAgents.Actuators;
+using Unity.MLAgents.Sensors;
+using UnityEngine;
+using AfterHour.Core;
+
+namespace AfterHour.ML
+{
+    /// <summary>
+    /// Shared part of the four role agents: builds observations with <see cref="ObservationBuilder"/>,
+    /// copies the received actions into plain arrays (decoded by <see cref="ActionDecoder"/> in the role
+    /// subclass), adds the rewards of <see cref="RewardTracker"/> and ends its episode when the
+    /// <see cref="TrainingArena"/> ends the run. The heuristic is the scripted brain of the same role,
+    /// encoded back into actions, so "Heuristic Only" plays like the normal game.
+    /// </summary>
+    public abstract class AfterHourAgent : Agent
+    {
+        public abstract AgentRole Role { get; }
+
+        protected Arena ArenaRef;
+        protected TrainingArena Training;
+        protected SimEntity Entity;
+        protected ObservationBuilder Obs;
+        protected RewardTracker Tracker;
+        protected readonly float[] Cont = new float[8];
+        protected readonly int[] Disc = new int[8];
+        protected bool HasAction;
+        float[] _obsBuf;
+
+        /// <summary>Called right after AddComponent (the object is still inactive).</summary>
+        public void Setup(Arena arena, TrainingArena training, SimEntity entity)
+        {
+            ArenaRef = arena; Training = training; Entity = entity;
+            Obs = new ObservationBuilder(Role);
+            _obsBuf = new float[Obs.Size];
+            Tracker = new RewardTracker(arena, Role, entity);
+            if (training != null) training.EpisodeEnded += OnEpisodeEnded;
+            if (arena != null) arena.Events.EntityKilled += OnKilled;
+        }
+
+        protected abstract void Apply();
+        protected abstract void Encode(float[] c, int[] d);
+        /// <summary>Extra per-decision shaping (distance deltas).</summary>
+        protected virtual float Shaping() => 0f;
+
+        public override void CollectObservations(VectorSensor sensor)
+        {
+            if (ArenaRef == null) { for (int i = 0; i < _obsBuf.Length; i++) _obsBuf[i] = 0f; }
+            else Obs.Build(ArenaRef, Entity, _obsBuf);
+            sensor.AddObservation(_obsBuf);
+        }
+
+        public override void OnActionReceived(ActionBuffers actions)
+        {
+            var c = actions.ContinuousActions; var d = actions.DiscreteActions;
+            for (int i = 0; i < c.Length && i < Cont.Length; i++) Cont[i] = c[i];
+            for (int i = 0; i < d.Length && i < Disc.Length; i++) Disc[i] = d[i];
+            float r = Tracker != null ? Tracker.Collect() : 0f;
+            if (ArenaRef != null && ArenaRef.Phase == RunPhase.Playing) r += Shaping();
+            if (r != 0f) AddReward(r);
+            Apply();
+            HasAction = true;
+        }
+
+        public override void Heuristic(in ActionBuffers actionsOut)
+        {
+            var c = actionsOut.ContinuousActions; var d = actionsOut.DiscreteActions;
+            System.Array.Clear(Cont, 0, Cont.Length); System.Array.Clear(Disc, 0, Disc.Length);
+            Encode(Cont, Disc);
+            for (int i = 0; i < c.Length && i < Cont.Length; i++) c[i] = Cont[i];
+            for (int i = 0; i < d.Length && i < Disc.Length; i++) d[i] = Disc[i];
+        }
+
+        void OnEpisodeEnded(EpisodeEndReason why)
+        {
+            if (Tracker != null) AddReward(Tracker.Collect() + RewardSpec.Terminal(Role, why));
+            EndEpisode();
+            HasAction = false;
+        }
+
+        void OnKilled(SimEntity victim, DamageInfo hit)
+        {
+            if (victim != Entity || ArenaRef.Phase != RunPhase.Playing) return;
+            if (Role == AgentRole.Vampire) AddReward(RewardSpec.VampireOwnDeath);
+            if (Role == AgentRole.Vampire || Role == AgentRole.Boss) { AddReward(Tracker.Collect()); EndEpisode(); }
+        }
+
+        protected override void OnDisable()
+        {
+            if (Training != null) Training.EpisodeEnded -= OnEpisodeEnded;
+            if (ArenaRef != null && ArenaRef.Events != null) ArenaRef.Events.EntityKilled -= OnKilled;
+            Tracker?.Dispose(); Tracker = null;
+            base.OnDisable();
+        }
+
+        /// <summary>Position of the first living hero (player preferred), or the arena centre.</summary>
+        protected Vector2 NearestHeroPoint(Vector2 from)
+        {
+            var best = Vector2.zero; float bd = float.MaxValue; bool any = false;
+            var p = ArenaRef.Get<IPlayerInfo>()?.Body;
+            if (p != null && p.IsAlive) { best = p.ChasePoint; bd = (best - from).sqrMagnitude; any = true; }
+            var pl = ArenaRef.Roster.Of(EntityKind.Partner);
+            if (pl.Count > 0 && pl[0] is HeroBody h && h.IsAlive)
+            {
+                float d = (h.ChasePoint - from).sqrMagnitude;
+                if (!any || d < bd) { best = h.ChasePoint; any = true; }
+            }
+            return any ? best : from;
+        }
+    }
+}

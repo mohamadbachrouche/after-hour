@@ -1,0 +1,234 @@
+using System.Collections.Generic;
+using System.Text;
+using NUnit.Framework;
+using UnityEngine;
+using AfterHour.Core;
+using AfterHour.Boss;
+using AfterHour.ML;
+
+namespace AfterHour.Tests
+{
+    /// <summary>
+    /// EditMode tests of the ML contract (no ML-Agents needed): observation sizes and ranges, action
+    /// encode/decode round trips, reward terms, and the training arena guarantees - several arenas side
+    /// by side evolve independently and the same seed reproduces the same run exactly.
+    /// </summary>
+    public class MLContractTests
+    {
+        readonly List<GameObject> _gos = new List<GameObject>();
+
+        [TearDown]
+        public void TearDown() { foreach (var g in _gos) if (g != null) Object.DestroyImmediate(g); _gos.Clear(); }
+
+        TrainingArena MakeArena(int seed)
+        {
+            var go = new GameObject("TrainingArena_" + seed);
+            _gos.Add(go);
+            var ta = go.AddComponent<TrainingArena>();   // RequireComponent adds the Arena
+            go.GetComponent<Arena>().AutoTick = false;
+            ta.Seed = seed;
+            ta.Begin();
+            return ta;
+        }
+
+        static void Run(TrainingArena ta, int ticks) { for (int i = 0; i < ticks; i++) ta.StepOnce(1f / 60f); }
+
+        static string Signature(TrainingArena ta)
+        {
+            var a = ta.Arena; var sb = new StringBuilder();
+            sb.Append(a.Run.Kills).Append('|').Append(a.Run.Wave).Append('|').Append(a.TickCount).Append('|').Append(ta.Episodes);
+            var p = a.Get<IPlayerInfo>().Body;
+            sb.Append('|').Append(p.Position.x.ToString("F3")).Append(',').Append(p.Position.y.ToString("F3")).Append(',').Append(p.Hp.ToString("F2"));
+            foreach (var e in a.Roster.Of(EntityKind.Vampire)) sb.Append('|').Append(e.Position.x.ToString("F3")).Append(',').Append(e.Position.y.ToString("F3"));
+            return sb.ToString();
+        }
+
+        // ------------------------------------------------------------------ sizes
+
+        [Test]
+        public void SizesAreConsistent()
+        {
+            Assert.AreEqual(MLContract.HeroCommon + 4, MLContract.PlayerObs);
+            Assert.AreEqual(MLContract.HeroCommon + 7, MLContract.PartnerObs);
+            foreach (AgentRole r in System.Enum.GetValues(typeof(AgentRole)))
+            {
+                Assert.Greater(MLContract.ObservationSize(r), 10);
+                Assert.Greater(MLContract.ContinuousSize(r) + MLContract.Branches(r).Length, 0);
+                Assert.IsNotEmpty(MLContract.BehaviorName(r));
+                Assert.Greater(MLContract.DecisionPeriod(r), 0);
+            }
+        }
+
+        [Test]
+        public void ObservationsHaveExactSizeAndStayInRange()
+        {
+            var ta = MakeArena(5);
+            Run(ta, 700);   // vampires, projectiles and the partner exist by now
+            var a = ta.Arena;
+            var player = a.Get<IPlayerInfo>().Body;
+            var partner = a.Roster.Of(EntityKind.Partner).Count > 0 ? a.Roster.Of(EntityKind.Partner)[0] : null;
+            SimEntity vampire = a.Roster.Of(EntityKind.Vampire).Count > 0 ? a.Roster.Of(EntityKind.Vampire)[0] : null;
+            Assert.IsNotNull(vampire, "a vampire should be alive after 700 ticks");
+            var entities = new Dictionary<AgentRole, SimEntity>
+            {
+                { AgentRole.Player, player }, { AgentRole.Partner, partner }, { AgentRole.Vampire, vampire },
+                { AgentRole.Boss, BossBody.Spawn(a, new Vector2(320, 100), 10) },
+            };
+            foreach (var kv in entities)
+            {
+                Assert.IsNotNull(kv.Value, kv.Key + " entity missing");
+                var b = new ObservationBuilder(kv.Key);
+                var dst = new float[b.Size + 5];
+                for (int i = b.Size; i < dst.Length; i++) dst[i] = 777f;
+                b.Build(a, kv.Value, dst);
+                Assert.AreEqual(b.Size, b.Written, kv.Key + " wrote the wrong number of floats");
+                for (int i = 0; i < b.Size; i++)
+                {
+                    Assert.IsFalse(float.IsNaN(dst[i]) || float.IsInfinity(dst[i]), kv.Key + " obs " + i + " not finite");
+                    Assert.LessOrEqual(Mathf.Abs(dst[i]), 1.0001f, kv.Key + " obs " + i + " out of range: " + dst[i]);
+                }
+                for (int i = b.Size; i < dst.Length; i++) Assert.AreEqual(777f, dst[i], "overflow past Size for " + kv.Key);
+            }
+        }
+
+        [Test]
+        public void HostileSlotsAreSortedByDistance()
+        {
+            var ta = MakeArena(9);
+            Run(ta, 900);
+            var a = ta.Arena;
+            var b = new ObservationBuilder(AgentRole.Player);
+            var v = b.Build(a, a.Get<IPlayerInfo>().Body);
+            int start = MLContract.HeroSelfFeatures + MLContract.OtherHeroFeatures;
+            float last = 0f; int present = 0;
+            for (int s = 0; s < MLContract.HostileSlots; s++)
+            {
+                float d = v[start + s * MLContract.HostileFeatures + 2];
+                if (d <= 0f) continue;
+                Assert.GreaterOrEqual(d, last - 1e-6f);
+                last = d; present++;
+            }
+            Assert.Greater(present, 0, "player should see hostiles");
+        }
+
+        [Test]
+        public void ObservationOfMissingEntityIsZero()
+        {
+            var b = new ObservationBuilder(AgentRole.Vampire);
+            var v = b.Build(null, null);
+            Assert.AreEqual(b.Size, v.Length);
+            foreach (var f in v) Assert.AreEqual(0f, f);
+        }
+
+        // ------------------------------------------------------------------ actions
+
+        [Test]
+        public void VampireActionRoundTrip()
+        {
+            var c = new float[2]; var d = new int[1];
+            var cmd = new VampireCommand { MoveDir = new Vector2(3f, 4f), SpeedMul = 1f, Throw = true };
+            ActionDecoder.EncodeVampire(cmd, c, d);
+            var back = ActionDecoder.DecodeVampire(c, d, new Vector2(7, 8), true);
+            Assert.AreEqual(0.6f, back.MoveDir.x, 1e-4f); Assert.AreEqual(0.8f, back.MoveDir.y, 1e-4f);
+            Assert.IsTrue(back.Throw); Assert.AreEqual(new Vector2(7, 8), back.ThrowTarget);
+            Assert.IsFalse(ActionDecoder.DecodeVampire(c, d, Vector2.zero, false).Throw, "non-throwers never throw");
+        }
+
+        [Test]
+        public void PlayerActionRoundTripAndClamp()
+        {
+            var c = new float[4]; var d = new int[4];
+            var cmd = new PlayerCommand { Move = new Vector2(-1f, 0f), AimPoint = new Vector2(100, 200) + new Vector2(0, 50), Fire = true, Q = true };
+            ActionDecoder.EncodePlayer(cmd, new Vector2(100, 200), c, d);
+            var back = ActionDecoder.DecodePlayer(c, d, new Vector2(100, 200), Vector2.right);
+            Assert.AreEqual(-1f, back.Move.x, 1e-4f);
+            Assert.AreEqual(100f, back.AimPoint.x, 1e-3f); Assert.AreEqual(200f + MLContract.AimDistance, back.AimPoint.y, 1e-3f);
+            Assert.IsTrue(back.Fire); Assert.IsTrue(back.Q); Assert.IsFalse(back.Space); Assert.IsFalse(back.SwapWeapon);
+            // out of range values are clamped, diagonal normalised
+            var wild = ActionDecoder.DecodePlayer(new[] { 5f, 5f, 0f, 0f }, new[] { 0, 0, 0, 0 }, Vector2.zero, Vector2.up);
+            Assert.AreEqual(1f, wild.Move.magnitude, 1e-4f);
+            Assert.AreEqual(MLContract.AimDistance, wild.AimPoint.magnitude, 1e-3f, "no aim input falls back to facing");
+        }
+
+        [Test]
+        public void BossAndPartnerDecode()
+        {
+            var boss = ActionDecoder.DecodeBoss(new[] { 0f, 1f }, new[] { 3 }, new Vector2(1, 2), 50f);
+            Assert.AreEqual(BossAttack.Bass, boss.Attack); Assert.AreEqual(50f, boss.Speed);
+            Assert.AreEqual(BossAttack.Crowd, ActionDecoder.DecodeBoss(new[] { 0f, 0f }, new[] { 99 }, Vector2.zero, 1f).Attack);
+            var c = new float[4]; var d = new int[1];
+            ActionDecoder.EncodePartner(new PartnerCommand { Move = Vector2.right, AimPoint = new Vector2(10, 0), Fire = true }, Vector2.zero, c, d);
+            var p = ActionDecoder.DecodePartner(c, d, Vector2.zero, Vector2.up);
+            Assert.IsTrue(p.Fire); Assert.AreEqual(MLContract.AimDistance, p.AimPoint.x, 1e-3f);
+        }
+
+        // ------------------------------------------------------------------ rewards
+
+        [Test]
+        public void RewardTrackerReadsRunDeltas()
+        {
+            var ta = MakeArena(3);
+            var a = ta.Arena;
+            var player = new RewardTracker(a, AgentRole.Player, a.Get<IPlayerInfo>().Body);
+            var vamp = new RewardTracker(a, AgentRole.Vampire, null);
+            player.Collect(); vamp.Collect();
+            a.Run.Kills += 3; a.Run.DamageTaken += 10;
+            Assert.AreEqual(3 * RewardSpec.PlayerKill + 10 * RewardSpec.PlayerDamageTaken + RewardSpec.PlayerStepPenalty, player.Collect(), 1e-4f);
+            Assert.AreEqual(10 * RewardSpec.VampireHeroDamage + RewardSpec.VampireStepPenalty, vamp.Collect(), 1e-4f);
+            Assert.AreEqual(RewardSpec.PlayerStepPenalty, player.Collect(), 1e-6f, "second call has no new events");
+            a.Events.RaiseWaveCleared(1);
+            Assert.Greater(player.Collect(), 0.5f);
+            Assert.Less(vamp.Collect(), 0f, "vampires are punished when the wave is cleared");
+            player.Dispose(); vamp.Dispose();
+        }
+
+        [Test]
+        public void TerminalRewardsHaveTheRightSign()
+        {
+            Assert.Less(RewardSpec.Terminal(AgentRole.Player, EpisodeEndReason.PlayerDied), 0f);
+            Assert.Greater(RewardSpec.Terminal(AgentRole.Vampire, EpisodeEndReason.PlayerDied), 0f);
+            Assert.Greater(RewardSpec.Terminal(AgentRole.Boss, EpisodeEndReason.PlayerDied), 0f);
+            Assert.Less(RewardSpec.Terminal(AgentRole.Partner, EpisodeEndReason.PlayerDied), 0f);
+            Assert.Greater(RewardSpec.PartnerProximity(100f), 0f);
+            Assert.Less(RewardSpec.PartnerProximity(400f), 0f);
+        }
+
+        // ------------------------------------------------------------------ training arenas
+
+        [Test]
+        public void ArenasSideBySideEvolveIndependentlyAndSeedsReproduce()
+        {
+            var seeds = new[] { 11, 22, 33, 44 };
+            var arenas = new TrainingArena[4];
+            for (int i = 0; i < 4; i++)
+            {
+                arenas[i] = MakeArena(seeds[i]);
+                arenas[i].transform.position = new Vector3(i * 20f, 0f, 0f);
+            }
+            for (int t = 0; t < 600; t++) foreach (var ta in arenas) ta.StepOnce(1f / 60f);   // interleaved on purpose
+            var sigs = new HashSet<string>();
+            foreach (var ta in arenas) sigs.Add(Signature(ta));
+            Assert.AreEqual(4, sigs.Count, "different seeds must give different runs");
+
+            // same seed again, alone: identical to the arena that ran interleaved with others
+            var solo = MakeArena(seeds[2]);
+            solo.transform.position = new Vector3(500f, 0f, 0f);
+            Run(solo, 600);
+            Assert.AreEqual(Signature(arenas[2]), Signature(solo), "same seed must reproduce the same run, wherever the arena sits");
+        }
+
+        [Test]
+        public void EpisodeEndsAndRunRestarts()
+        {
+            var ta = MakeArena(77);
+            ta.Config.MaxEpisodeSeconds = 5f;
+            var reasons = new List<EpisodeEndReason>();
+            ta.EpisodeEnded += r => reasons.Add(r);
+            Run(ta, 60 * 6);
+            Assert.GreaterOrEqual(reasons.Count, 1);
+            Assert.AreEqual(EpisodeEndReason.TimeLimit, reasons[0]);
+            Assert.AreEqual(RunPhase.Playing, ta.Arena.Phase, "a new run started");
+            Assert.Less(ta.Arena.SimTime, 5f);
+        }
+    }
+}

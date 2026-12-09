@@ -16,7 +16,7 @@ You are a worker on the After Hour Unity port. The orchestrator owns the archite
 ## Presentation workers (Art, UI, Audio, VFX)
 - Presentation code only *listens* (`arena.Events.*`, `arena.Roster`, read-only service properties) and never changes simulation state. It may run in `Update`/`LateUpdate`, use `Time.deltaTime` and `UnityEngine.Random`.
 - The shell is `AfterHour.UI.GameRoot` (creates Arena, ArtDirector, CameraRig, AudioDirector, UIRoot). Greybox visuals come from `AfterHour.Art.ArtDirector` with the `IVisualFactory` seam (`ArtDirector.Factory`).
-- Check visuals in the real build: `tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`, then run
+- Check visuals in the real build: `tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`, then run `tools/run_app.sh <seconds> <args>` (never pkill), e.g.
   `Builds/Mac/AfterHour.app/Contents/MacOS/After\ Hour -afterhourAutoplay -afterhourShots <dir> -afterhourShotEvery 5 -afterhourQuitAfter 40 -screen-width 1920 -screen-height 1080 -screen-fullscreen 0 -logFile <log>` (run it in the background and `pkill -f AfterHour.app/Contents/MacOS` after ~50 s), then look at the PNGs with the Read tool. In a worktree the build goes to your worktree's `Builds/`.
 - Runtime materials must be cloned from assets (e.g. `Resources/Materials/*.mat`), never `new Material(Shader.Find(...))` alone – shaders get stripped in builds otherwise.
 - Assets: only CC0 / CC-BY (credit in `CREDITS.md` – create it if missing, append your entries). Search with `tools/assets/ppsearch.sh`, inspect with `tools/assets/glbinfo.py`, see `docs/ASSET_PLAN.md`. Downloads go into your own folders under `Assets/_Project/Art/`.

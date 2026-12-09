@@ -1,0 +1,145 @@
+using System.Collections.Generic;
+using Unity.MLAgents;
+using Unity.MLAgents.Actuators;
+using Unity.MLAgents.Policies;
+using Unity.InferenceEngine;
+using UnityEngine;
+using AfterHour.Core;
+using AfterHour.Boss;
+using AfterHour.Enemies;
+using AfterHour.Partner;
+using AfterHour.Player;
+
+namespace AfterHour.ML
+{
+    /// <summary>
+    /// Optional trained models, one per role. Create it with Assets > Create > AfterHour > ML Models and
+    /// save it as <c>Assets/_Project/Resources/ML/MLModels.asset</c>: roles with a model run in
+    /// InferenceOnly mode, the others stay trainable / heuristic. No models are shipped.
+    /// </summary>
+    [CreateAssetMenu(menuName = "AfterHour/ML Models")]
+    public sealed class MLModels : ScriptableObject
+    {
+        public ModelAsset Vampire, Boss, Partner, Player;
+
+        public ModelAsset For(AgentRole r)
+        {
+            switch (r)
+            {
+                case AgentRole.Vampire: return Vampire;
+                case AgentRole.Boss: return Boss;
+                case AgentRole.Partner: return Partner;
+                default: return Player;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Swaps the brains of spawned entities for ML agents when the arena's <see cref="TrainingConfig"/>
+    /// says so (UseMl). It listens to <c>Events.EntitySpawned</c> and also re-checks the boss and partner
+    /// every tick, because their directors assign the scripted brain after the entity was announced.
+    /// The replaced scripted brain stays as the agent's fallback and as its heuristic.
+    /// </summary>
+    public sealed class MLBrainSwapper : IArenaSystem
+    {
+        readonly Arena _a;
+        readonly TrainingArena _training;
+        readonly TrainingConfig _cfg;
+        readonly MLModels _models;
+        readonly List<VampireAgent> _vampires = new List<VampireAgent>();
+
+        public int Order => 1000;
+
+        public MLBrainSwapper(Arena arena, TrainingArena training, TrainingConfig cfg)
+        {
+            _a = arena; _training = training; _cfg = cfg;
+            _models = Resources.Load<MLModels>("ML/MLModels");
+            arena.Events.EntitySpawned += TrySwap;
+            foreach (var kind in new[] { EntityKind.Player, EntityKind.Partner, EntityKind.Vampire, EntityKind.Boss })
+            {
+                var list = arena.Roster.Of(kind);
+                for (int i = 0; i < list.Count; i++) TrySwap(list[i]);
+            }
+        }
+
+        public void SimTick(float dt)
+        {
+            var boss = _a.Roster.Of(EntityKind.Boss);
+            for (int i = 0; i < boss.Count; i++) TrySwap(boss[i]);
+            var partner = _a.Roster.Of(EntityKind.Partner);
+            for (int i = 0; i < partner.Count; i++) TrySwap(partner[i]);
+        }
+
+        void TrySwap(SimEntity e)
+        {
+            if (e == null || e.Removed) return;
+            switch (e)
+            {
+                case PlayerBody p when _cfg.MlPlayer && !(p.Brain is PlayerAgent):
+                {
+                    var ag = Attach<PlayerAgent>(e, AgentRole.Player);
+                    ag.Fallback = p.Brain ?? new BotPlayerBrain();
+                    p.Brain = ag;
+                    break;
+                }
+                case PartnerBody pb when _cfg.MlPartner && !(pb.Brain is PartnerAgent):
+                {
+                    var ag = Attach<PartnerAgent>(e, AgentRole.Partner);
+                    ag.Fallback = pb.Brain;
+                    pb.Brain = ag;
+                    break;
+                }
+                case VampireBody v when _cfg.MlVampires && !(v.Brain is VampireAgent):
+                {
+                    _vampires.RemoveAll(x => x == null);
+                    if (_vampires.Count >= _cfg.MaxVampireAgents) break;
+                    var ag = Attach<VampireAgent>(e, AgentRole.Vampire);
+                    ag.Fallback = v.Brain;
+                    v.Brain = ag;
+                    _vampires.Add(ag);
+                    break;
+                }
+                case BossBody b when _cfg.MlBoss && b.Brain != null && !(b.Brain is BossAgent):
+                {
+                    var ag = Attach<BossAgent>(e, AgentRole.Boss);
+                    ag.Fallback = b.Brain;
+                    b.Brain = ag;
+                    break;
+                }
+            }
+        }
+
+        T Attach<T>(SimEntity e, AgentRole role) where T : AfterHourAgent
+        {
+            var go = e.gameObject;
+            bool wasActive = go.activeSelf;
+            go.SetActive(false);   // configure before Agent.OnEnable initialises the policy
+            var bp = go.AddComponent<BehaviorParameters>();
+            bp.BehaviorName = MLContract.BehaviorName(role);
+            bp.BrainParameters.VectorObservationSize = MLContract.ObservationSize(role);
+            bp.BrainParameters.ActionSpec = new ActionSpec(MLContract.ContinuousSize(role), MLContract.Branches(role));
+            var model = _models != null ? _models.For(role) : null;
+            if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
+            else bp.BehaviorType = BehaviorType.Default;
+            var dr = go.AddComponent<DecisionRequester>();
+            dr.DecisionPeriod = MLContract.DecisionPeriod(role);
+            dr.TakeActionsBetweenDecisions = false;
+            var agent = go.AddComponent<T>();
+            agent.Setup(_a, _training, e);
+            go.SetActive(wasActive);
+            return agent;
+        }
+    }
+
+    /// <summary>Registers the brain swapper in arenas that opted into ML (TrainingConfig.UseMl).</summary>
+    public static class MLBrainInstaller
+    {
+        [ArenaInstaller(90)]
+        public static void Install(Arena arena)
+        {
+            var cfg = arena.GetComponent<TrainingConfig>();
+            if (cfg == null || !cfg.UseMl) return;
+            arena.Register(new MLBrainSwapper(arena, arena.GetComponent<TrainingArena>(), cfg));
+        }
+    }
+}

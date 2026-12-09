@@ -1,0 +1,8 @@
+{
+  "name": "AfterHour.ML.Editor",
+  "rootNamespace": "AfterHour.ML.Editor",
+  "references": ["AfterHour","AfterHour.ML.Contract","AfterHour.ML","Unity.ML-Agents","Unity.InferenceEngine"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "defineConstraints": ["AFTERHOUR_ML"]
+}
