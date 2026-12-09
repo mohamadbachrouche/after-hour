@@ -6,7 +6,7 @@ namespace AfterHour.UI
 {
     /// <summary>
     /// WebGL has no command line, so the few presentation switches (hands-free demo, club theme) come from the page URL:
-    /// <c>index.html?autoplay=1&amp;theme=neon</c>. <c>?debug</c> enables extra logging. Presentation only;
+    /// <c>index.html?autoplay=1</c>. <c>?debug</c> enables extra logging. Presentation only;
     /// on every other platform it does nothing.
     /// </summary>
     public static class WebLaunch
