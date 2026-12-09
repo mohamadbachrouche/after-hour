@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 00:51 (orchestrator session active)
+**Last heartbeat:** 2026-12-09 01:06 (orchestrator session active)
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
@@ -29,7 +29,8 @@
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
-- Localization EN/DE (Unity Localization, strings.csv) · Characters + toon shader · Club environment · Lighting/VFX/post · UI style · ML preparation (disabled).
+- Characters + toon shader · Club environment · Lighting/VFX/post · UI style.
+- Then: screenshot tour worker (all screens EN/DE, each vampire type, elite, boss, shop, level-up, chest, intermission, pause, win, game over, settings), benchmark (wave 1 + wave 30 via `-afterhourBenchmark`), polish/perf (m10), report (m11).
 
 ## Exact next step
 - When workers report: review, merge each branch into main, resolve CORE_REQUESTS, wire HumanInputBrain into GameRoot, compile, run EditMode+PlayMode, then Milestone 2/3 commit+tag+push.
