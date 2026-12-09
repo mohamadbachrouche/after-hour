@@ -35,12 +35,5 @@ namespace AfterHour.UI
         /// <summary>True for ?autoplay=1 (WebGL only).</summary>
         public static bool Autoplay { get { var v = Query("autoplay"); return v != null && v != "0"; } }
 
-        /// <summary>Applies ?theme=neon|bunker to the saved preference (WebGL only). Call before ThemePrefs.ApplyPreferred.</summary>
-        public static void ApplyTheme()
-        {
-            var t = Query("theme");
-            if (t == null) return;
-            ThemePrefs.Preferred = string.Equals(t, "neon", StringComparison.OrdinalIgnoreCase) ? ClubTheme.Neon : ClubTheme.Bunker;
-        }
     }
 }

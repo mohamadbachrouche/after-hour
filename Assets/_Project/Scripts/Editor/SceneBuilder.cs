@@ -22,7 +22,6 @@ namespace AfterHour.Editor
         public const string ConfigDir = "Assets/_Project/Config";
         public const string ConfigAssetPath = ConfigDir + "/GameConfig.asset";
         public const string ScenePath = "Assets/_Project/Scenes/Game.unity";
-        public const string VolumePath = "Assets/_Project/Settings/GlobalVolume.asset";
         const string TmpSettings = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
         const string TmpPackage = "Packages/com.unity.ugui/Package Resources/TMP Essential Resources.unitypackage";
 
@@ -37,24 +36,28 @@ namespace AfterHour.Editor
         }
 
         /// <summary>
-        /// URP Lit material templates in Resources (plain + emissive). Runtime materials are cloned
-        /// from them, which keeps the shader and its emission variant in player builds.
+        /// Materials of the Original (Phaser) presentation in Resources/Original: normal alpha and additive blending of
+        /// the AfterHour/OriginalSprite shader. Runtime code loads them, which keeps the shader in player builds.
+        /// Also switches the project to Gamma colour space so blending matches the browser (sRGB maths, like Phaser).
         /// </summary>
         public static void EnsureMaterialTemplates()
         {
-            const string dir = "Assets/_Project/Resources/Materials";
+            const string dir = "Assets/_Project/Resources/Original";
             Directory.CreateDirectory(dir);
-            var sh = Shader.Find("Universal Render Pipeline/Lit");
-            foreach (var emissive in new[] { false, true })
+            AssetDatabase.Refresh();
+            var sh = Shader.Find("AfterHour/OriginalSprite");
+            if (sh == null) { Debug.LogError("[AfterHour] shader AfterHour/OriginalSprite not found"); return; }
+            foreach (var (name, src, dst) in new[] { ("SpriteNormal", 5, 10), ("SpriteAdd", 5, 1) })
             {
-                var path = dir + (emissive ? "/AH_LitEmissive.mat" : "/AH_Lit.mat");
+                var path = dir + "/" + name + ".mat";
                 var m = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); }
                 m.shader = sh;
-                m.SetFloat("_Smoothness", 0.15f);
-                if (emissive) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", Color.white); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; }
+                m.SetFloat("_SrcBlend", src); m.SetFloat("_DstBlend", dst);
+                m.renderQueue = 3000;
                 EditorUtility.SetDirty(m);
             }
+            if (PlayerSettings.colorSpace != ColorSpace.Gamma) PlayerSettings.colorSpace = ColorSpace.Gamma;
             AssetDatabase.SaveAssets();
         }
 
@@ -132,23 +135,6 @@ namespace AfterHour.Editor
             return asset;
         }
 
-        static VolumeProfile BuildVolumeProfile()
-        {
-            var p = AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumePath);
-            if (p == null)
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(VolumePath));
-                p = ScriptableObject.CreateInstance<VolumeProfile>();
-                AssetDatabase.CreateAsset(p, VolumePath);
-            }
-            if (!p.TryGet(out Bloom bloom)) bloom = p.Add<Bloom>(true);
-            bloom.active = true;
-            bloom.threshold.Override(1.0f); bloom.intensity.Override(0.6f); bloom.scatter.Override(0.6f);
-            EditorUtility.SetDirty(p);
-            AssetDatabase.SaveAssets();
-            return p;
-        }
-
         public static void BuildScene(GameConfigAsset cfg)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
@@ -157,17 +143,8 @@ namespace AfterHour.Editor
             var cam = new GameObject("Main Camera") { tag = "MainCamera" };
             cam.AddComponent<Camera>();
             cam.AddComponent<AudioListener>();
-            cam.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true;
-            cam.transform.position = new Vector3(16f, 28f, -30f); cam.transform.rotation = Quaternion.Euler(55f, 0f, 0f);
-
-            var lightGo = new GameObject("Directional Light");
-            var light = lightGo.AddComponent<Light>();
-            light.type = LightType.Directional; light.intensity = 1.1f; light.color = new Color(1f, 0.95f, 0.9f); light.shadows = LightShadows.Soft;
-            lightGo.transform.rotation = Quaternion.Euler(55f, -25f, 0f);
-
-            var volGo = new GameObject("Global Volume");
-            var vol = volGo.AddComponent<Volume>();
-            vol.isGlobal = true; vol.sharedProfile = BuildVolumeProfile();
+            cam.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = false;
+            cam.transform.position = new Vector3(16f, 50f, -9f); cam.transform.rotation = Quaternion.Euler(90f, 0f, 0f);   // CameraRig places it
 
             var es = new GameObject("EventSystem", typeof(EventSystem));
             es.AddComponent<InputSystemUIInputModule>();

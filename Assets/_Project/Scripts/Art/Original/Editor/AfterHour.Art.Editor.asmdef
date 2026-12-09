@@ -1,0 +1,7 @@
+{
+  "name": "AfterHour.Art.Editor",
+  "rootNamespace": "AfterHour.Art.Editor",
+  "references": ["AfterHour"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

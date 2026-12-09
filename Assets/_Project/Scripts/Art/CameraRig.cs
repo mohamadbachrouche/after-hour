@@ -1,27 +1,37 @@
+using AfterHour.Art.Original;
 using AfterHour.Core;
 using AfterHour.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace AfterHour.Art
 {
     /// <summary>
-    /// Fixed Brawl-Stars-like camera: perspective, pitch ~55 degrees, distance computed every frame so the
-    /// whole 640x360 arena fits at any aspect ratio. Adds screen shake on <c>Events.ShakeRequested</c>
-    /// (respecting Settings.ScreenShake). Presentation only; it never feeds back into the simulation.
+    /// The Original (Phaser) camera: orthographic, straight top-down, renders the arena into a 640x360
+    /// RenderTexture (point filter, no MSAA, Phaser pixelArt + roundPixels) that is shown in the largest 16:9 rect
+    /// of the screen, centred, with #0d0d10 bars (Phaser Scale.FIT + CENTER_BOTH; the page background of the original).
+    /// Adds Phaser camera shake on <c>Events.ShakeRequested</c> (offset ±intensity × canvas size, whole pixels),
+    /// respecting Settings.ScreenShake. <see cref="GameRect"/> is the on-screen game area the HTML-style UI is laid
+    /// out in, <see cref="ScreenToSim"/> maps the mouse into canvas pixels. Presentation only.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public sealed class CameraRig : MonoBehaviour
     {
-        public float Pitch = 55f;
-        public float VerticalFov = 30f;
-        /// <summary>Extra framing margin around the arena (1 = exact).</summary>
-        public float Margin = 1.06f;
-        /// <summary>Shake amplitude in metres per unit of requested intensity (intensity is a fraction of screen width in the original).</summary>
-        public float ShakeScale = 32f;
+        /// <summary>Page background of the original (also the letterbox colour).</summary>
+        public static readonly Color PageBackground = new Color32(0x0d, 0x0d, 0x10, 255);
 
         public Camera Camera { get; private set; }
+        public RenderTexture Target { get; private set; }
+        /// <summary>The game area on screen in pixels (origin bottom-left, like Input mouse positions).</summary>
+        public Rect GameRect { get; private set; }
+
         Arena _arena;
-        float _shakeAmp, _shakeTime, _shakeLen;
+        Camera _clear;
+        RawImage _view;
+        RectTransform _viewRt;
+        Canvas _canvas;
+        float _shakeIntensity, _shakeLeft;
+        Vector2Int _lastScreen;
 
         void Awake() { Camera = GetComponent<Camera>(); }
 
@@ -29,56 +39,109 @@ namespace AfterHour.Art
         {
             if (Camera == null) Camera = GetComponent<Camera>();
             _arena = arena;
-            Camera.orthographic = false;
-            Camera.fieldOfView = VerticalFov;
-            Camera.nearClipPlane = 0.3f; Camera.farClipPlane = 200f;
+            Target = new RenderTexture(Px.W, Px.H, 16, RenderTextureFormat.ARGB32)
+            {
+                name = "OriginalCanvas", filterMode = FilterMode.Point, antiAliasing = 1, useMipMap = false, autoGenerateMips = false,
+            };
+            Target.Create();
+            Camera.orthographic = true;
+            Camera.orthographicSize = Px.H * arena.WorldScale * 0.5f;
+            Camera.nearClipPlane = 0.05f; Camera.farClipPlane = 100f;
             Camera.clearFlags = CameraClearFlags.SolidColor;
-            Camera.backgroundColor = new Color(0.02f, 0.015f, 0.03f);
+            Camera.backgroundColor = PageBackground;           // Phaser backgroundColor '#0d0d10'
+            Camera.allowMSAA = false; Camera.allowHDR = false;
+            Camera.transparencySortMode = TransparencySortMode.Orthographic;
+            Camera.targetTexture = Target;
+            Camera.depth = 0;
+
+            // a camera that only clears the real screen (the letterbox bars) – everything else is the canvas image
+            var cgo = new GameObject("ScreenClear");
+            cgo.transform.SetParent(transform, false);
+            _clear = cgo.AddComponent<Camera>();
+            _clear.cullingMask = 0; _clear.clearFlags = CameraClearFlags.SolidColor; _clear.backgroundColor = PageBackground;
+            _clear.depth = -10; _clear.allowMSAA = false; _clear.allowHDR = false; _clear.orthographic = true;
+
+            // the presenter: the 640x360 canvas scaled into the 16:9 game rect (point filtered = image-rendering: pixelated)
+            var pgo = new GameObject("CanvasPresenter");
+            pgo.transform.SetParent(transform, false);
+            _canvas = pgo.AddComponent<Canvas>();
+            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.sortingOrder = -1000;                       // under every UI canvas
+            var vgo = new GameObject("View");
+            vgo.transform.SetParent(pgo.transform, false);
+            _view = vgo.AddComponent<RawImage>();
+            _view.texture = Target; _view.raycastTarget = false;
+            _viewRt = _view.rectTransform;
+            _viewRt.anchorMin = _viewRt.anchorMax = Vector2.zero; _viewRt.pivot = Vector2.zero;
+
             arena.Events.ShakeRequested += OnShake;
-            Place(Vector3.zero);
+            Layout(true);
+            Place(Vector2.zero);
         }
 
-        void OnDestroy() { if (_arena != null && _arena.Events != null) _arena.Events.ShakeRequested -= OnShake; }
+        void OnDestroy()
+        {
+            if (_arena != null && _arena.Events != null) _arena.Events.ShakeRequested -= OnShake;
+            if (Camera != null) Camera.targetTexture = null;
+            if (Target != null) { Target.Release(); Destroy(Target); }
+        }
 
+        /// <summary>Phaser cameras.main.shake(duration, intensity): a new shake replaces a running one.</summary>
         void OnShake(float intensity, float duration)
         {
             if (!Settings.ScreenShake) return;
-            float amp = Mathf.Min(intensity * ShakeScale, 1.5f);
-            if (amp >= _shakeAmp * Mathf.Clamp01(_shakeTime / Mathf.Max(0.0001f, _shakeLen)))
-            {
-                _shakeAmp = amp; _shakeLen = Mathf.Max(0.05f, duration); _shakeTime = _shakeLen;
-            }
+            if (_shakeLeft > 0f && intensity < _shakeIntensity) return;
+            _shakeIntensity = intensity; _shakeLeft = Mathf.Max(0.016f, duration);
         }
 
         void LateUpdate()
         {
             if (_arena == null) return;
-            var off = Vector3.zero;
-            if (_shakeTime > 0f)
+            Layout(false);
+            var off = Vector2.zero;
+            if (_shakeLeft > 0f)
             {
-                _shakeTime -= Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(_shakeTime / _shakeLen);
-                var r = Random.insideUnitCircle * (_shakeAmp * k);
-                off = new Vector3(r.x, r.y, 0f);
+                _shakeLeft -= Time.unscaledDeltaTime;
+                if (_shakeLeft > 0f)
+                    off = new Vector2(Mathf.Round((Random.value * 2f - 1f) * _shakeIntensity * Px.W),
+                                      Mathf.Round((Random.value * 2f - 1f) * _shakeIntensity * Px.H));
             }
             Place(off);
         }
 
-        void Place(Vector3 localShake)
+        /// <summary>Fits the 16:9 game rect into the screen (Scale.FIT, CENTER_BOTH).</summary>
+        void Layout(bool force)
         {
-            var a = _arena.Config.Arena;
-            Vector3 centre = _arena.ToWorld(new Vector2(a.width * 0.5f, a.height * 0.5f));
-            float w = a.width * _arena.WorldScale * Margin, d = a.height * _arena.WorldScale;
-            float vfov = VerticalFov * Mathf.Deg2Rad;
-            float aspect = Camera.aspect > 0.01f ? Camera.aspect : 16f / 9f;
-            float hfov = 2f * Mathf.Atan(Mathf.Tan(vfov * 0.5f) * aspect);
-            float distW = w * 0.5f / Mathf.Tan(hfov * 0.5f);
-            // projected depth of the arena on screen: d*sin(pitch) plus some wall height
-            float distH = (d * Mathf.Sin(Pitch * Mathf.Deg2Rad) * Margin + 2f) * 0.5f / Mathf.Tan(vfov * 0.5f);
-            float dist = Mathf.Max(distW, distH);
-            var rot = Quaternion.Euler(Pitch, 0f, 0f);
-            transform.rotation = rot;
-            transform.position = centre - rot * Vector3.forward * dist + rot * localShake;
+            var size = new Vector2Int(Screen.width, Screen.height);
+            if (!force && size == _lastScreen) return;
+            _lastScreen = size;
+            float sw = Mathf.Max(1, size.x), sh = Mathf.Max(1, size.y);
+            float scale = Mathf.Min(sw / Px.W, sh / Px.H);
+            float w = Mathf.Round(Px.W * scale), h = Mathf.Round(Px.H * scale);
+            GameRect = new Rect(Mathf.Floor((sw - w) * 0.5f), Mathf.Floor((sh - h) * 0.5f), w, h);
+            if (_viewRt != null)
+            {
+                float cs = _canvas != null ? _canvas.scaleFactor : 1f;
+                _viewRt.anchoredPosition = GameRect.position / cs;
+                _viewRt.sizeDelta = GameRect.size / cs;
+            }
+        }
+
+        /// <summary>Camera over the canvas centre; the shake offset moves the view like Phaser's camera shake.</summary>
+        void Place(Vector2 shakePx)
+        {
+            var centre = Px.World(_arena, Px.W * 0.5f - shakePx.x, Px.H * 0.5f - shakePx.y, 0f);
+            transform.position = centre + Vector3.up * 50f;
+            transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        }
+
+        /// <summary>Screen pixel (origin bottom-left) → canvas pixel (y down). Outside the game rect it is clamped.</summary>
+        public Vector2 ScreenToSim(Vector2 screen)
+        {
+            var r = GameRect;
+            float u = r.width > 0 ? (screen.x - r.x) / r.width : 0.5f;
+            float v = r.height > 0 ? (screen.y - r.y) / r.height : 0.5f;
+            return new Vector2(Mathf.Clamp01(u) * Px.W, (1f - Mathf.Clamp01(v)) * Px.H);
         }
     }
 }

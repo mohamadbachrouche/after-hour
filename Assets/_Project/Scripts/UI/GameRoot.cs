@@ -50,7 +50,6 @@ namespace AfterHour.UI
             Booted = true;
             foreach (var a in Environment.GetCommandLineArgs()) if (a == AutoplayFlag) Autoplay = true;
             if (WebLaunch.Autoplay) Autoplay = true;   // WebGL: ?autoplay=1
-            WebLaunch.ApplyTheme();                    // WebGL: ?theme=neon|bunker
 
             var cfg = Config != null ? Config.Build() : GameConfig.Defaults();
             var go = new GameObject("Arena");
@@ -59,7 +58,6 @@ namespace AfterHour.UI
             Arena.WorldScale = 0.05f;
             Arena.Initialise(cfg, Seed);
             ApplyStartSettings();
-            ThemePrefs.ApplyPreferred();   // art + music below are built for this club theme
             ArenaBootstrap.InstallAll(Arena);
 
             var cam = Camera.main;
@@ -73,8 +71,6 @@ namespace AfterHour.UI
             Rig = cam.gameObject.GetComponent<CameraRig>() ?? cam.gameObject.AddComponent<CameraRig>();
             Rig.Attach(Arena);
 
-            CaptureRenderDefaults();
-            ThemePrefs.Changed += RebuildArt;
             Art = new GameObject("Art").AddComponent<ArtDirector>();
             Art.transform.SetParent(transform, false);
             Art.Attach(Arena, Rig);
@@ -127,41 +123,6 @@ namespace AfterHour.UI
             es.AddComponent<InputSystemUIInputModule>();
         }
 
-        // ---- live club-theme switch -------------------------------------------------------------------
-        // Global render state the club lighting modules change (fog, ambient, sun); restored before the other
-        // theme is built so nothing of the previous club leaks into the new one.
-        bool _fog; FogMode _fogMode; float _fogDensity; Color _fogColor, _ambient; UnityEngine.Rendering.AmbientMode _ambientMode; Light _sun;
-
-        void CaptureRenderDefaults()
-        {
-            _fog = RenderSettings.fog; _fogMode = RenderSettings.fogMode; _fogDensity = RenderSettings.fogDensity; _fogColor = RenderSettings.fogColor;
-            _ambientMode = RenderSettings.ambientMode; _ambient = RenderSettings.ambientLight; _sun = RenderSettings.sun;
-        }
-
-        void RestoreRenderDefaults()
-        {
-            RenderSettings.fog = _fog; RenderSettings.fogMode = _fogMode; RenderSettings.fogDensity = _fogDensity; RenderSettings.fogColor = _fogColor;
-            RenderSettings.ambientMode = _ambientMode; RenderSettings.ambientLight = _ambient; RenderSettings.sun = _sun;
-        }
-
-        /// <summary>
-        /// Swaps the whole art layer (club, lights, post, VFX, character models) for the newly active theme while the
-        /// arena keeps running: the simulation, the run, the UI and the audio stay as they are (the music player swaps
-        /// its track set itself on the same event).
-        /// </summary>
-        void RebuildArt()
-        {
-            if (Arena == null || Art == null) return;
-            Art.Detach();
-            RestoreRenderDefaults();
-            Art = new GameObject("Art").AddComponent<ArtDirector>();
-            Art.transform.SetParent(transform, false);
-            Art.Attach(Arena, Rig);
-            Resources.UnloadUnusedAssets();   // procedural textures/meshes of the old club
-        }
-
-        void OnDestroy() { ThemePrefs.Changed -= RebuildArt; }
-
         void Update()
         {
             if (Arena == null || Autoplay) return;
@@ -170,7 +131,7 @@ namespace AfterHour.UI
             _brainBody = body;
             // the human plays: the only place the keyboard/mouse brain is plugged in
             if (body is AfterHour.Player.PlayerBody pb)
-                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? Rig.Camera : Camera.main);
+                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? (System.Func<Vector2, Vector2>)Rig.ScreenToSim : null);
         }
     }
 }

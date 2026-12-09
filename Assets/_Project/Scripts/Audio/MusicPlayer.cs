@@ -31,11 +31,8 @@ namespace AfterHour.Audio
         Arena _arena;
         AudioLibrary _lib;
         string _selection;
-        // the Neon loops are mastered ~1.5 dB quieter than the Bunker loops (measured, tools/audio/analyse_music.py):
-        // level-match so switching styles does not change the loudness
-        const float NeonGain = 1.19f;
-        static float ThemeGain => ThemePrefs.IsNeon ? NeonGain : 1f;
-        static string CurrentTheme => ThemePrefs.IsNeon ? AudioLibrary.NeonTheme : AudioLibrary.BunkerTheme;
+        const float ThemeGain = 1f;
+        static string CurrentTheme => AudioLibrary.BunkerTheme;   // replaced by the Original music in milestone 6
         State _state;
         int _bpm;
         float _duck, _duckTarget;

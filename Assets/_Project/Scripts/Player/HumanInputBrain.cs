@@ -5,15 +5,15 @@ using AfterHour.Core;
 namespace AfterHour.Player
 {
     /// <summary>
-    /// The only class that reads keyboard and mouse (new Input System). WASD move, mouse aim via a ray onto
-    /// the arena ground plane, LMB hold fire, RMB wave shot, wheel or R swap weapon, Space/Q abilities,
+    /// The only class that reads keyboard and mouse (new Input System). WASD move, mouse aim mapped into canvas
+    /// pixels by the camera rig, LMB hold fire, RMB wave shot, wheel or R swap weapon, Space/Q abilities,
     /// F/G/H partner orders. "Pressed this frame" events are latched in Update and consumed by the next
     /// Decide() call, so no press is lost between render frames and fixed steps.
     /// </summary>
     public sealed class HumanInputBrain : MonoBehaviour, IPlayerBrain
     {
-        /// <summary>Camera used to turn the mouse position into an arena point.</summary>
-        public Camera Camera;
+        /// <summary>Maps a screen pixel (origin bottom-left) to an arena point (the presentation's camera knows the view).</summary>
+        public System.Func<Vector2, Vector2> ScreenToSim;
 
         bool _swap, _space, _q, _alt;
         PartnerOrder _order;
@@ -21,10 +21,10 @@ namespace AfterHour.Player
         bool _hasAim;
 
         /// <summary>Adds the brain to the body's GameObject and makes it the body's brain.</summary>
-        public static HumanInputBrain Attach(PlayerBody body, Camera camera)
+        public static HumanInputBrain Attach(PlayerBody body, System.Func<Vector2, Vector2> screenToSim)
         {
             var b = body.gameObject.AddComponent<HumanInputBrain>();
-            b.Camera = camera;
+            b.ScreenToSim = screenToSim;
             body.Brain = b;
             return b;
         }
@@ -69,12 +69,8 @@ namespace AfterHour.Player
         bool TryMouseToSim(Arena arena, Vector2 screen, out Vector2 sim)
         {
             sim = default;
-            var cam = Camera != null ? Camera : Camera.main;
-            if (cam == null) return false;
-            var ray = cam.ScreenPointToRay(screen);
-            var plane = new Plane(Vector3.up, arena.transform.position);
-            if (!plane.Raycast(ray, out float enter)) return false;
-            sim = arena.ToSim(ray.GetPoint(enter));
+            if (ScreenToSim == null) return false;
+            sim = ScreenToSim(screen);
             return true;
         }
     }

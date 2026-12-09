@@ -530,8 +530,8 @@ namespace AfterHour.UI
     /// <summary>Settings overlay (from the title screen or pause): volumes, toggles, language, difficulty, solo, club style.</summary>
     public sealed class SettingsScreen : UiScreen
     {
-        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _solo, _langL, _styleL, _trackL, _back;
-        OptionSlider _lang, _style, _track;
+        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _solo, _langL, _back;
+        OptionSlider _lang;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         Image _shakeImg, _lightsImg, _soloImg;
@@ -554,8 +554,6 @@ namespace AfterHour.UI
             _soloImg = UiKit.MakeButton(v, "Solo", UiTheme.ButtonGhost, () => { Settings.PlaySolo = !Settings.PlaySolo; Refresh(); }, out _solo, 760, 72, 32).GetComponent<Image>();
             // language, club style (switches live, also mid-run) and one of that style's three tracks: segmented sliders
             _langL = OptionRow(v, "LangRow", Settings.LanguageNames, () => Settings.LanguageIndex, i => Settings.Language = Settings.LanguageCodes[i], out _lang);
-            _styleL = OptionRow(v, "StyleRow", StyleLabels(), () => (int)Settings.Style, i => Settings.Style = (AfterHour.Core.ClubTheme)i, out _style);
-            _trackL = OptionRow(v, "TrackRow", TrackLabels(), () => System.Array.IndexOf(Settings.StyleTracks, Settings.Track), i => Settings.SetTrack(Settings.StyleTracks[i]), out _track);
             var row = UiKit.HBox(v, "Diff", 12f);
             for (int i = 0; i < 4; i++)
             {
@@ -567,8 +565,6 @@ namespace AfterHour.UI
             UiKit.MakeButton(v, "Back", UiTheme.Button, () => Closed?.Invoke(), out _back, 480, 88, 38);
         }
 
-        static string[] StyleLabels() => new[] { Loc.T("set.opt.neon"), Loc.T("set.opt.bunker") };
-        static string[] TrackLabels() { var t = Settings.StyleTracks; var r = new string[t.Length]; for (int i = 0; i < r.Length; i++) r[i] = Loc.T("music." + t[i]); return r; }
 
         /// <summary>Row label on the left (like the volume rows) + a segmented slider on the right.</summary>
         TextMeshProUGUI OptionRow(Transform parent, string name, string[] labels, System.Func<int> get, System.Action<int> set, out OptionSlider slider)
@@ -613,8 +609,6 @@ namespace AfterHour.UI
             UiKit.SetText(_lights, Loc.T("set.lights") + ": " + (Settings.Lights ? on : off)); _lightsImg.color = Settings.Lights ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_solo, Loc.T("set.solo") + ": " + (Settings.PlaySolo ? on : off)); _soloImg.color = Settings.PlaySolo ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_langL, Loc.T("set.language")); _lang.SetOptions(Settings.LanguageNames); _lang.Refresh();
-            UiKit.SetText(_styleL, Loc.T("set.style")); _style.SetOptions(StyleLabels()); _style.Refresh();
-            UiKit.SetText(_trackL, Loc.T("set.track")); _track.SetOptions(TrackLabels()); _track.Refresh();
             UiKit.SetText(_back, Loc.T("ui.back"));
             for (int i = 0; i < 4; i++)
             {
