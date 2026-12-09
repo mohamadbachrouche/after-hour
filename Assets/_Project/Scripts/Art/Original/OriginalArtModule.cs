@@ -32,6 +32,9 @@ namespace AfterHour.Art.Original
         public Arena Arena { get; private set; }
         public CameraRig Rig { get; private set; }
         public ArtDirector Art { get; private set; }
+        /// <summary>Music position for the light show (set by the shell from the audio layer; null = no music).</summary>
+        public System.Func<MusicPos> Music;
+        public MusicPos MusicNow => Music != null ? Music() : default;
 
         /// <summary>One piece of the presentation (club, lights, characters, …).</summary>
         public interface IPart
