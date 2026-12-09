@@ -282,60 +282,60 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | Z03 | ui-test | Item grid (tcard, 7 columns, owned ring) | L4897-4918 | done |  |
 | Z04 | ui-test | Alle entfernen / Zurück buttons | L331-334 | done |  |
 | Z05 | ui-test | Test mode effects (10x damage, free, equal rarities) | L2863,2868 | done |  |
-| M01 | music | Hard House 130 BPM track (render) | L830-925 | todo | offline render |
-| M02 | music | Trance 140 BPM track | L927-1012 | todo |  |
-| M03 | music | Acid 150 BPM track | L364-607 | todo |  |
-| M04 | music | Schranz 160 BPM track | L1014-1172 | todo |  |
-| M05 | music | Arrangement 68 bars (16/8/8/16/8/4/8) | L817-825 | todo |  |
-| M06 | music | Section query kind/prog/dropId/silent | L802-814 | todo |  |
-| M07 | music | Difficulty -> BPM and Original Tempo random track per pass | L1186-1192,1215-1222 | todo |  |
-| M08 | music | Music level 0.45, duck 0.12, time constants | L1182,1600-1618 | todo |  |
-| M09 | music | Club low-pass 4800 Hz + compressor | L1573-1580 | todo |  |
-| M10 | music | Music volume setting | L5160-5170 | todo |  |
-| M11 | music | Mute key M + HUD hint | L3890,2853 | todo |  |
-| M12 | music | Beat clock (beatPosition) incl. pause behaviour | L1624 | todo |  |
-| M13 | music | Beat -> lights/shake | L3908-3945 | todo |  |
-| M14 | music | Drop -> flash/shake/all-red | L3599 | todo |  |
-| M15 | music | Tempo factor for vampire speed | L2540-2553 | todo |  |
+| M01 | music | Hard House 130 BPM track (render) | L830-925 | done | offline render |
+| M02 | music | Trance 140 BPM track | L927-1012 | done |  |
+| M03 | music | Acid 150 BPM track | L364-607 | done |  |
+| M04 | music | Schranz 160 BPM track | L1014-1172 | done |  |
+| M05 | music | Arrangement 68 bars (16/8/8/16/8/4/8) | L817-825 | done |  |
+| M06 | music | Section query kind/prog/dropId/silent | L802-814 | done |  |
+| M07 | music | Difficulty -> BPM and Original Tempo random track per pass | L1186-1192,1215-1222 | done |  |
+| M08 | music | Music level 0.45, duck 0.12, time constants | L1182,1600-1618 | done |  |
+| M09 | music | Club low-pass 4800 Hz + compressor | L1573-1580 | done |  |
+| M10 | music | Music volume setting | L5160-5170 | done |  |
+| M11 | music | Mute key M + HUD hint | L3890,2853 | done |  |
+| M12 | music | Beat clock (beatPosition) incl. pause behaviour | L1624 | done |  |
+| M13 | music | Beat -> lights/shake | L3908-3945 | done |  |
+| M14 | music | Drop -> flash/shake/all-red | L3599 | done |  |
+| M15 | music | Tempo factor for vampire speed | L2540-2553 | done |  |
 | M16 | music | Own songs + analysis | L1230-1565 | todo | later |
-| N01 | sfx | pistol (variant R) | L1710 | todo |  |
-| N02 | sfx | katana (B) | L1716 | todo |  |
-| N03 | sfx | whirl | L1743 | todo |  |
-| N04 | sfx | waveshot (W) | L1719 | todo |  |
-| N05 | sfx | dash (B) | L1725 | todo |  |
-| N06 | sfx | ultready (A) | L1728 | todo |  |
-| N07 | sfx | ult (B) | L1733 | todo |  |
-| N08 | sfx | shatter (B, randomised) | L1737 | todo |  |
-| N09 | sfx | hit | L1744 | todo |  |
-| N10 | sfx | crit | L1745 | todo |  |
-| N11 | sfx | bosshit | L1746 | todo |  |
-| N12 | sfx | dust | L1747 | todo |  |
-| N13 | sfx | hurt | L1748 | todo |  |
-| N14 | sfx | switch | L1749 | todo |  |
-| N15 | sfx | pfand | L1750 | todo |  |
-| N16 | sfx | buy | L1751 | todo |  |
-| N17 | sfx | reroll | L1752 | todo |  |
-| N18 | sfx | nomoney | L1753 | todo |  |
-| N19 | sfx | throw | L1754 | todo |  |
-| N20 | sfx | wavestart | L1755 | todo |  |
-| N21 | sfx | waveclear | L1756 | todo |  |
-| N22 | sfx | coffin | L1757 | todo |  |
-| N23 | sfx | disc | L1758 | todo |  |
-| N24 | sfx | bass | L1759 | todo |  |
-| N25 | sfx | scratch | L1650 | todo |  |
-| N26 | sfx | crowd | L1761 | todo |  |
-| N27 | sfx | phase2 (dead, never triggered) | L1762 | todo | skip |
-| N28 | sfx | flee | L1763 | todo |  |
-| N29 | sfx | petrify (randomised) | L1764 | todo |  |
-| N30 | sfx | second | L1765 | todo |  |
-| N31 | sfx | gameover | L1766 | todo |  |
-| N32 | sfx | win | L1767 | todo |  |
-| N33 | sfx | ui click | L1768 | todo |  |
-| N34 | sfx | levelup (undefined in original = silent) | L4213 | todo | keep silent |
-| N35 | sfx | SFX master gain 0.4*vol (default 35 %), compressor | L1627,1637-1641 | todo |  |
-| N36 | sfx | SFX rate limits (MIN_GAP) | L1629 | todo |  |
-| N37 | sfx | SFX volume slider test sound hit | L5177 | todo |  |
-| N38 | sfx | Trigger map: every sfx call site (spec h6) | L2566-4607 | todo |  |
+| N01 | sfx | pistol (variant R) | L1710 | done |  |
+| N02 | sfx | katana (B) | L1716 | done |  |
+| N03 | sfx | whirl | L1743 | done |  |
+| N04 | sfx | waveshot (W) | L1719 | done |  |
+| N05 | sfx | dash (B) | L1725 | done |  |
+| N06 | sfx | ultready (A) | L1728 | done |  |
+| N07 | sfx | ult (B) | L1733 | done |  |
+| N08 | sfx | shatter (B, randomised) | L1737 | done |  |
+| N09 | sfx | hit | L1744 | done |  |
+| N10 | sfx | crit | L1745 | done |  |
+| N11 | sfx | bosshit | L1746 | done |  |
+| N12 | sfx | dust | L1747 | done |  |
+| N13 | sfx | hurt | L1748 | done |  |
+| N14 | sfx | switch | L1749 | done |  |
+| N15 | sfx | pfand | L1750 | done |  |
+| N16 | sfx | buy | L1751 | done |  |
+| N17 | sfx | reroll | L1752 | done |  |
+| N18 | sfx | nomoney | L1753 | done |  |
+| N19 | sfx | throw | L1754 | done |  |
+| N20 | sfx | wavestart | L1755 | done |  |
+| N21 | sfx | waveclear | L1756 | done |  |
+| N22 | sfx | coffin | L1757 | done |  |
+| N23 | sfx | disc | L1758 | done |  |
+| N24 | sfx | bass | L1759 | done |  |
+| N25 | sfx | scratch | L1650 | done |  |
+| N26 | sfx | crowd | L1761 | done |  |
+| N27 | sfx | phase2 (dead, never triggered) | L1762 | done | silent like the original (never called) |
+| N28 | sfx | flee | L1763 | done |  |
+| N29 | sfx | petrify (randomised) | L1764 | done |  |
+| N30 | sfx | second | L1765 | done |  |
+| N31 | sfx | gameover | L1766 | done |  |
+| N32 | sfx | win | L1767 | done |  |
+| N33 | sfx | ui click | L1768 | done |  |
+| N34 | sfx | levelup (undefined in original = silent) | L4213 | done | silent, no sound file |
+| N35 | sfx | SFX master gain 0.4*vol (default 35 %), compressor | L1627,1637-1641 | done |  |
+| N36 | sfx | SFX rate limits (MIN_GAP) | L1629 | done |  |
+| N37 | sfx | SFX volume slider test sound hit | L5177 | done |  |
+| N38 | sfx | Trigger map: every sfx call site (spec h6) | L2566-4607 | done |  |
 | Y01 | new | Partner sprite/body (Unity-only), shadow + ring in the same style | - | todo | placeholder first |
 | Y02 | new | Partner bullets (bullet.partner) in the original bullet look | - | todo |  |
 | Y03 | new | Partner HUD (HP, status) in HUD style | - | todo | left column under XP |

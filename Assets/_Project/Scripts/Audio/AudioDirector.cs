@@ -79,7 +79,11 @@ namespace AfterHour.Audio
             mgo.transform.SetParent(transform, false);
             mgo.AddComponent<AudioSource>();
             Music = mgo.AddComponent<MusicPlayer>();
+            AudioPrefs.SfxVolumeSet += OnSfxVolumeSet;
         }
+
+        // settings slider test sound (set-sfxvol 'input': SFX.play('hit') when the volume is above 0)
+        void OnSfxVolumeSet(float v) { if (v > 0f) Play(SfxMap.SlotOf("hit"), ArenaWidthPx * 0.5f); }
 
         /// <summary>Connects to an arena (call once from the shell; calling again re-binds).</summary>
         public void Bind(Arena arena)
@@ -110,7 +114,7 @@ namespace AfterHour.Audio
             _arena = null;
         }
 
-        void OnDestroy() { Unbind(); }
+        void OnDestroy() { Unbind(); AudioPrefs.SfxVolumeSet -= OnSfxVolumeSet; }
 
         // ---- event handlers --------------------------------------------------------------------------
         void OnCue(Cue cue, Vector2 at)

@@ -20,6 +20,8 @@ namespace AfterHour.Audio
 
         /// <summary>Raised whenever one of the values changes.</summary>
         public static event Action Changed;
+        /// <summary>Raised when the effects volume is set (the settings slider): the audio layer answers with the test sound <c>hit</c> like the original.</summary>
+        public static event Action<float> SfxVolumeSet;
 
         static bool _loaded;
         static float _music = DefaultMusicVol, _sfx = DefaultSfxVol;
@@ -50,7 +52,7 @@ namespace AfterHour.Audio
         public static void SetSfxVolume(float v)
         {
             Load(); _sfx = Mathf.Clamp01(v);
-            PlayerPrefs.SetFloat(KeySfxVol, _sfx); Changed?.Invoke();
+            PlayerPrefs.SetFloat(KeySfxVol, _sfx); Changed?.Invoke(); SfxVolumeSet?.Invoke(_sfx);
         }
 
         public static void SetMusicOn(bool on)
