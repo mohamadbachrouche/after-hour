@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 01:06 (orchestrator session active)
+**Last heartbeat:** 2026-12-09 01:14 (orchestrator session active)
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |
@@ -29,7 +29,7 @@
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
-- Lighting/VFX/post · UI style · Props art.
+- Lighting/VFX/post · Props art.
 - Then: screenshot tour worker (all screens EN/DE, each vampire type, elite, boss, shop, level-up, chest, intermission, pause, win, game over, settings), benchmark (wave 1 + wave 30 via `-afterhourBenchmark`), polish/perf (m10), report (m11).
 
 ## Exact next step
@@ -55,5 +55,5 @@
 | Props art (tokens, bullets, discs, chest) | sonnet | running |
 | Club environment | sonnet | done, merged (procedural, no external assets) |
 | Lighting, VFX, post | sonnet | running |
-| UI style pass | sonnet | running |
+| UI style pass | sonnet | done, merged (UI tour: -afterhourUiTour) |
 | ML preparation (disabled) | sonnet | done, merged (11 tests; compiles with define on) |
