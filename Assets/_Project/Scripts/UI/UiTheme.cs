@@ -17,21 +17,28 @@ namespace AfterHour.UI
             set { _font = value; _fontTried = true; }
         }
         public static readonly Color Text = new Color(1f, 1f, 1f);
-        public static readonly Color TextDim = new Color(0.78f, 0.74f, 0.95f);
-        public static readonly Color Panel = new Color(0.30f, 0.22f, 0.58f, 0.97f);
-        public static readonly Color PanelDark = new Color(0.17f, 0.12f, 0.36f, 0.98f);
-        public static readonly Color Overlay = new Color(0.04f, 0.02f, 0.12f, 0.9f);
-        public static readonly Color Button = new Color(1f, 0.30f, 0.38f, 1f);
-        public static readonly Color ButtonGhost = new Color(0.45f, 0.42f, 0.95f, 1f);
-        public static readonly Color ButtonGreen = new Color(0.25f, 0.85f, 0.4f, 1f);
-        public static readonly Color ButtonDisabled = new Color(0.45f, 0.42f, 0.55f, 1f);
-        public static readonly Color Accent = new Color(1f, 0.35f, 0.5f);
+        // Shared "steel + neon" look that sits between the Neon and Bunker clubs: graphite panels,
+        // hot magenta-red primary actions, cyan secondary accent, teal for "on".
+        public static readonly Color TextDim = new Color(0.74f, 0.78f, 0.86f);
+        public static readonly Color Panel = new Color(0.17f, 0.18f, 0.22f, 0.97f);          // graphite
+        public static readonly Color PanelDark = new Color(0.085f, 0.09f, 0.12f, 0.97f);      // near-black steel
+        public static readonly Color Overlay = new Color(0.025f, 0.03f, 0.045f, 0.9f);
+        public static readonly Color Button = new Color(0.93f, 0.13f, 0.36f, 1f);             // primary: red-magenta
+        public static readonly Color ButtonGhost = new Color(0.25f, 0.27f, 0.33f, 1f);        // secondary: dark steel (cyan strip added by UiKit)
+        public static readonly Color ButtonGreen = new Color(0.04f, 0.60f, 0.54f, 1f);        // "on" / positive: teal
+        public static readonly Color ButtonDisabled = new Color(0.30f, 0.30f, 0.32f, 1f);     // "off": neutral dark grey
+        public static readonly Color Ribbon = new Color(0.62f, 0.10f, 0.40f, 1f);             // title ribbons / wave badge: deep magenta
+        public static readonly Color Steel = new Color(0.20f, 0.22f, 0.27f, 1f);              // small key chips
+        public static readonly Color Accent = new Color(1f, 0.25f, 0.45f);                    // hot magenta-red (sliders, boss bar)
+        public static readonly Color AccentCyan = new Color(0.20f, 0.88f, 1f);                // secondary accent
+        public static readonly Color EdgeMagenta = new Color(1f, 0.22f, 0.50f, 0.85f);        // thin panel edge
+        public static readonly Color EdgeCyan = new Color(0.20f, 0.88f, 1f, 0.55f);           // thin chip/bar edge
         public static readonly Color Gold = new Color(1f, 0.85f, 0.25f);
         public static readonly Color Marks = new Color(1f, 0.85f, 0.25f);
         public static readonly Color Hp = new Color(1f, 0.32f, 0.4f);
         public static readonly Color Xp = new Color(0.3f, 0.95f, 0.5f);
         public static readonly Color Ability = new Color(0.45f, 0.75f, 1f);
-        public static readonly Color BarBack = new Color(0.1f, 0.06f, 0.22f, 0.95f);
+        public static readonly Color BarBack = new Color(0.04f, 0.045f, 0.065f, 0.95f);
         public static readonly Color Good = new Color(0.4f, 1f, 0.5f);
         public static readonly Color Bad = new Color(1f, 0.42f, 0.42f);
 

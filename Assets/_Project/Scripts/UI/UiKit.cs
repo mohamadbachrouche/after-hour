@@ -54,7 +54,21 @@ namespace AfterHour.UI
         }
 
         /// <summary>Rounded purple panel with dark outline and bright rim.</summary>
-        public static Image Round(Transform parent, string name, Color tint, bool raycast = false) => Sprite(parent, name, UiSprites.Panel, tint, raycast);
+        public static Image Round(Transform parent, string name, Color tint, bool raycast = false)
+        {
+            var p = Sprite(parent, name, UiSprites.Panel, tint, raycast);
+            AddEdge(p, UiSprites.Edge, UiTheme.EdgeMagenta, tint.a);
+            return p;
+        }
+
+        /// <summary>Overlays a thin neon edge ring (child "Edge") on a dark panel/chip; skipped for bright tints.</summary>
+        public static void AddEdge(Image host, Sprite ring, Color edge, float hostAlpha = 1f)
+        {
+            if (host.color.r * 0.3f + host.color.g * 0.6f + host.color.b * 0.1f > 0.38f) return;
+            var e = Sprite(host.transform, "Edge", ring, edge);
+            Stretch(e.rectTransform);
+            var le = e.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
+        }
 
         /// <summary>Icon image by <see cref="UiSprites.Icon"/> name, fixed size when used in layouts.</summary>
         /// <summary>Soft glow halo image; <paramref name="spread"/> scales how far the falloff reaches (bigger = softer).</summary>
@@ -101,6 +115,11 @@ namespace AfterHour.UI
             cb.selectedColor = Color.white; cb.disabledColor = new Color(0.55f, 0.55f, 0.6f, 0.9f); cb.colorMultiplier = 1f; cb.fadeDuration = 0.05f; b.colors = cb;
             if (onClick != null) b.onClick.AddListener(onClick);
             img.gameObject.AddComponent<ButtonFx>();
+            var strip = Sprite(img.transform, "Accent", UiSprites.Plain, UiTheme.AccentCyan);
+            strip.rectTransform.anchorMin = new Vector2(0, 0.5f); strip.rectTransform.anchorMax = new Vector2(0, 0.5f); strip.rectTransform.pivot = new Vector2(0, 0.5f);
+            strip.rectTransform.anchoredPosition = new Vector2(16f, 5f); strip.rectTransform.sizeDelta = new Vector2(6f, height * 0.5f);
+            strip.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            img.gameObject.AddComponent<SteelAccent>().Strip = strip;
             label = Label(img.transform, "", size, UiTheme.Text, TextAlignmentOptions.Center);
             Stretch(label.rectTransform, 8f);
             label.rectTransform.offsetMin = new Vector2(10f, 14f); label.rectTransform.offsetMax = new Vector2(-10f, -4f);   // clear of the 3D lip
@@ -143,6 +162,7 @@ namespace AfterHour.UI
         {
             var back = Sprite(parent, name, UiSprites.Pill, UiTheme.BarBack);
             FixedSize(back, width, height);
+            AddEdge(back, UiSprites.EdgePill, new Color(UiTheme.EdgeCyan.r, UiTheme.EdgeCyan.g, UiTheme.EdgeCyan.b, 0.4f));
             var inner = Sprite(back.transform, "Inner", UiSprites.PlainPill, Color.white);
             Stretch(inner.rectTransform, 3.5f);
             var m = inner.gameObject.AddComponent<Mask>(); m.showMaskGraphic = false;
@@ -175,6 +195,7 @@ namespace AfterHour.UI
         {
             var c = Sprite(parent, name, UiSprites.Pill, color);
             FixedSize(c, width, height);
+            AddEdge(c, UiSprites.EdgePill, UiTheme.EdgeCyan);
             float pad = height * 0.22f; float x = pad + 2f;
             if (icon != null)
             {

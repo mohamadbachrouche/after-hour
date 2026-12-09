@@ -80,13 +80,16 @@ namespace AfterHour.UI
 
         protected override void Build(Transform canvas)
         {
-            var o = FullOverlay(canvas, "StartScreen", new Color(0.10f, 0.05f, 0.24f, 1f));
+            var o = FullOverlay(canvas, "StartScreen", new Color(0.035f, 0.04f, 0.06f, 1f));
             Root = o.gameObject;
+            // dark haze: magenta glow rising from the bottom, cyan hint top-right
+            var hz1 = UiKit.Sprite(o.transform, "HazeA", UiSprites.Haze, new Color(0.85f, 0.1f, 0.35f, 0.4f)); UiKit.Place(hz1.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, -120), new Vector2(2600, 700));
+            var hz2 = UiKit.Sprite(o.transform, "HazeB", UiSprites.Haze, new Color(0.1f, 0.6f, 0.9f, 0.22f)); UiKit.Place(hz2.rectTransform, new Vector2(1f, 1f), new Vector2(160, 120), new Vector2(1500, 800));
             // floating party icons in the background
             string[] decor = { "note", "star", "burst", "bat", "drop", "star", "note", "flame", "moon", "star" };
             for (int i = 0; i < decor.Length; i++)
             {
-                var d = UiKit.Sprite(o.transform, "Decor", UiSprites.Icon(decor[i]), new Color(1f, 1f, 1f, 0.16f));
+                var d = UiKit.Sprite(o.transform, "Decor", UiSprites.Icon(decor[i]), new Color(0.7f, 0.8f, 1f, 0.06f));
                 float fx = (i + 0.5f) / decor.Length;
                 UiKit.Place(d.rectTransform, new Vector2(fx, i % 2 == 0 ? 0.82f : 0.2f), new Vector2(0, (i * 37) % 60), new Vector2(110 + (i % 3) * 30, 110 + (i % 3) * 30));
                 var b = d.gameObject.AddComponent<Bob>(); b.Amp = 14 + (i % 4) * 4; b.Speed = 1.1f + i * 0.17f; b.Rot = 8f;
@@ -95,12 +98,12 @@ namespace AfterHour.UI
             UiKit.Stretch(v);
             UiKit.AddPop(v, 0f, 0.7f);
             var logoHolder = UiKit.Rect(v, "Logo"); UiKit.FixedSize(logoHolder, 1400, 270);
-            var glow = UiKit.GlowImage(logoHolder, "Glow", new Color(1f, 0.25f, 0.65f, 0.75f), 3.5f);
+            var glow = UiKit.GlowImage(logoHolder, "Glow", new Color(1f, 0.2f, 0.45f, 0.6f), 3.5f);
             UiKit.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1300, 330)); glow.gameObject.AddComponent<Pulse>().Speed = 2.2f;
             _title = UiKit.Label(logoHolder, "", 210, Color.white, TextAlignmentOptions.Center);
             UiKit.Stretch(_title.rectTransform); _title.textWrappingMode = TextWrappingModes.NoWrap; _title.characterSpacing = 6f;
             _title.enableVertexGradient = true;
-            _title.colorGradient = new VertexGradient(new Color(1f, 0.95f, 0.5f), new Color(1f, 0.95f, 0.5f), new Color(1f, 0.3f, 0.65f), new Color(0.75f, 0.3f, 1f));
+            _title.colorGradient = new VertexGradient(new Color(1f, 0.97f, 0.9f), new Color(1f, 0.97f, 0.9f), new Color(1f, 0.22f, 0.42f), new Color(0.95f, 0.15f, 0.55f));
             var bob = logoHolder.gameObject.AddComponent<Bob>(); bob.Amp = 7; bob.Speed = 1.8f; bob.Rot = 1.2f;
             _tagline = UiKit.Label(v, "", UiTheme.SizeBody, UiTheme.Text, TextAlignmentOptions.Center);
             UiKit.FixedSize(_tagline.rectTransform, 1500, 44); _tagline.textWrappingMode = TextWrappingModes.NoWrap;
@@ -153,7 +156,7 @@ namespace AfterHour.UI
 
         protected override void Build(Transform canvas)
         {
-            var dim = FullOverlay(canvas, "Intermission", new Color(0.04f, 0.02f, 0.12f, 0.35f)); Root = dim.gameObject;
+            var dim = FullOverlay(canvas, "Intermission", new Color(0.02f, 0.03f, 0.045f, 0.45f)); Root = dim.gameObject;
             var p = UiKit.Round(dim.transform, "Panel", UiTheme.Panel, true);
             UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(1260, 840));
             UiKit.AddPop(p.rectTransform);
@@ -226,7 +229,7 @@ namespace AfterHour.UI
             var o = FullOverlay(canvas, "Shop", UiTheme.Overlay); Root = o.gameObject;
             var v = UiKit.VBox(o.transform, "Column", 10f, TextAnchor.MiddleCenter); UiKit.Stretch(v, 16);
             var top = UiKit.HBox(v, "Top", 40f); UiKit.FixedSize(top, 1300, 100);
-            _title = ScreenParts.Ribbon(top, new Color(0.62f, 0.3f, 1f), 520, 100, 64);
+            _title = ScreenParts.Ribbon(top, UiTheme.Ribbon, 520, 100, 64);
             var mc = UiKit.Chip(top, "Marks", new Color(0.95f, 0.65f, 0.15f), 460, 84, "coin", out _marks, 44);
             _marksPop = mc.gameObject.AddComponent<NumberPop>();
             var row = UiKit.HBox(v, "Cards", 22f);
@@ -380,7 +383,7 @@ namespace AfterHour.UI
             UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1640, 960));
             UiKit.AddPop(p.rectTransform);
             var v = UiKit.VBox(p.transform, "Column", 12f, TextAnchor.UpperCenter); UiKit.Stretch(v, 30);
-            _title = ScreenParts.Ribbon(v, new Color(0.62f, 0.3f, 1f), 640, 100, 66);
+            _title = ScreenParts.Ribbon(v, UiTheme.Ribbon, 640, 100, 66);
             var cols = UiKit.HBox(v, "Cols", 30f, TextAnchor.UpperCenter);
             UiKit.FixedSize(cols, 1540, 610);
             // left: owned items (grid + names)
