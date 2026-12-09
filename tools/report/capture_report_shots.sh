@@ -22,6 +22,7 @@ run() {
   kill $pid 2>/dev/null; sleep 1; kill -9 $pid 2>/dev/null
   echo "  $2: $(ls "$dir" | wc -l | tr -d ' ') frames"
 }
+# tour frames are matched by name: their numbers differ between languages (the EN tour adds 01_title_de)
 # pick <rawdir> <glob> <target> [first|last|mid|dark|busy]
 pick() {
   local f
@@ -53,13 +54,13 @@ if [[ " $STEPS " == *" tours "* ]]; then
   run 120 tour_de     -afterhourTheme bunker -afterhourUiTour -afterhourLang de -afterhourTourWave 24
   run 120 tour_en     -afterhourTheme bunker -afterhourUiTour -afterhourLang en -afterhourTourWave 24   # leaves English behind
   for th in neon bunker; do
-    pick tour_$th "00_*" ${th}_title.png first; pick tour_$th "02_*" ${th}_settings.png first
-    pick tour_$th "03_*" ${th}_hud_wave1.png first; pick tour_$th "05_*" ${th}_levelup.png first
-    pick tour_$th "07_*" ${th}_shop.png first; pick tour_$th "12_*" ${th}_gameover.png first
+    pick tour_$th "*_title.png" ${th}_title.png first; pick tour_$th "*_settings.png" ${th}_settings.png first
+    pick tour_$th "*_hud_wave1.png" ${th}_hud_wave1.png first; pick tour_$th "*_levelup.png" ${th}_levelup.png first
+    pick tour_$th "*_shop.png" ${th}_shop.png first; pick tour_$th "*_gameover.png" ${th}_gameover.png first
   done
-  pick tour_bunker "06_*" bunker_intermission_modifiers.png first; pick tour_bunker "11_*" bunker_chest.png first
-  pick tour_bunker "04_*" bunker_pause_stats.png first; pick tour_bunker "13_*" bunker_win.png first
-  pick tour_de "00_*" bunker_title_de.png first; pick tour_de "02_*" bunker_settings_de.png first; pick tour_de "07_*" bunker_shop_de.png first
+  pick tour_bunker "*_intermission.png" bunker_intermission_modifiers.png first; pick tour_bunker "*_chest.png" bunker_chest.png first
+  pick tour_bunker "*_pause.png" bunker_pause_stats.png first; pick tour_bunker "*_win.png" bunker_win.png first
+  pick tour_de "*_title.png" bunker_title_de.png first; pick tour_de "*_settings.png" bunker_settings_de.png first; pick tour_de "*_shop.png" bunker_shop_de.png first
 fi
 
 if [[ " $STEPS " == *" gameplay "* ]]; then

@@ -22,11 +22,12 @@ The web game *After Hour* (Phaser 3, ~5,200 lines) was rebuilt as a Unity 6 game
 | 10 | Polish, performance, macOS build | **done** | m10 |
 | 11 | Testing + report | **done** | m11 |
 
-**Size.** About 16,400 lines of C# gameplay and presentation code, plus the tests (§8). There are 8 JSON config files, 364 localization keys in EN and DE, 7 character models (plus a procedural vampire look in Bunker) and 24 music loops. <!-- TODO counts: update line totals and keys if they changed -->
+**Size.** About 19,600 lines of C# (of which about 2,500 are the frozen Neon art copies), plus about 2,100 lines of tests (§8). There are 8 JSON config files, 375 localization keys in EN and DE, 7 character models (plus a procedural vampire look in Bunker) and 24 music loops.
 
-**Tests.** <!-- TODO counts --> EditMode tests and PlayMode tests, all green. There are 0 compiler warnings in our code.
+**Tests.** 123 EditMode tests and 15 PlayMode tests, all green. There are 0 compiler warnings in our code.
 
 **What was added after the first overnight build** (and is part of this report):
+
 - A second visual style, **Bunker (techno)**, which is now the default. The original look is kept unchanged as **Neon (original)**. Both can be chosen in Settings at any time, also in the middle of a run (§2).
 - Three music tracks per style, each at four tempos (§3).
 - A shared UI restyle between the two styles (§2.4).
@@ -58,7 +59,7 @@ The simulation, balance, controls, UI layout and all numbers are identical in bo
 - **Four art entry points** dispatch on the theme: `CharacterModels`, `ClubArtModule`, `FxModule` (lighting, post-processing, VFX) and `PropVisualFactory`. Each one calls either the Bunker implementation or the frozen Neon copy. The music player and the Settings screen read the theme too, to pick the track set.
 - **Neon is a frozen copy.** The 8 art files that the Bunker restyle changed (character models, club builder, textures and animator, lighting, post-processing, VFX, props) were copied from commit `027b323` (the overnight build) into `…/Neon/` folders with the namespace suffix `…Neon`. They are not edited any more, so the original look cannot drift. Everything else (simulation, UI logic, localization) is shared.
 - **Live switch.** In Settings, "Club style" can be changed at any time. `ArtDirector.Detach()` removes the art observers of the old style, `GameRoot.RebuildArt()` builds the new club, characters, lights and props, and the music set is swapped. The run continues while this happens, because art only listens to events. The Unity render settings (fog, ambient light, post-processing profile) are restored between the two themes, so no setting leaks from one style into the other.
-- **Tests.** PlayMode `ThemeTests` build the arena under both styles and check club, lighting, music set and vampire capes for each. <!-- TODO counts -->
+- **Tests.** PlayMode `ThemeTests` build the arena under both styles and check club, lighting, music set and vampire capes for each; a third test switches the style twice in the middle of a run and checks that the run keeps going with exactly one set of visuals.
 
 ### 2.3 Side by side
 
@@ -101,7 +102,7 @@ Both styles use the same UI, restyled to sit "between neon and bunker": graphite
 
 ## 3. Music
 
-Each style has **three tracks**, and every track exists at **all four difficulty tempos** (130, 140, 150, 160 BPM), so there are 6 × 4 = **24 seamless loops** (OGG Vorbis). The player chooses the *track* in Settings. The difficulty chooses the *tempo* version. Switching track or difficulty swaps the loop instantly, in the same bar position.
+Each style has **three tracks**, and every track exists at **all four difficulty tempos** (130, 140, 150, 160 BPM), so there are 6 × 4 = **24 seamless loops** (OGG Vorbis). The player chooses the *track* in Settings. The difficulty chooses the *tempo* version. Switching style, track or difficulty swaps the loop instantly; the new loop starts from its first bar.
 
 | | Track 1 | Track 2 | Track 3 |
 |---|---|---|---|
@@ -111,8 +112,9 @@ Each style has **three tracks**, and every track exists at **all four difficulty
 The four difficulty levels use 130, 140 (default), 150 and 160 BPM. The loops have groove, breakdown (no kick) and drop sections, which the club lights follow. The Neon set is the overnight sound of the first build, now offered as three tracks.
 
 **How the music was made and checked.** All music is synthesised offline with numpy (`tools/audio/make_audio.py` for Bunker, `tools/audio/make_audio_neon.py` for Neon; shared DSP in `tools/audio/dsp.py`). Because nobody could listen during the unattended work, a script checks every loop numerically (`tools/audio/analyse_music.py`):
+
 - a kick on every beat in groove and drop sections, and no kick in breakdowns;
-- loudness about −9 LUFS for all loops;
+- loudness about −10 LUFS (Bunker) and −11 LUFS (Neon, level-matched in the game by +1.5 dB);
 - seamless loop: the end of the file continues into the start without a click or a jump in level.
 
 A final check on the built game is the **audio probe** (`-afterhourAudioProbe`), which logs the loudness of the real output mix every 2 seconds (§9).
@@ -209,6 +211,7 @@ Docs: `docs/ARCHITECTURE.md` (developer view), `docs/PORT_PLAN.md` (every system
 **Elites** have scale 1.35, HP ×2.5, damage ×1.25, speed ×1.05 and rewards ×3, plus one random trait. They get a gold outline and aura.
 
 **Traits**, with the wave from which each unlocks:
+
 - **armoured** (11): −40 % damage taken.
 - **fast** (11): speed ×1.35.
 - **shielded** (14): the first hit is absorbed.
@@ -217,6 +220,7 @@ Docs: `docs/ARCHITECTURE.md` (developer view), `docs/PORT_PLAN.md` (every system
 - **bloodlink** (25): heals vampires within 60 px for 1.5 HP/s.
 
 **Wave events:**
+
 - **blackout:** waves 7, 17, 27 and 37. The lights go out every 8th beat except the strobes and the eyes.
 - **rush:** waves 13, 23, 33 and 39. Spawn interval ×0.6, speed ×1.15, groups +1.
 - **tank wave:** waves 16, 26 and 36. Tank weight ×5.
@@ -225,12 +229,14 @@ Docs: `docs/ARCHITECTURE.md` (developer view), `docs/PORT_PLAN.md` (every system
 In endless mode all events repeat every 10 waves. The intermission screen shows the next wave's band, events and unlocks as coloured chips.
 
 **Balancing the economy (brief §3.2).** `Tools > AfterHour > Balance Probe` (`docs/balance_probe.md`) lets the bot play waves 1–30 twice. One run uses the original rules (cap 20+2w, original unlocks, no bands, no elites, rewards ×1). The other uses the new rules. Both use 3 seeds and keep the player alive. The probe compares level-ups and Pfand earned.
+
 - The first guess, ×1.6 XP and Pfand, gave +26 % levels and +60 % Pfand. Elites and the earlier tank and thrower unlocks already raise the reward per kill.
 - After calibration, at wave 30 the new rules give **40.7 vs 41.3 levels (−2 %)** and **1,873 vs 1,885 Pfand (−1 %)**, so the number of level-ups and shop purchases is the same as in the original.
 - The new rules have only about 64 % as many kills late in the game, but each kill is worth more.
 - Waves 25–40 are clearly harder: the vampires have 1.6–2.25× HP and 1.25–1.6× damage, with elites, traits and events on top. In the original these waves only had the ×1.629 HP step.
 
 **AI partner (new).**
+
 - **Body and weapon:** a SWAT-style hero with its own pistol and HP. HP is 80 + 4/wave, damage 2 + 1 every 5 waves, cooldown 0.42 s, range 150 px.
 - **Scripted brain:** it follows the player 30–70 px away, behind them relative to the nearest threat. It steps back from vampires and targets the best threat in line of sight, scored by distance to itself plus half the distance to the player.
 - **Orders:** **F** follow, **G** hold position, **H** focus (shoot the vampire closest to the mouse when H was pressed).
@@ -243,6 +249,7 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 ## 7. ML preparation (disabled)
 
 **What exists:**
+
 - **`AfterHour.ML.Contract`** (always compiled, no ML-Agents types):
   - `ObservationBuilder` per role, with fixed-size, normalised float vectors: vampire 45, boss 46, partner 99, player 96 floats.
   - `ActionDecoder`, which maps actions to the command structs.
@@ -258,6 +265,7 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 - **Packages:** ML-Agents 4.0.0 + Inference Engine 2.4.1 are installed and compile.
 
 **Action spaces:**
+
 - **vampire:** 2 continuous (move) + discrete throw.
 - **boss:** 2 continuous (move) + discrete attack choice (none, discs, scratch, bass, crowd).
 - **partner:** 4 continuous (move, aim) + discrete fire.
@@ -266,6 +274,7 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 **Episodes** end on player death, win, N waves cleared (default 3) or a time limit (180 s). Full index-by-index tables are in `docs/ML_CONTRACT.md`.
 
 **To start training:**
+
 1. Run `Tools > AfterHour > ML > Enable ML define`.
 2. Install Python ML-Agents matching package 4.0 (`ml/README.md`).
 3. Build or open the Training scene and set `UseMl` on the training prefab (menu `…/Toggle UseMl in training prefab`).
@@ -279,8 +288,8 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **<!-- TODO counts --> passed** | wave formula + bands + events + elites/traits (16) · stats, armour, XP curve, shop prices, rerolls, offers, interest, Pfand loss (41) · player helpers (12) · boss math (9) · partner (10) · audio sidecars/beat math/files and the audio clip index (12) · localization: every key in EN + DE, every code key exists, Unity tables = CSV (10) · ML contract + independent arenas (11) |
-| PlayMode | **<!-- TODO counts --> passed** | bot plays waves 1–3 with shop + level-ups (93 kills, level 4) · boss wave 10 spawns and is beaten, chest follows · death → game over · same seed = same run · each ability: hypnose freezes, mist teleports + slows, subwoofer / ult / surf damage, bats bite, dash invulnerable · shell smoke test · **ThemeTests**: for both club styles the club, lighting, music set and (in Bunker) the vampire capes are built correctly, and the style can be switched |
+| EditMode | **123 / 123 passed** | wave formula + bands + events + elites/traits (16) · stats, armour, XP curve, shop prices, rerolls, offers, interest, Pfand loss (41) · player helpers (12) · boss math (9) · partner (10) · audio sidecars/beat math, all 24 music loops (44.1 kHz stereo, length = sidecar) and the audio clip index (12) · localization: every key in EN + DE, every code key exists, Unity tables = CSV (10) · ML contract + independent arenas (11) |
+| PlayMode | **15 / 15 passed** | bot plays waves 1–3 with shop + level-ups (93 kills, level 4) · boss wave 10 spawns and is beaten, chest follows · death → game over · same seed = same run · each ability: hypnose freezes, mist teleports + slows, subwoofer / ult / surf damage, bats bite, dash invulnerable · shell smoke test · **ThemeTests**: for both club styles the club, lighting, music set and (in Bunker) the vampire capes are built correctly, and the style can be switched |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game (it also handles level-up, shop, chest, next wave and endless). `-afterhourUiTour` captures every screen. `-afterhourShowcase` lines up all types and elites. `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourTheme neon\|bunker`, `-afterhourAudioProbe` |
 | Music analysis | works | `tools/audio/analyse_music.py` checks all 24 loops: kick on every beat in groove and drop, no kick in breakdowns, about −9 LUFS, seamless loop |
 | Build | works | `Builds/Mac/AfterHour.app` (Apple Silicon, ~111 MB) starts and plays in both styles; no errors in the player log |
@@ -289,15 +298,17 @@ The **regression test for the silent build** (`LibraryIndexesEveryClip`) fails i
 
 **Benchmark** (built app, 1920×1080, MacBook Air M3, all effects on; `-afterhourBenchmark file.json`):
 
-| Scene | Avg fps | 1 % low | Vampires alive |
-|---|---|---|---|
-| Wave 1, vSync off | **787** | **494** | 4 |
-| Wave 29, vSync off | **331** | **230** | 40 |
-| Wave 1, vSync on, screen on, window in front | **59.9** | **~47** | 4 |
-| Wave 29, vSync on, screen on, window in front | **59.9** | **~47** | ~41 |
-| Wave 29, vSync on, window in background | 48.4 | 12.0 | 40 |
+| Style | Scene | Avg fps | 1 % low | Vampires alive |
+|---|---|---|---|---|
+| Neon | Wave 1, vSync off | **787** | **494** | 4 |
+| Neon | Wave 29, vSync off | **331** | **230** | 40 |
+| Neon | Wave 1, vSync on, screen on, window in front | **59.9** | **47.8** | 4 |
+| Neon | Wave 29, vSync on, screen on, window in front | **59.9** | **46.9** | 41 |
+| Neon | Wave 29, vSync on, window in background | 48.4 | 12.0 | 40 |
+| Bunker | Wave 29, vSync off | **234** | **151** | 39 |
+| Bunker | Wave 29, vSync on, screen on, window in front | **59.8** | **44.6** | 40 |
 
-The real frame cost is about 3 ms at wave 29. With the screen on and the game as the front window, it holds 60 fps from wave 1 to wave 29 (40 s runs, 2,400 frames each). The ~12 fps dips seen in the first overnight run only happen when the window sits behind another app, because macOS then throttles its presentation. These numbers were measured in the original (Neon) look; the Bunker look uses the same entity counts and a similar number of lights (`docs/bench/`). <!-- TODO bench: if the orchestrator re-measures Bunker, add a row -->
+The real frame cost is about 3 ms at wave 29. With the screen on and the game as the front window, it holds 60 fps from wave 1 to wave 29 (40 s runs, 2,400 frames each). The ~12 fps dips seen in the first overnight run only happen when the window sits behind another app, because macOS then throttles its presentation. Bunker costs more per frame than Neon (about 4.3 ms against 3 ms at wave 29, mostly the haze sheets and the extra light beams), but both hold 60 fps with vSync on. All numbers are in `docs/bench/`.
 
 **Run it yourself:**
 
@@ -322,12 +333,14 @@ tools/run_app.sh 30 -afterhourAutoplay -afterhourTheme bunker -afterhourAudioPro
 ## 9. Problems, known bugs, manual steps
 
 **The silent build.** After the first report, the user started the built game and heard nothing. Cause: the file `Resources/AudioLibrary.asset`, which lists every audio clip, had been saved **empty**. An import hook rebuilt the list in the middle of an import, before the clips could be loaded, and the empty result was committed. Fix:
+
 - the rebuild is deferred and never saves an incomplete list;
 - the build script rebuilds the list and aborts if it is empty;
 - the EditMode test `LibraryIndexesEveryClip` checks that every clip is in the list;
 - `-afterhourAudioProbe` logs the RMS and peak of the real output mix every 2 s. In the built app it reads RMS 0.13–0.24 with peaks up to 0.68, so the build is audible.
 
 **Problems solved during development:**
+
 - **Usage limits.** All parallel workers stopped at the same time; an hourly scheduled check-in plus resumed workers continued the run. `docs/PROGRESS.md` holds the exact state for any fresh session.
 - **Stale git worktrees.** Some worker worktrees started from the first commit, so the brief now begins with `git merge --ff-only main`.
 - **URP shaders stripped in the player build.** Materials created from `Shader.Find` came out pink or crashed, so materials are now cloned from Resources templates.
@@ -341,6 +354,7 @@ tools/run_app.sh 30 -afterhourAutoplay -afterhourTheme bunker -afterhourAudioPro
 - **Keeping the old look.** The Bunker restyle changed 8 art files in place. To keep the original, they were frozen as copies under `…/Neon/` (from commit `027b323`) and the live switch had to restore the render settings between themes, otherwise fog and post-processing of one style leaked into the other.
 
 **Known bugs and limitations:**
+
 - **Tank visuals in Neon.** The Neon tank uses the Quaternius zombie model scaled up; it reads as "big red brute" but looks blocky up close. The Bunker tank is a bouncer on the humanoid body.
 - **No real sprint animation for bats/mist.** The player plays roll/cast clips instead.
 - **Darkroom invisibility** has no transparent look, because the toon shader is opaque.
@@ -354,6 +368,7 @@ tools/run_app.sh 30 -afterhourAutoplay -afterhourTheme bunker -afterhourAudioPro
   - Mixamo animations; the Quaternius CC0 clips are used instead, see below.
 
 **By hand:**
+
 - **Mixamo (optional).** The characters already have CC0 animations (idle, run, shoot, slash, roll, hit, death, wave/clap); dancing is procedural on the beat. If you want Mixamo clips (e.g. a real dance), see `docs/MIXAMO.md`. Mixamo files must stay in the git-ignored folder `Assets/_Project/ThirdParty/Mixamo/` because of their licence.
 - **macOS Gatekeeper.** The app is not signed. On first start, right-click → Open, or run `xattr -dr com.apple.quarantine Builds/Mac/AfterHour.app`.
 - **`Builds/` is not in git.** Rebuild with the command in §10.
@@ -389,6 +404,7 @@ tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac
 The club style (Neon or Bunker) and the music track are chosen in **Settings** (title screen, pause menu, and the post-run screen) and can be changed at any time, also during a run.
 
 **How a run works:**
+
 - **Waves.** There are 40 waves. Waves 1–20 last 30 s and waves 21–40 last 45 s. Vampires enter in groups through the four EXIT doors; a green flash on the sign warns you 1 s before.
 - **Rewards.** Kills give XP, ult charge and sometimes Pfand tokens (walk over them or let the magnet pull them in).
 - **Intermission.** Between waves your regeneration heals you and interest is paid on saved Pfand. Choose your level-up cards, then press **E** for the bar: 4 items, reroll for 5 → 7 → 9 … Pfand. Tokens still lying around when a wave ends partly vanish (40 %).
@@ -404,6 +420,7 @@ The club style (Neon or Bunker) and the music track are chosen in **Settings** (
 - **Language.** EN/DE is on the start screen and in Settings and switches instantly.
 
 **Tips:**
+
 - Dash *through* trouble; you are invulnerable while dashing.
 - Ravers and tanks only hurt on contact, so kite them in circles.
 - Kill throwers early; their bottle lands where you are walking.
@@ -432,6 +449,7 @@ Details are in `CREDITS.md`. No paid assets and no Mixamo files are in the repos
 ## Appendix: who built what (orchestrator + workers)
 
 The main session (Claude Opus 5.5) planned the architecture and wrote the Core: arena, roster, events, combat, run state, stats and config schema. It also did the integration, balancing, performance work, tests, screenshots and this report. Implementation was done by **Claude Sonnet 5.5 workers** in parallel git worktrees:
+
 - PORT_PLAN
 - player
 - vampires + waves
