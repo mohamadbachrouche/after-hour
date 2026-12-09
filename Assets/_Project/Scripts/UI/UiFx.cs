@@ -23,7 +23,7 @@ namespace AfterHour.UI
         float _t0; Vector3 _base = Vector3.one; bool _hasBase, _done;
         CanvasGroup _cg;
 
-        void Awake() { _cg = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>(); }
+        void Awake() { _cg = GetComponent<CanvasGroup>(); if (_cg == null) _cg = gameObject.AddComponent<CanvasGroup>(); }
         void OnEnable()
         {
             if (!_hasBase) { _base = transform.localScale; _hasBase = true; }
@@ -125,7 +125,7 @@ namespace AfterHour.UI
     public sealed class BannerSlam : MonoBehaviour
     {
         float _t0 = -10f, _dur = 2.2f; CanvasGroup _cg; Vector2 _home;
-        void Awake() { _cg = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>(); _home = ((RectTransform)transform).anchoredPosition; }
+        void Awake() { _cg = GetComponent<CanvasGroup>(); if (_cg == null) _cg = gameObject.AddComponent<CanvasGroup>(); _home = ((RectTransform)transform).anchoredPosition; }
         public void Play(float duration) { _t0 = Time.unscaledTime; _dur = duration; }
         void Update()
         {

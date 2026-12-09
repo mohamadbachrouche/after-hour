@@ -129,7 +129,7 @@ namespace AfterHour.UI
 
         public static void FixedSize(Component c, float w, float h)
         {
-            var le = c.GetComponent<LayoutElement>() ?? c.gameObject.AddComponent<LayoutElement>();
+            var le = c.GetComponent<LayoutElement>(); if (le == null) le = c.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = w; le.preferredHeight = h; le.minWidth = w; le.minHeight = h;
         }
 

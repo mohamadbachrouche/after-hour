@@ -348,7 +348,7 @@ namespace AfterHour.UI
             return "star";
         }
 
-        /// <summary>Icon + accent colour for a wave modifier key ("mod.xyz").</summary>
+        /// <summary>Icon + accent colour for a wave modifier localisation key.</summary>
         public static (string icon, Color color) ModifierStyle(string key)
         {
             switch (key)
