@@ -29,10 +29,16 @@ namespace AfterHour.Tests.EditMode
             Assert.AreEqual(wavs, lib.Sfx.Count, "every SFX wav is in the library");
             foreach (var e in lib.Sfx) Assert.IsNotNull(e.clip, e.id);
             foreach (int bpm in Bpms)
-            {
-                Assert.IsTrue(lib.TryGetMusic(bpm, out var clip, out _), $"music {bpm}");
-                Assert.IsNotNull(clip);
-            }
+                foreach (var theme in new[] { "", AudioLibrary.NeonTheme })
+                {
+                    Assert.IsTrue(lib.TryGetMusic(bpm, theme, out var clip, out var sc), $"music {bpm} theme '{theme}'");
+                    Assert.IsNotNull(clip);
+                    Assert.AreEqual(bpm, sc.bpm);
+                }
+            // the two sets are different recordings
+            lib.TryGetMusic(140, "", out var bunker, out _);
+            lib.TryGetMusic(140, AudioLibrary.NeonTheme, out var neon, out _);
+            Assert.AreNotSame(bunker, neon);
         }
 
         [Test]
@@ -127,9 +133,10 @@ namespace AfterHour.Tests.EditMode
         [Test]
         public void WavFilesAre44kStereo16Bit()
         {
+            foreach (var sub in new[] { "", "Neon" })   // Bunker set + overnight Neon set
             foreach (int bpm in Bpms)
             {
-                var path = Path.Combine(Root, "Music", $"club_{bpm}.wav");
+                var path = Path.Combine(Root, "Music", sub, $"club_{bpm}.wav");
                 Assert.IsTrue(File.Exists(path), path);
                 using (var f = File.OpenRead(path))
                 {

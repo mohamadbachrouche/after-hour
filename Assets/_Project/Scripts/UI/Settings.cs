@@ -5,7 +5,7 @@ namespace AfterHour.UI
 {
     /// <summary>
     /// Player settings persisted in PlayerPrefs (music/sfx volume, shake, lights, language, difficulty BPM,
-    /// "play solo"). Presentation-only static (docs/ASSUMPTIONS.md A4): simulation never reads it,
+    /// "play solo", club style). Presentation-only static (docs/ASSUMPTIONS.md A4): simulation never reads it,
     /// except the shell which applies partner/tempo choices when a run starts.
     /// </summary>
     public static class Settings
@@ -36,6 +36,8 @@ namespace AfterHour.UI
             get => _lang;
             set { _lang = value == "de" ? "de" : "en"; PlayerPrefs.SetString(P + "lang", _lang); Changed?.Invoke(); }
         }
+        /// <summary>Club style (art + music theme); stored by <see cref="AfterHour.Core.ThemePrefs"/>, applied on the next boot.</summary>
+        public static AfterHour.Core.ClubTheme Style { get => AfterHour.Core.ThemePrefs.Preferred; set { AfterHour.Core.ThemePrefs.Preferred = value; Changed?.Invoke(); } }
         public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
         static void Save(string k, float v) { PlayerPrefs.SetFloat(P + k, v); Changed?.Invoke(); }

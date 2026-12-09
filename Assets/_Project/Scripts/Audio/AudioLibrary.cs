@@ -68,13 +68,14 @@ namespace AfterHour.Audio
 
     /// <summary>
     /// ScriptableObject (Resources/AudioLibrary) listing every generated clip: SFX by id and the
-    /// music loops with their sidecar JSON by BPM. Built by the editor tool in Audio/Editor so the
+    /// music loops with their sidecar JSON by BPM and club theme (Bunker techno set + the overnight Neon set). Built by the editor tool in Audio/Editor so the
     /// runtime needs no AssetDatabase and the clips are included in builds.
     /// </summary>
     public sealed class AudioLibrary : ScriptableObject
     {
         [Serializable] public struct SfxEntry { public string id; public AudioClip clip; }
-        [Serializable] public struct MusicEntry { public int bpm; public AudioClip clip; public TextAsset sidecar; }
+        /// <summary>One music loop. <c>theme</c> is "neon" for the overnight tracks (Music/Neon/), "" for the Bunker techno set.</summary>
+        [Serializable] public struct MusicEntry { public int bpm; public string theme; public AudioClip clip; public TextAsset sidecar; }
 
         public List<SfxEntry> Sfx = new List<SfxEntry>();
         public List<MusicEntry> Music = new List<MusicEntry>();
@@ -99,11 +100,18 @@ namespace AfterHour.Audio
             return id != null && _sfxById.TryGetValue(id, out var c) ? c : null;
         }
 
-        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar)
+        public const string NeonTheme = "neon";
+
+        /// <summary>Bunker (default) track for a BPM preset.</summary>
+        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar) => TryGetMusic(bpm, "", out clip, out sidecar);
+
+        /// <summary>Track for a BPM preset and theme ("" = Bunker, "neon" = overnight set).</summary>
+        public bool TryGetMusic(int bpm, string theme, out AudioClip clip, out MusicSidecar sidecar)
         {
+            theme = theme ?? "";
             for (int i = 0; i < Music.Count; i++)
             {
-                if (Music[i].bpm != bpm) continue;
+                if (Music[i].bpm != bpm || (Music[i].theme ?? "") != theme) continue;
                 clip = Music[i].clip;
                 sidecar = Music[i].sidecar != null ? MusicSidecar.Parse(Music[i].sidecar.text) : MusicSidecar.Default(bpm);
                 return clip != null;

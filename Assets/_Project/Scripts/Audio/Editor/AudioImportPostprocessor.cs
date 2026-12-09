@@ -55,7 +55,8 @@ namespace AfterHour.Audio.Editor
         }
 
         static bool _scheduled;
-        public const int ExpectedMusic = 4;
+        public const int ExpectedMusic = 8;   // 4 BPM presets x (Bunker + Neon)
+        const string NeonDir = MusicDir + "Neon/";
 
         /// <summary>Rebuilds the index; returns false (and keeps the old asset) if no clips could be loaded.</summary>
         [MenuItem("Tools/AfterHour/Audio/Rebuild Audio Library")]
@@ -83,12 +84,13 @@ namespace AfterHour.Audio.Editor
                     if (clip != null) sfx.Add(new AudioLibrary.SfxEntry { id = System.IO.Path.GetFileNameWithoutExtension(path), clip = clip });
                 }
                 sfx.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
-                foreach (int bpm in new[] { 130, 140, 150, 160 })
-                {
-                    var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{MusicDir}club_{bpm}.wav");
-                    var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{MusicDir}club_{bpm}.json");
-                    if (clip != null) music.Add(new AudioLibrary.MusicEntry { bpm = bpm, clip = clip, sidecar = json });
-                }
+                foreach (var (dir, theme) in new[] { (MusicDir, ""), (NeonDir, AudioLibrary.NeonTheme) })
+                    foreach (int bpm in new[] { 130, 140, 150, 160 })
+                    {
+                        var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{dir}club_{bpm}.wav");
+                        var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dir}club_{bpm}.json");
+                        if (clip != null) music.Add(new AudioLibrary.MusicEntry { bpm = bpm, theme = theme, clip = clip, sidecar = json });
+                    }
                 int wavs = System.IO.Directory.Exists(SfxDir) ? System.IO.Directory.GetFiles(SfxDir, "*.wav").Length : 0;
                 if (sfx.Count < wavs || music.Count < ExpectedMusic)
                 {

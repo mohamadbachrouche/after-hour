@@ -87,7 +87,9 @@ namespace AfterHour.Audio
             _bpm = bpm;
             MusicSidecar sc;
             AudioClip clip = null;
-            if (_lib != null) _lib.TryGetMusic(bpm, out clip, out sc); else sc = MusicSidecar.Default(bpm);
+            // club theme picks the set: Neon = overnight tracks (hard house / trance / acid / schranz), Bunker = techno
+            string theme = ThemePrefs.IsNeon ? AudioLibrary.NeonTheme : "";
+            if (_lib != null) _lib.TryGetMusic(bpm, theme, out clip, out sc); else sc = MusicSidecar.Default(bpm);
             double start = UnityEngine.AudioSettings.dspTime + 0.1;
             _src.Stop();
             _src.pitch = 1f;

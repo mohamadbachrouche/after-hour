@@ -57,6 +57,7 @@ namespace AfterHour.UI
             Arena.WorldScale = 0.05f;
             Arena.Initialise(cfg, Seed);
             ApplyStartSettings();
+            ThemePrefs.ApplyPreferred();   // art + music below are built for this club theme
             ArenaBootstrap.InstallAll(Arena);
 
             var cam = Camera.main;

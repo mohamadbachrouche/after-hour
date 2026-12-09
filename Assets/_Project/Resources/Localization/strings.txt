@@ -287,6 +287,10 @@ set.music,Music,Musik
 set.sfx,Effects,Effekte
 set.shake,Screen shake,Bildschirm wackeln
 set.solo,Play solo (no partner),Solo spielen (ohne Partner)
+set.style,Club style,Club-Stil
+set.style.bunker,Bunker (techno),Bunker (Techno)
+set.style.neon,Neon (original),Neon (Original)
+set.style.pending,applies on the title screen,gilt ab dem Titelbildschirm
 set.title,Settings,Einstellungen
 shop.buy,Buy,Kaufen
 shop.close,Back [E],Zurück [E]

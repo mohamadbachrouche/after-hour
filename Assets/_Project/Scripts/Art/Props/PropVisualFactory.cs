@@ -14,7 +14,8 @@ namespace AfterHour.Art.Props
         static void Attach(Arena a, CameraRig rig, ArtDirector art)
         {
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-afterhourNoProps") >= 0) return;   // A/B perf switch
-            art.Factory = new PropVisualFactory(art.Factory);
+            if (ThemePrefs.IsNeon) art.Factory = new Neon.PropVisualFactory(art.Factory);   // overnight props
+            else art.Factory = new PropVisualFactory(art.Factory);
         }
     }
 

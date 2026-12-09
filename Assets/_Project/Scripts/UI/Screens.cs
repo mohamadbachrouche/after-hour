@@ -512,10 +512,10 @@ namespace AfterHour.UI
         }
     }
 
-    /// <summary>Settings overlay (from the title screen or pause): volumes, toggles, language, difficulty, solo.</summary>
+    /// <summary>Settings overlay (from the title screen or pause): volumes, toggles, language, difficulty, solo, club style.</summary>
     public sealed class SettingsScreen : UiScreen
     {
-        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _lang, _solo, _back;
+        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _lang, _solo, _style, _back;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         Image _shakeImg, _lightsImg, _soloImg;
@@ -527,7 +527,7 @@ namespace AfterHour.UI
         {
             var o = FullOverlay(canvas, "Settings", new Color(0.04f, 0.02f, 0.12f, 0.9f)); Root = o.gameObject;
             var p = UiKit.Round(o.transform, "Panel", UiTheme.Panel, true);
-            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1460, 900));
+            UiKit.Place(p.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1460, 990));
             UiKit.AddPop(p.rectTransform);
             var v = UiKit.VBox(p.transform, "Column", 14f, TextAnchor.UpperCenter); UiKit.Stretch(v, 30);
             _title = ScreenParts.Ribbon(v, UiTheme.ButtonGhost, 620, 100, 66);
@@ -536,6 +536,7 @@ namespace AfterHour.UI
             _shakeImg = UiKit.MakeButton(v, "Shake", UiTheme.ButtonGhost, () => { Settings.ScreenShake = !Settings.ScreenShake; Refresh(); }, out _shake, 760, 72, 32).GetComponent<Image>();
             _lightsImg = UiKit.MakeButton(v, "Lights", UiTheme.ButtonGhost, () => { Settings.Lights = !Settings.Lights; Refresh(); }, out _lights, 760, 72, 32).GetComponent<Image>();
             _soloImg = UiKit.MakeButton(v, "Solo", UiTheme.ButtonGhost, () => { Settings.PlaySolo = !Settings.PlaySolo; Refresh(); }, out _solo, 760, 72, 32).GetComponent<Image>();
+            UiKit.MakeButton(v, "Style", UiTheme.ButtonGhost, () => { Settings.Style = Settings.Style == AfterHour.Core.ClubTheme.Neon ? AfterHour.Core.ClubTheme.Bunker : AfterHour.Core.ClubTheme.Neon; Refresh(); }, out _style, 760, 72, 30);
             UiKit.MakeButton(v, "Lang", UiTheme.ButtonGhost, () => { Settings.Language = Settings.Language == "de" ? "en" : "de"; }, out _lang, 760, 72, 32);
             var row = UiKit.HBox(v, "Diff", 12f);
             for (int i = 0; i < 4; i++)
@@ -580,6 +581,9 @@ namespace AfterHour.UI
             UiKit.SetText(_shake, Loc.T("set.shake") + ": " + (Settings.ScreenShake ? on : off)); _shakeImg.color = Settings.ScreenShake ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_lights, Loc.T("set.lights") + ": " + (Settings.Lights ? on : off)); _lightsImg.color = Settings.Lights ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_solo, Loc.T("set.solo") + ": " + (Settings.PlaySolo ? on : off)); _soloImg.color = Settings.PlaySolo ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
+            string style = Loc.T(Settings.Style == AfterHour.Core.ClubTheme.Neon ? "set.style.neon" : "set.style.bunker");
+            if (AfterHour.Core.ThemePrefs.Pending) style += " – " + Loc.T("set.style.pending");
+            UiKit.SetText(_style, Loc.T("set.style") + ": " + style);
             UiKit.SetText(_lang, Loc.T("ui.language"));
             UiKit.SetText(_back, Loc.T("ui.back"));
             for (int i = 0; i < 4; i++)

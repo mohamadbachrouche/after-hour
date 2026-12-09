@@ -24,7 +24,7 @@ namespace AfterHour.Art
     /// chalk-white skin, black clothes, slicked black hair, glowing red eyes, fangs, a high collar and a black cape with a
     /// blood-red lining, crimson rim light. Each type adds one accent + silhouette cue (glow: UV glowsticks, thrower:
     /// blood bottle + bordeaux leather, tank: bouncer in a long black leather coat, wider build, shades; boss: headphones).
-    /// Elites keep the gold outline. Presentation only.
+    /// Elites keep the gold outline. Presentation only. In the Neon theme the frozen overnight version is used instead.
     /// </summary>
     public static class CharacterModels
     {
@@ -73,6 +73,7 @@ namespace AfterHour.Art
         // ------------------------------------------------------------------ build
         public static CharacterModel Build(CharacterLibrary lib, string role, bool elite)
         {
+            if (AfterHour.Core.ThemePrefs.IsNeon) return Neon.CharacterModels.Build(lib, role, elite);   // overnight look
             var prefab = lib != null ? lib.Get(ModelKeyOf(role)) : null;
             if (prefab == null) return null;
             var root = new GameObject("Visual");

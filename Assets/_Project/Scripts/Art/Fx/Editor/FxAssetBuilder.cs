@@ -25,8 +25,8 @@ namespace AfterHour.Art.Fx.Editor
             if (sh == null) { Debug.LogError("[AfterHour] FxUnlit shader not found"); return; }
             Mat("FxAdditive", sh, 5, 1);
             Mat("FxAlpha", sh, 5, 10);
-            Profile("ClubVolume", ClubPostFx.ConfigureClub);
-            Profile("DamageVolume", ClubPostFx.ConfigureDamage);
+            Profile("ClubVolume", AfterHour.Art.Fx.Neon.ClubPostFx.ConfigureClub);   // only the Neon theme loads this asset
+            Profile("DamageVolume", AfterHour.Art.Fx.Neon.ClubPostFx.ConfigureDamage);
             AssetDatabase.SaveAssets();
             Debug.Log("[AfterHour] Fx assets built.");
         }
