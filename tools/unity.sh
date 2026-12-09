@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs Unity in batch mode on this project. Usage: tools/unity.sh <logname> [extra args...]
-# If the Editor has the project open, set AH_PROJECT to an APFS copy.
+# AH_GFX=1 → run with a graphics device. If the Editor has the project open, set AH_PROJECT to an APFS copy.
 U=/Applications/Unity/Hub/Editor/6000.0.66f1/Unity.app/Contents/MacOS/Unity
 ROOT="${AH_PROJECT:-$(cd "$(dirname "$0")/.." && pwd)}"
 LOGDIR="$ROOT/Logs/batch"; mkdir -p "$LOGDIR"
@@ -16,7 +16,9 @@ while [ -z "$SLOT" ]; do
   [ -z "$SLOT" ] && sleep 5
 done
 trap 'rm -rf "$SLOT"' EXIT
-"$U" -batchmode -nographics -projectPath "$ROOT" -burst-disable-compilation -logFile "$LOGDIR/$NAME.log" "$@"
+# AH_GFX=1 keeps a graphics device (needed for render tools such as the character sheet)
+NOGFX=-nographics; [ "$AH_GFX" = "1" ] && NOGFX=""
+"$U" -batchmode $NOGFX -projectPath "$ROOT" -burst-disable-compilation -logFile "$LOGDIR/$NAME.log" "$@"
 CODE=$?
 echo "unity exit=$CODE log=$LOGDIR/$NAME.log"
 exit $CODE

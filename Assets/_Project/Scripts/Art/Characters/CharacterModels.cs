@@ -19,9 +19,12 @@ namespace AfterHour.Art
 
     /// <summary>
     /// Builds a toon-shaded, recoloured model of a role from the <see cref="CharacterLibrary"/>: replaces the
-    /// imported materials by cached AfterHour/Toon materials (palette per role: heroes cyan rim, vampires pale skin +
-    /// emissive red eyes + role colour, elites brighter with a gold outline), normalises the height and attaches the
-    /// procedural accessories (sunglasses, glowsticks, bottle, headphones, cape, guns). Presentation only.
+    /// imported materials by cached AfterHour/Toon materials, normalises the height and attaches procedural accessories.
+    /// Heroes: warm skin, cyan rim, guns. Vampires share one gothic identity so they never read as "coloured humans":
+    /// chalk-white skin, black clothes, slicked black hair, glowing red eyes, fangs, a high collar and a black cape with a
+    /// blood-red lining, crimson rim light. Each type adds one accent + silhouette cue (glow: UV glowsticks, thrower:
+    /// blood bottle + bordeaux leather, tank: bouncer in a long black leather coat, wider build, shades; boss: headphones).
+    /// Elites keep the gold outline. Presentation only.
     /// </summary>
     public static class CharacterModels
     {
@@ -31,13 +34,24 @@ namespace AfterHour.Art
 
         struct Look { public Color Color; public Color Emission; public bool Emissive; public bool Map; }
 
-        static readonly Color VampSkin = new Color(0.92f, 0.84f, 0.95f);
+        static readonly Color VampSkin = new Color(0.88f, 0.9f, 0.95f);          // chalk white, slightly cold
+        static readonly Color VampBlack = new Color(0.05f, 0.04f, 0.06f);
+        static readonly Color VampCloth = new Color(0.1f, 0.08f, 0.11f);
+        static readonly Color Blood = new Color(0.55f, 0.02f, 0.05f);
+        static readonly Color BloodBright = new Color(0.85f, 0.05f, 0.1f);
+        static readonly Color VampHair = new Color(0.03f, 0.03f, 0.04f);
         static readonly Color HeroSkin = new Color(0.98f, 0.78f, 0.63f);
         static readonly Color EyeRed = new Color(5f, 0.12f, 0.15f);       // HDR emission (linear)
         static readonly Color Gold = new Color(1f, 0.78f, 0.15f);
         static readonly Color HeroRim = new Color(0.3f, 0.9f, 1.2f);
-        static readonly Color VampRim = new Color(1.2f, 0.3f, 0.95f);
-        static readonly Color BossRim = new Color(0.9f, 0.35f, 1.4f);
+        static readonly Color VampRim = new Color(1.5f, 0.12f, 0.18f);
+        static readonly Color BossRim = new Color(1.6f, 0.1f, 0.2f);
+
+        /// <summary>Which imported model a role uses. The tank reuses the humanoid thrower body (long coat, widened) instead of the robot.</summary>
+        public static string ModelKeyOf(string role) => role == RaverTank ? RaverThrower : role;
+        /// <summary>Extra width (x/z) for bulky roles, applied after height normalisation.</summary>
+        static float BulkOf(string role) => role == RaverTank ? 1.4f : 1f;
+        static bool IsVampire(string role) => role == Raver || role == RaverGlow || role == RaverThrower || role == RaverTank || role == Boss;
 
         /// <summary>Visual-only "chunky" upscale (Brawl-Stars-like readability from the fixed camera). Collision is unchanged.</summary>
         public const float ChunkyScale = 1.45f;
@@ -59,7 +73,7 @@ namespace AfterHour.Art
         // ------------------------------------------------------------------ build
         public static CharacterModel Build(CharacterLibrary lib, string role, bool elite)
         {
-            var prefab = lib != null ? lib.Get(role) : null;
+            var prefab = lib != null ? lib.Get(ModelKeyOf(role)) : null;
             if (prefab == null) return null;
             var root = new GameObject("Visual");
             var pivot = new GameObject("Pivot").transform;
@@ -75,6 +89,13 @@ namespace AfterHour.Art
             var cm = new CharacterModel { Root = root, Pivot = pivot, Anim = anim, Role = role, Elite = elite };
             ApplyMaterials(model, role, elite);
             Normalise(model.transform, cm, HeightOf(role));
+            float bulk = BulkOf(role);
+            if (bulk != 1f)
+            {
+                var ls = model.transform.localScale; var lp = model.transform.localPosition;
+                model.transform.localScale = new Vector3(ls.x * bulk, ls.y, ls.z * bulk);
+                model.transform.localPosition = new Vector3(lp.x * bulk, lp.y, lp.z * bulk);
+            }
             AddAccessories(model.transform, cm, role, elite);
             cm.Renderers = root.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < cm.Renderers.Length; i++)
@@ -111,7 +132,7 @@ namespace AfterHour.Art
             var style = ToonStyle.Default;
             style.Rim = role == Boss ? BossRim : hero ? HeroRim : VampRim;
             style.RimStrength = hero ? 0.6f : 0.7f;
-            style.Outline = hero ? new Color(0.02f, 0.04f, 0.12f) : new Color(0.1f, 0.0f, 0.13f);
+            style.Outline = hero ? new Color(0.02f, 0.04f, 0.12f) : new Color(0.12f, 0.0f, 0.02f);
             style.OutlineWidth = role == Boss ? 3.2f : 2.4f;
             if (elite)
             {
@@ -162,7 +183,7 @@ namespace AfterHour.Art
             // common
             switch (m)
             {
-                case "Eyebrows": return L(role == Boss || role == Partner || role == Player ? C(0.08f, 0.06f, 0.06f) : C(0.12f, 0.06f, 0.18f));
+                case "Eyebrows": if (role != RaverTank) return L(C(0.05f, 0.04f, 0.05f)); break;
             }
             bool hero = role == Player || role == Partner;
             switch (role)
@@ -188,57 +209,70 @@ namespace AfterHour.Art
                         case "Visor": return E(C(0.1f, 0.95f, 1f), new Color(0.2f, 2.2f, 2.6f));
                     }
                     break;
-                case Raver:
+                case Raver:            // classic count: black tailcoat, blood-red waistcoat
                     switch (m)
                     {
-                        case "Purple": return L(C(0.62f, 0.2f, 1f));
-                        case "LightBlue": return L(C(0.2f, 0.17f, 0.45f));
-                        case "White": return L(C(0.95f, 0.95f, 1f));
+                        case "Purple": return L(VampBlack);
+                        case "LightBlue": return L(VampCloth);
+                        case "White": return L(Blood);
                         case "Skin": return L(VampSkin);
-                        case "Hair": return L(C(0.14f, 0.05f, 0.24f));
+                        case "Hair": return L(VampHair);
                         case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
                     }
                     break;
-                case RaverGlow:
+                case RaverGlow:        // fast club kid: black mesh, UV-violet accents and glowsticks
                     switch (m)
                     {
-                        case "Black": return L(C(0.08f, 0.08f, 0.13f));
-                        case "LightBlue": return L(C(0.08f, 0.3f, 0.35f));
-                        case "White": return L(C(0.25f, 1f, 0.45f));
-                        case "Red": return L(C(0.4f, 1f, 0.5f));
-                        case "Red_Dark": return L(C(0.12f, 0.75f, 0.3f));
-                        case "Earrings": return L(Gold);
+                        case "Black": return L(VampBlack);
+                        case "LightBlue": return L(VampCloth);
+                        case "White": return L(C(0.55f, 0.15f, 1f));
+                        case "Red": return L(C(0.45f, 0.1f, 0.9f));
+                        case "Red_Dark": return L(C(0.18f, 0.05f, 0.35f));
+                        case "Earrings": return L(C(0.85f, 0.85f, 0.9f));
                         case "Skin": return L(VampSkin);
                         case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
                     }
                     break;
-                case RaverThrower:
+                case RaverThrower:     // bordeaux leather jacket, throws blood bottles
                     switch (m)
                     {
-                        case "Green": return L(C(1f, 0.48f, 0.06f));
-                        case "LightGreen": return L(C(1f, 0.72f, 0.2f));
-                        case "Brown": return L(C(0.5f, 0.26f, 0.1f));
-                        case "Brown2": return L(C(0.32f, 0.17f, 0.08f));
-                        case "Gold": return L(C(1f, 0.85f, 0.25f));
-                        case "Black": return L(C(0.07f, 0.06f, 0.08f));
-                        case "Grey": return L(C(0.35f, 0.33f, 0.4f));
+                        case "Green": return L(C(0.32f, 0.03f, 0.06f));
+                        case "LightGreen": return L(Blood);
+                        case "Brown": return L(VampBlack);
+                        case "Brown2": return L(VampCloth);
+                        case "Gold": return L(C(0.75f, 0.75f, 0.8f));
+                        case "Black": return L(VampBlack);
+                        case "Grey": return L(C(0.2f, 0.19f, 0.22f));
                         case "Skin": return L(VampSkin);
-                        case "Hair": return L(C(0.25f, 0.1f, 0.05f));
+                        case "Hair": return L(VampHair);
                         case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
                     }
                     break;
-                case RaverTank:
-                    return new Look { Color = C(1f, 0.34f, 0.32f), Map = true };
+                case RaverTank:        // bouncer in a long black leather coat (thrower body, widened)
+                    switch (m)
+                    {
+                        case "Green": return L(C(0.03f, 0.03f, 0.035f));
+                        case "LightGreen": return L(C(0.14f, 0.13f, 0.15f));
+                        case "Brown": return L(VampBlack);
+                        case "Brown2": return L(VampHair);
+                        case "Gold": return L(C(0.75f, 0.75f, 0.8f));
+                        case "Black": return L(VampBlack);
+                        case "Grey": return L(C(0.2f, 0.19f, 0.22f));
+                        case "Skin": return L(VampSkin);
+                        case "Hair": return L(VampHair);
+                        case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
+                    }
+                    break;
                 case Boss:
                     switch (m)
                     {
-                        case "Shirt": return L(C(0.3f, 0.07f, 0.5f));
-                        case "Pants": return L(C(0.15f, 0.05f, 0.27f));
+                        case "Shirt": return L(Blood);
+                        case "Pants": return L(VampBlack);
                         case "Eyes": return E(C(1f, 0.1f, 0.1f), EyeRed);
-                        case "Skin": return L(C(0.84f, 0.78f, 0.95f));
-                        case "Hair": return L(C(0.93f, 0.93f, 1f));
+                        case "Skin": return L(VampSkin);
+                        case "Hair": return L(C(0.93f, 0.93f, 1f));      // silver-haired old master
                         case "Details": return L(Gold);
-                        case "TieTexture": return L(C(1f, 0.12f, 0.7f));
+                        case "TieTexture": return L(VampBlack);
                     }
                     break;
             }
@@ -312,17 +346,125 @@ namespace AfterHour.Art
                     AddGun(model, cm, role == Partner);
                     break;
                 case RaverGlow:
-                    AddGlowstick(Bone(model, "Wrist.L"), H, new Color(0.3f, 1f, 0.35f), new Color(0.4f, 3f, 0.6f));
-                    AddGlowstick(Bone(model, "Wrist.R"), H, new Color(1f, 0.25f, 0.9f), new Color(3f, 0.4f, 2.6f));
+                    AddGlowstick(Bone(model, "Wrist.L"), H, new Color(0.6f, 0.2f, 1f), new Color(1.8f, 0.4f, 3.2f));
+                    AddGlowstick(Bone(model, "Wrist.R"), H, new Color(1f, 0.1f, 0.15f), new Color(3.2f, 0.2f, 0.3f));
                     break;
                 case RaverThrower:
                     AddBottle(Bone(model, "Wrist.R"), H);
                     break;
                 case Boss:
                     if (head != null) AddHeadphones(head, headC, L);
-                    AddCape(model, cm, H, elite);
                     break;
             }
+            if (IsVampire(role)) AddVampireKit(model, cm, role, head, headC, L, H);
+        }
+
+        /// <summary>
+        /// Shared vampire silhouette: glowing red eyes and fangs (read from the high camera thanks to emission + bloom),
+        /// a high stand-up collar flaring behind the head and a cape (black outside, blood-red lining). Sizes per role.
+        /// </summary>
+        static void AddVampireKit(Transform model, CharacterModel cm, string role, Transform head, Vector3 headC, float L, float H)
+        {
+            var eyeMat = ToonMaterials.Get(new Color(1f, 0.08f, 0.08f), new ToonStyle { Rim = Color.white, RimStrength = 0.2f, Outline = Color.black, OutlineWidth = 0f, Emission = new Color(6f, 0.25f, 0.2f), Bands = -1f }, ToonKind.Emissive);
+            var fangMat = ToonMaterials.Get(new Color(1f, 1f, 1f), new ToonStyle { Rim = Color.white, RimStrength = 0.3f, Outline = Color.black, OutlineWidth = 0f, Emission = new Color(0.6f, 0.6f, 0.6f), Bands = -1f }, ToonKind.Emissive);
+            var outer = ToonMaterials.Get(VampBlack, new ToonStyle { Rim = VampRim, RimStrength = 0.9f, Outline = new Color(0.1f, 0f, 0.02f), OutlineWidth = 2.6f, Emission = Color.black, Bands = -1f }, ToonKind.Char);
+            var lining = ToonMaterials.Get(BloodBright, new ToonStyle { Rim = new Color(1.6f, 0.2f, 0.2f), RimStrength = 0.8f, Outline = new Color(0.1f, 0f, 0.02f), OutlineWidth = 0f, Emission = new Color(0.25f, 0f, 0.02f), Bands = -1f }, ToonKind.Char);
+            Vector3 up = Vector3.up, fwd = Vector3.forward, right = Vector3.right;
+
+            if (head != null)
+            {
+                if (role != RaverTank)   // the tank wears shades; its eyes glow through the lenses' emission instead
+                {
+                    Vector3 eye = headC + up * L * 0.08f + fwd * L * 0.36f;
+                    var es = new Vector3(0.13f, 0.09f, 0.06f) * L;
+                    Part(PrimitiveType.Sphere, "EyeGlowL", head, eye - right * L * 0.17f, Quaternion.identity, es, eyeMat);
+                    Part(PrimitiveType.Sphere, "EyeGlowR", head, eye + right * L * 0.17f, Quaternion.identity, es, eyeMat);
+                }
+                Vector3 mouth = headC - up * L * 0.3f + fwd * L * 0.38f;
+                var fs = new Vector3(0.05f, 0.1f, 0.04f) * L;
+                Part(PrimitiveType.Cube, "FangL", head, mouth - right * L * 0.07f, Quaternion.identity, fs, fangMat);
+                Part(PrimitiveType.Cube, "FangR", head, mouth + right * L * 0.07f, Quaternion.identity, fs, fangMat);
+            }
+
+            var chest = Bone(model, "Chest") ?? Bone(model, "Torso") ?? Bone(model, "Spine");
+            var neck = Bone(model, "Neck") ?? chest;
+            if (chest == null) return;
+            float capeLen = role == RaverGlow ? 0.34f : role == RaverTank ? 0.55f : role == Boss ? 0.52f : 0.5f;
+            float capeW = role == RaverTank ? 0.36f : role == Boss ? 0.34f : role == RaverGlow ? 0.26f : 0.32f;
+            float k = H;
+            // cape hangs from the shoulders behind the back (models face +z); lining sits just in front of the outer layer
+            Vector3 top = chest.position + Vector3.back * k * 0.08f + up * k * 0.035f;
+            var capeRot = Quaternion.Euler(14f, 0f, 0f);   // +x tilt: the hem flares out behind the legs
+            var capeGo = new GameObject("Cape");
+            capeGo.AddComponent<MeshFilter>().sharedMesh = CapeMesh();
+            capeGo.AddComponent<MeshRenderer>().sharedMaterials = new[] { outer, lining };
+            capeGo.transform.SetPositionAndRotation(top, capeRot);
+            capeGo.transform.localScale = new Vector3(capeW, capeLen, capeW) * k;
+            capeGo.transform.SetParent(chest, true);
+            cm.Cape = capeGo.transform;
+            // high collar: two panels flaring out and up behind the neck (the classic Dracula silhouette from above)
+            if (neck != null)
+            {
+                Vector3 nb = neck.position + Vector3.back * k * 0.045f + up * k * 0.0f;
+                for (int sd = -1; sd <= 1; sd += 2)
+                {
+                    var rot = Quaternion.Euler(20f, sd * 28f, sd * -22f);
+                    Vector3 p = nb + right * sd * k * 0.055f + up * k * 0.03f;
+                    Part(PrimitiveType.Cube, "Collar", neck, p, rot, new Vector3(0.08f, 0.09f, 0.012f) * k, outer);
+                    Part(PrimitiveType.Cube, "CollarLining", neck, p + rot * Vector3.forward * 0.008f * k, rot, new Vector3(0.07f, 0.08f, 0.006f) * k, lining);
+                }
+            }
+        }
+
+        static Mesh _capeMesh;
+
+        /// <summary>
+        /// Unit cape (hangs from the origin down to y = -1, bottom width 1): narrow at the shoulders, flaring and wrapping
+        /// around the back (-z), with a pointed scalloped hem. Two submeshes: 0 = outside (faces -z), 1 = blood-red lining.
+        /// Built once and shared by every vampire.
+        /// </summary>
+        static Mesh CapeMesh()
+        {
+            if (_capeMesh != null) return _capeMesh;
+            const int nx = 8, ny = 6;
+            const float topW = 0.5f, bulge = 0.22f, flare = 0.18f, hem = 0.12f, liningGap = 0.01f;
+            int row = nx + 1, n = row * (ny + 1);
+            var v = new Vector3[n * 2];
+            for (int j = 0; j <= ny; j++)
+            {
+                float t = j / (float)ny;
+                float w = Mathf.Lerp(topW, 1f, Mathf.Sqrt(t));
+                for (int i = 0; i <= nx; i++)
+                {
+                    float u = i / (float)nx * 2f - 1f;                       // -1..1 across
+                    float y = -t;
+                    if (j == ny && (i % 2) == 0) y -= hem;                   // points of the hem
+                    float z = -bulge * (1f - u * u) * (0.45f + 0.55f * t) - flare * t * t;
+                    v[j * row + i] = new Vector3(u * w * 0.5f, y, z);
+                    v[n + j * row + i] = new Vector3(u * w * 0.5f, y, z + liningGap);
+                }
+            }
+            var outerTris = new int[nx * ny * 6];
+            var innerTris = new int[nx * ny * 6];
+            int o = 0;
+            for (int j = 0; j < ny; j++)
+                for (int i = 0; i < nx; i++)
+                {
+                    int a = j * row + i, b = a + 1, c = a + row, d = c + 1;
+                    // outside faces -z (away from the back)
+                    outerTris[o] = a; outerTris[o + 1] = b; outerTris[o + 2] = c;
+                    outerTris[o + 3] = b; outerTris[o + 4] = d; outerTris[o + 5] = c;
+                    innerTris[o] = n + a; innerTris[o + 1] = n + c; innerTris[o + 2] = n + b;
+                    innerTris[o + 3] = n + b; innerTris[o + 4] = n + c; innerTris[o + 5] = n + d;
+                    o += 6;
+                }
+            var m = new Mesh { name = "VampireCape", vertices = v, subMeshCount = 2 };
+            m.SetTriangles(outerTris, 0);
+            m.SetTriangles(innerTris, 1);
+            m.RecalculateNormals();
+            m.RecalculateBounds();
+            _capeMesh = m;
+            return m;
         }
 
         /// <summary>Centre of the hand in bind pose (between the wrist and the middle finger root).</summary>
@@ -347,8 +489,9 @@ namespace AfterHour.Art
         static void AddBottle(Transform wrist, float H)
         {
             if (wrist == null) return;
-            var glass = ToonMaterials.Get(new Color(0.15f, 0.75f, 0.3f), new ToonStyle { Rim = new Color(0.6f, 2f, 0.8f), RimStrength = 1f, Outline = new Color(0.02f, 0.1f, 0.03f), OutlineWidth = 1.4f, Emission = new Color(0.05f, 0.45f, 0.15f), Bands = -1f }, ToonKind.Emissive);
-            var cap = ToonMaterials.Get(new Color(0.9f, 0.9f, 0.3f), ToonKind.Prop);
+            // blood bottle: dark red glass with a faint glow
+            var glass = ToonMaterials.Get(new Color(0.6f, 0.03f, 0.06f), new ToonStyle { Rim = new Color(2f, 0.4f, 0.4f), RimStrength = 1f, Outline = new Color(0.1f, 0.0f, 0.01f), OutlineWidth = 1.4f, Emission = new Color(0.6f, 0.02f, 0.05f), Bands = -1f }, ToonKind.Emissive);
+            var cap = ToonMaterials.Get(new Color(0.75f, 0.75f, 0.8f), ToonKind.Prop);
             float s = H / 1.55f;
             Vector3 p = HandCentre(wrist);
             var rot = Quaternion.FromToRotation(Vector3.up, (Vector3.forward + Vector3.up * 0.9f).normalized);
@@ -389,16 +532,6 @@ namespace AfterHour.Art
                 Vector3 pos = c + new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0f) * L * 0.43f;
                 Part(PrimitiveType.Cube, "Band", head, pos, Quaternion.Euler(0f, 0f, -a * Mathf.Rad2Deg), new Vector3(0.14f, 0.07f, 0.1f) * L, mat);
             }
-        }
-
-        static void AddCape(Transform model, CharacterModel cm, float H, bool elite)
-        {
-            var torso = Bone(model, "Chest") ?? Bone(model, "Torso");
-            if (torso == null) return;
-            var mat = ToonMaterials.Get(new Color(0.22f, 0.04f, 0.38f), new ToonStyle { Rim = new Color(1.5f, 0.4f, 1.6f), RimStrength = 1f, Outline = new Color(0.05f, 0f, 0.08f), OutlineWidth = 3f, Emission = new Color(0.04f, 0f, 0.08f), Bands = -1f }, ToonKind.Char);
-            Vector3 p = torso.position + Vector3.back * H * 0.07f + Vector3.down * H * 0.11f;   // behind the torso (models face +z)
-            var q = Part(PrimitiveType.Cube, "Cape", torso, p, Quaternion.Euler(-8f, 0f, 0f), new Vector3(0.2f, 0.4f, 0.02f) * H, mat);
-            cm.Cape = q;
         }
 
         // ------------------------------------------------------------------ hit materials
