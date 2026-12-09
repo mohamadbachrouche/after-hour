@@ -1,12 +1,13 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 16:10 (Original-theme run, M1 done-ish, M2/M3 in progress)
+**Last heartbeat:** 2026-12-09 17:30 (workers running: M3 club/lights, M4a characters/FX, M5 UI, M2 audio render; M7 core done 9b3502c)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
 | # | Milestone | Status |
 |---|---|---|
-| 1 | Setup (private repo, 3d-brawl-stars + 3d-final pushed/verified, resume task `after-hour-original-resume` hourly, Playwright chromium installed, plan) | in progress |
+| 1 | Setup (private repo, 3d-brawl-stars + 3d-final pushed/verified, resume task `after-hour-original-resume` hourly, Playwright chromium installed, plan, spec, PARITY, capture runner) | done (tag after M2 merge) |
+| 7 | Gameplay alignment | core done (boss name, Classic preset, armchair) |
 | 2–10 | see ORIGINAL_THEME_PLAN.md | pending |
 
 ## Original run – done so far
@@ -21,6 +22,12 @@
 | Task | Model | Result |
 |---|---|---|
 | Image extraction + texture dump + capture runner | sonnet | done, merged (9bb813e) |
+| Presentation spec ORIGINAL_PRESENTATION.md + PARITY.md (349 rows) | sonnet | done, merged |
+| Render original music + SFX (OfflineAudioContext) | sonnet | running |
+| M3 club decor + lights | sonnet | running |
+| M4a characters, pickups, FX, Core presentation events, ART_TODO_PHILIPP | sonnet | running |
+| M5 UI 1:1 (uGUI, cqw) | sonnet | running |
+| M7 boss name, Classic preset, armchair (+tests) | opus (orchestrator) | done 9b3502c |
 
 ---
 # (previous run, 3D port – archived on branch 3d-brawl-stars)
