@@ -50,7 +50,8 @@ namespace AfterHour.Art.Neon
         // ------------------------------------------------------------------ build
         public static CharacterModel Build(CharacterLibrary lib, string role, bool elite)
         {
-            var prefab = lib != null ? lib.Get(role) : null;
+            // the tank is a humanoid bouncer (thrower body, widened) so it can wear clothes + a cloak like every vampire
+            var prefab = lib != null ? lib.Get(role == RaverTank ? RaverThrower : role) : null;
             if (prefab == null) return null;
             var root = new GameObject("Visual");
             var pivot = new GameObject("Pivot").transform;
@@ -64,9 +65,15 @@ namespace AfterHour.Art.Neon
             if (anim != null) { anim.playAutomatically = false; anim.animatePhysics = false; anim.cullingType = AnimationCullingType.BasedOnRenderers; }
 
             var cm = new CharacterModel { Root = root, Pivot = pivot, Anim = anim, Role = role, Elite = elite };
-            if (IsVampire(role) && role != RaverTank) VampireClothing.Cover(model.transform);   // long sleeves + trousers (tank = robot atlas, no skin)
+            if (IsVampire(role)) VampireClothing.Cover(model.transform);   // long sleeves + trousers
             ApplyMaterials(model, role, elite);
             Normalise(model.transform, cm, HeightOf(role));
+            if (role == RaverTank)
+            {
+                var ls = model.transform.localScale; var lp = model.transform.localPosition;
+                model.transform.localScale = new Vector3(ls.x * 1.4f, ls.y, ls.z * 1.4f);
+                model.transform.localPosition = new Vector3(lp.x * 1.4f, lp.y, lp.z * 1.4f);
+            }
             AddAccessories(model.transform, cm, role, elite);
             cm.Renderers = root.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < cm.Renderers.Length; i++)
@@ -221,8 +228,21 @@ namespace AfterHour.Art.Neon
                         case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
                     }
                     break;
-                case RaverTank:
-                    return new Look { Color = C(1f, 0.34f, 0.32f), Map = true };
+                case RaverTank:        // big red bouncer (thrower body), neon red jacket
+                    switch (m)
+                    {
+                        case "Green": return L(C(1f, 0.22f, 0.28f));
+                        case "LightGreen": return L(C(1f, 0.45f, 0.45f));
+                        case "Brown": return L(C(0.18f, 0.05f, 0.08f));
+                        case "Brown2": return L(C(0.12f, 0.04f, 0.06f));
+                        case "Gold": return L(Gold);
+                        case "Black": return L(C(0.07f, 0.06f, 0.08f));
+                        case "Grey": return L(C(0.35f, 0.33f, 0.4f));
+                        case "Skin": return L(VampSkin);
+                        case "Hair": return L(C(0.3f, 0.05f, 0.08f));
+                        case "Eye": return E(C(1f, 0.1f, 0.1f), EyeRed);
+                    }
+                    break;
                 case Boss:
                     switch (m)
                     {
@@ -255,6 +275,7 @@ namespace AfterHour.Art.Neon
             {
                 case RaverGlow: return C(0.14f, 0.62f, 0.3f);
                 case RaverThrower: return C(1f, 0.48f, 0.06f);
+                case RaverTank: return C(1f, 0.22f, 0.28f);
                 case Boss: return C(0.3f, 0.07f, 0.5f);
                 default: return C(0.5f, 0.16f, 0.85f);
             }
@@ -267,6 +288,7 @@ namespace AfterHour.Art.Neon
             {
                 case RaverGlow: return C(0.08f, 0.3f, 0.35f);
                 case RaverThrower: return C(0.32f, 0.17f, 0.08f);
+                case RaverTank: return C(0.18f, 0.05f, 0.08f);
                 case Boss: return C(0.15f, 0.05f, 0.27f);
                 default: return C(0.2f, 0.17f, 0.45f);
             }
