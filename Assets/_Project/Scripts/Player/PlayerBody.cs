@@ -178,6 +178,8 @@ namespace AfterHour.Player
                 Hp = 1f;
                 _hurtUntil = now + t.unbreakableInvuln;
                 a.Events.RaiseMessage("float.unbreakable");
+                a.Events.RaiseStateFx(this, "unbreakable", t.unbreakableInvuln);   // presentation only
+                a.Events.RaiseCue(Cue.SecondLife, Position);
                 return true;
             }
             if (Hp <= 0f)
@@ -188,6 +190,7 @@ namespace AfterHour.Player
                     Hp = Mathf.Ceil(MaxHp / 2f);
                     _hurtUntil = now + t.secondLifeInvuln;
                     a.Events.RaiseMessage("float.secondLife");
+                    a.Events.RaiseCue(Cue.SecondLife, Position);   // presentation/audio only
                     a.Get<ICombat>()?.Blast(Position, t.secondLifeBlastRadius, t.secondLifeBlastDamage, 0.36f, false, HitKind.Blast);
                 }
                 else
@@ -218,7 +221,7 @@ namespace AfterHour.Player
             float cost = Stats.ultCost, before = run.UltPoints;
             run.UltPoints = Mathf.Min(cost, before + points * (1f + Stats.ultGain));
             if (run.AbilityQ == "ult" && before < cost && run.UltPoints >= cost)
-                Arena.Events.RaiseMessage("float.ultReady");
+                { Arena.Events.RaiseMessage("float.ultReady"); Arena.Events.RaiseCue(Cue.UltReady, Position); }
         }
 
         /// <summary>Wave start: reset timed item effects, shield flags and floor shards.</summary>

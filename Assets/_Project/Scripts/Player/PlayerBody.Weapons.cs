@@ -21,6 +21,7 @@ namespace AfterHour.Player
             if (!silent && now < _nextSwitch) return;
             _nextSwitch = now + Tun.weaponSwitchCooldown;
             UsingKatana = !UsingKatana;
+            if (!silent) Arena.Events.RaiseCue(Cue.WeaponSwitch, Position);   // presentation only
         }
 
         void Attack(float now)
@@ -45,6 +46,7 @@ namespace AfterHour.Player
                 float side = both ? (s == 0 ? -1f : 1f) : firstSide;
                 var muzzle = Position + new Vector2(side * t.pistolHandOffset, 0f);
                 float baseAng = AimAngle(muzzle);
+                Arena.Events.RaiseMuzzleFlash(muzzle, baseAng);   // presentation only
                 for (int i = 0; i < n; i++)
                     SpawnBullet(muzzle, PlayerMath.FanAngle(baseAng, i, n, t.fanSpread), -1f, HitKind.Pistol, Color.white);
                 if (s == 0)

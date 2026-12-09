@@ -19,6 +19,8 @@ namespace AfterHour.Art.Original
             go.transform.SetParent(art.transform, false);
             var stage = go.AddComponent<OriginalStage>();
             stage.Attach(arena, rig, art);
+            var chars = stage.Get<OriginalCharacters>();
+            if (chars != null) art.Factory = chars.Factory;
         }
     }
 
@@ -51,6 +53,11 @@ namespace AfterHour.Art.Original
             Arena = arena; Rig = rig; Art = art;
             // the parts, in build order (later parts may look up earlier ones with Get<T>)
             Add(new OriginalClub());
+            Add(new OriginalDecor());
+            Add(new OriginalLights());
+            Add(new OriginalFx());            // characters, pickups, projectiles and generic effects (spec sections e, f)
+            Add(new OriginalCharacters());
+            Add(new OriginalBoss());          // Count 909: DJ / coffin / statue choreography and attack telegraphs
         }
 
         void Add(IPart p)
@@ -65,9 +72,10 @@ namespace AfterHour.Art.Original
             return null;
         }
 
-        void Update()
+        void Update() => Run(Time.deltaTime);
+
+        void Run(float dt)
         {
-            float dt = Time.deltaTime;
             for (int i = 0; i < _parts.Count; i++)
             {
                 try { _parts[i].Tick(dt); }
@@ -76,7 +84,7 @@ namespace AfterHour.Art.Original
         }
 
         /// <summary>Runs one presentation frame by hand (edit-mode snapshots).</summary>
-        public void TickNow() => Update();
+        public void TickNow(float dt = -1f) => Run(dt >= 0f ? dt : Time.deltaTime);
 
         void OnDestroy()
         {

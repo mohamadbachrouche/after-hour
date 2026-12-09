@@ -92,6 +92,9 @@ namespace AfterHour.Audio
                 case Cue.EliteSpawn: return "elite_spawn";
                 case Cue.ShieldBreak: return "shield_break";
                 case Cue.Split: return "split";
+                case Cue.WeaponSwitch: return "switch";      // original sfx names (web game)
+                case Cue.SecondLife: return "second";
+                case Cue.UltReady: return "ultready";
                 // None: nothing. PlayerDeath: the game-over phase plays "gameover" (avoids a double sound).
                 // Drop: a music event, handled by MusicClock / lights.
                 default: return null;

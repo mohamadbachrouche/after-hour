@@ -119,6 +119,7 @@ namespace AfterHour.Items
                 Run.Picks.Add(new UpgradePick(up.id, 0));
                 Run.Recalc();
                 SyncBodyHp(old, false);
+                if (Player?.Body != null) _a.Events.RaiseFloatText("ticket:" + up.id, 0, Player.Body.Position + new Vector2(0f, -44f), 0xff6ad5, 1.3f);   // presentation only (L2591)
             }
             var pickups = _a.Get<IPickupFactory>();
             pickups?.ClearHazards();
@@ -137,7 +138,12 @@ namespace AfterHour.Items
             if (Run.Stats.interest > 0 && Run.Marks > 0)
             {
                 int z = Mathf.FloorToInt(Run.Marks * Run.Stats.interest + 0.0001f);
-                if (z > 0) { Run.AddMarks(z); LastInterest = z; }
+                if (z > 0)
+                {
+                    Run.AddMarks(z); LastInterest = z;
+                    var ib = Player?.Body;
+                    if (ib != null) _a.Events.RaiseFloatText("float.interest", z, ib.Position + new Vector2(0f, -36f), 0x5aa0ff, 0.7f);   // presentation only
+                }
             }
             if (wave == Cfg.Waves.totalWaves && !Run.Endless)
             {
@@ -163,7 +169,11 @@ namespace AfterHour.Items
                 float before = body.Hp;
                 body.Heal(SimMath.Round(Run.Stats.regen));
                 LastHealed = Mathf.RoundToInt(body.Hp - before);
-                if (LastHealed > 0) _a.Events.RaiseCue(Cue.PickupHeal, body.Position);
+                if (LastHealed > 0)
+                {
+                    _a.Events.RaiseCue(Cue.PickupHeal, body.Position);
+                    _a.Events.RaiseFloatText("float.regen", LastHealed, body.Position + new Vector2(0f, -30f), 0x28e66e, 0.4f);   // presentation only
+                }
             }
             _shop.NewVisit(Run);
             if (fresh && Cfg.Waves.IsBossWave(Run.Wave)) SpawnChest();
@@ -248,6 +258,7 @@ namespace AfterHour.Items
         {
             RemoveChest();
             _chest = (_a.Get<IPickupFactory>() as PickupFactory)?.SpawnChest(Cfg.Arena.chestPos);
+            _a.Events.RaiseFloatText("float.chest", 0, new Vector2(Cfg.Arena.chestPos.x, 190f), 0xffd628);   // presentation only (TRUHE)
         }
 
         void RemoveChest()
@@ -289,6 +300,7 @@ namespace AfterHour.Items
                 var o = _chestOffers[index];
                 if (o.Slot == "q") Run.AbilityQ = o.AbilityId; else Run.AbilitySpace = o.AbilityId;
                 _a.Get<IPlayerInfo>()?.ResetAbilityCooldown(o.Slot);
+                if (Player?.Body != null) _a.Events.RaiseFloatText("ability." + o.AbilityId, 0, Player.Body.Position + new Vector2(0f, -30f), 0xffd628);   // presentation only (L4212)
                 _a.Events.RaiseCue(Cue.LevelUp, Vector2.zero);
             }
             _chestOffers.Clear();

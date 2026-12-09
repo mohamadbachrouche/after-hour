@@ -1,7 +1,7 @@
 {
   "name": "AfterHour.Art.Editor",
   "rootNamespace": "AfterHour.Art.Editor",
-  "references": ["AfterHour"],
+  "references": ["AfterHour", "Unity.TextMeshPro"],
   "includePlatforms": ["Editor"],
   "autoReferenced": true
 }

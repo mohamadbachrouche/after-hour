@@ -176,6 +176,7 @@ namespace AfterHour.Enemies
         {
             if (BurnUntil <= now || now < NextBurn) return;
             NextBurn += 1f;
+            Arena.Events.RaiseSpark(Position + new Vector2(0f, -6f), 0x7fd8ff);   // presentation only
             Arena.Get<ICombat>()?.DamageHostile(this, Arena.Config.Tuning.burnDps, HitKind.Burn);
         }
 

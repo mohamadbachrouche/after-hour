@@ -13,7 +13,9 @@ namespace AfterHour.Core
         Ult, Subwoofer, Hypnose, EnemyHit, EnemyDeath, EnemyAttack, BottleThrow, BottleShatter, TankStomp, Glowstick,
         PickupCoin, PickupXp, PickupHeal, LevelUp, WaveStart, WaveClear, ShopBuy, ShopReroll, ChestOpen,
         BossIntro, BossDisc, BossScratch, BossBass, BossCrowd, BossPhase, BossFlee, BossCoffin, BossDeath,
-        PartnerShot, PartnerDown, PartnerRespawn, UiClick, UiHover, Error, EliteSpawn, ShieldBreak, Split, Drop
+        PartnerShot, PartnerDown, PartnerRespawn, UiClick, UiHover, Error, EliteSpawn, ShieldBreak, Split, Drop,
+        // appended for the Original presentation (presentation-only cues; append new values at the END only)
+        WeaponSwitch, SecondLife, UltReady
     }
 
     /// <summary>
@@ -44,6 +46,18 @@ namespace AfterHour.Core
         public event Action BeatTick;                                       // music beat (from the tempo clock)
         public event Action DropTick;                                       // music drop
 
+        // ---- presentation-only events (added for the Original art layer; nothing in the simulation listens) ----
+        /// <summary>Free-form floating text: localization key (or literal if not a key), amount for {0}, sim position, 0xRRGGBB colour, delay seconds.</summary>
+        public event Action<string, int, Vector2, int, float> FloatTextRequested;
+        /// <summary>A mark is about to be removed by the wave end: reason "collect" (flies to the player) or "lost" (fades). Pickup by walking raises nothing.</summary>
+        public event Action<SimEntity, string> MarkRemoving;
+        /// <summary>Pistol muzzle flash: muzzle sim position, aim angle (rad).</summary>
+        public event Action<Vector2, float> MuzzleFlash;
+        /// <summary>hitSpark of the original (wall hit, burn tick, shard hit): sim position, 0xRRGGBB colour.</summary>
+        public event Action<Vector2, int> SparkRequested;
+        /// <summary>Timed visual state: entity, id ("dash","bats","mist","unbreakable","hypnose"), seconds.</summary>
+        public event Action<SimEntity, string, float> StateFx;
+
         public void RaisePhase(RunPhase from, RunPhase to) => PhaseChanged?.Invoke(from, to);
         public void RaiseWaveStarted(int w) => WaveStarted?.Invoke(w);
         public void RaiseWaveCleared(int w) => WaveCleared?.Invoke(w);
@@ -63,5 +77,10 @@ namespace AfterHour.Core
         public void RaisePartnerOrder(PartnerOrder o) => PartnerOrderGiven?.Invoke(o);
         public void RaiseBeat() => BeatTick?.Invoke();
         public void RaiseDrop() => DropTick?.Invoke();
+        public void RaiseFloatText(string key, int amount, Vector2 at, int rgb, float delay = 0f) => FloatTextRequested?.Invoke(key, amount, at, rgb, delay);
+        public void RaiseMarkRemoving(SimEntity mark, string reason) => MarkRemoving?.Invoke(mark, reason);
+        public void RaiseMuzzleFlash(Vector2 at, float angle) => MuzzleFlash?.Invoke(at, angle);
+        public void RaiseSpark(Vector2 at, int rgb) => SparkRequested?.Invoke(at, rgb);
+        public void RaiseStateFx(SimEntity e, string id, float seconds) => StateFx?.Invoke(e, id, seconds);
     }
 }

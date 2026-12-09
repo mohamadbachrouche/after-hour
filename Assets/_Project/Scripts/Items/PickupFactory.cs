@@ -119,13 +119,17 @@ namespace AfterHour.Items
                 _a.Run.AddMarks(lying.Count);
                 var body = _a.Get<IPlayerInfo>()?.Body;
                 _a.Events.RaiseCue(Cue.PickupCoin, body != null ? body.Position : lying[0].Position);
-                foreach (var m in lying) m.Remove();
+                var hp = body != null ? body.Position : lying[0].Position;
+                _a.Events.RaiseFloatText("float.pfand", lying.Count, hp + new Vector2(0f, -26f), 0x5aa0ff);   // presentation only
+                foreach (var m in lying) { _a.Events.RaiseMarkRemoving(m, "collect"); m.Remove(); }
                 return lying.Count;
             }
             if (keepAll) return 0;
             int lost = SimMath.Round(lying.Count * lossFraction);
             _a.Rng.Shuffle(lying);
-            for (int i = 0; i < lost; i++) lying[i].Remove();
+            for (int i = 0; i < lost; i++) { _a.Events.RaiseMarkRemoving(lying[i], "lost"); lying[i].Remove(); }
+            var bp = _a.Get<IPlayerInfo>()?.Body;
+            if (lost > 0 && bp != null) _a.Events.RaiseFloatText("float.pfandLost", lost, bp.Position + new Vector2(0f, -26f), 0x8a8890);   // presentation only
             return -lost;
         }
 

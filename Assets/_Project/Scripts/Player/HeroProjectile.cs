@@ -52,6 +52,7 @@ namespace AfterHour.Player
             var next = Position + step;
             if (a.Geometry.BlocksProjectile(next))
             {
+                if (!IsWave) a.Events.RaiseSpark(Position, 0xc4cad6);   // presentation only (hitSpark at the wall)
                 if (IsWave || Bounces <= 0) { Remove(); return; }
                 Bounces--;
                 bool bx = a.Geometry.BlocksProjectile(new Vector2(Position.x + step.x, Position.y));

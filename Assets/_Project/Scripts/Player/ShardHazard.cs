@@ -23,6 +23,7 @@ namespace AfterHour.Player
             {
                 if (!(list[i] is HostileBody h) || !h.IsAlive || !h.Targetable) continue;
                 if ((h.Position - Position).sqrMagnitude >= r * r) continue;
+                a.Events.RaiseSpark(Position, 0xbfe8ff);   // presentation only
                 a.Get<ICombat>()?.DamageHostile(h, a.Config.Tuning.shardDamage, HitKind.Shard);
                 Remove();
                 return;

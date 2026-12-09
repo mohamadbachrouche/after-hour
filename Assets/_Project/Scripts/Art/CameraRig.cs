@@ -89,11 +89,11 @@ namespace AfterHour.Art
             if (Target != null) { Target.Release(); Destroy(Target); }
         }
 
-        /// <summary>Phaser cameras.main.shake(duration, intensity): a new shake replaces a running one.</summary>
+        /// <summary>Phaser cameras.main.shake(duration, intensity) without force: a new shake is ignored while one is running (no fall-off).</summary>
         void OnShake(float intensity, float duration)
         {
             if (!Settings.ScreenShake) return;
-            if (_shakeLeft > 0f && intensity < _shakeIntensity) return;
+            if (_shakeLeft > 0f) return;
             _shakeIntensity = intensity; _shakeLeft = Mathf.Max(0.016f, duration);
         }
 
