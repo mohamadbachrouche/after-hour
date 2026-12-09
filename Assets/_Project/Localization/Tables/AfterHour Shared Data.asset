@@ -1523,6 +1523,22 @@ MonoBehaviour:
     m_Key: set.opt.neon
     m_Metadata:
       m_Items: []
+  - m_Id: 332355100205056
+    m_Key: float.interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176576
+    m_Key: float.pfand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176577
+    m_Key: float.pfandLost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176578
+    m_Key: float.regen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

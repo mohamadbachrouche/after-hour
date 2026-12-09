@@ -52,6 +52,10 @@ float.block,BLOCKED,GEBLOCKT
 float.chest,LOOT CRATE,TRUHE
 float.dodge,DODGE,AUSGEWICHEN
 float.levelUp,LEVEL UP,LEVEL UP
+float.interest,+{0} interest,+{0} Zinsen
+float.pfand,+{0} deposit,+{0} Pfand
+float.pfandLost,−{0} deposit gone,−{0} Pfand verschwunden
+float.regen,+{0} HP,+{0} Leben
 float.poppers,Poppers,Poppers
 float.secondLife,SECOND LIFE,ZWEITES LEBEN
 float.ultReady,ULT READY,ULT BEREIT

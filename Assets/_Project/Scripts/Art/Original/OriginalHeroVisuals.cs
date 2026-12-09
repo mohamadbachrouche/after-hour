@@ -99,7 +99,8 @@ namespace AfterHour.Art.Original
     /// </summary>
     public sealed class PartnerVisual : OriginalVisual
     {
-        PImage _body, _shadow, _ring, _tag;
+        PImage _body, _shadow, _ring;
+        PText _tag;
         PartnerBody _p;
         bool _wasDown; float _upAt = -10f;
         static readonly Dictionary<string, Sprite> _swap = new Dictionary<string, Sprite>();
@@ -111,7 +112,7 @@ namespace AfterHour.Art.Original
                 _shadow = PShape.Ellipse(transform, A, 20f, 6f, 0x0e0e12, 1f, 0f, "Shadow");
                 _ring = PShape.Ring(transform, A, 26f, 9f, 0x7fd8ff, 0.9f, 0f, 1, "Ring");
                 _body = Image("player_pistol", 0.5f, 0.5f, PBlend.Normal, "Body");
-                _tag = PShape.Ellipse(transform, A, 5f, 5f, 0x7fd8ff, 1f, 0f, "PlaceholderTag");   // replaced below by a diamond-ish dot
+                _tag = PText.Create(transform, A, "AI", Px.Rgb(0x7fd8ff), 0f, 8f, "PlaceholderTag");   // marks the palette-swap placeholder
             }
             _p = E as PartnerBody; _wasDown = false; _upAt = -10f;
         }

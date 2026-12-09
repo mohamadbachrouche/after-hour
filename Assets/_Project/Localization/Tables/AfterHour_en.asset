@@ -1536,6 +1536,22 @@ MonoBehaviour:
     m_Localized: Neon
     m_Metadata:
       m_Items: []
+  - m_Id: 332355100205056
+    m_Localized: +{0} interest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176576
+    m_Localized: +{0} deposit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176577
+    m_Localized: "\u2212{0} deposit gone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 332355121176578
+    m_Localized: +{0} HP
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

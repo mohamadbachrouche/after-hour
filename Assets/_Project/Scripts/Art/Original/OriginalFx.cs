@@ -180,15 +180,7 @@ namespace AfterHour.Art.Original
 
         void OnFloatText(string key, int amount, Vector2 at, int rgb, float delay)
         {
-            string text;
-            switch (key)
-            {
-                case "float.pfand": text = "+" + amount + " Pfand"; break;
-                case "float.pfandLost": text = "−" + amount + " Pfand verschwunden"; break;
-                case "float.interest": text = "+" + amount + " Zinsen"; break;
-                case "float.regen": text = "+" + amount + " Leben"; break;
-                default: text = L(key, key); if (text.Contains("{0}")) text = string.Format(text, amount); break;
-            }
+            string text = L(key, key); if (text.Contains("{0}")) text = string.Format(text, amount);
             FloatText(at.x, at.y, text, rgb, delay);
         }
 

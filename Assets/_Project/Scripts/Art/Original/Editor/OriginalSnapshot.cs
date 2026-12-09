@@ -37,6 +37,38 @@ namespace AfterHour.Art.Editor
             return null;
         }
 
+        /// <summary>-snapShowcase: every vampire type, elites, all traits, pickups, texts and effects in one frame (frozen by hypnosis).</summary>
+        static void Showcase(Arena arena)
+        {
+            var vf = arena.Get<IVampireFactory>();
+            foreach (var v in new System.Collections.Generic.List<SimEntity>(arena.Roster.Of(EntityKind.Vampire))) arena.Get<ICombat>()?.Kill((HostileBody)v, false);
+            string[] types = { "raver", "raver_glow", "raver_tank", "raver_thrower" };
+            string[] traits = { "armoured", "fast", "shielded", "regenerating", "splitter", "bloodlink" };
+            void Spawn(string t, Vector2 pos, bool elite, string trait)
+            {
+                var o = VampireSpawnOptions.Default; o.HpMul = 50; o.Trait = trait;
+                if (elite) { o.Elite = true; o.Scale = arena.Config.Waves.eliteScale; }
+                var h = vf.SpawnVampire(t, pos, o); if (h != null) h.HypnoUntil = 0f;
+                if (h != null) h.Spawning = false;
+            }
+            for (int i = 0; i < 4; i++) { Spawn(types[i], new Vector2(170 + i * 50, 110), false, ""); Spawn(types[i], new Vector2(170 + i * 50, 170), true, ""); }
+            for (int i = 0; i < 6; i++) Spawn("raver", new Vector2(170 + i * 44, 235), false, traits[i]);
+            var pf = arena.Get<IPickupFactory>();
+            for (int i = 0; i < 4; i++) pf.DropMark(new Vector2(390 + i * 10, 130));
+            pf.SpawnToxic(new Vector2(440, 150));
+            (pf as AfterHour.Items.PickupFactory)?.SpawnChest(new Vector2(320, 300));
+            var ev = arena.Events;
+            ev.RaiseFloatText("float.pfand", 4, new Vector2(300, 270), 0x5aa0ff);
+            ev.RaiseSpark(new Vector2(420, 190), 0xc4cad6);
+            ev.RaiseAttackFx("katana", new Vector2(480, 260), Vector2.left);
+            ev.RaiseAttackFx("laser", new Vector2(60, 290), new Vector2(200, 250));
+            ev.RaiseBlast(new Vector2(530, 150), 60f, 0.4f, true, "ult");
+            ev.RaiseBlast(new Vector2(100, 150), 50f, 0.5f, false, "hypnose");
+            ev.RaiseMuzzleFlash(new Vector2(250, 290), 0f);
+            ev.RaiseDamage(arena.Roster.Of(EntityKind.Vampire)[0], new DamageInfo { Amount = 4.5f }, 4.5f);
+            ev.RaiseDamage(arena.Roster.Of(EntityKind.Vampire)[1], new DamageInfo { Amount = 9f, IsCrit = true }, 9f);
+        }
+
         public static void Capture(string outPath, float seconds, int wave, int seed)
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -58,6 +90,16 @@ namespace AfterHour.Art.Editor
                 arena.Step(dt);
                 foreach (var e in rootGo.GetComponentsInChildren<SimEntity>()) e.SyncTransform(1f);
                 if (stage != null) stage.TickNow(dt);
+            }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-snapShowcase") >= 0)
+            {
+                Showcase(arena);
+                for (int i = 0; i < 9; i++)
+                {
+                    arena.Step(dt);
+                    foreach (var e in rootGo.GetComponentsInChildren<SimEntity>()) e.SyncTransform(1f);
+                    if (stage != null) stage.TickNow(dt);
+                }
             }
             // edit mode has no LateUpdate: rebuild graphics meshes and the camera placement by hand
             foreach (var g in rootGo.GetComponentsInChildren<PGraphics>()) g.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);
