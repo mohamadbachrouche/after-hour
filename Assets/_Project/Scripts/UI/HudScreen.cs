@@ -135,7 +135,8 @@ namespace AfterHour.UI
         {
             var s = new Slot();
             var holder = UiKit.Rect(parent, name);
-            UiKit.Place(holder, new Vector2(0.5f, 0), new Vector2(x, 66), new Vector2(size, size + 90)); s.Go = holder.gameObject;
+            // bottom-right corner (bottom centre covered the play area in front of the low near wall)
+            UiKit.Place(holder, new Vector2(1f, 0), new Vector2(x, 66), new Vector2(size, size + 90)); s.Go = holder.gameObject;
             s.Glow = UiKit.Sprite(holder, "Glow", UiSprites.Circle, new Color(1f, 0.9f, 0.4f, 0.55f));
             UiKit.Place(s.Glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 0), new Vector2(size + 36, size + 36));
             s.Glow.rectTransform.anchoredPosition = new Vector2(0, 18); s.Glow.gameObject.AddComponent<Pulse>().ScaleAmp = 0.1f;
@@ -156,8 +157,8 @@ namespace AfterHour.UI
 
         void BuildAbilities(RectTransform root)
         {
-            _space = MakeSlot(root, "SpaceSlot", -90, "SPACE", new Color(0.35f, 0.62f, 1f), 108);
-            _q = MakeSlot(root, "QSlot", 90, "Q", new Color(1f, 0.4f, 0.55f), 108);
+            _space = MakeSlot(root, "SpaceSlot", -230, "SPACE", new Color(0.35f, 0.62f, 1f), 108);
+            _q = MakeSlot(root, "QSlot", -60, "Q", new Color(1f, 0.4f, 0.55f), 108);
         }
 
         void BuildBannerAndToast(RectTransform root)
