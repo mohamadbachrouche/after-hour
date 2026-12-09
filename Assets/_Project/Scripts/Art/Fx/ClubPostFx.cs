@@ -8,14 +8,14 @@ namespace AfterHour.Art.Fx
 {
     /// <summary>
     /// Post-processing of the club: a global URP Volume (loaded from Resources/Fx/ClubVolume, rebuilt in
-    /// code if the asset is missing) with strong bloom on emissives, neutral tonemapping, a light vignette
-    /// and saturated colour grading, plus a second red vignette volume for "player hurt" and a low-HP pulse.
+    /// code if the asset is missing) with bloom on emissives, neutral tonemapping, vignette, film grain
+    /// and a desaturated grade with cool shadows and warm highlights, plus a second red vignette volume for "player hurt" and a low-HP pulse.
     /// Drops add a short white exposure flash and a subtle chromatic-aberration pulse (disabled when
     /// Settings.Lights is off). Presentation only; it listens to arena events and never feeds back.
     /// </summary>
     public sealed class ClubPostFx : MonoBehaviour
     {
-        const float LowHpFraction = 0.3f;
+        const float LowHpFraction = 0.3f, BaseExposure = 0.1f;
 
         Arena _arena;
         Volume _club, _damage;
@@ -36,14 +36,18 @@ namespace AfterHour.Art.Fx
         public static void ConfigureClub(VolumeProfile p)
         {
             var bloom = Get<Bloom>(p);
-            bloom.threshold.Override(0.85f); bloom.intensity.Override(1.15f); bloom.scatter.Override(0.68f);
-            bloom.tint.Override(new Color(1f, 0.92f, 1f)); bloom.highQualityFiltering.Override(false);
+            bloom.threshold.Override(0.9f); bloom.intensity.Override(1.0f); bloom.scatter.Override(0.7f);
+            bloom.tint.Override(new Color(1f, 0.9f, 0.9f)); bloom.highQualityFiltering.Override(false);
             var tm = Get<Tonemapping>(p);
             tm.mode.Override(TonemappingMode.Neutral);
             var vig = Get<Vignette>(p);
-            vig.intensity.Override(0.26f); vig.smoothness.Override(0.45f); vig.color.Override(new Color(0.05f, 0f, 0.08f));
+            vig.intensity.Override(0.34f); vig.smoothness.Override(0.5f); vig.color.Override(new Color(0.01f, 0.01f, 0.015f));
             var col = Get<ColorAdjustments>(p);
-            col.postExposure.Override(0.15f); col.contrast.Override(14f); col.saturation.Override(22f);
+            col.postExposure.Override(BaseExposure); col.contrast.Override(16f); col.saturation.Override(-18f);
+            var smh = Get<ShadowsMidtonesHighlights>(p);          // cool shadows, warm/red highlights
+            smh.shadows.Override(new Vector4(0.9f, 0.96f, 1.12f, 0f)); smh.midtones.Override(new Vector4(1f, 1f, 1f, 0f)); smh.highlights.Override(new Vector4(1.1f, 0.98f, 0.96f, 0f));
+            var grain = Get<FilmGrain>(p);
+            grain.type.Override(FilmGrainLookup.Thin1); grain.intensity.Override(0.22f); grain.response.Override(0.8f);
             var ca = Get<ChromaticAberration>(p);
             ca.intensity.Override(0.03f);
         }
@@ -74,7 +78,7 @@ namespace AfterHour.Art.Fx
                 data.renderPostProcessing = true;
                 data.antialiasing = AntialiasingMode.FastApproximateAntialiasing;   // MSAA is off for performance
             }
-            var clubProfile = LoadOrBuild("ClubVolume", ConfigureClub, p => p.TryGet(out Bloom _) && p.TryGet(out ChromaticAberration _));
+            var clubProfile = LoadOrBuild("ClubVolume", ConfigureClub, p => false);      // always the code recipe: the Berlin grade must not depend on a stale asset
             _club = MakeVolume("ClubVolume", clubProfile, 10f, 1f);
             var inst = _club.profile;         // runtime clone: safe to animate
             inst.TryGet(out _ca); inst.TryGet(out _color); inst.TryGet(out _bloom);
@@ -112,7 +116,7 @@ namespace AfterHour.Art.Fx
             _caPulse = Mathf.MoveTowards(_caPulse, 0f, dt / 0.9f);
             _hurt = Mathf.MoveTowards(_hurt, 0f, dt / 0.55f);
 
-            if (_color != null) _color.postExposure.value = 0.15f + 2.4f * _flash * _flash;
+            if (_color != null) _color.postExposure.value = BaseExposure + 2.4f * _flash * _flash;
             if (_ca != null) _ca.intensity.value = 0.03f + 0.42f * _caPulse;
             if (_bloom != null) _bloom.intensity.value = _baseBloom + 1.2f * _flash;
 

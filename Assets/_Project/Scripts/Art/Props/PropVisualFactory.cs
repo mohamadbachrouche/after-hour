@@ -164,9 +164,9 @@ namespace AfterHour.Art.Props
             var spin = Pivot(tilt, "Spin", Vector3.zero);
             var vinyl = Lit(new Color(0.06f, 0.05f, 0.08f), 0.8f);
             var groove = Lit(new Color(0.2f, 0.2f, 0.28f), 0f);
-            var label = Glow(new Color(1f, 0.2f, 0.65f), 1.1f, 0.2f);
+            var label = Glow(new Color(1f, 0.12f, 0.15f), 1.1f, 0.2f);
             var hole = Lit(Color.white, 0f);
-            Part(tilt, PrimitiveType.Cylinder, "Halo", new Vector3(0f, -0.03f, 0f), Vector3.zero, new Vector3(0.84f, 0.01f, 0.84f), Glow(new Color(0.6f, 0.15f, 0.9f), 0.9f, 0f));
+            Part(tilt, PrimitiveType.Cylinder, "Halo", new Vector3(0f, -0.03f, 0f), Vector3.zero, new Vector3(0.84f, 0.01f, 0.84f), Glow(new Color(0.6f, 0.05f, 0.08f), 0.9f, 0f));
             Part(spin, PrimitiveType.Cylinder, "Vinyl", Vector3.zero, Vector3.zero, new Vector3(0.8f, 0.02f, 0.8f), vinyl, true);
             Part(spin, PrimitiveType.Cylinder, "Grooves", new Vector3(0f, 0.001f, 0f), Vector3.zero, new Vector3(0.62f, 0.021f, 0.62f), groove);
             Part(spin, PrimitiveType.Cylinder, "Vinyl2", new Vector3(0f, 0.002f, 0f), Vector3.zero, new Vector3(0.56f, 0.022f, 0.56f), vinyl);

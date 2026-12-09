@@ -20,11 +20,11 @@ namespace AfterHour.Art.Fx
     {
         // ---- look (tuned in the build, see docs) -----------------------------------------------------
         const float LampHeight = 4.6f, SpotBase = 150f, SpotAngle = 34f, SpotInner = 12f, SpotRange = 34f;
-        const float FillBase = 55f, FillRange = 18f;
-        static readonly Color Red = new Color(1f, 0.10f, 0.16f), White = new Color(0.96f, 0.96f, 1f);
-        static readonly Color ClubSun = new Color(0.72f, 0.66f, 1f), HouseSun = new Color(1f, 0.86f, 0.68f);
-        static readonly Color ClubAmb = new Color(0.26f, 0.22f, 0.36f), HouseAmb = new Color(0.58f, 0.48f, 0.40f);
-        const float ClubSunI = 0.55f, HouseSunI = 1.3f;
+        const float FogDensity = 0.006f, FillBase = 55f, FillRange = 18f;
+        static readonly Color Red = new Color(1f, 0.04f, 0.07f), White = new Color(0.82f, 0.9f, 1f);
+        static readonly Color ClubSun = new Color(0.72f, 0.8f, 1f), HouseSun = new Color(1f, 0.86f, 0.68f);     // cold top light keeps the play area readable
+        static readonly Color ClubAmb = new Color(0.2f, 0.22f, 0.3f), HouseAmb = new Color(0.58f, 0.48f, 0.40f);
+        const float ClubSunI = 0.6f, HouseSunI = 1.3f, BreakdownK = 0.4f;
         const int BlackoutEvery = 8;                       // TODO(config) BLACKOUT_EVERY of the original
 
         // target tables of the original (sim px), per pair: r1, w1, r2, w2, rc; right lamps mirror around axis
@@ -70,6 +70,8 @@ namespace AfterHour.Art.Fx
             _axis = cfg.axis; _lampY = cfg.lampY;
             FindSun();
             RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = FogDensity;   // warehouse haze
+            RenderSettings.fogColor = new Color(0.06f, 0.07f, 0.09f);
             BuildLamps(cfg);
             BuildFills();
             BuildNeon(cfg);
@@ -136,7 +138,7 @@ namespace AfterHour.Art.Fx
 
         void BuildFills()
         {
-            var cols = new[] { new Color(1f, 0.15f, 0.75f), new Color(0.1f, 0.85f, 1f), new Color(0.55f, 0.2f, 1f) };
+            var cols = new[] { new Color(1f, 0.08f, 0.1f), new Color(0.75f, 0.85f, 1f), new Color(0.2f, 0.25f, 0.9f) };
             var pos = new[] { new Vector2(110, 235), new Vector2(530, 235), new Vector2(320, 315) };
             _fills = new Fill[3];
             var root = new GameObject("Fills").transform; root.SetParent(transform, false);
@@ -211,6 +213,12 @@ namespace AfterHour.Art.Fx
             _beat++; _lastBeatTime = Time.time;
             var sec = Section();
             var kind = sec.Kind;
+            // cold white strobe on the beat (max ~2.5 Hz): build-ups get stronger towards the drop, drops flash on every beat
+            if (Settings.Lights && _arena.Phase == RunPhase.Playing)
+            {
+                if (kind == SectionKind.Buildup && sec.Progress > 0.35f) _strobe = Mathf.Max(_strobe, 0.15f + 0.4f * sec.Progress);
+                else if (kind == SectionKind.Drop) _strobe = Mathf.Max(_strobe, 0.45f);
+            }
             if (kind == SectionKind.Breakdown) { if (_beat % 4 == 0) SwitchLights(3f * _beatDur); }
             else SwitchLights(0f);
             var wave = _arena.Get<IWaveInfo>();
@@ -285,13 +293,14 @@ namespace AfterHour.Art.Fx
                 if (!lights) on = !houseT;
                 else if (houseT) on = false;
                 else on = allRed || l.Red == _lightRed;
+                if (lights && !houseT && kind == SectionKind.Breakdown) on = i == _lamps.Length / 2;       // breakdown: a single beam
                 if (darkT && lights) on = l.Red == _lightRed && _lightRed;
                 l.Level = Mathf.MoveTowards(l.Level, on ? 1f : 0f, dt * 14f);
                 bool vis = l.Level > 0.01f;
                 if (l.Spot.enabled != vis) l.Spot.enabled = vis;
                 l.PoolR.enabled = vis; l.Cones[0].enabled = vis; l.Cones[1].enabled = vis;
-                var col = allRed || l.Red ? Red : White;
-                float boost = allRed || l.Red ? 1.6f : 1f;
+                var col = l.Red ? Red : White;
+                float boost = l.Red ? 1.6f : 1f;
                 var lampPos = _arena.ToWorld(new Vector2(l.X, _lampY), LampHeight);
                 // bulb (always visible, dim when its lamp is off)
                 l.BulbMat.SetColor(ColorId, new Color(col.r, col.g, col.b, 0.25f + 0.65f * l.Level));
@@ -302,11 +311,11 @@ namespace AfterHour.Art.Fx
                 var dir = tw - lampPos;
                 l.Spot.transform.SetPositionAndRotation(lampPos, Quaternion.LookRotation(dir, Vector3.up));
                 l.Spot.color = col;
-                l.Spot.intensity = SpotBase * l.Level * strength * (allRed || l.Red ? 1.25f : 1f);
+                l.Spot.intensity = SpotBase * l.Level * strength * (l.Red ? 1.25f : 1f);
                 float len = dir.magnitude;
                 for (int c = 0; c < 2; c++)
                 {
-                    float rad = c == 0 ? 1.1f : 0.6f, a = (c == 0 ? 0.05f : 0.07f) * strength * boost * l.Level;
+                    float rad = c == 0 ? 1.1f : 0.6f, a = (c == 0 ? 0.075f : 0.1f) * strength * boost * l.Level;
                     var ct = l.Cones[c].transform;
                     ct.localPosition = Vector3.zero; ct.localRotation = Quaternion.identity;
                     ct.localScale = new Vector3(rad, rad, len);
@@ -318,7 +327,7 @@ namespace AfterHour.Art.Fx
             }
 
             // fill lights + neon: magenta / cyan / purple, pulsing on the beat
-            float fillT = houseT ? 0.25f : (1f - _dark);
+            float fillT = houseT ? 0.25f : (1f - _dark) * (kind == SectionKind.Breakdown ? 0.35f : 1f);
             if (!lights) fillT *= 0.7f;
             float pulse = lights ? 0.65f + 0.35f * (1f - frac) : 0.8f;
             for (int i = 0; i < _fills.Length; i++)
@@ -326,18 +335,18 @@ namespace AfterHour.Art.Fx
                 var f = _fills[i];
                 f.Level = Mathf.MoveTowards(f.Level, fillT, dt * 6f);
                 f.L.enabled = f.Level > 0.01f;
-                f.L.intensity = FillBase * f.Level * pulse;
+                f.L.intensity = FillBase * f.Level * pulse * (allRed && i != 1 ? 1.5f : 1f);
             }
-            float neonA = (0.5f + 0.35f * (1f - frac)) * (1f - _dark * 0.95f) * (1f - _house * 0.6f);
+            float neonA = (0.25f + 0.2f * (1f - frac)) * (1f - _dark * 0.95f) * (1f - _house * 0.6f);
             for (int i = 0; i < _neon.Length; i++)
             {
-                var c = (i + (_beat >> 2)) % 2 == 0 ? new Color(1f, 0.15f, 0.8f) : new Color(0.1f, 0.85f, 1f);
+                var c = (i + (_beat >> 2)) % 2 == 0 ? new Color(1f, 0.06f, 0.08f) : new Color(0.55f, 0.62f, 0.75f);
                 c.a = neonA;
                 _neonMats[i].SetColor(ColorId, c);
             }
 
             // key light + ambient: club <-> house, dark beats, strobe
-            float sectionK = kind == SectionKind.Breakdown ? 0.8f : kind == SectionKind.Buildup ? 0.9f + 0.3f * sec.Progress : 1f;
+            float sectionK = kind == SectionKind.Breakdown ? BreakdownK : kind == SectionKind.Buildup ? 0.9f + 0.3f * sec.Progress : 1f;
             float sunI = Mathf.Lerp(ClubSunI * sectionK, HouseSunI, _house);
             var sunC = Color.Lerp(ClubSun, HouseSun, _house);
             var amb = Color.Lerp(ClubAmb * sectionK, HouseAmb, _house);

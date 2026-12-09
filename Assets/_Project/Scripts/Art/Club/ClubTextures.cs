@@ -154,6 +154,84 @@ namespace AfterHour.Art.Club
             return c.ToTexture(FilterMode.Bilinear, TextureWrapMode.Repeat, true);
         }
 
+        // ---- Berlin bunker textures: raw concrete, grating, chain link -------------------------------------------------
+        static float Hash01(int x, int y, int s) { unchecked { uint h = (uint)(x * 374761393 + y * 668265263 + s * 2147483647); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xFFFF) / 65535f; } }
+
+        /// <summary>Smooth value noise in [0,1], <paramref name="cell"/> pixels per lattice cell, tiling over <paramref name="size"/>.</summary>
+        static float Noise(float x, float y, int cell, int size, int seed)
+        {
+            float fx = x / cell, fy = y / cell; int x0 = Mathf.FloorToInt(fx), y0 = Mathf.FloorToInt(fy); float tx = fx - x0, ty = fy - y0;
+            tx = tx * tx * (3f - 2f * tx); ty = ty * ty * (3f - 2f * ty);
+            int n = Mathf.Max(1, size / cell);
+            float a = Hash01(((x0 % n) + n) % n, ((y0 % n) + n) % n, seed), b = Hash01((((x0 + 1) % n) + n) % n, ((y0 % n) + n) % n, seed);
+            float c = Hash01(((x0 % n) + n) % n, (((y0 + 1) % n) + n) % n, seed), d = Hash01((((x0 + 1) % n) + n) % n, (((y0 + 1) % n) + n) % n, seed);
+            return Mathf.Lerp(Mathf.Lerp(a, b, tx), Mathf.Lerp(c, d, tx), ty);
+        }
+
+        static Color32 Grey(float v, float warm = 0f) => new Color32((byte)Mathf.Clamp(v * 255f + warm * 6f, 0, 255), (byte)Mathf.Clamp(v * 255f, 0, 255), (byte)Mathf.Clamp(v * 255f - warm * 6f + 3f, 0, 255), 255);
+
+        /// <summary>Dark poured concrete floor: mottled, hairline cracks, expansion joints, oil stains (tiles every 4 m).</summary>
+        public static Texture2D FloorConcrete()
+        {
+            const int S = 256; var r = new System.Random(311);
+            var c = new TexCanvas(S, S, new Color32(40, 40, 42, 255));
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float v = 0.17f + 0.07f * Noise(x, y, 64, S, 1) + 0.045f * Noise(x, y, 16, S, 2) + 0.03f * Noise(x, y, 4, S, 3) + (Hash01(x, y, 9) - 0.5f) * 0.03f;
+                    float stain = Noise(x, y, 48, S, 7); if (stain > 0.74f) v *= 0.86f;
+                    c.P[y * S + x] = Grey(v, 0.4f);
+                }
+            for (int k = 0; k < 5; k++) { float x = r.Next(S), y = r.Next(S); for (int s = 0; s < 6; s++) { float nx = x + r.Next(-18, 19), ny = y + r.Next(4, 22); c.Line(x, y, nx, ny, 1f, new Color32(18, 18, 19, 255)); x = nx; y = ny; } }
+            c.Rect(0, 0, S, 2, new Color32(14, 14, 15, 255)); c.Rect(0, 0, 2, S, new Color32(14, 14, 15, 255)); c.Rect(0, S / 2, S, 1, new Color32(24, 24, 25, 255));
+            return c.ToTexture(FilterMode.Bilinear, TextureWrapMode.Repeat, true);
+        }
+
+        /// <summary>Board-formed concrete wall (4 m x 3 m): vertical form-work boards, tie holes, rust and damp streaks, a few muted tags.</summary>
+        public static Texture2D BoardWall(int seed)
+        {
+            const int W = 512, H = 384; var r = new System.Random(seed);
+            var c = new TexCanvas(W, H, new Color32(70, 70, 72, 255));
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    int board = x / 32; float bt = 0.04f * (Hash01(board, 0, seed) - 0.5f) * 2f;
+                    float grain = Noise(x * 0.25f, y, 24, 128, seed) * 0.05f;
+                    float v = 0.30f + bt + 0.06f * Noise(x, y, 96, 384, seed + 1) + 0.04f * Noise(x, y, 12, 384, seed + 2) + grain + (Hash01(x, y, 5) - 0.5f) * 0.035f;
+                    if (x % 32 < 2) v -= 0.07f;                                       // board seam
+                    float streak = Noise(x * 3f, y * 0.12f, 24, 384, seed + 3); if (streak > 0.62f) v -= (streak - 0.62f) * 0.5f;   // damp run-off
+                    c.P[y * W + x] = Grey(v, 0.5f);
+                }
+            for (int row = 0; row < 3; row++) for (int col = 0; col < 8; col++) { int tx = col * 64 + 16, ty = 48 + row * 128; c.Disc(tx, ty, 3.2f, new Color32(32, 32, 34, 255)); c.Disc(tx, ty - 5, 2f, new Color32(70, 48, 36, 255)); }
+            c.Rect(0, 0, W, 5, new Color32(30, 30, 32, 255));                         // dark skirting
+            c.Rect(0, 150, W, 2, new Color32(46, 46, 48, 255));                       // pour joint
+            for (int k = 0; k < 6; k++) { int x = r.Next(W), y0 = r.Next(40, 360); c.Line(x, y0, x + r.Next(-3, 4), y0 - r.Next(30, 120), 2f, new Color32(60, 48, 40, 255)); }   // rust
+            Color32[] tags = { new Color32(168, 168, 170, 255), new Color32(150, 26, 30, 255), new Color32(110, 110, 114, 255) };
+            for (int k = 0; k < 3; k++)
+            {
+                var col = tags[r.Next(tags.Length)]; float x = r.Next(30, 360), y = r.Next(90, 300);
+                if (k == 0) c.Text((int)x, (int)y, new[] { "HALLE", "BASS", "NO SUN", "1989" }[r.Next(4)], r.Next(3, 5), col);
+                else { float px = x, py = y; for (int s = 0; s < 4; s++) { float nx = px + r.Next(14, 40), ny = y + r.Next(-25, 25); c.Line(px, py, nx, ny, 4f, col); px = nx; py = ny; } c.Line(x + 20, y, x + 20, y - r.Next(10, 40), 1.5f, col); }
+            }
+            return c.ToTexture(FilterMode.Bilinear, TextureWrapMode.Repeat, true);
+        }
+
+        /// <summary>Diamond chain-link mesh with transparent holes (alpha material).</summary>
+        public static Texture2D ChainLink()
+        {
+            const int S = 64; var c = new TexCanvas(S, S, new Color32(0, 0, 0, 0)); var wire = new Color32(150, 152, 158, 255);
+            for (int i = -S; i < S * 2; i += 16) { c.Line(i, 0, i + S, S, 1.2f, wire); c.Line(i, S, i + S, 0, 1.2f, wire); }
+            return c.ToTexture(FilterMode.Bilinear, TextureWrapMode.Repeat, true);
+        }
+
+        /// <summary>Perforated steel plate with a diamond tread (bar / stage inserts, grating).</summary>
+        public static Texture2D Grating()
+        {
+            const int S = 64; var c = new TexCanvas(S, S, new Color32(30, 31, 34, 255));
+            for (int y = 0; y < S; y += 8) for (int x = 0; x < S; x += 8) c.Rect(x + 1, y + 1, 6, 6, new Color32(9, 9, 10, 255));
+            return c.ToTexture(FilterMode.Bilinear, TextureWrapMode.Repeat, true);
+        }
+
         /// <summary>Graffiti wall tile (4 m x 3 m). Two seeds give two variants.</summary>
         public static Texture2D GraffitiWall(int seed)
         {

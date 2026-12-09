@@ -19,7 +19,7 @@ namespace AfterHour.Art.Fx
         static readonly Color[] Dust = { new Color(0.54f, 0.51f, 0.48f, 0.8f), new Color(0.66f, 0.62f, 0.58f, 0.8f), new Color(0.43f, 0.4f, 0.38f, 0.8f), new Color(0.76f, 0.72f, 0.67f, 0.8f) };
         static readonly Color[] Confetti =
         {
-            new Color(1f, 0.25f, 0.7f), new Color(0.2f, 0.9f, 1f), new Color(1f, 0.85f, 0.2f), new Color(0.6f, 0.35f, 1f), new Color(0.3f, 1f, 0.5f),
+            new Color(1f, 0.1f, 0.12f), new Color(0.9f, 0.95f, 1f), new Color(0.7f, 0.72f, 0.78f), new Color(1f, 0.5f, 0.15f), new Color(0.85f, 0.88f, 0.95f),
         };
         static readonly Color Gold = new Color(1f, 0.82f, 0.25f);
 
@@ -265,9 +265,9 @@ namespace AfterHour.Art.Fx
                 case "exit_flash":
                     {
                         var p = W(a, 0.05f);
-                        var d = _discs.Take(FloorFx.Kind.Fade, 0.5f, new Color(0.3f, 1f, 0.55f, 0.9f));
+                        var d = _discs.Take(FloorFx.Kind.Fade, 0.5f, new Color(1f, 0.15f, 0.1f, 0.8f));
                         d.A = p + Vector3.up * 0.02f; d.Rx = 1.6f; d.Aspect = 0.6f;
-                        _glow.Emit(p + Vector3.up * 1.0f, Vector3.up * 1.5f, new Color(0.4f, 1f, 0.6f, 0.8f), 2.2f, 0.45f);
+                        _glow.Emit(p + Vector3.up * 1.0f, Vector3.up * 1.5f, new Color(1f, 0.85f, 0.8f, 0.8f), 2.2f, 0.45f);
                         break;
                     }
                 case "bottle_marker":
