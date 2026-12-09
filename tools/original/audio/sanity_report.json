@@ -1,0 +1,110 @@
+{
+ "silent": [],
+ "music": {
+  "acid_150": {
+   "lengthSec": 108.8,
+   "loopJump": 0.011769801378250122,
+   "typicalStep99_9": 0.08767281472682953,
+   "medianStep": 0.00801020860671997,
+   "loopWrapStep": 0.011769801378250122,
+   "medianDownbeatStep": 0.017892584204673767,
+   "loopClick": false,
+   "firstRms10ms": 0.18689104914665222,
+   "lastRms10ms": 0.1805461347103119,
+   "lengthMatchesJson": true,
+   "kickOffset": {
+    "normal": {
+     "n": 95,
+     "medianMs": 17.5963718820924,
+     "p10Ms": 8.943310657592463,
+     "p90Ms": 40.38095238095103
+    },
+    "drop": {
+     "n": 96,
+     "medianMs": 20.22675736960977,
+     "p10Ms": 9.138321995465049,
+     "p90Ms": 42.687074829920846
+    }
+   }
+  },
+  "hardhouse_130": {
+   "lengthSec": 125.53845804988661,
+   "loopJump": 0.005273014307022095,
+   "typicalStep99_9": 0.04089158773422241,
+   "medianStep": 0.0015785694122314453,
+   "loopWrapStep": 0.005273014307022095,
+   "medianDownbeatStep": 0.005753908306360245,
+   "loopClick": false,
+   "firstRms10ms": 0.2218511998653412,
+   "lastRms10ms": 0.2120065689086914,
+   "lengthMatchesJson": true,
+   "kickOffset": {
+    "normal": {
+     "n": 95,
+     "medianMs": 13.554857840571088,
+     "p10Ms": 8.911564625846324,
+     "p90Ms": 14.912960055816882
+    },
+    "drop": {
+     "n": 96,
+     "medianMs": 13.10047095761746,
+     "p10Ms": 9.072039072037796,
+     "p90Ms": 17.57631257630976
+    }
+   }
+  },
+  "hardtechno_160": {
+   "lengthSec": 102.0,
+   "loopJump": 0.002235919237136841,
+   "typicalStep99_9": 0.17759759724140167,
+   "medianStep": 0.0024340152740478516,
+   "loopWrapStep": 0.002235919237136841,
+   "medianDownbeatStep": 0.013129860162734985,
+   "loopClick": false,
+   "firstRms10ms": 0.2714381814002991,
+   "lastRms10ms": 0.13558021187782288,
+   "lengthMatchesJson": true,
+   "kickOffset": {
+    "normal": {
+     "n": 95,
+     "medianMs": 62.857142857144055,
+     "p10Ms": 54.50113378684733,
+     "p90Ms": 65.09297052154146
+    },
+    "drop": {
+     "n": 96,
+     "medianMs": 56.38888888888971,
+     "p10Ms": -10.821995464851852,
+     "p90Ms": 64.69387755102218
+    }
+   }
+  },
+  "trance_140": {
+   "lengthSec": 116.57142857142857,
+   "loopJump": 0.002072930335998535,
+   "typicalStep99_9": 0.07208839058876038,
+   "medianStep": 0.0044023580849170685,
+   "loopWrapStep": 0.002072930335998535,
+   "medianDownbeatStep": 0.016837958246469498,
+   "loopClick": false,
+   "firstRms10ms": 0.26244285702705383,
+   "lastRms10ms": 0.20771953463554382,
+   "lengthMatchesJson": true,
+   "kickOffset": {
+    "normal": {
+     "n": 95,
+     "medianMs": 9.138321995465049,
+     "p10Ms": 8.888888888890278,
+     "p90Ms": 13.174603174604194
+    },
+    "drop": {
+     "n": 96,
+     "medianMs": 9.160997732433174,
+     "p10Ms": 8.877551020411545,
+     "p90Ms": 12.22222222222058
+    }
+   }
+  }
+ },
+ "sfxCount": 42
+}

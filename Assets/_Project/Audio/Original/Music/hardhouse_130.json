@@ -1,0 +1,2260 @@
+{
+ "track": "HardHouseTrack",
+ "bpm": 130,
+ "sampleRate": 44100,
+ "channels": 2,
+ "lengthSamples": 5536246,
+ "lengthSec": 125.53846153846155,
+ "stepSec": 0.11538461538461539,
+ "beatSec": 0.46153846153846156,
+ "barSec": 1.8461538461538463,
+ "totalBars": 68,
+ "parts": [
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "startBar": 0,
+   "bars": 16,
+   "startSec": 0.0
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "startBar": 16,
+   "bars": 8,
+   "startSec": 29.538462
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "startBar": 24,
+   "bars": 8,
+   "startSec": 44.307692
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "startBar": 32,
+   "bars": 16,
+   "startSec": 59.076923
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "startBar": 48,
+   "bars": 8,
+   "startSec": 88.615385
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "startBar": 56,
+   "bars": 4,
+   "startSec": 103.384615
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "startBar": 60,
+   "bars": 8,
+   "startSec": 110.769231
+  }
+ ],
+ "beats": [
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Groove",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "breakdown",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.03125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.0625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.09375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.15625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.1875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.21875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.25,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.28125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.3125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.34375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.40625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.4375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.46875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.5,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.53125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.5625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.59375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.65625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.6875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.71875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.75,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.78125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.8125,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.84375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.90625,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.9375,
+   "dropId": -1,
+   "buId": 24,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.96875,
+   "dropId": -1,
+   "buId": 24,
+   "silent": true
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": 32,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "normal",
+   "name": "Bridge",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.0625,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.125,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.1875,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.25,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.3125,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.375,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.4375,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.5,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.5625,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.625,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.6875,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.75,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.8125,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.875,
+   "dropId": -1,
+   "buId": 56,
+   "silent": false
+  },
+  {
+   "kind": "buildup",
+   "name": "Build-up",
+   "prog": 0.9375,
+   "dropId": -1,
+   "buId": 56,
+   "silent": true
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": 60,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  },
+  {
+   "kind": "drop",
+   "name": "Drop",
+   "prog": 0,
+   "dropId": -1,
+   "buId": -1,
+   "silent": false
+  }
+ ],
+ "beatsDoc": "beats[i] = ClubAudio.Music.section() of the original track at beat i (prog at beat start); time of beat i = i*beatSec from file start. Within a beat: buildup prog(t)=min(1,(inBar+(beats/4-bar))/bars); dropId is set only during the first beat of a drop part (= startBar); silent = last beat of a buildup.",
+ "master": {
+  "chain": "synthBus(1.0) -> master(0.45) -> lowpass 4800Hz Q0.6 -> DynamicsCompressor(default) -> out",
+  "musicVolDefault": 1.0,
+  "note": "file level = original in-game level at musicVol 100% (user volume applies on top)"
+ },
+ "loop": {
+  "method": "steps 0..2*total*16 rendered (as the live scheduler would, step counter keeps counting); the 2nd pass is cut out, last 30 ms cross-faded into the end of pass 1 for a sample-continuous wrap",
+  "caveat": "the loop equals what the live game plays in pass 2 (ring-out of pass 1 included). Where a track uses absolute bar%N (AcidTrack: 68 bars, bar%16) pass 3 of the live game differs slightly from pass 2"
+ },
+ "peak": 0.6294997930526733,
+ "rms": 0.20284493267536163,
+ "normGain": 1.0,
+ "seed": 20240917,
+ "dcOffsetRemoved": [
+  -0.320989727973938,
+  -0.31075119972229004
+ ],
+ "dcFilter": "10 Hz 2nd-order Butterworth high-pass, zero-phase on 3x tiled loop"
+}
