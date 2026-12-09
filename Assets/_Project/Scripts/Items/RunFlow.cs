@@ -338,7 +338,7 @@ namespace AfterHour.Items
             if (_a.Phase != RunPhase.Intermission || !HasChest) return;
             var body = Player?.Body;
             if (body == null) return;
-            if (Vector2.Distance(body.Position, Cfg.Arena.chestPos) <= Cfg.Arena.chestRadius) OpenChest();
+            if (Vector2.Distance(body.Position + new Vector2(0f, 12f), Cfg.Arena.chestPos) < Cfg.Arena.chestRadius) OpenChest();   // original L4015 measures from the hero's feet (y + 12)
         }
 
         // ------------------------------------------------------------------ helpers
