@@ -11,10 +11,10 @@
 | 4 | Abilities, chests, boss, win, endless, pause | done (tag m4) |
 | 5 | AI partner | done (tag m5) |
 | 6 | Localization EN/DE | done (tag m6) |
-| 7 | Graphics pass | pending |
+| 7 | Graphics pass | done (tag m7) |
 | 8 | Audio | done (tag m8) |
 | 9 | ML preparation (disabled) | done (tag m9) |
-| 10 | Polish, performance, macOS build | pending |
+| 10 | Polish, performance, macOS build | done (tag m10) |
 | 11 | Testing + report | pending |
 
 ## Done
