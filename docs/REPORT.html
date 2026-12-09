@@ -14,7 +14,7 @@ code { background: #f3f0fa; padding: 1px 4px; border-radius: 3px; font-size: 9pt
 pre { background: #f3f0fa; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
 hr { border: none; border-top: 1px solid #ddd; }
 </style></head><body><h1>After Hour – Unity port: final report</h1>
-<p><em>HTW Berlin · Unternehmenssoftware capstone · built 8–9 December 2026 · Unity 6000.0.66f1 (URP) · private repo <code>after-hour</code></em></p>
+<p><em>HTW Berlin · Unternehmenssoftware capstone · built 8–9 December 2026 · Unity 6000.0.66f1 (URP) · public repo <code>mohamadbachrouche/after-hour</code></em></p>
 <hr />
 <h2>1. Summary</h2>
 <p>The web game <em>After Hour</em> (Phaser 3, ~5,200 lines) was rebuilt as a Unity 6 game. It has the same rules and numbers, the late-game changes from the brief, an AI partner, 3D "Brawl Stars"-style graphics in <strong>two selectable club styles</strong> (colourful <em>Neon</em> and dark <em>Bunker</em> techno), synthesised club music with three tracks per style, English and German, and prepared but disabled ML-Agents code paths. It runs as a macOS app (<code>Builds/Mac/AfterHour.app</code>). The autoplay bot plays it end to end, through waves, shop, level-ups, chest, boss, game over, win and endless.</p>
@@ -952,7 +952,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tr>
 <td><strong>3. Unity project</strong></td>
 <td>Mac or Windows with Unity</td>
-<td>get access to the private repo, install Git LFS, clone, open in Unity Hub with Unity 6000.0.66f1, open <code>Assets/_Project/Scenes/Game.unity</code>, press <strong>Play</strong></td>
+<td>install Git LFS, clone, open in Unity Hub with Unity 6000.0.66f1, open <code>Assets/_Project/Scenes/Game.unity</code>, press <strong>Play</strong></td>
 </tr>
 <tr>
 <td><strong>4. Windows .exe</strong></td>
@@ -970,10 +970,10 @@ tools/package.sh
 <p><strong>Hosting the browser version online (optional).</strong> The WebGL folder is a static website, so any static host works:</p>
 <ul>
 <li><strong>itch.io</strong>: new project → kind "HTML" → upload <code>AfterHour-webgl.zip</code> → tick "This file will be played in the browser". The page can stay private (draft or restricted) and only be shared with the team.</li>
-<li><strong>GitHub Pages</strong>: the repo is private and Pages on private repos needs a paid plan, so use a separate public repository that only contains the WebGL files.</li>
+<li><strong>GitHub Pages</strong>: free because the repo is public, but <code>Builds/</code> is not in git, so publish the WebGL files from a separate repository or a <code>gh-pages</code> branch.</li>
 </ul>
 <p>The browser version accepts <code>?autoplay=1</code> (the bot plays by itself, useful for a demo on a projector) and <code>&amp;theme=neon</code> or <code>&amp;theme=bunker</code>.</p>
-<p><strong>Getting the source.</strong> The GitHub repository <code>after-hour</code> is private: the owner adds each teammate as a collaborator (GitHub → Settings → Collaborators). Audio, fonts and 3D models are stored with Git LFS, so install it once (<code>git lfs install</code>) before cloning.</p>
+<p><strong>Getting the source.</strong> The GitHub repository <code>mohamadbachrouche/after-hour</code> is public, so anyone can clone it; teammates who push changes are added as collaborators (GitHub → Settings → Collaborators). Audio, fonts and 3D models are stored with Git LFS, so install it once (<code>git lfs install</code>) before cloning.</p>
 <p><strong>What was tested.</strong> The Mac app (Apple Silicon) was played by hand and by the bot. The universal app contains both architectures (<code>lipo -info</code>: x86_64 arm64). The browser build was served with <code>python3 -m http.server</code> and played in a browser (title, new run, wave 1, sound effects, no console errors; <code>docs/shots/webgl/</code>). Its frame rate in a visible browser window and the Windows build were not measured here: this Mac's Unity has no Windows module.</p>
 <hr />
 <h2>Appendix: who built what (orchestrator + workers)</h2>
