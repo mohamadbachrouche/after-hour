@@ -44,7 +44,7 @@ namespace AfterHour.UI
             b.Box = OK.MakeBox(parent, name, OrigColors.Track, OrigColors.Black, border);
             OK.Le(b.Box.Rt, widthCqw + 2 * border, heightCqw + 2 * border, 0, 0);
             b.Glow = null;
-            var f = OK.Rect(b.Box.Bg.transform, "Fill"); f.anchorMin = Vector2.zero; f.anchorMax = Vector2.one; f.offsetMin = f.offsetMax = Vector2.zero;
+            var f = OK.Rect(b.Box.Inner, "Fill"); f.anchorMin = Vector2.zero; f.anchorMax = Vector2.one; f.offsetMin = f.offsetMax = Vector2.zero;
             b.Fill = f; b.FillImg = f.gameObject.AddComponent<Image>(); b.FillImg.color = fill; b.FillImg.raycastTarget = false;
             return b;
         }
@@ -99,8 +99,8 @@ namespace AfterHour.UI
         sealed class GearButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
         {
             public HudScreen Owner;
-            public void OnPointerEnter(PointerEventData e) { Owner._gear.Border.color = OrigColors.Red; }
-            public void OnPointerExit(PointerEventData e) { Owner._gear.Border.color = OrigColors.Edge; }
+            public void OnPointerEnter(PointerEventData e) { Owner._gear.SetBorder(OrigColors.Red); }
+            public void OnPointerExit(PointerEventData e) { Owner._gear.SetBorder(OrigColors.Edge); }
             public void OnPointerClick(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) Owner.Ctx.Flow?.TogglePause(); }
         }
 

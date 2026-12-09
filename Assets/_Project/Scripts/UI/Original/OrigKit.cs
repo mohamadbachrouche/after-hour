@@ -81,11 +81,25 @@ namespace AfterHour.UI
         void OnEnable() { LayoutRebuilder.MarkLayoutForRebuild((RectTransform)transform); }
     }
 
-    /// <summary>Handle to a bordered box (CSS border + background): root carries the border colour, Bg the fill.</summary>
+    /// <summary>
+    /// Handle to a bordered box (CSS border + background): the root image is the (possibly translucent) background,
+    /// four edge strips draw the border on top, <see cref="Inner"/> is the padding box for content such as bar fills.
+    /// </summary>
     public sealed class Box
     {
-        public RectTransform Rt; public Image Border, Bg;
-        public void SetColors(Color bg, Color border) { Bg.color = bg; Border.color = border; }
+        public RectTransform Rt; public Image Bg; public Image[] Edges = new Image[0];
+        public float BorderCqw;
+        RectTransform _inner;
+        public RectTransform Inner
+        {
+            get
+            {
+                if (_inner == null) { _inner = OK.Rect(Rt, "Inner"); OK.Fill(_inner, BorderCqw); OK.Ignore(_inner); }
+                return _inner;
+            }
+        }
+        public void SetBorder(Color c) { foreach (var e in Edges) e.color = c; }
+        public void SetColors(Color bg, Color border) { Bg.color = bg; SetBorder(border); }
     }
 
     /// <summary>
@@ -118,7 +132,7 @@ namespace AfterHour.UI
 
         public static LayoutElement Le(Component c, float prefWCqw = -1, float prefHCqw = -1, float flexW = -1, float flexH = -1, float minHCqw = -1)
         {
-            var le = c.GetComponent<LayoutElement>() ?? c.gameObject.AddComponent<LayoutElement>();
+            if (!c.TryGetComponent<LayoutElement>(out var le)) le = c.gameObject.AddComponent<LayoutElement>();
             if (prefWCqw >= 0) le.preferredWidth = Cqw.U(prefWCqw);
             if (prefHCqw >= 0) le.preferredHeight = Cqw.U(prefHCqw);
             if (minHCqw >= 0) le.minHeight = Cqw.U(minHCqw);
@@ -133,6 +147,7 @@ namespace AfterHour.UI
         public static VerticalLayoutGroup V(Component c, float gapCqw = 0f, TextAnchor align = TextAnchor.UpperCenter, bool stretch = false,
             float padL = 0, float padR = 0, float padT = 0, float padB = 0)
         {
+            Le(c, -1, -1, 0, 0);
             var g = c.gameObject.AddComponent<VerticalLayoutGroup>();
             g.spacing = Cqw.U(gapCqw); g.childAlignment = align;
             g.childControlWidth = true; g.childControlHeight = true; g.childForceExpandWidth = stretch; g.childForceExpandHeight = false;
@@ -145,6 +160,7 @@ namespace AfterHour.UI
         public static HorizontalLayoutGroup H(Component c, float gapCqw = 0f, TextAnchor align = TextAnchor.MiddleCenter, bool stretchH = true,
             float padL = 0, float padR = 0, float padT = 0, float padB = 0)
         {
+            Le(c, -1, -1, 0, 0);
             var g = c.gameObject.AddComponent<HorizontalLayoutGroup>();
             g.spacing = Cqw.U(gapCqw); g.childAlignment = align;
             g.childControlWidth = true; g.childControlHeight = true; g.childForceExpandWidth = false; g.childForceExpandHeight = stretchH;
@@ -168,15 +184,27 @@ namespace AfterHour.UI
         /// <summary>border: Xcqw solid + background (content-box semantics are handled by the caller's padding, which must include the border).</summary>
         public static Box MakeBox(Transform parent, string name, Color bg, Color border, float borderCqw, bool raycast = false)
         {
-            var b = new Box();
+            var b = new Box { BorderCqw = borderCqw };
             b.Rt = Rect(parent, name);
-            b.Border = b.Rt.gameObject.AddComponent<Image>(); b.Border.color = borderCqw > 0f ? border : bg; b.Border.raycastTarget = raycast;
+            b.Bg = b.Rt.gameObject.AddComponent<Image>(); b.Bg.color = bg; b.Bg.raycastTarget = raycast;
             if (borderCqw > 0f)
             {
-                var inner = Rect(b.Rt, "Bg"); Fill(inner, borderCqw); Ignore(inner);
-                b.Bg = inner.gameObject.AddComponent<Image>(); b.Bg.color = bg; b.Bg.raycastTarget = false;
+                float w = Cqw.U(borderCqw);
+                b.Edges = new Image[4];
+                for (int i = 0; i < 4; i++)
+                {
+                    var e = Rect(b.Rt, "Edge" + i); Ignore(e);
+                    var img = e.gameObject.AddComponent<Image>(); img.color = border; img.raycastTarget = false; b.Edges[i] = img;
+                    switch (i)
+                    {
+                        case 0: e.anchorMin = new Vector2(0, 1); e.anchorMax = new Vector2(1, 1); e.pivot = new Vector2(0.5f, 1); e.sizeDelta = new Vector2(0, w); break;
+                        case 1: e.anchorMin = new Vector2(0, 0); e.anchorMax = new Vector2(1, 0); e.pivot = new Vector2(0.5f, 0); e.sizeDelta = new Vector2(0, w); break;
+                        case 2: e.anchorMin = new Vector2(0, 0); e.anchorMax = new Vector2(0, 1); e.pivot = new Vector2(0, 0.5f); e.sizeDelta = new Vector2(w, 0); break;
+                        default: e.anchorMin = new Vector2(1, 0); e.anchorMax = new Vector2(1, 1); e.pivot = new Vector2(1, 0.5f); e.sizeDelta = new Vector2(w, 0); break;
+                    }
+                    e.anchoredPosition = Vector2.zero;
+                }
             }
-            else b.Bg = b.Border;
             return b;
         }
 
@@ -278,7 +306,7 @@ namespace AfterHour.UI
             var ph = Label(view, placeholder, fontCqw, OrigColors.Hex("757575"), false, TextAlignmentOptions.Left, TextShadow.None, false, 0, "Placeholder"); Fill(ph.rectTransform);
             Le(view, -1, fontCqw * 1.2f, 1, 0);
             var inp = box.Rt.gameObject.AddComponent<TMP_InputField>();
-            inp.textViewport = view; inp.textComponent = txt; inp.placeholder = ph; inp.targetGraphic = box.Border; inp.transition = Selectable.Transition.None;
+            inp.textViewport = view; inp.textComponent = txt; inp.placeholder = ph; inp.targetGraphic = box.Bg; inp.transition = Selectable.Transition.None;
             inp.contentType = password ? TMP_InputField.ContentType.Password : number ? TMP_InputField.ContentType.DecimalNumber : TMP_InputField.ContentType.Standard;
             inp.lineType = TMP_InputField.LineType.SingleLine; inp.caretColor = Color.white; inp.customCaretColor = true; inp.caretWidth = 2;
             inp.selectionColor = new Color(0.2f, 0.4f, 1f, 0.5f);
@@ -307,7 +335,7 @@ namespace AfterHour.UI
         public void SetDisabled(bool disabled)
         {
             Interactable = !disabled;
-            var cg = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+            if (!TryGetComponent<CanvasGroup>(out var cg)) cg = gameObject.AddComponent<CanvasGroup>();
             cg.alpha = disabled ? 0.4f : 1f;
             Apply();
         }

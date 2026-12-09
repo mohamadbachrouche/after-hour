@@ -96,7 +96,7 @@ namespace AfterHour.UI
         public static string StatLines(ItemDef it)
         {
             if (it == null || it.stats == null || it.stats.Length == 0) return "";
-            var sb = new StringBuilder("<line-height=135%>");
+            var sb = new StringBuilder("<line-height=116%>");
             for (int i = 0; i < it.stats.Length; i++)
             {
                 if (i > 0) sb.Append('\n');

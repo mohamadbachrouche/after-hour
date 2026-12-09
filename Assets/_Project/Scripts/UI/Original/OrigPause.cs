@@ -178,6 +178,7 @@ namespace AfterHour.UI
             if (only) return;
             OK.SetText(_itemsHead, Loc.T("pause.items")); OK.SetText(_statsHead, Loc.T("pause.stats"));
             RefreshItems(run); RefreshStats(run);
+            LayoutRebuilder.MarkLayoutForRebuild((RectTransform)_statsPanel.transform); LayoutRebuilder.MarkLayoutForRebuild((RectTransform)_itemsPanel.transform);
         }
 
         // ---------------------------------------------------------------- items grid
@@ -244,7 +245,7 @@ namespace AfterHour.UI
             var fit = tip.Rt.gameObject.AddComponent<ContentSizeFitter>(); fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             OK.Para(tip.Rt, name, 1.4f, Color.white, 0f, true, TextAlignmentOptions.Left);
             OK.Label(tip.Rt, rarity.ToUpperInvariant(), 1f, rarityColor, false, TextAlignmentOptions.Left, TextShadow.None, false, 0.1f);
-            if (!string.IsNullOrEmpty(desc)) { var d = OK.Para(tip.Rt, "<line-height=135%>" + desc, 1.2f, OrigColors.Dim, 0f, false, TextAlignmentOptions.Left); }
+            if (!string.IsNullOrEmpty(desc)) { var d = OK.Para(tip.Rt, "<line-height=116%>" + desc, 1.2f, OrigColors.Dim, 0f, false, TextAlignmentOptions.Left); }
             if (it != null) { string sl = OrigFmt.StatLines(it); if (sl.Length > 0) OK.Para(tip.Rt, sl, 1.15f, Color.white, 0f, false, TextAlignmentOptions.Left); }
             var cv = tip.Rt.gameObject.AddComponent<Canvas>(); cv.overrideSorting = true; cv.sortingOrder = 20;
             tip.Rt.gameObject.SetActive(false);
@@ -323,7 +324,7 @@ namespace AfterHour.UI
             bool down = !plain && !up && raw != 0;
             var val = OK.Para(li, value, 1.25f, up ? OrigColors.Green : down ? OrigColors.Bad : OrigColors.Text, 0f, false, TextAlignmentOptions.TopRight);
             var tb = val.GetComponent<TextBox>(); tb.Fill = false; tb.MaxWidth = Mathf.Max(Cqw.U(4f), Cqw.U(17.4f) - name.GetPreferredValues(name.text).x - Cqw.U(1f));
-            OK.Le(li, -1, 2f, 1, 0, 2f);
+            OK.Le(name, -1, -1, 1, 0); OK.Le(li, -1, -1, 1, 0, 2f);
             if (!string.IsNullOrEmpty(tip)) { var ts = li.gameObject.AddComponent<TipSource>(); ts.Tip = Ctx.Tip; string tt = tip; ts.Text = () => tt; }
         }
     }
@@ -404,9 +405,9 @@ namespace AfterHour.UI
                 OK.V(c.Rt, 0.2f, TextAnchor.UpperCenter, true, 0.85f, 0.85f, 0.85f, 0.85f); OK.Le(c.Rt, (W - 6 * 0.7f) / 7f, -1, 0, 0);
                 if (!on) c.Rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.55f;
                 OK.Icon(c.Rt, OrigIcons.ForItem(it.id), 3.6f);
-                OK.Para(c.Rt, Ctx.ItemName(it.id), 1.15f, rc, 0f, true);
+                OK.Label(c.Rt, Ctx.ItemName(it.id), 1.15f, rc, true);
                 string d = Ctx.ItemDesc(it.id);
-                if (d.Length > 0) { var t = OK.Para(c.Rt, "<line-height=130%>" + d, 0.95f, OrigColors.Dim, 0f); }
+                if (d.Length > 0) { var t = OK.Para(c.Rt, "<line-height=112%>" + d, 0.95f, OrigColors.Dim, 0f); }
                 var sl = OrigFmt.StatLines(it); if (sl.Length > 0) OK.Para(c.Rt, sl, 0.95f, Color.white, 0f);
                 if (on) OK.Label(c.Rt, Loc.T("shop.sold").ToUpperInvariant(), 0.9f, OrigColors.Green, false, TextAlignmentOptions.Center, TextShadow.None, false, 0.1f);
                 c.Rt.gameObject.AddComponent<CardClick>().Click = () =>

@@ -40,7 +40,7 @@ namespace AfterHour.UI
 
         public static TextMeshProUGUI Desc(Transform card, string text, float size = 1.25f)
         {
-            var t = OK.Para(card, "<line-height=135%>" + text, size, OrigColors.Dim, 0f);
+            var t = OK.Para(card, "<line-height=116%>" + text, size, OrigColors.Dim, 0f, false, TextAlignmentOptions.Top);
             t.GetComponent<TextBox>().FlexH = true;
             return t;
         }
@@ -355,7 +355,7 @@ namespace AfterHour.UI
                 float cd = Ctx.AbilityCooldown(o.AbilityId);
                 string desc = Loc.T("ability." + o.AbilityId + ".desc");
                 if (cd > 0f && o.AbilityId != "dash" && o.AbilityId != "ult") desc += " (" + (Mathf.Round(cd * 10f) / 10f).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " s)";
-                CardParts.Desc(card.Rt, desc, 1.6f);
+                CardParts.Desc(card.Rt, desc, 1.25f);
                 var lift = card.Rt.gameObject.AddComponent<HoverLift>(); lift.Bg = card.Bg; lift.Normal = OrigColors.Panel; lift.Hover = OrigColors.Hover;
                 card.Rt.gameObject.AddComponent<CardClick>().Click = () => Ctx.Flow?.PickChest(idx);
             }
