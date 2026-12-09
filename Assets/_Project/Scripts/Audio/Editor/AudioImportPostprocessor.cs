@@ -49,13 +49,21 @@ namespace AfterHour.Audio.Editor
             bool touched = false;
             foreach (var p in imported) if (p.StartsWith(MusicDir) || p.StartsWith(SfxDir)) { touched = true; break; }
             if (!touched) foreach (var p in deleted) if (p.StartsWith(MusicDir) || p.StartsWith(SfxDir)) { touched = true; break; }
-            if (touched) RebuildLibrary();
+            // Deferred: during a fresh import the clips are not loadable yet inside this callback, and a
+            // synchronous rebuild here once saved an empty library (silent build). Run after the import.
+            if (touched && !_scheduled) { _scheduled = true; EditorApplication.delayCall += () => { _scheduled = false; RebuildLibrary(); }; }
         }
 
+        static bool _scheduled;
+        public const int ExpectedMusic = 4;
+
+        /// <summary>Rebuilds the index; returns false (and keeps the old asset) if no clips could be loaded.</summary>
         [MenuItem("Tools/AfterHour/Audio/Rebuild Audio Library")]
-        public static void RebuildLibrary()
+        public static void RebuildLibraryMenu() => RebuildLibrary();
+
+        public static bool RebuildLibrary()
         {
-            if (_building) return;
+            if (_building) return false;
             _building = true;
             try
             {
@@ -66,23 +74,31 @@ namespace AfterHour.Audio.Editor
                     lib = ScriptableObject.CreateInstance<AudioLibrary>();
                     AssetDatabase.CreateAsset(lib, LibraryPath);
                 }
-                lib.Sfx = new List<AudioLibrary.SfxEntry>();
-                lib.Music = new List<AudioLibrary.MusicEntry>();
+                var sfx = new List<AudioLibrary.SfxEntry>();
+                var music = new List<AudioLibrary.MusicEntry>();
                 foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { SfxDir.TrimEnd('/') }))
                 {
                     var path = AssetDatabase.GUIDToAssetPath(guid);
                     var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-                    if (clip != null) lib.Sfx.Add(new AudioLibrary.SfxEntry { id = System.IO.Path.GetFileNameWithoutExtension(path), clip = clip });
+                    if (clip != null) sfx.Add(new AudioLibrary.SfxEntry { id = System.IO.Path.GetFileNameWithoutExtension(path), clip = clip });
                 }
-                lib.Sfx.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
+                sfx.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
                 foreach (int bpm in new[] { 130, 140, 150, 160 })
                 {
                     var clip = AssetDatabase.LoadAssetAtPath<AudioClip>($"{MusicDir}club_{bpm}.wav");
                     var json = AssetDatabase.LoadAssetAtPath<TextAsset>($"{MusicDir}club_{bpm}.json");
-                    if (clip != null) lib.Music.Add(new AudioLibrary.MusicEntry { bpm = bpm, clip = clip, sidecar = json });
+                    if (clip != null) music.Add(new AudioLibrary.MusicEntry { bpm = bpm, clip = clip, sidecar = json });
                 }
+                int wavs = System.IO.Directory.Exists(SfxDir) ? System.IO.Directory.GetFiles(SfxDir, "*.wav").Length : 0;
+                if (sfx.Count < wavs || music.Count < ExpectedMusic)
+                {
+                    Debug.LogWarning($"[AfterHour] Audio library not rebuilt: loaded {sfx.Count}/{wavs} SFX and {music.Count}/{ExpectedMusic} music clips (assets still importing?). Keeping the existing library.");
+                    return false;
+                }
+                lib.Sfx = sfx; lib.Music = music;
                 EditorUtility.SetDirty(lib);
                 AssetDatabase.SaveAssets();
+                return true;
             }
             finally { _building = false; }
         }

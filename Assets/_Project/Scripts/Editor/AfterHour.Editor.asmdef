@@ -4,6 +4,7 @@
   "references": [
     "AfterHour",
     "AfterHour.ML.Contract",
+    "AfterHour.Audio.Editor",
     "Unity.InputSystem",
     "Unity.TextMeshPro",
     "Unity.Localization",

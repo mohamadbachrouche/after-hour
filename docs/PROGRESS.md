@@ -56,3 +56,4 @@
 | Lighting, VFX, post | sonnet | done, merged |
 | UI style pass | sonnet | done, merged (UI tour: -afterhourUiTour) |
 | ML preparation (disabled) | sonnet | done, merged (11 tests; compiles with define on) |
+- 2026-12-09 fix: the build was silent. `Resources/AudioLibrary.asset` had been saved empty (the import postprocessor rebuilt it mid-import, before the clips were loadable; committed with "WIP UI restyle"). Fix: deferred rebuild that never saves an incomplete index, BuildMac rebuilds + aborts on an empty index, EditMode test `LibraryIndexesEveryClip`, and `-afterhourAudioProbe` logs the real mix level (built app: RMS 0.13–0.24, peak up to 0.68).

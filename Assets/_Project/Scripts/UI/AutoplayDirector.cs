@@ -15,7 +15,8 @@ namespace AfterHour.UI
     /// <c>-afterhourStartWave &lt;n&gt;</c> (jump to a wave with a matching late-run build),
     /// <c>-afterhourGod</c> (player cannot die – for screenshots/benchmarks),
     /// <c>-afterhourShowcase</c> (all vampire types + elites lined up),
-    /// <c>-afterhourBenchmark &lt;file.json&gt;</c> + <c>-afterhourBenchSeconds &lt;s&gt;</c> (fps average and 1 % low).
+    /// <c>-afterhourBenchmark &lt;file.json&gt;</c> + <c>-afterhourBenchSeconds &lt;s&gt;</c> (fps average and 1 % low),
+    /// <c>-afterhourAudioProbe</c> (logs the loudness of the final audio mix every 2 s, to prove the build is not silent).
     /// Presentation-side only: it calls IRunFlow like a player would.
     /// </summary>
     public sealed class AutoplayDirector : MonoBehaviour
@@ -70,6 +71,28 @@ namespace AfterHour.UI
             _diag = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourDiag") >= 0;
             _showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourShowcase") >= 0;
             if (_showcase) _god = true;
+            _audioProbe = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourAudioProbe") >= 0;
+        }
+
+        bool _audioProbe; float _nextProbe = 2f;
+        readonly float[] _probeBuf = new float[1024];
+
+        /// <summary>Logs RMS and peak of the listener's output (both channels) – presentation-only diagnostics.</summary>
+        void ProbeAudio()
+        {
+            float now = Time.realtimeSinceStartup - _start;
+            if (now < _nextProbe) return;
+            _nextProbe = now + 2f;
+            double sum = 0; float peak = 0;
+            for (int ch = 0; ch < 2; ch++)
+            {
+                AudioListener.GetOutputData(_probeBuf, ch);
+                for (int i = 0; i < _probeBuf.Length; i++) { float v = _probeBuf[i]; sum += v * v; if (Mathf.Abs(v) > peak) peak = Mathf.Abs(v); }
+            }
+            float rms = Mathf.Sqrt((float)(sum / (2 * _probeBuf.Length)));
+            int playing = 0;
+            foreach (var src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None)) if (src.isPlaying) playing++;
+            Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} phase={Arena.Phase}");
         }
 
         /// <summary>Gives the run a build roughly matching wave n, then starts that wave.</summary>
@@ -129,6 +152,7 @@ namespace AfterHour.UI
         void Update()
         {
             if (Arena == null || !Arena.IsInitialised) return;
+            if (_audioProbe) ProbeAudio();
             if (!_jumped && _startWave > 1 && Arena.Phase == RunPhase.Playing) { _jumped = true; JumpToWave(_startWave); }
             if (_diag)
             {

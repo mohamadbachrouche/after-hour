@@ -16,6 +16,12 @@ namespace AfterHour.Editor
         public static void BuildMac()
         {
             SceneBuilder.BuildAll();
+            // The audio index is what puts every clip into the player; refuse to ship a silent build.
+            if (!AfterHour.Audio.Editor.AudioImportPostprocessor.RebuildLibrary())
+            {
+                Debug.LogError("[AfterHour] Build aborted: audio library is empty or incomplete.");
+                EditorApplication.Exit(1); return;
+            }
             // Unity Localization string tables live in Addressables: build that content into the player
             UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent(out var addr);
             if (!string.IsNullOrEmpty(addr.Error)) Debug.LogError("[AfterHour] Addressables build failed: " + addr.Error);

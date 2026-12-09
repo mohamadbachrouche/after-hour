@@ -19,6 +19,22 @@ namespace AfterHour.Tests.EditMode
         static MusicSidecar Load(int bpm) =>
             MusicSidecar.Parse(File.ReadAllText(Path.Combine(Root, "Music", $"club_{bpm}.json")));
 
+        /// <summary>The shipped Resources/AudioLibrary must index every clip, or the build is silent.</summary>
+        [Test]
+        public void LibraryIndexesEveryClip()
+        {
+            var lib = Resources.Load<AudioLibrary>("AudioLibrary");
+            Assert.IsNotNull(lib, "Resources/AudioLibrary.asset missing");
+            int wavs = Directory.GetFiles(Path.Combine(Root, "Sfx"), "*.wav").Length;
+            Assert.AreEqual(wavs, lib.Sfx.Count, "every SFX wav is in the library");
+            foreach (var e in lib.Sfx) Assert.IsNotNull(e.clip, e.id);
+            foreach (int bpm in Bpms)
+            {
+                Assert.IsTrue(lib.TryGetMusic(bpm, out var clip, out _), $"music {bpm}");
+                Assert.IsNotNull(clip);
+            }
+        }
+
         [Test]
         public void SidecarsParse()
         {
