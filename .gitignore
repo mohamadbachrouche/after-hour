@@ -37,3 +37,4 @@ crashlytics-buildid.txt
 
 # Claude worktrees / local settings
 /.claude/
+/Screenshots/
