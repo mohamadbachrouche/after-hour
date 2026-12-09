@@ -69,12 +69,15 @@ namespace AfterHour.UI
             Settings.Changed += OnSettingsChanged;
             ApplyPhase();
             if (UiTour.Requested) UiTour.Attach(this);
+            else if (ParityTour.Requested) ParityTour.Attach(this);
         }
 
         /// <summary>Debug tour hooks (UiTour only).</summary>
         public void OpenSettingsForTour(bool open) { _settingsOpen = open; ApplyPhase(); }
         public void OpenTestShopForTour(bool open) { _testShopOpen = open; ApplyPhase(); }
         public void StartRunForTour() { StartRun(); }
+        public void PauseConfirmForTour() { _pause.TourShowConfirm(); }
+        public void MuschelPasswordForTour() { _pause.TourShowMuschelPassword(); }
 
         void OnDestroy() { Settings.Changed -= OnSettingsChanged; }
 

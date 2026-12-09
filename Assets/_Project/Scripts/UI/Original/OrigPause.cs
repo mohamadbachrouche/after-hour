@@ -128,6 +128,11 @@ namespace AfterHour.UI
             _muschel = Btn(m, "", () => { if (Settings.Muschel) { Settings.Muschel = false; } else _muschelPass.SetActive(!_muschelPass.activeSelf); Refresh(); }, true, 1.4f);
         }
 
+        /// <summary>Parity/tour hook: shows the "Run abbrechen?" confirmation row.</summary>
+        public void TourShowConfirm() { _confirm.SetActive(true); _actions.SetActive(false); }
+        /// <summary>Parity/tour hook: shows the Frau-Muschel password field (as after a click on her button).</summary>
+        public void TourShowMuschelPassword() { _muschelPass.SetActive(true); }
+
         void OnTestClicked()
         {
             if (Settings.TestMode) { Settings.TestMode = false; _testPass.SetActive(false); Refresh(); }
