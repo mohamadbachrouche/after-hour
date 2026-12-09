@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 23:00 (M4a characters/FX merged 40b7677, tests 134/18; M4b boss+dance, M5 UI, audio render running)
+**Last heartbeat:** 2026-12-09 23:08 (M3 tag m14, M4 tag m15 done; M2 waits for audio render (tag m13 then); M5 UI running)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -26,7 +26,7 @@
 | Render original music + SFX (OfflineAudioContext) | sonnet | running |
 | M3 club decor + lights | sonnet | done, merged 8f2c40b |
 | M4a characters, pickups, FX, Core presentation events, ART_TODO_PHILIPP | sonnet | done, merged 40b7677 |
-| M4b boss choreography + dance party | sonnet | running |
+| M4b boss choreography + dance party | sonnet | done, merged |
 | M5 UI 1:1 (uGUI, cqw) | sonnet | running |
 | M7 boss name, Classic preset, armchair (+tests) | opus (orchestrator) | done 9b3502c |
 
