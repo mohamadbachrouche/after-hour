@@ -3,6 +3,7 @@
   "rootNamespace": "AfterHour.Editor",
   "references": [
     "AfterHour",
+    "AfterHour.ML.Contract",
     "Unity.InputSystem",
     "Unity.TextMeshPro",
     "Unity.Localization",
