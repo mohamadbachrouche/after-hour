@@ -1,0 +1,8 @@
+{
+  "name": "AfterHour.Art.Fx.Editor",
+  "rootNamespace": "AfterHour.Art.Fx.Editor",
+  "references": ["AfterHour","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "autoReferenced": true
+}
