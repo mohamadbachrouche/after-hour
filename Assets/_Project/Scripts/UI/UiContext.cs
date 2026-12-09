@@ -51,6 +51,12 @@ namespace AfterHour.UI
             return suffix == "name" ? it.nameDe : suffix == "desc" ? it.descDe : null;
         }
 
+        /// <summary>"+5" / "-3.5" (used by the world art for floating numbers).</summary>
+        public static string Signed(float v)
+        {
+            return (v >= 0 ? "+" : "") + (Mathf.Abs(v - Mathf.Round(v)) < 0.01f ? Mathf.Round(v).ToString("0") : v.ToString("0.##"));
+        }
+
         public string AbilityName(string id) => Loc.T("ability." + id);
 
         /// <summary>Full cooldown (s) of a movement/Q ability, for converting the 0..1 cooldown to seconds.</summary>

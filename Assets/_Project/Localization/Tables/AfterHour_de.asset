@@ -1761,6 +1761,22 @@ MonoBehaviour:
     m_Localized: "Eigene Songs w\xE4hlen"
     m_Metadata:
       m_Items: []
+  - m_Id: 335505035091968
+    m_Localized: +{0} Zinsen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505051869184
+    m_Localized: +{0} Pfand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505051869185
+    m_Localized: "\u2212{0} Pfand verschwunden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335505051869186
+    m_Localized: +{0} Leben
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
