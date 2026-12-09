@@ -39,7 +39,12 @@ namespace AfterHour.Art
         static readonly Color VampRim = new Color(1.2f, 0.3f, 0.95f);
         static readonly Color BossRim = new Color(0.9f, 0.35f, 1.4f);
 
-        public static float HeightOf(string role)
+        /// <summary>Visual-only "chunky" upscale (Brawl-Stars-like readability from the fixed camera). Collision is unchanged.</summary>
+        public const float ChunkyScale = 1.45f;
+
+        public static float HeightOf(string role) => ChunkyScale * BaseHeightOf(role);
+
+        static float BaseHeightOf(string role)
         {
             switch (role)
             {
