@@ -59,3 +59,5 @@ Original-only variants (not chosen in the game, rendered as `<name>__<variant>.o
 Note: the original calls `sfx('levelup')` but `SFX` defines no such sound, so the level-up is silent there; the Unity `levelup` is kept.
 Level note: original files are at user volume 100 % (master gain 0.4); in game the default user volume is 35 %, so Unity should play them at gain 0.35.
 Verdict for the Original presentation: replace every Unity sound that has an original with the rendered original.
+
+**Status after M6 (audio integration):** the Unity WAVs of every sound that has an original were deleted; the game plays the rendered originals (`Assets/_Project/Audio/Original/Sfx`) at the original's relative levels. Only the Unity-only sounds above (`elite_spawn`, `partner_*`, `pickup_xp`, `shield_break`, `split`, `ui_hover`) remain as WAVs from `tools/audio/make_sfx.py`, level-matched in `SfxMap` (`Gain`) to a similar original; `levelup` and `chest_open` are gone (silent / replaced by `buy`, like the original). `compare_sfx.py` needs the old WAVs from git history (`git show 98f1468:Assets/_Project/Audio/Sfx/<name>.wav`).

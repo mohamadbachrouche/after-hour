@@ -1,152 +1,225 @@
+using AfterHour.Art.Original;
 using AfterHour.Core;
 using UnityEngine;
 
 namespace AfterHour.Audio
 {
     /// <summary>
-    /// Plays the pre-rendered club loop for the run's BPM preset (130/140/150/160), ducks it with a
-    /// lowpass in Title/Intermission/Shop/Chest/LevelUp/Pause (original: music level 0.12 vs 0.45 and a
-    /// dull filter), does a record-scratch stop on game over, and drives the <see cref="MusicClock"/>.
-    /// The music keeps running silently when switched off so lights and beats stay in sync.
-    /// Presentation only: never writes to the simulation.
+    /// Plays Philipp's rendered tracks the way ClubAudio does. Silent on the first title screen; the first run start
+    /// (Title to any other phase) starts the track of the run's tempo (130 HardHouse, 140 Trance, 150 Acid, 160 HardTechno)
+    /// and it then keeps playing until the app closes: pause, game over, win and the title screen after a quit do not stop it.
+    /// A fixed tempo loops the same file seamlessly; "Original Tempo" plays a random track (never the same twice in a
+    /// row) for exactly one arrangement pass, then the next one, scheduled gapless on the audio clock.
+    /// The master level is the original's: 0.45 during a wave and 0.12 in the intermission/shop (the files already carry
+    /// the 0.45 and the 4.8 kHz club low-pass, so the source volume is musicVol x 1 or x 0.12/0.45), eased with the same
+    /// time constants (0.2 s for the duck, 0.05 s for mute and volume). Muting only silences it: the track and the beat
+    /// clock keep running so the lights stay in time. Presentation only: never writes to the simulation.
     /// </summary>
-    [RequireComponent(typeof(AudioSource))]
     public sealed class MusicPlayer : MonoBehaviour
     {
-        public const float NormalCutoff = 22000f, DuckedCutoff = 900f;
-        /// <summary>Ducked volume relative to normal (original 0.12 / 0.45).</summary>
-        public const float DuckedVolume = 0.27f;
-        const float DuckFadeSeconds = 0.6f, ScratchSeconds = 0.9f;
-        static readonly int[] Presets = { 130, 140, 150, 160 };
+        /// <summary>Ducked level relative to the wave level (original 0.12 / 0.45).</summary>
+        public const float DuckedVolume = 0.12f / 0.45f;
+        public const float DuckTimeConstant = 0.2f, VolumeTimeConstant = 0.05f;
+        const double StartDelay = 0.1;          // ClubAudio: startTime = currentTime + 0.1
+        const double NextTrackLookahead = 8.0;  // seconds before the end of a pass: pick the next track and queue it gapless
 
-        enum State { Idle, Playing, Scratching }
+        sealed class Voice
+        {
+            public AudioSource Src;
+            public AudioClip Clip;
+            public MusicSidecar Sc;
+            public double Start, Length;
+            public int Index;                    // index into AudioLibrary.TrackBpms
+        }
 
         public MusicClock Clock { get; } = new MusicClock();
-        /// <summary>Section of the playing track (for lights / shake).</summary>
-        public SectionInfo CurrentSection => Clock.CurrentSection;
-        public int CurrentBpm => _bpm;
+        /// <summary>Tempo of the track that plays now (0 before the first run start).</summary>
+        public int CurrentBpm => _cur != null ? _cur.Sc.bpm : 0;
+        public bool Playing => _cur != null;
+        /// <summary>True when the current run uses Original Tempo (random track per pass).</summary>
+        public bool OriginalTempo => _orig;
+        /// <summary>The level the sources are at right now (0 when muted, 1 at the wave level and music volume 100 %).</summary>
+        public float Level => _gain;
 
-        AudioSource _src;
-        AudioLowPassFilter _lp;
+        AudioSource[] _src;
         Arena _arena;
         AudioLibrary _lib;
-        string _selection;
-        const float ThemeGain = 1f;
-        static string CurrentTheme => AudioLibrary.BunkerTheme;   // replaced by the Original music in milestone 6
-        State _state;
-        int _bpm;
-        float _duck, _duckTarget;
-        float _scratchT;
+        Voice _cur, _next;   // _old: the previous pass of Original Tempo, kept loaded until it has finished
+        int _srcFlip;
+        bool _orig, _ducked;
+        int _lastPick = -1, _prepared;
+        float _gain = -1f, _tc = VolumeTimeConstant, _lastVol = -1f;
+        Voice _old;
 
         void Awake()
         {
-            _src = GetComponent<AudioSource>();
-            _src.playOnAwake = false; _src.loop = true; _src.spatialBlend = 0f;
-            _lp = GetComponent<AudioLowPassFilter>();
-            if (_lp == null) _lp = gameObject.AddComponent<AudioLowPassFilter>();
-            _lp.cutoffFrequency = NormalCutoff;
+            _src = new AudioSource[2];
+            _src[0] = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+            _src[1] = gameObject.AddComponent<AudioSource>();
+            foreach (var s in _src) { s.playOnAwake = false; s.spatialBlend = 0f; s.loop = false; s.volume = 0f; }
         }
 
         public void Bind(Arena arena, AudioLibrary library)
         {
-            if (_arena != null) _arena.Events.PhaseChanged -= OnPhase;
+            if (_arena != null) { _arena.Events.PhaseChanged -= OnPhase; _arena.Events.WaveStarted -= OnWave; }
             _arena = arena; _lib = library;
             Clock.Bind(arena);
             if (_arena == null) return;
             _arena.Events.PhaseChanged += OnPhase;
-            ApplyPhase(_arena.Phase, RunPhase.Title);
+            _arena.Events.WaveStarted += OnWave;
+            if (_arena.Phase != RunPhase.Title) BeginRun();   // bound mid-run (tests, autoplay racing the boot)
         }
 
-        void OnDestroy() { if (_arena != null) _arena.Events.PhaseChanged -= OnPhase; }
-
-        void OnPhase(RunPhase from, RunPhase to) => ApplyPhase(to, from);
-
-        void ApplyPhase(RunPhase to, RunPhase from)
+        void OnDestroy()
         {
+            if (_arena != null) { _arena.Events.PhaseChanged -= OnPhase; _arena.Events.WaveStarted -= OnWave; }
+        }
+
+        // ---------------------------------------------------------------- game phases (ClubAudio call sites)
+
+        void OnWave(int w) { SetDucked(false); }                                 // startWave: duck(false)
+
+        void OnPhase(RunPhase from, RunPhase to)
+        {
+            if (from == RunPhase.Title && to != RunPhase.Title) BeginRun();      // go(): setTempo + start
             switch (to)
             {
-                case RunPhase.GameOver:
-                    if (_state == State.Playing) { _state = State.Scratching; _scratchT = 0f; }
-                    break;
-                case RunPhase.Playing:
-                case RunPhase.Win:
-                    _duckTarget = 0f; EnsurePlaying();
-                    break;
-                default: // Title, LevelUp, Intermission, Shop, Chest, Paused
-                    _duckTarget = 1f; EnsurePlaying();
-                    break;
+                case RunPhase.Intermission: SetDucked(true); break;              // enterIntermission: duck(true)
+                case RunPhase.Title: SetDucked(false); break;                    // abortRun / newRun: duck(false)
+                case RunPhase.Playing: if (from != RunPhase.Paused) SetDucked(false); break;
+                // Shop / Chest / LevelUp happen inside the intermission, Paused / GameOver / Win keep the level (the original never changes it there)
             }
         }
 
-        void EnsurePlaying()
+        void SetDucked(bool on)
         {
-            int want = NearestPreset(_arena != null ? _arena.Run.BpmPreset : 140);
-            if (_state == State.Playing && want == _bpm) return;
-            StartTrack(want);
+            if (_ducked == on) return;
+            _ducked = on; _tc = DuckTimeConstant;
+        }
+
+        /// <summary>
+        /// setTempo, step one: decides the tempo of the coming run before it starts so the game tempo can follow it.
+        /// Original Tempo picks the random track now (pickOrigBpm); a fixed tempo returns itself. The next <see cref="BeginRun"/> uses it.
+        /// </summary>
+        public int PrepareRun(bool originalTempo, int fixedBpm)
+        {
+            _prepared = originalTempo ? AudioLibrary.TrackBpms[PickOrigIndex()] : 0;
+            return originalTempo ? _prepared : fixedBpm;
+        }
+
+        void BeginRun()
+        {
+            bool orig = AudioPrefs.OriginalTempo;
+            int bpm = _prepared > 0 && orig ? _prepared : (orig ? AudioLibrary.TrackBpms[PickOrigIndex()] : NearestPreset(_arena != null && _arena.Run != null ? _arena.Run.BpmPreset : 140));
+            _prepared = 0;
+            // setTempo returns early when the same fixed tempo already plays: the music just carries on
+            if (_cur != null && !orig && !_orig && _cur.Sc.bpm == bpm) return;
+            _orig = orig;
+            StartTrack(bpm);
+        }
+
+        // pickOrigBpm: random index, never the same as the track last played
+        int PickOrigIndex() => PickOrig(_lastPick, n => Random.Range(0, n));
+
+        /// <summary>pickOrigBpm: a random track index that differs from <paramref name="last"/> (-1 = none yet); <paramref name="next"/>(n) returns 0..n-1.</summary>
+        public static int PickOrig(int last, System.Func<int, int> next)
+        {
+            int n = AudioLibrary.TrackBpms.Length, i;
+            do { i = next(n); } while (i == last && n > 1);
+            return i;
+        }
+
+        // ---------------------------------------------------------------- playback
+
+        Voice MakeVoice(int bpm, double start)
+        {
+            AudioClip clip = null;
+            MusicSidecar sc;
+            if (_lib != null) _lib.TryGetMusic(bpm, out clip, out sc); else sc = MusicSidecar.Default(bpm);
+            var v = new Voice { Clip = clip, Sc = sc, Start = start, Index = System.Array.IndexOf(AudioLibrary.TrackBpms, sc.bpm) };
+            v.Length = clip != null ? (double)clip.samples / clip.frequency : sc.LoopSeconds;
+            v.Src = _src[_srcFlip]; _srcFlip ^= 1;
+            v.Src.Stop();
+            v.Src.clip = clip;
+            v.Src.loop = !_orig;
+            v.Src.volume = Mathf.Max(0f, _gain);
+            if (clip != null) v.Src.PlayScheduled(start);   // no clip: the clock still runs so the lights keep time
+            return v;
         }
 
         void StartTrack(int bpm)
         {
-            _bpm = bpm;
-            MusicSidecar sc;
-            AudioClip clip = null;
-            // club theme picks the set (Neon = overnight sounds, Bunker = techno), the player picks one of its 3 tracks,
-            // the difficulty picks the BPM version
-            string theme = CurrentTheme, track = AudioPrefs.Track(theme);
-            _selection = theme + "/" + track;
-            if (_lib != null) _lib.TryGetMusic(bpm, theme, track, out clip, out sc); else sc = MusicSidecar.Default(bpm);
-            double start = UnityEngine.AudioSettings.dspTime + 0.1;
-            _src.Stop();
-            _src.pitch = 1f;
-            _src.clip = clip;
-            double loop = sc.loopSeconds;
-            if (clip != null)
+            Release(_cur); Release(_next); Release(_old); _next = null; _old = null;
+            _cur = MakeVoice(bpm, AudioSettings.dspTime + StartDelay);
+            _lastPick = _cur.Index;
+            Clock.Begin(_cur.Sc, _cur.Start);
+        }
+
+        void Release(Voice v)
+        {
+            if (v == null || v.Src == null) return;
+            v.Src.Stop(); v.Src.clip = null;   // the clips stay decoded (preloaded by the importer): switching tracks never hitches
+        }
+
+        /// <summary>Moves Original Tempo on to the next track when a pass is over (gapless). Safe to call more than once per frame.</summary>
+        void Advance(double dsp)
+        {
+            if (_cur == null || !_orig) return;
+            double end = _cur.Start + _cur.Length;
+            if (_next == null && dsp > end - NextTrackLookahead)
             {
-                _src.PlayScheduled(start);
-                loop = (double)clip.samples / clip.frequency;
+                int i = PickOrigIndex();
+                _next = MakeVoice(AudioLibrary.TrackBpms[i], end);
             }
-            Clock.Begin(sc, start, loop);   // no clip -> the clock still runs so lights keep time
-            _state = State.Playing;
+            if (_next != null && dsp >= _next.Start)
+            {
+                var old = _cur;
+                _cur = _next; _next = null;
+                _lastPick = _cur.Index;
+                Clock.Begin(_cur.Sc, _cur.Start);
+                Release(_old); _old = old;
+            }
+        }
+
+        /// <summary>The light show's view of the music right now (Running = false before the first run start).</summary>
+        public MusicPos Sample()
+        {
+            if (_cur == null) return default;
+            double dsp = AudioSettings.dspTime;
+            Advance(dsp);
+            return Clock.Sample(dsp);
         }
 
         void Update()
         {
-            if (_arena == null) return;
             float dt = Time.unscaledDeltaTime;
-
-            if (_state == State.Playing)
+            float vol = AudioPrefs.MusicOn ? AudioPrefs.MusicVolume : 0f;     // mute / volume: 0.05 s, duck: 0.2 s (set where they change)
+            if (!Mathf.Approximately(vol, _lastVol)) { _lastVol = vol; _tc = VolumeTimeConstant; }
+            float target = vol * (_ducked ? DuckedVolume : 1f);
+            if (_gain < 0f) _gain = target;
+            else
             {
-                // switching difficulty on the title screen swaps the track
-                int want = NearestPreset(_arena.Run.BpmPreset);
-                if (want != _bpm && (_arena.Phase == RunPhase.Title || _arena.Phase == RunPhase.Playing)) StartTrack(want);
-                // club style or track changed in the settings (also mid-run): swap right away, same tempo
-                else if (_selection != CurrentTheme + "/" + AudioPrefs.Track(CurrentTheme)) StartTrack(_bpm);
+                _gain += (target - _gain) * (1f - Mathf.Exp(-dt / _tc));
+                if (Mathf.Abs(target - _gain) < 1e-4f) _gain = target;
             }
+            if (_cur != null && _cur.Src != null) _cur.Src.volume = _gain;
+            if (_next != null && _next.Src != null) _next.Src.volume = _gain;
 
-            _duck = Mathf.MoveTowards(_duck, _duckTarget, dt / DuckFadeSeconds);
-            float vol = AudioPrefs.MusicOn ? AudioPrefs.MusicVolume * ThemeGain * Mathf.Lerp(1f, DuckedVolume, _duck) : 0f;
-            _lp.cutoffFrequency = Mathf.Exp(Mathf.Lerp(Mathf.Log(NormalCutoff), Mathf.Log(DuckedCutoff), _duck));
-
-            if (_state == State.Scratching)
-            {
-                _scratchT += dt;
-                float k = Mathf.Clamp01(_scratchT / ScratchSeconds);
-                _src.pitch = Mathf.Lerp(1f, 0.05f, k * k);   // record slows to a halt
-                vol *= 1f - k;
-                if (k >= 1f) { _src.Stop(); _src.pitch = 1f; Clock.Stop(); _state = State.Idle; }
-            }
-            _src.volume = vol;
-
-            if (_state != State.Idle) Clock.Tick(UnityEngine.AudioSettings.dspTime);
+            if (_cur == null) return;
+            double dsp = AudioSettings.dspTime;
+            Advance(dsp);
+            if (_old != null && dsp > _old.Start + _old.Length + 2.0) { Release(_old); _old = null; }
+            Clock.Tick(dsp);
         }
 
         public static int NearestPreset(int bpm)
         {
-            int best = Presets[0], bd = int.MaxValue;
-            for (int i = 0; i < Presets.Length; i++)
+            var p = AudioLibrary.TrackBpms;
+            int best = p[0], bd = int.MaxValue;
+            for (int i = 0; i < p.Length; i++)
             {
-                int d = Mathf.Abs(Presets[i] - bpm);
-                if (d < bd) { bd = d; best = Presets[i]; }
+                int d = Mathf.Abs(p[i] - bpm);
+                if (d < bd) { bd = d; best = p[i]; }
             }
             return best;
         }

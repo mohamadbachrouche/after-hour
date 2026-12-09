@@ -14,41 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Sfx:
   - id: bass
-    clip: {fileID: 8300000, guid: fe2d5a1f8555d42e0ad16938da34c7dc, type: 3}
+    clip: {fileID: 8300000, guid: 8306d7daec56849af8cb69b8c912ff90, type: 3}
   - id: bosshit
-    clip: {fileID: 8300000, guid: ce362e5b4ab134b41b0f84126037ed0a, type: 3}
+    clip: {fileID: 8300000, guid: 82230684abda746169675fcee0d7aa94, type: 3}
   - id: buy
-    clip: {fileID: 8300000, guid: 5b5c6532597964b67bcac837d845b637, type: 3}
-  - id: chest_open
-    clip: {fileID: 8300000, guid: 441c5c8fc79264f7e883984523fb75b3, type: 3}
+    clip: {fileID: 8300000, guid: 703645ac0793b4462a12eb942ad8f1f8, type: 3}
   - id: coffin
-    clip: {fileID: 8300000, guid: e692e18ef84ce4fabb5d0e7fe542b260, type: 3}
+    clip: {fileID: 8300000, guid: cea1a9c5cadb441a4aabb4de599b68f0, type: 3}
   - id: crit
-    clip: {fileID: 8300000, guid: 4084149d6e52043e2823484d37774c25, type: 3}
+    clip: {fileID: 8300000, guid: e28f9b8674b974d78bb1cc194755ca19, type: 3}
   - id: crowd
-    clip: {fileID: 8300000, guid: aa1c40966dc394004b1ebd95d871d0c8, type: 3}
+    clip: {fileID: 8300000, guid: f01dde524da6b4454a8a937f5e2af793, type: 3}
   - id: dash
-    clip: {fileID: 8300000, guid: 45dae57beb9fb4af7922eb1fce317f9e, type: 3}
+    clip: {fileID: 8300000, guid: ad203d96c3fd441ee981f6d4f02e127e, type: 3}
   - id: disc
-    clip: {fileID: 8300000, guid: deceb6ef5422548c09efa405962d92cd, type: 3}
+    clip: {fileID: 8300000, guid: 581c0bd0fee4b47bc9332ad155bdcdc1, type: 3}
   - id: dust
-    clip: {fileID: 8300000, guid: a74c1ceb08dde4f309e342aefa40d6e7, type: 3}
+    clip: {fileID: 8300000, guid: fff2c53ccd07344688324e28bfa97769, type: 3}
   - id: elite_spawn
     clip: {fileID: 8300000, guid: 392117244e5c94e15b50414c6844b677, type: 3}
   - id: flee
-    clip: {fileID: 8300000, guid: a3629a442122b41bdaae47c747668471, type: 3}
+    clip: {fileID: 8300000, guid: 7d41a06e37f4744d88a729b721430092, type: 3}
   - id: gameover
-    clip: {fileID: 8300000, guid: f65f9d9fe06bf45818beb2a82de39d50, type: 3}
+    clip: {fileID: 8300000, guid: 05d0ca1b5c1d54186a0fd91959f7ddb3, type: 3}
   - id: hit
-    clip: {fileID: 8300000, guid: 2860e7c6f00244c4189871dd87694fc2, type: 3}
+    clip: {fileID: 8300000, guid: cabba7f414d5d41f5937128a5e94b54b, type: 3}
   - id: hurt
-    clip: {fileID: 8300000, guid: f4c604d53fe08492084b344f2c92e060, type: 3}
+    clip: {fileID: 8300000, guid: d1ef01f207e344533842bc35dd77d270, type: 3}
   - id: katana
-    clip: {fileID: 8300000, guid: d4448aac4a5694ed1810a74ef5775231, type: 3}
-  - id: levelup
-    clip: {fileID: 8300000, guid: 3ee613443df9742549f7350de741daef, type: 3}
+    clip: {fileID: 8300000, guid: 3d8869968cb9c4354b00e5caf970c0bc, type: 3}
   - id: nomoney
-    clip: {fileID: 8300000, guid: 5f14c33fa44f04523ae9c45e79d983b9, type: 3}
+    clip: {fileID: 8300000, guid: d3124874e04d2447fa1de008d9a82d73, type: 3}
   - id: partner_down
     clip: {fileID: 8300000, guid: 66be452cde8fa4eb880d4c9b475d6d6c, type: 3}
   - id: partner_respawn
@@ -56,167 +52,63 @@ MonoBehaviour:
   - id: partner_shot
     clip: {fileID: 8300000, guid: 7babfb83103bc464b9bff944eac9e950, type: 3}
   - id: petrify
-    clip: {fileID: 8300000, guid: e56482ba34043449badce3a97b064940, type: 3}
+    clip: {fileID: 8300000, guid: df1f5188ba75f41209736a51d57a6010, type: 3}
   - id: pfand
-    clip: {fileID: 8300000, guid: ac08fb715289e4bc0913fefece8794dd, type: 3}
+    clip: {fileID: 8300000, guid: b2ee822f528a449b68084f5a83313c46, type: 3}
   - id: phase2
-    clip: {fileID: 8300000, guid: 89bf42fe66df64ed482fbed7dfacef8f, type: 3}
+    clip: {fileID: 8300000, guid: feff7aec563874cdd834c66139dc89be, type: 3}
   - id: pickup_xp
     clip: {fileID: 8300000, guid: 45aaebbe227a34a4ebba0f64c66b653a, type: 3}
   - id: pistol
-    clip: {fileID: 8300000, guid: 3fe10fbc131d94c308993bd22207ea00, type: 3}
+    clip: {fileID: 8300000, guid: 01e63c4a261124b2797bf7a795801b57, type: 3}
   - id: reroll
-    clip: {fileID: 8300000, guid: a002b847969624770b69fe7d1a07921f, type: 3}
+    clip: {fileID: 8300000, guid: 748963a19397f44c194bba47d8b1b00e, type: 3}
   - id: scratch
-    clip: {fileID: 8300000, guid: 6bd791fe621a744379ca8ffca8fef7b9, type: 3}
+    clip: {fileID: 8300000, guid: c19ea33ed66d740a98389b82c6e70425, type: 3}
   - id: second
-    clip: {fileID: 8300000, guid: 0a752fd89bef34373906087a84364d23, type: 3}
+    clip: {fileID: 8300000, guid: eab3ab9bced214fb9af705c004647a1a, type: 3}
   - id: shatter
-    clip: {fileID: 8300000, guid: 925b05b851f9c4eafbe984b2148b7b26, type: 3}
+    clip: {fileID: 8300000, guid: 815f7a56f5fd24454b9d12e7e9071cda, type: 3}
   - id: shield_break
     clip: {fileID: 8300000, guid: 830b05a92edf34ba9a10f24890969c4c, type: 3}
   - id: split
     clip: {fileID: 8300000, guid: 9460eb4fe657f44b6a03e3c57ce304eb, type: 3}
   - id: switch
-    clip: {fileID: 8300000, guid: 75c893c93f6c8442db954219c1d18c89, type: 3}
+    clip: {fileID: 8300000, guid: feedfbd3d1e114b8fa160ca46624d140, type: 3}
   - id: throw
-    clip: {fileID: 8300000, guid: 7630dac9eb57540e1a835ac98814d1bc, type: 3}
+    clip: {fileID: 8300000, guid: c49071f10ba05418588ff6e8b5ec855c, type: 3}
   - id: ui
-    clip: {fileID: 8300000, guid: 1142b67c2c1df4315861506335fa7f3d, type: 3}
+    clip: {fileID: 8300000, guid: 4d21d7da25641425081116008bfa0f46, type: 3}
   - id: ui_hover
     clip: {fileID: 8300000, guid: a8890e30f52b5440eb37116a87060c41, type: 3}
   - id: ult
-    clip: {fileID: 8300000, guid: a011299450cd04fc180636c3460ecdca, type: 3}
+    clip: {fileID: 8300000, guid: 30290cb42c448464d960ae7ef5ac1551, type: 3}
   - id: ultready
-    clip: {fileID: 8300000, guid: e99eb2681b5f141d0b880f0ffca4219f, type: 3}
+    clip: {fileID: 8300000, guid: 49aa32fe8bc004ffba4c9143e2b550a2, type: 3}
   - id: waveclear
-    clip: {fileID: 8300000, guid: b5d1c7e7716aa4da8a9fec11cdaac676, type: 3}
+    clip: {fileID: 8300000, guid: 0ffc96513a5af4580b3a0f0dc83bf746, type: 3}
   - id: waveshot
-    clip: {fileID: 8300000, guid: 5edf324af7f884453aa3755596b74130, type: 3}
+    clip: {fileID: 8300000, guid: 5be8ba0d7ded847dd99dd0bd2c70949f, type: 3}
   - id: wavestart
-    clip: {fileID: 8300000, guid: c1f85baae851b48b4935b15abbe75047, type: 3}
+    clip: {fileID: 8300000, guid: 745565376a15843aeb664977667e6169, type: 3}
   - id: whirl
-    clip: {fileID: 8300000, guid: 5836bd9da5c2a478885f0379302cf810, type: 3}
+    clip: {fileID: 8300000, guid: ab98cb8692de744abaf93fa94760e986, type: 3}
   - id: win
-    clip: {fileID: 8300000, guid: 44e0cbab479c74010ad02944426b8404, type: 3}
+    clip: {fileID: 8300000, guid: 2568c1b59775b46ab859083882bd1d8b, type: 3}
   Music:
   - bpm: 130
-    theme: bunker
-    track: warehouse
-    clip: {fileID: 8300000, guid: 6a2c0609e2c564678941a096024ae6a1, type: 3}
-    sidecar: {fileID: 4900000, guid: 80677d43a46ac42069a55504abe38f30, type: 3}
-  - bpm: 140
-    theme: bunker
-    track: warehouse
-    clip: {fileID: 8300000, guid: 6229a0f46043145ffb6e2f42899e5e37, type: 3}
-    sidecar: {fileID: 4900000, guid: cbe893e8d577e4bca8d2c22570f29af6, type: 3}
-  - bpm: 150
-    theme: bunker
-    track: warehouse
-    clip: {fileID: 8300000, guid: f2df32bbc14104ca38a236dcd689434f, type: 3}
-    sidecar: {fileID: 4900000, guid: d80bf76302e094b75b8a7e471a04cf68, type: 3}
-  - bpm: 160
-    theme: bunker
-    track: warehouse
-    clip: {fileID: 8300000, guid: 1a936bc60375a441c99b4cfcab3da3e2, type: 3}
-    sidecar: {fileID: 4900000, guid: 52753d225e7ce4dafaddcf8c1fd0427e, type: 3}
-  - bpm: 130
-    theme: bunker
-    track: deep
-    clip: {fileID: 8300000, guid: 77b2341e5e52945b9b22692e6b4d886a, type: 3}
-    sidecar: {fileID: 4900000, guid: 9659f1a5912be4f6092cac2b2514696c, type: 3}
-  - bpm: 140
-    theme: bunker
-    track: deep
-    clip: {fileID: 8300000, guid: 139a39b8136b5432d8fc18083aeeaf22, type: 3}
-    sidecar: {fileID: 4900000, guid: 04ee9a6f87c4247278dbf01e8671753b, type: 3}
-  - bpm: 150
-    theme: bunker
-    track: deep
-    clip: {fileID: 8300000, guid: 8f374f00806784210adc5119665acc84, type: 3}
-    sidecar: {fileID: 4900000, guid: 0b4d33be335b44c40a33bb9a17040037, type: 3}
-  - bpm: 160
-    theme: bunker
-    track: deep
-    clip: {fileID: 8300000, guid: c358c2d472a9544d59824d85f5f14433, type: 3}
-    sidecar: {fileID: 4900000, guid: daaaa27d061e942a79abd8b6396c3571, type: 3}
-  - bpm: 130
-    theme: bunker
-    track: industrial
-    clip: {fileID: 8300000, guid: 6f61b7be8359043ca8b8f8d65c2a1501, type: 3}
-    sidecar: {fileID: 4900000, guid: 1c434e30f2fe742ed8d80c2f33f4b185, type: 3}
-  - bpm: 140
-    theme: bunker
-    track: industrial
-    clip: {fileID: 8300000, guid: 1065b1a49fda645c19e2cfa45913f7a5, type: 3}
-    sidecar: {fileID: 4900000, guid: b0b25d62f24174be18f676320799231a, type: 3}
-  - bpm: 150
-    theme: bunker
-    track: industrial
-    clip: {fileID: 8300000, guid: 312cc23d8b56c4b5aa614332ece4e4aa, type: 3}
-    sidecar: {fileID: 4900000, guid: 9807ecb3c4f0f4c75a2b45cfb9b375d1, type: 3}
-  - bpm: 160
-    theme: bunker
-    track: industrial
-    clip: {fileID: 8300000, guid: 42357ec767ec348ed8590fdfb0d6a13a, type: 3}
-    sidecar: {fileID: 4900000, guid: 3850e98be31df4fe68ea9f62a7b7839c, type: 3}
-  - bpm: 130
-    theme: neon
-    track: trance
-    clip: {fileID: 8300000, guid: b70b404d1150a4c8db007ca34a18ab08, type: 3}
-    sidecar: {fileID: 4900000, guid: 8ccff1a19e9b24c4099d4ce0a65290e8, type: 3}
-  - bpm: 140
-    theme: neon
-    track: trance
-    clip: {fileID: 8300000, guid: 3a0a0a27a12064d42917975880e9d882, type: 3}
-    sidecar: {fileID: 4900000, guid: f64c932c721c44bd1a8879bf5e7d8553, type: 3}
-  - bpm: 150
-    theme: neon
-    track: trance
-    clip: {fileID: 8300000, guid: 5136a8a0ce2984993851deff1db4bc73, type: 3}
-    sidecar: {fileID: 4900000, guid: 47f7ccba61cac406bb5f60d39cdcbf03, type: 3}
-  - bpm: 160
-    theme: neon
-    track: trance
-    clip: {fileID: 8300000, guid: bb266ef17172d4610b618fd4e5278366, type: 3}
-    sidecar: {fileID: 4900000, guid: e309f2d42b4514a31ab4a8e9138cc30f, type: 3}
-  - bpm: 130
-    theme: neon
     track: hardhouse
-    clip: {fileID: 8300000, guid: 5e87ce4c7660744c5a9644b03c4b2122, type: 3}
-    sidecar: {fileID: 4900000, guid: 3f85e1c6ba4074a3ca77309d7d50f063, type: 3}
+    clip: {fileID: 8300000, guid: 8dc4e786b7f4746ed85b53a8c4529cd5, type: 3}
+    sidecar: {fileID: 4900000, guid: 3259ef326ff10428dad6032329f14b5f, type: 3}
   - bpm: 140
-    theme: neon
-    track: hardhouse
-    clip: {fileID: 8300000, guid: 2ef8655e794d545399983cedd522dba3, type: 3}
-    sidecar: {fileID: 4900000, guid: feb396f0e392f497e88956ece01841e4, type: 3}
+    track: trance
+    clip: {fileID: 8300000, guid: 3cce077cf97db4746ba1c2f7d9b0e4ad, type: 3}
+    sidecar: {fileID: 4900000, guid: 0c6358b102ede46d9b27ea3afca183fc, type: 3}
   - bpm: 150
-    theme: neon
-    track: hardhouse
-    clip: {fileID: 8300000, guid: 1379b078ebfbb4369bf318bd626ccc7a, type: 3}
-    sidecar: {fileID: 4900000, guid: 909dec90a79a74f0fbb09a8b0a87df4c, type: 3}
+    track: acid
+    clip: {fileID: 8300000, guid: 8b9ea6f73f5764fad803b6bd82176a92, type: 3}
+    sidecar: {fileID: 4900000, guid: e7dfb1f86548b48eab369d0ade5c3b60, type: 3}
   - bpm: 160
-    theme: neon
-    track: hardhouse
-    clip: {fileID: 8300000, guid: 5a758d0ef8cea42c7842c39bf2b92c43, type: 3}
-    sidecar: {fileID: 4900000, guid: 5d7c93d85d8c948c8b16a5cabdab7a3e, type: 3}
-  - bpm: 130
-    theme: neon
-    track: acid
-    clip: {fileID: 8300000, guid: f0dc16beb411d4277967816cf82ec92c, type: 3}
-    sidecar: {fileID: 4900000, guid: 89d9e2fb04691462ab170661769d99f9, type: 3}
-  - bpm: 140
-    theme: neon
-    track: acid
-    clip: {fileID: 8300000, guid: 102a277c5932b4d2987d76c5abae634c, type: 3}
-    sidecar: {fileID: 4900000, guid: c15631105409d4cab9c4e360d062b1e9, type: 3}
-  - bpm: 150
-    theme: neon
-    track: acid
-    clip: {fileID: 8300000, guid: e9f7068e062b64e42b86517b0b7775e4, type: 3}
-    sidecar: {fileID: 4900000, guid: aa4bac25a32c3438b958d69c7002ec34, type: 3}
-  - bpm: 160
-    theme: neon
-    track: acid
-    clip: {fileID: 8300000, guid: 4fa3b402e113f4092ab9cbc7136b9075, type: 3}
-    sidecar: {fileID: 4900000, guid: 1e61d77e41a8c4cc6b8a046851695239, type: 3}
+    track: hardtechno
+    clip: {fileID: 8300000, guid: 8a56e8435e1a0487a9d8cd2ddbffd5db, type: 3}
+    sidecar: {fileID: 4900000, guid: 9113c291509d34ac6b3ba545b9c87434, type: 3}

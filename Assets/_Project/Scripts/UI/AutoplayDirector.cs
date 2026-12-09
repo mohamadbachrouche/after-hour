@@ -94,9 +94,14 @@ namespace AfterHour.UI
             foreach (var src in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
             {
                 if (src.isPlaying) playing++;
-                if (src.loop && src.isPlaying && src.clip != null) music = src.clip.name;   // the music source is the only looping one
             }
-            Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} music={music} phase={Arena.Phase}");
+            var ad = FindFirstObjectByType<AfterHour.Audio.AudioDirector>();
+            if (ad != null && ad.Music.Playing)
+            {
+                var mp = ad.Music.Clock.Current;
+                music = $"{AfterHour.Audio.AudioLibrary.TrackNameOf(ad.Music.CurrentBpm)}@{ad.Music.CurrentBpm} level={ad.Music.Level:F2} part={mp.PartName}({mp.PartKind}) beat={mp.Beat:F1}{(ad.Music.OriginalTempo ? " orig" : "")}";
+            }
+            Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} music={music} sfxPlayed={ad?.PlayCount} phase={Arena.Phase}");
         }
 
         /// <summary>Gives the run a build roughly matching wave n, then starts that wave.</summary>

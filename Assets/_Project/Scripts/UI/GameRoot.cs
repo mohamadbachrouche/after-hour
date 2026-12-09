@@ -97,6 +97,7 @@ namespace AfterHour.UI
                 Audio = new GameObject("Audio").AddComponent<AfterHour.Audio.AudioDirector>();
                 Audio.transform.SetParent(transform, false);
                 Audio.Bind(Arena);
+                WireMusic();
             }
 
             EnsureEventSystem();
@@ -114,10 +115,37 @@ namespace AfterHour.UI
             }
         }
 
+        // the light show reads the music position from the audio layer (OriginalStage.Music); without audio it uses its own clock
+        AfterHour.Art.Original.OriginalStage _stage;
+
+        void WireMusic()
+        {
+            if (Audio == null || Art == null) return;
+            _stage = Art.GetComponentInChildren<AfterHour.Art.Original.OriginalStage>();
+            if (_stage != null) _stage.Music = Audio.SampleMusic;
+        }
+
+        /// <summary>
+        /// Original Tempo: the tempo of the playing track becomes the HUD BPM and the game tempo eases towards it
+        /// (ClubScene.updateTempo: tempo += (target - tempo) * min(1, dt / 1.5 s)).
+        /// </summary>
+        void FollowMusicTempo()
+        {
+            if (Audio == null || Arena == null) return;
+            if (_stage == null) WireMusic();
+            var m = Audio.Music;
+            if (!m.Playing || !m.OriginalTempo || Arena.Phase == RunPhase.Title) return;
+            Settings.LiveBpm = m.CurrentBpm;
+            float target = Arena.TempoForBpm(m.CurrentBpm);
+            Arena.Tempo += (target - Arena.Tempo) * Mathf.Min(1f, Time.unscaledDeltaTime / 1.5f);
+        }
+
         /// <summary>Applies Settings that influence a new run: tempo from the difficulty BPM and the solo toggle.</summary>
         void ApplyStartSettings()
         {
             if (Arena == null) return;
+            // setTempo: the audio layer decides the tempo first (Original Tempo picks a random track) so the run starts at it
+            if (Audio != null) { int b = Audio.Music.PrepareRun(Settings.OriginalTempo, Settings.FixedBpm); if (Settings.OriginalTempo) Settings.LiveBpm = b; }
             Arena.Tempo = Arena.TempoForBpm(Settings.Bpm);
             if (Arena.Run != null) Arena.Run.BpmPreset = Settings.Bpm;
             var flow = Arena.Get<AfterHour.Items.RunFlow>();
@@ -142,6 +170,7 @@ namespace AfterHour.UI
 
         void Update()
         {
+            FollowMusicTempo();
             if (Arena == null || Autoplay) return;
             var body = Arena.Get<IPlayerInfo>()?.Body;
             if (body == null || body == _brainBody) return;

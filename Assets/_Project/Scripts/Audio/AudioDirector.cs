@@ -1,29 +1,35 @@
+using System.Collections.Generic;
+using AfterHour.Art.Original;
+using AfterHour.Boss;
 using AfterHour.Core;
 using UnityEngine;
 
 namespace AfterHour.Audio
 {
     /// <summary>
-    /// Entry point of the audio layer. The shell adds it to a GameObject and calls <see cref="Bind"/>
-    /// with the arena. It turns <c>arena.Events.CueRaised</c>, phase and wave events into one-shot SFX
-    /// through a small pool of AudioSources (per-sound voice limit, minimum gap, pitch jitter, no
-    /// allocations per play), owns the <see cref="MusicPlayer"/> and exposes the beat clock.
-    /// Listens only; never changes the simulation. Mutes itself while Time.timeScale is far above 1
-    /// (ML training / fast simulation) so nothing machine-guns.
+    /// Entry point of the audio layer. The shell adds it to a GameObject and calls <see cref="Bind"/> with the arena.
+    /// It turns <c>arena.Events.CueRaised</c>, phase and level-up events into Philipp's rendered one-shot SFX
+    /// (the same sound at the same call sites as his <c>sfx('name')</c> calls) through a pool of AudioSources
+    /// (per-sound rate limit = his MIN_GAP, no allocations per play), owns the <see cref="MusicPlayer"/> and reports the
+    /// music position to the light show. Listens only; never changes the simulation. Silent while Time.timeScale is far
+    /// above 1 (ML training / fast simulation) so nothing machine-guns.
+    /// Cues that need context are refined here: EnemyHit on the boss is <c>bosshit</c>, a whirl swing plays <c>whirl</c>
+    /// instead of <c>katana</c>, the Subwoofer cue also fires for every small blast and only the wave shot / Subwoofer
+    /// ability sound, the boss-coffin cue sounds only when he leaves it, his death only on the last wave sounds.
     /// </summary>
     public sealed class AudioDirector : MonoBehaviour
     {
         public const int PoolSize = 24;
-        const float PitchJitter = 0.05f;
         const float ArenaWidthPx = 640f;   // TODO(config): sim arena width in px (web game: 640)
-        const float PanAmount = 0.5f;
+        const float PanAmount = 0.5f;      // Unity-only sounds only; the original is mono / centred
         const float MaxTimeScale = 1.5f;
-        const float DedupeGapSeconds = 0.12f;   // same sound from two sources (cue + event) within this window plays once
 
         public MusicPlayer Music { get; private set; }
+        /// <summary>Beat clock of the playing track.</summary>
         public MusicClock Clock => Music != null ? Music.Clock : null;
-        /// <summary>Section of the playing music for the lights (kind + progress).</summary>
-        public SectionInfo CurrentSection => Music != null ? Music.CurrentSection : default;
+
+        /// <summary>The music position for the light show (<c>OriginalStage.Music</c>): Running = false before the first run start.</summary>
+        public MusicPos SampleMusic() => Music != null ? Music.Sample() : default;
 
         Arena _arena;
         AudioLibrary _lib;
@@ -32,7 +38,15 @@ namespace AfterHour.Audio
         float[] _poolStart, _poolEnd;
         AudioClip[] _clips;          // by SfxMap slot
         float[] _lastPlay;           // by slot (unscaled seconds)
-        int _slotWin, _slotGameOver, _slotLevelUp, _slotWaveStart, _slotWaveClear, _slotPhase2;
+        int _slotWin, _slotGameOver, _slotSecond, _slotWhirl, _slotKatana, _slotBosshit, _slotWaveshot, _slotPetrify, _slotCoffin;
+        System.Random _jitter = new System.Random(7);
+
+        // cues whose sound depends on what the same call does next: played at the end of the frame
+        bool _katanaPending, _katanaWhirl; float _katanaX;
+        readonly List<Vector2> _subPending = new List<Vector2>();
+        bool _lastHitBoss;
+        /// <summary>Sounds played since the start (tests / the probe).</summary>
+        public int PlayCount { get; private set; }
 
         // ---- settings (static hook, see AudioPrefs) -------------------------------------------------
         public static void SetMusicVolume(float v) => AudioPrefs.SetMusicVolume(v);
@@ -46,9 +60,9 @@ namespace AfterHour.Audio
             _clips = new AudioClip[n];
             _lastPlay = new float[n];
             for (int i = 0; i < n; i++) { _lastPlay[i] = -10f; if (_lib != null) _clips[i] = _lib.FindSfx(SfxMap.Defs[i].Id); }
-            _slotWin = SfxMap.SlotOf("win"); _slotGameOver = SfxMap.SlotOf("gameover");
-            _slotLevelUp = SfxMap.SlotOf("levelup"); _slotWaveStart = SfxMap.SlotOf("wavestart");
-            _slotWaveClear = SfxMap.SlotOf("waveclear"); _slotPhase2 = SfxMap.SlotOf("phase2");
+            _slotWin = SfxMap.SlotOf("win"); _slotGameOver = SfxMap.SlotOf("gameover"); _slotSecond = SfxMap.SlotOf("second");
+            _slotWhirl = SfxMap.SlotOf("whirl"); _slotKatana = SfxMap.SlotOf("katana"); _slotBosshit = SfxMap.SlotOf("bosshit");
+            _slotWaveshot = SfxMap.SlotOf("waveshot"); _slotPetrify = SfxMap.SlotOf("petrify"); _slotCoffin = SfxMap.SlotOf("coffin");
 
             _pool = new AudioSource[PoolSize];
             _poolSlot = new int[PoolSize]; _poolStart = new float[PoolSize]; _poolEnd = new float[PoolSize];
@@ -65,7 +79,11 @@ namespace AfterHour.Audio
             mgo.transform.SetParent(transform, false);
             mgo.AddComponent<AudioSource>();
             Music = mgo.AddComponent<MusicPlayer>();
+            AudioPrefs.SfxVolumeSet += OnSfxVolumeSet;
         }
+
+        // settings slider test sound (set-sfxvol 'input': SFX.play('hit') when the volume is above 0)
+        void OnSfxVolumeSet(float v) { if (v > 0f) Play(SfxMap.SlotOf("hit"), ArenaWidthPx * 0.5f); }
 
         /// <summary>Connects to an arena (call once from the shell; calling again re-binds).</summary>
         public void Bind(Arena arena)
@@ -76,10 +94,10 @@ namespace AfterHour.Audio
             var e = _arena.Events;
             e.CueRaised += OnCue;
             e.PhaseChanged += OnPhase;
-            e.WaveStarted += OnWaveStarted;
-            e.WaveCleared += OnWaveCleared;
             e.LevelUp += OnLevelUp;
-            e.BossPhaseChanged += OnBossPhase;
+            e.DamageDealt += OnDamage;
+            e.AttackFx += OnAttackFx;
+            e.BlastStarted += OnBlast;
             Music.Bind(arena, _lib);
         }
 
@@ -89,20 +107,62 @@ namespace AfterHour.Audio
             var e = _arena.Events;
             e.CueRaised -= OnCue;
             e.PhaseChanged -= OnPhase;
-            e.WaveStarted -= OnWaveStarted;
-            e.WaveCleared -= OnWaveCleared;
             e.LevelUp -= OnLevelUp;
-            e.BossPhaseChanged -= OnBossPhase;
+            e.DamageDealt -= OnDamage;
+            e.AttackFx -= OnAttackFx;
+            e.BlastStarted -= OnBlast;
             _arena = null;
         }
 
-        void OnDestroy() { Unbind(); }
+        void OnDestroy() { Unbind(); AudioPrefs.SfxVolumeSet -= OnSfxVolumeSet; }
 
         // ---- event handlers --------------------------------------------------------------------------
         void OnCue(Cue cue, Vector2 at)
         {
-            int slot = _cueSlots[(int)cue];
-            if (slot >= 0) Play(slot, at.x);
+            switch (cue)
+            {
+                case Cue.KatanaSlash: _katanaPending = true; _katanaWhirl = false; _katanaX = at.x; return;   // whirl or not: AttackFx follows
+                case Cue.Subwoofer: _subPending.Add(at); return;                                               // a Blast may follow: see OnBlast
+                case Cue.EnemyHit: Play(_lastHitBoss ? _slotBosshit : SfxMap.SlotOf("hit"), at.x); return;     // damageBoss: bosshit
+                case Cue.KatanaHit: Play(SfxMap.SlotOf("crit"), at.x); return;                                  // crit (also on the boss)
+                case Cue.BossCoffin:                                                                            // only when he leaves the coffin
+                    if (_arena != null && _arena.Get<BossDirector>()?.Decor == BossDecor.Leaving) Play(_slotCoffin, at.x);
+                    return;
+                case Cue.BossDeath:                                                                             // petrify on the last wave; the others flee
+                    if (_arena != null && _arena.Run.Wave == _arena.Config.Waves.totalWaves && !_arena.Run.Endless) Play(_slotPetrify, at.x);
+                    return;
+                case Cue.WaveClear:                                                                             // the win plays 'win' only
+                    if (_arena != null && _arena.Phase == RunPhase.Win && !_arena.Run.Endless) return;
+                    break;
+            }
+            string id = SfxMap.IdFor(cue);
+            if (id != null) Play(SfxMap.SlotOf(id), at.x);
+        }
+
+        void OnDamage(SimEntity victim, DamageInfo hit, float applied) { _lastHitBoss = victim is HostileBody hb && hb.IsBoss; }
+
+        void OnAttackFx(string id, Vector2 a, Vector2 b) { if (id == "katana_whirl") _katanaWhirl = true; }
+
+        // Combat.Blast raises the Subwoofer cue right before BlastStarted at the same centre: that one is the blast's own (echo,
+        // Drop the Bass, stagedive, surf, second life ...), silent in the original. Pulses of the Subwoofer ability are blasts too.
+        void OnBlast(Vector2 c, float r, float dur, bool big, string kind)
+        {
+            for (int i = _subPending.Count - 1; i >= 0; i--)
+                if ((_subPending[i] - c).sqrMagnitude < 1e-6f) { _subPending.RemoveAt(i); return; }
+        }
+
+        void LateUpdate()
+        {
+            if (_katanaPending)
+            {
+                _katanaPending = false;
+                Play(_katanaWhirl ? _slotWhirl : _slotKatana, _katanaX);
+            }
+            if (_subPending.Count > 0)
+            {
+                for (int i = 0; i < _subPending.Count; i++) Play(_slotWaveshot, _subPending[i].x);
+                _subPending.Clear();
+            }
         }
 
         void OnPhase(RunPhase from, RunPhase to)
@@ -111,26 +171,10 @@ namespace AfterHour.Audio
             else if (to == RunPhase.Win) Play(_slotWin, ArenaWidthPx * 0.5f);
         }
 
-        void OnWaveStarted(int w) => Play(_slotWaveStart, ArenaWidthPx * 0.5f);
-        void OnWaveCleared(int w) => Play(_slotWaveClear, ArenaWidthPx * 0.5f);
-        void OnLevelUp(int l) => Play(_slotLevelUp, ArenaWidthPx * 0.5f);
-        void OnBossPhase(int p) { if (p >= 2) Play(_slotPhase2, ArenaWidthPx * 0.5f); }
-
-        // cue -> slot table, built once for all instances (read-only afterwards)
-        static readonly int[] _cueSlots = BuildCueSlots();
-        static int[] BuildCueSlots()
-        {
-            var cues = (Cue[])System.Enum.GetValues(typeof(Cue));
-            int max = 0;
-            for (int i = 0; i < cues.Length; i++) if ((int)cues[i] > max) max = (int)cues[i];
-            var t = new int[max + 1];
-            for (int i = 0; i < t.Length; i++) t[i] = -1;
-            for (int i = 0; i < cues.Length; i++) t[(int)cues[i]] = SfxMap.SlotOf(SfxMap.IdFor(cues[i]));
-            return t;
-        }
+        void OnLevelUp(int l) => Play(_slotSecond, ArenaWidthPx * 0.5f);   // gainXp plays 'second' on every level-up
 
         // ---- playback --------------------------------------------------------------------------------
-        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning). For UI / shell use.</summary>
+        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning Unity-only sounds). For UI / shell use.</summary>
         public void PlayId(string id, float simX = ArenaWidthPx * 0.5f)
         {
             int slot = SfxMap.SlotOf(id);
@@ -143,12 +187,11 @@ namespace AfterHour.Audio
             var clip = _clips[slot];
             if (clip == null || Time.timeScale > MaxTimeScale) return;
             float vol = AudioPrefs.SfxVolume;
-            if (vol <= 0f) return;
+            if (vol <= 0f) return;   // SFX.setEnabled(false)
 
             var def = SfxMap.Defs[slot];
             float now = Time.unscaledTime;
-            float gap = Mathf.Max(def.MinGapMs * 0.001f, DedupeGapSeconds * 0.5f);
-            if (now - _lastPlay[slot] < gap) return;
+            if (def.MinGapMs > 0 && now - _lastPlay[slot] < def.MinGapMs * 0.001f) return;   // SFX.play MIN_GAP
             _lastPlay[slot] = now;
 
             // voice allocation: free voice if the per-sound limit allows, else steal the oldest of this sound
@@ -169,25 +212,15 @@ namespace AfterHour.Audio
             else if (free >= 0) v = free;
             else v = oldestAny;
 
-            float pitch = 1f + (Hash(now, slot) - 0.5f) * 2f * PitchJitter;
+            float pitch = def.Jitter > 0f ? 1f + ((float)_jitter.NextDouble() - 0.5f) * 2f * def.Jitter : 1f;
             var s = _pool[v];
             s.clip = clip;
             s.pitch = pitch;
             s.volume = vol * def.Gain;
-            s.panStereo = Mathf.Clamp((simX / ArenaWidthPx - 0.5f) * 2f, -1f, 1f) * PanAmount;
+            s.panStereo = def.Orig ? 0f : Mathf.Clamp((simX / ArenaWidthPx - 0.5f) * 2f, -1f, 1f) * PanAmount;
             s.Play();
             _poolSlot[v] = slot; _poolStart[v] = now; _poolEnd[v] = now + clip.length / pitch;
-        }
-
-        // presentation-only jitter: a cheap deterministic hash (the sim RNG is off limits for audio)
-        static float Hash(float t, int slot)
-        {
-            unchecked
-            {
-                uint h = (uint)(t * 1000f) * 2654435761u ^ (uint)(slot + 1) * 40503u;
-                h ^= h >> 13; h *= 1274126177u; h ^= h >> 16;
-                return (h & 0xFFFF) / 65535f;
-            }
+            PlayCount++;
         }
     }
 }
