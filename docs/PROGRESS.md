@@ -29,7 +29,7 @@
 - Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress (parallel Sonnet workers in git worktrees under .claude/worktrees, branches worktree-agent-*)
-- Characters + toon shader · Club environment · Lighting/VFX/post · UI style.
+- Lighting/VFX/post · UI style · Props art.
 - Then: screenshot tour worker (all screens EN/DE, each vampire type, elite, boss, shop, level-up, chest, intermission, pause, win, game over, settings), benchmark (wave 1 + wave 30 via `-afterhourBenchmark`), polish/perf (m10), report (m11).
 
 ## Exact next step
@@ -51,7 +51,8 @@
 | Audio: synthesised music per BPM + SFX + AudioDirector | sonnet | running |
 | AI partner (scripted brain, F/G/H) | sonnet | done, merged (10 EditMode tests) |
 | Localization EN/DE | sonnet | done, merged (10 tests, 364 keys) |
-| Characters + toon shader | sonnet | running |
+| Characters + toon shader | sonnet | done, merged (7 Quaternius CC0 models, legacy anims) |
+| Props art (tokens, bullets, discs, chest) | sonnet | running |
 | Club environment | sonnet | done, merged (procedural, no external assets) |
 | Lighting, VFX, post | sonnet | running |
 | UI style pass | sonnet | running |
