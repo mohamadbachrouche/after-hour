@@ -11,3 +11,6 @@ All models by **Quaternius** (https://quaternius.com), licence **CC0 1.0**, sour
 Business Man (player), SWAT (partner), Hoodie Character (raver), Punk (glowstick raver), Adventurer (thrower),
 Zombie (tank), Man in Suit (boss Bvici). Recoloured with the project's own toon shader; sunglasses, glowsticks,
 bottle, headphones, cape and guns are procedural.
+
+## Small props (Graphics pass, `Assets/_Project/Scripts/Art/Props/`)
+Pfand token, tracers, wave shot, vinyl disc, bottle, shards and chest are procedural (primitives + generated meshes), no third-party assets.
