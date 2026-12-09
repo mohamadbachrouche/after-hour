@@ -93,6 +93,9 @@ namespace AfterHour.UI
         static void LoadUnityTables()
         {
             _unityTried = true;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return;   // WaitForCompletion is not supported on WebGL: the bundled CSV copy (Resources) serves every string
+#else
             try
             {
                 var init = LocalizationSettings.InitializationOperation;
@@ -107,6 +110,7 @@ namespace AfterHour.UI
                 _unityOk = false;
                 Debug.LogWarning("[AfterHour] Unity string tables unavailable, using CSV fallback: " + e.Message);
             }
+#endif
         }
 
         static void ApplyLocale(string lang)
