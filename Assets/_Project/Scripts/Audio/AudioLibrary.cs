@@ -68,14 +68,14 @@ namespace AfterHour.Audio
 
     /// <summary>
     /// ScriptableObject (Resources/AudioLibrary) listing every generated clip: SFX by id and the
-    /// music loops with their sidecar JSON by BPM and club theme (Bunker techno set + the overnight Neon set). Built by the editor tool in Audio/Editor so the
+    /// music loops with their sidecar JSON by club theme, track and BPM preset (2 themes x 3 tracks x 4 BPMs). Built by the editor tool in Audio/Editor so the
     /// runtime needs no AssetDatabase and the clips are included in builds.
     /// </summary>
     public sealed class AudioLibrary : ScriptableObject
     {
         [Serializable] public struct SfxEntry { public string id; public AudioClip clip; }
-        /// <summary>One music loop. <c>theme</c> is "neon" for the overnight tracks (Music/Neon/), "" for the Bunker techno set.</summary>
-        [Serializable] public struct MusicEntry { public int bpm; public string theme; public AudioClip clip; public TextAsset sidecar; }
+        /// <summary>One music loop: a track of a club theme ("bunker" / "neon") rendered at one BPM preset.</summary>
+        [Serializable] public struct MusicEntry { public int bpm; public string theme; public string track; public AudioClip clip; public TextAsset sidecar; }
 
         public List<SfxEntry> Sfx = new List<SfxEntry>();
         public List<MusicEntry> Music = new List<MusicEntry>();
@@ -100,21 +100,34 @@ namespace AfterHour.Audio
             return id != null && _sfxById.TryGetValue(id, out var c) ? c : null;
         }
 
-        public const string NeonTheme = "neon";
+        public const string NeonTheme = "neon", BunkerTheme = "bunker";
 
-        /// <summary>Bunker (default) track for a BPM preset.</summary>
-        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar) => TryGetMusic(bpm, "", out clip, out sidecar);
+        /// <summary>The three selectable tracks of each club theme (files Music/&lt;Theme&gt;/&lt;track&gt;_&lt;bpm&gt;.ogg).</summary>
+        public static readonly string[] BunkerTracks = { "warehouse", "deep", "industrial" };
+        public static readonly string[] NeonTracks = { "trance", "hardhouse", "acid" };
+        public static string[] TracksOf(string theme) => theme == NeonTheme ? NeonTracks : BunkerTracks;
+        /// <summary>Default track per theme: the one the default difficulty (140) played before tracks were selectable.</summary>
+        public static string DefaultTrack(string theme) => TracksOf(theme)[0];
 
-        /// <summary>Track for a BPM preset and theme ("" = Bunker, "neon" = overnight set).</summary>
-        public bool TryGetMusic(int bpm, string theme, out AudioClip clip, out MusicSidecar sidecar)
+        /// <summary>Bunker default track for a BPM preset.</summary>
+        public bool TryGetMusic(int bpm, out AudioClip clip, out MusicSidecar sidecar) => TryGetMusic(bpm, BunkerTheme, null, out clip, out sidecar);
+
+        /// <summary>Track of a theme at a BPM preset; a missing track falls back to another track of that theme.</summary>
+        public bool TryGetMusic(int bpm, string theme, string track, out AudioClip clip, out MusicSidecar sidecar)
         {
-            theme = theme ?? "";
+            theme = string.IsNullOrEmpty(theme) ? BunkerTheme : theme;
+            int found = -1;
             for (int i = 0; i < Music.Count; i++)
             {
-                if (Music[i].bpm != bpm || (Music[i].theme ?? "") != theme) continue;
-                clip = Music[i].clip;
-                sidecar = Music[i].sidecar != null ? MusicSidecar.Parse(Music[i].sidecar.text) : MusicSidecar.Default(bpm);
-                return clip != null;
+                if (Music[i].bpm != bpm || Music[i].theme != theme || Music[i].clip == null) continue;
+                if (found < 0) found = i;
+                if (track == null || Music[i].track == track) { found = i; break; }
+            }
+            if (found >= 0)
+            {
+                clip = Music[found].clip;
+                sidecar = Music[found].sidecar != null ? MusicSidecar.Parse(Music[found].sidecar.text) : MusicSidecar.Default(bpm);
+                return true;
             }
             clip = null; sidecar = MusicSidecar.Default(bpm);
             return false;

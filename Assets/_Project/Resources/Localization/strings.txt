@@ -262,6 +262,12 @@ mod.unlock.raver_glow,New: Glow Raver,Neu: Leucht-Raver
 mod.unlock.raver_tank,New: Tank Raver,Neu: Tank-Raver
 mod.unlock.raver_thrower,New: Bottle Thrower,Neu: Flaschenwerfer
 mode.endless,ENDLESS MODE,ENDLOS-MODUS
+music.acid,Acid,Acid
+music.deep,Deep / hypnotic,Deep / hypnotisch
+music.hardhouse,Hard house,Hard House
+music.industrial,Industrial,Industrial
+music.trance,Trance,Trance
+music.warehouse,Warehouse,Warehouse
 over.new,New run,Neuer Run
 over.sub,Reached: wave {0} · Best: wave {1} cleared,Erreicht: Welle {0} · Bestleistung: Welle {1} geschafft
 over.title,You turned to dust,Du bist zu Staub zerfallen
@@ -290,8 +296,8 @@ set.solo,Play solo (no partner),Solo spielen (ohne Partner)
 set.style,Club style,Club-Stil
 set.style.bunker,Bunker (techno),Bunker (Techno)
 set.style.neon,Neon (original),Neon (Original)
-set.style.pending,applies on the title screen,gilt ab dem Titelbildschirm
 set.title,Settings,Einstellungen
+set.track,Track,Track
 shop.buy,Buy,Kaufen
 shop.close,Back [E],Zurück [E]
 shop.marks,Pfand tokens: {0},Pfandmarken: {0}
@@ -335,6 +341,7 @@ ui.difficulty,Difficulty,Schwierigkeit
 ui.language,Language: English,Sprache: Deutsch
 ui.none,—,—
 ui.quit,Quit,Beenden
+ui.menu,Main menu,Hauptmenü
 ui.settings,Settings,Einstellungen
 ui.start,New run,Neuer Run
 ui.tagline,The after-hour club is full of vampires. Dance. Shoot. Survive.,Der Club nach Feierabend ist voller Vampire. Tanzen. Schießen. Überleben.

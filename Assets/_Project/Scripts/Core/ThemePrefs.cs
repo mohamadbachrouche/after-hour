@@ -8,9 +8,9 @@ namespace AfterHour.Core
 
     /// <summary>
     /// Presentation-only setting (docs/ASSUMPTIONS.md A4/A14): which club theme the art and music layers use.
-    /// The preferred theme is persisted in PlayerPrefs ("afterhour.theme"); the active theme is fixed for one
-    /// scene lifetime (the club is built once at boot) and refreshed by <see cref="ApplyPreferred"/> when the shell
-    /// boots. Command line <c>-afterhourTheme neon|bunker</c> overrides the preference (screenshots, tests).
+    /// The preferred theme is persisted in PlayerPrefs ("afterhour.theme"). <see cref="Switch"/> changes it live:
+    /// it raises <see cref="Changed"/>, the shell rebuilds the art layer and the music player swaps the track set,
+    /// while the run keeps going. Command line <c>-afterhourTheme neon|bunker</c> overrides the preference (screenshots, tests).
     /// The simulation never reads it.
     /// </summary>
     public static class ThemePrefs
@@ -35,6 +35,18 @@ namespace AfterHour.Core
         public static bool IsNeon => Active == ClubTheme.Neon;
         /// <summary>True when the player picked another theme than the one on screen (applies on the next boot).</summary>
         public static bool Pending => Preferred != Active;
+
+        /// <summary>Raised after the active theme changed (live switch).</summary>
+        public static event Action Changed;
+
+        /// <summary>Saves the choice and, if it differs from the active theme, switches live.</summary>
+        public static void Switch(ClubTheme theme)
+        {
+            Preferred = theme;
+            if (Active == theme) return;
+            _active = theme;
+            Changed?.Invoke();
+        }
 
         /// <summary>Called by the shell before the art/audio layers are built.</summary>
         public static void ApplyPreferred() => _active = Preferred;

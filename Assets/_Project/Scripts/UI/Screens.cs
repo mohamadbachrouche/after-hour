@@ -460,10 +460,10 @@ namespace AfterHour.UI
         }
     }
 
-    /// <summary>Game over: wave reached, best, new run.</summary>
+    /// <summary>Game over: wave reached, best; new run, settings (difficulty / style / track) or back to the title.</summary>
     public sealed class GameOverScreen : UiScreen
     {
-        TextMeshProUGUI _title, _sub, _new;
+        TextMeshProUGUI _title, _sub, _new, _settings, _menu;
         protected override void Build(Transform canvas)
         {
             var o = FullOverlay(canvas, "GameOver", new Color(0.18f, 0.02f, 0.10f, 0.92f)); Root = o.gameObject;
@@ -473,7 +473,11 @@ namespace AfterHour.UI
             _title = ScreenParts.Ribbon(v, new Color(0.9f, 0.15f, 0.3f), 960, 150, 100);
             _sub = UiKit.Label(v, "", UiTheme.SizeH2, UiTheme.Text, TextAlignmentOptions.Center); UiKit.FixedSize(_sub.rectTransform, 1500, 64);
             UiKit.Gap(v, 14);
-            UiKit.MakeButton(v, "New", UiTheme.Button, () => Ctx.StartRun?.Invoke(), out _new, 620, 110, 46);
+            // after a run: start again, or first change difficulty / club style / track, or go back to the title
+            var row = UiKit.HBox(v, "Row", 22f);
+            UiKit.MakeButton(row, "New", UiTheme.Button, () => Ctx.StartRun?.Invoke(), out _new, 560, 110, 46);
+            UiKit.MakeButton(row, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 420, 110, 40);
+            UiKit.MakeButton(row, "Menu", UiTheme.ButtonGhost, () => Ctx.ToTitle?.Invoke(), out _menu, 420, 110, 40);
         }
         public override void Refresh()
         {
@@ -483,13 +487,15 @@ namespace AfterHour.UI
             UiKit.SetText(_title, Loc.T("over.title"));
             UiKit.SetText(_sub, Loc.T("over.sub", reached, Settings.BestWave));
             UiKit.SetText(_new, Loc.T("over.new"));
+            UiKit.SetText(_settings, Loc.T("ui.settings"));
+            UiKit.SetText(_menu, Loc.T("ui.menu"));
         }
     }
 
-    /// <summary>Win: all waves survived; continue endless or new run.</summary>
+    /// <summary>Win: all waves survived; continue endless, new run, settings or back to the title.</summary>
     public sealed class WinScreen : UiScreen
     {
-        TextMeshProUGUI _title, _sub, _endless, _new;
+        TextMeshProUGUI _title, _sub, _endless, _new, _settings, _menu;
         protected override void Build(Transform canvas)
         {
             var o = FullOverlay(canvas, "Win", new Color(0.04f, 0.14f, 0.10f, 0.92f)); Root = o.gameObject;
@@ -502,6 +508,9 @@ namespace AfterHour.UI
             var row = UiKit.HBox(v, "Row", 24f);
             UiKit.MakeButton(row, "Endless", UiTheme.Button, () => Ctx.Flow?.ContinueEndless(), out _endless, 520, 104, 42);
             UiKit.MakeButton(row, "New", UiTheme.ButtonGhost, () => Ctx.StartRun?.Invoke(), out _new, 520, 104, 42);
+            var row2 = UiKit.HBox(v, "Row2", 24f);
+            UiKit.MakeButton(row2, "Settings", UiTheme.ButtonGhost, () => Ctx.OpenSettings?.Invoke(), out _settings, 420, 90, 36);
+            UiKit.MakeButton(row2, "Menu", UiTheme.ButtonGhost, () => Ctx.ToTitle?.Invoke(), out _menu, 420, 90, 36);
         }
         public override void Refresh()
         {
@@ -509,13 +518,15 @@ namespace AfterHour.UI
             UiKit.SetText(_sub, Loc.T("win.sub", Ctx.Config.Waves.totalWaves, Ctx.Run.Marks));
             UiKit.SetText(_endless, Loc.T("win.endless"));
             UiKit.SetText(_new, Loc.T("win.new"));
+            UiKit.SetText(_settings, Loc.T("ui.settings"));
+            UiKit.SetText(_menu, Loc.T("ui.menu"));
         }
     }
 
     /// <summary>Settings overlay (from the title screen or pause): volumes, toggles, language, difficulty, solo, club style.</summary>
     public sealed class SettingsScreen : UiScreen
     {
-        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _lang, _solo, _style, _back;
+        TextMeshProUGUI _title, _musicL, _sfxL, _shake, _lights, _lang, _solo, _style, _track, _back;
         readonly TextMeshProUGUI[] _diff = new TextMeshProUGUI[4];
         readonly Image[] _diffImg = new Image[4];
         Image _shakeImg, _lightsImg, _soloImg;
@@ -536,7 +547,10 @@ namespace AfterHour.UI
             _shakeImg = UiKit.MakeButton(v, "Shake", UiTheme.ButtonGhost, () => { Settings.ScreenShake = !Settings.ScreenShake; Refresh(); }, out _shake, 760, 72, 32).GetComponent<Image>();
             _lightsImg = UiKit.MakeButton(v, "Lights", UiTheme.ButtonGhost, () => { Settings.Lights = !Settings.Lights; Refresh(); }, out _lights, 760, 72, 32).GetComponent<Image>();
             _soloImg = UiKit.MakeButton(v, "Solo", UiTheme.ButtonGhost, () => { Settings.PlaySolo = !Settings.PlaySolo; Refresh(); }, out _solo, 760, 72, 32).GetComponent<Image>();
-            UiKit.MakeButton(v, "Style", UiTheme.ButtonGhost, () => { Settings.Style = Settings.Style == AfterHour.Core.ClubTheme.Neon ? AfterHour.Core.ClubTheme.Bunker : AfterHour.Core.ClubTheme.Neon; Refresh(); }, out _style, 760, 72, 30);
+            // club style (switches live, also mid-run) + one of that style's three tracks (plays at the difficulty BPM)
+            var styleRow = UiKit.HBox(v, "StyleRow", 16f);
+            UiKit.MakeButton(styleRow, "Style", UiTheme.ButtonGhost, () => { Settings.Style = Settings.Style == AfterHour.Core.ClubTheme.Neon ? AfterHour.Core.ClubTheme.Bunker : AfterHour.Core.ClubTheme.Neon; Refresh(); }, out _style, 600, 72, 28);
+            UiKit.MakeButton(styleRow, "Track", UiTheme.ButtonGhost, () => { Settings.NextTrack(); Refresh(); }, out _track, 600, 72, 28);
             UiKit.MakeButton(v, "Lang", UiTheme.ButtonGhost, () => { Settings.Language = Settings.Language == "de" ? "en" : "de"; }, out _lang, 760, 72, 32);
             var row = UiKit.HBox(v, "Diff", 12f);
             for (int i = 0; i < 4; i++)
@@ -582,8 +596,8 @@ namespace AfterHour.UI
             UiKit.SetText(_lights, Loc.T("set.lights") + ": " + (Settings.Lights ? on : off)); _lightsImg.color = Settings.Lights ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             UiKit.SetText(_solo, Loc.T("set.solo") + ": " + (Settings.PlaySolo ? on : off)); _soloImg.color = Settings.PlaySolo ? UiTheme.ButtonGreen : UiTheme.ButtonDisabled;
             string style = Loc.T(Settings.Style == AfterHour.Core.ClubTheme.Neon ? "set.style.neon" : "set.style.bunker");
-            if (AfterHour.Core.ThemePrefs.Pending) style += " – " + Loc.T("set.style.pending");
             UiKit.SetText(_style, Loc.T("set.style") + ": " + style);
+            UiKit.SetText(_track, Loc.T("set.track") + ": " + Loc.T("music." + Settings.Track));
             UiKit.SetText(_lang, Loc.T("ui.language"));
             UiKit.SetText(_back, Loc.T("ui.back"));
             for (int i = 0; i < 4; i++)

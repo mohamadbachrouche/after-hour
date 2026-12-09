@@ -30,6 +30,8 @@ namespace AfterHour.Audio
         AudioLowPassFilter _lp;
         Arena _arena;
         AudioLibrary _lib;
+        string _selection;
+        static string CurrentTheme => ThemePrefs.IsNeon ? AudioLibrary.NeonTheme : AudioLibrary.BunkerTheme;
         State _state;
         int _bpm;
         float _duck, _duckTarget;
@@ -87,9 +89,11 @@ namespace AfterHour.Audio
             _bpm = bpm;
             MusicSidecar sc;
             AudioClip clip = null;
-            // club theme picks the set: Neon = overnight tracks (hard house / trance / acid / schranz), Bunker = techno
-            string theme = ThemePrefs.IsNeon ? AudioLibrary.NeonTheme : "";
-            if (_lib != null) _lib.TryGetMusic(bpm, theme, out clip, out sc); else sc = MusicSidecar.Default(bpm);
+            // club theme picks the set (Neon = overnight sounds, Bunker = techno), the player picks one of its 3 tracks,
+            // the difficulty picks the BPM version
+            string theme = CurrentTheme, track = AudioPrefs.Track(theme);
+            _selection = theme + "/" + track;
+            if (_lib != null) _lib.TryGetMusic(bpm, theme, track, out clip, out sc); else sc = MusicSidecar.Default(bpm);
             double start = UnityEngine.AudioSettings.dspTime + 0.1;
             _src.Stop();
             _src.pitch = 1f;
@@ -114,6 +118,8 @@ namespace AfterHour.Audio
                 // switching difficulty on the title screen swaps the track
                 int want = NearestPreset(_arena.Run.BpmPreset);
                 if (want != _bpm && (_arena.Phase == RunPhase.Title || _arena.Phase == RunPhase.Playing)) StartTrack(want);
+                // club style or track changed in the settings (also mid-run): swap right away, same tempo
+                else if (_selection != CurrentTheme + "/" + AudioPrefs.Track(CurrentTheme)) StartTrack(_bpm);
             }
 
             _duck = Mathf.MoveTowards(_duck, _duckTarget, dt / DuckFadeSeconds);

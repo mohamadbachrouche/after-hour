@@ -5,7 +5,7 @@ namespace AfterHour.Audio
 {
     /// <summary>
     /// Static settings hook for audio: music/SFX volume and the music on/off switch, persisted in
-    /// PlayerPrefs (keys afterhour.musicVol / afterhour.sfxVol / afterhour.musicOn).
+    /// PlayerPrefs (keys afterhour.musicVol / afterhour.sfxVol / afterhour.musicOn) and the chosen music track per club theme.
     /// Why static: the options UI and the AudioDirector are created by different parts of the shell
     /// and these are user settings, not simulation state (the simulation never reads them).
     /// </summary>
@@ -52,6 +52,19 @@ namespace AfterHour.Audio
         {
             Load(); _musicOn = on;
             PlayerPrefs.SetInt(KeyMusicOn, on ? 1 : 0); Changed?.Invoke();
+        }
+
+        /// <summary>Selected music track of a club theme ("bunker"/"neon"), PlayerPrefs afterhour.track.&lt;theme&gt;.</summary>
+        public static string Track(string theme)
+        {
+            var tracks = AudioLibrary.TracksOf(theme);
+            string t = PlayerPrefs.GetString("afterhour.track." + theme, AudioLibrary.DefaultTrack(theme));
+            return Array.IndexOf(tracks, t) >= 0 ? t : AudioLibrary.DefaultTrack(theme);
+        }
+
+        public static void SetTrack(string theme, string track)
+        {
+            PlayerPrefs.SetString("afterhour.track." + theme, track); Changed?.Invoke();
         }
 
         /// <summary>Forget the cached values (tests / after PlayerPrefs.DeleteAll).</summary>

@@ -16,8 +16,10 @@ namespace AfterHour.Tests.EditMode
         static readonly int[] Bpms = { 130, 140, 150, 160 };
         static string Root => Path.Combine(Application.dataPath, "_Project", "Audio");
 
-        static MusicSidecar Load(int bpm) =>
-            MusicSidecar.Parse(File.ReadAllText(Path.Combine(Root, "Music", $"club_{bpm}.json")));
+        // default (Bunker warehouse) sidecar of a BPM preset; every track shares the same arrangement
+        static MusicSidecar Load(int bpm) => Load("Bunker", "warehouse", bpm);
+        static MusicSidecar Load(string folder, string track, int bpm) =>
+            MusicSidecar.Parse(File.ReadAllText(Path.Combine(Root, "Music", folder, $"{track}_{bpm}.json")));
 
         /// <summary>The shipped Resources/AudioLibrary must index every clip, or the build is silent.</summary>
         [Test]
@@ -28,17 +30,18 @@ namespace AfterHour.Tests.EditMode
             int wavs = Directory.GetFiles(Path.Combine(Root, "Sfx"), "*.wav").Length;
             Assert.AreEqual(wavs, lib.Sfx.Count, "every SFX wav is in the library");
             foreach (var e in lib.Sfx) Assert.IsNotNull(e.clip, e.id);
-            foreach (int bpm in Bpms)
-                foreach (var theme in new[] { "", AudioLibrary.NeonTheme })
-                {
-                    Assert.IsTrue(lib.TryGetMusic(bpm, theme, out var clip, out var sc), $"music {bpm} theme '{theme}'");
-                    Assert.IsNotNull(clip);
-                    Assert.AreEqual(bpm, sc.bpm);
-                }
-            // the two sets are different recordings
-            lib.TryGetMusic(140, "", out var bunker, out _);
-            lib.TryGetMusic(140, AudioLibrary.NeonTheme, out var neon, out _);
-            Assert.AreNotSame(bunker, neon);
+            // 2 themes x 3 tracks x 4 BPM presets, all different clips
+            var seen = new System.Collections.Generic.HashSet<AudioClip>();
+            foreach (var theme in new[] { AudioLibrary.BunkerTheme, AudioLibrary.NeonTheme })
+                foreach (var track in AudioLibrary.TracksOf(theme))
+                    foreach (int bpm in Bpms)
+                    {
+                        Assert.IsTrue(lib.TryGetMusic(bpm, theme, track, out var clip, out var sc), $"music {theme}/{track}/{bpm}");
+                        Assert.AreEqual(bpm, sc.bpm, $"sidecar bpm {theme}/{track}/{bpm}");
+                        Assert.AreEqual(272, sc.totalBeats);
+                        Assert.IsTrue(seen.Add(clip), $"{theme}/{track}/{bpm} reuses another clip");
+                    }
+            Assert.AreEqual(24, seen.Count);
         }
 
         [Test]
@@ -130,27 +133,25 @@ namespace AfterHour.Tests.EditMode
             finally { UnityEngine.Object.DestroyImmediate(go); }
         }
 
+        /// <summary>Every music loop (2 themes x 3 tracks x 4 BPMs) is a 44.1 kHz stereo OGG whose length is the loop in its sidecar.</summary>
         [Test]
-        public void WavFilesAre44kStereo16Bit()
+        public void MusicLoopsAre44kStereoAndMatchSidecar()
         {
-            foreach (var sub in new[] { "", "Neon" })   // Bunker set + overnight Neon set
-            foreach (int bpm in Bpms)
-            {
-                var path = Path.Combine(Root, "Music", sub, $"club_{bpm}.wav");
-                Assert.IsTrue(File.Exists(path), path);
-                using (var f = File.OpenRead(path))
-                {
-                    var h = new byte[44];
-                    f.Read(h, 0, 44);
-                    Assert.AreEqual("RIFF", System.Text.Encoding.ASCII.GetString(h, 0, 4));
-                    Assert.AreEqual(2, BitConverter.ToInt16(h, 22), "channels");
-                    Assert.AreEqual(44100, BitConverter.ToInt32(h, 24), "rate");
-                    Assert.AreEqual(16, BitConverter.ToInt16(h, 34), "bits");
-                    Assert.Less(f.Length, 25 * 1024 * 1024, "under 25 MB");
-                    double seconds = (f.Length - 44) / (44100.0 * 4);
-                    Assert.AreEqual(Load(bpm).loopSeconds, seconds, 0.02);
-                }
-            }
+            foreach (var (folder, theme) in new[] { ("Bunker", AudioLibrary.BunkerTheme), ("Neon", AudioLibrary.NeonTheme) })
+                foreach (var track in AudioLibrary.TracksOf(theme))
+                    foreach (int bpm in Bpms)
+                    {
+                        string asset = $"Assets/_Project/Audio/Music/{folder}/{track}_{bpm}.ogg";
+                        Assert.IsTrue(File.Exists(Path.Combine(Root, "Music", folder, $"{track}_{bpm}.ogg")), asset);
+                        var clip = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>(asset);
+                        Assert.IsNotNull(clip, asset);
+                        Assert.AreEqual(44100, clip.frequency, asset);
+                        Assert.AreEqual(2, clip.channels, asset);
+                        var sc = Load(folder, track, bpm);
+                        Assert.AreEqual(bpm, sc.bpm, asset);
+                        Assert.AreEqual(272 * 60.0 / bpm, sc.loopSeconds, 0.02, asset);
+                        Assert.AreEqual(sc.loopSeconds, clip.length, 0.05, asset);
+                    }
         }
 
         [Test]

@@ -32,6 +32,40 @@ namespace AfterHour.Tests.PlayMode
         [UnityTest] public IEnumerator Neon_BuildsOvernightClubAndMusic() => Run(ClubTheme.Neon);
         [UnityTest] public IEnumerator Bunker_BuildsTechnoClubAndMusic() => Run(ClubTheme.Bunker);
 
+        /// <summary>Switching style mid-run rebuilds the art layer live: run keeps going, one visual per entity, no leftovers.</summary>
+        [UnityTest]
+        public IEnumerator SwitchMidRun_RebuildsArtAndKeepsRun()
+        {
+            ThemePrefs.Preferred = ClubTheme.Bunker;
+            Time.timeScale = 5f;
+            _go = new GameObject("GameRoot");
+            var root = _go.AddComponent<GameRoot>();
+            root.Autoplay = true;
+            root.Seed = 91;
+            yield return null;
+            yield return new WaitForSecondsRealtime(2.5f);
+            long ticks = root.Arena.TickCount;
+            foreach (var target in new[] { ClubTheme.Neon, ClubTheme.Bunker })
+            {
+                ThemePrefs.Switch(target);
+                yield return null; yield return null;            // destroyed objects are gone after the frame
+                yield return new WaitForSecondsRealtime(1f);
+                bool neon = target == ClubTheme.Neon;
+                Assert.AreEqual(target, ThemePrefs.Active);
+                Assert.AreEqual(neon, root.Art.GetComponentInChildren<AfterHour.Art.Club.Neon.ClubAnimator>(true) != null, "neon club after switch");
+                Assert.AreEqual(!neon, root.Art.GetComponentInChildren<AfterHour.Art.Club.ClubAnimator>(true) != null, "bunker club after switch");
+                Assert.AreEqual(1, _go.GetComponentsInChildren<AfterHour.Art.ArtDirector>(true).Length, "exactly one art layer");
+                foreach (var e in root.Arena.GetComponentsInChildren<SimEntity>())
+                {
+                    int vis = 0;
+                    foreach (Transform c in e.transform) { Assert.AreNotEqual("Visual(old)", c.name, "old visual left on " + e.name); if (c.name == "Visual") vis++; }
+                    Assert.LessOrEqual(vis, 1, "two visuals on " + e.name);
+                }
+                Assert.Greater(root.Arena.TickCount, ticks, "run keeps ticking");
+                ticks = root.Arena.TickCount;
+            }
+        }
+
         IEnumerator Run(ClubTheme theme)
         {
             ThemePrefs.Preferred = theme;
@@ -56,7 +90,8 @@ namespace AfterHour.Tests.PlayMode
             // music of the right set
             var src = root.Audio.Music.GetComponent<AudioSource>();
             Assert.IsNotNull(src.clip, "music clip");
-            Assert.IsTrue(AudioLibrary.Load().TryGetMusic(root.Audio.Music.CurrentBpm, neon ? AudioLibrary.NeonTheme : "", out var expected, out _));
+            string th = neon ? AudioLibrary.NeonTheme : AudioLibrary.BunkerTheme;
+            Assert.IsTrue(AudioLibrary.Load().TryGetMusic(root.Audio.Music.CurrentBpm, th, AudioPrefs.Track(th), out var expected, out _));
             Assert.AreSame(expected, src.clip, "music set follows the theme");
             Assert.IsTrue(src.isPlaying, "music playing");
 

@@ -36,8 +36,19 @@ namespace AfterHour.UI
             get => _lang;
             set { _lang = value == "de" ? "de" : "en"; PlayerPrefs.SetString(P + "lang", _lang); Changed?.Invoke(); }
         }
-        /// <summary>Club style (art + music theme); stored by <see cref="AfterHour.Core.ThemePrefs"/>, applied on the next boot.</summary>
-        public static AfterHour.Core.ClubTheme Style { get => AfterHour.Core.ThemePrefs.Preferred; set { AfterHour.Core.ThemePrefs.Preferred = value; Changed?.Invoke(); } }
+        /// <summary>Club style (art + music theme); stored by <see cref="AfterHour.Core.ThemePrefs"/>, switches live (also mid-run).</summary>
+        public static AfterHour.Core.ClubTheme Style { get => AfterHour.Core.ThemePrefs.Preferred; set { AfterHour.Core.ThemePrefs.Switch(value); Changed?.Invoke(); } }
+        static string ThemeKey => AfterHour.Core.ThemePrefs.IsNeon ? AfterHour.Audio.AudioLibrary.NeonTheme : AfterHour.Audio.AudioLibrary.BunkerTheme;
+        /// <summary>Selected music track of the active club style (one of three; the difficulty picks its BPM version).</summary>
+        public static string Track => AfterHour.Audio.AudioPrefs.Track(ThemeKey);
+        /// <summary>Cycles to the next of the three tracks of the active style; the music swaps right away.</summary>
+        public static void NextTrack()
+        {
+            var tracks = AfterHour.Audio.AudioLibrary.TracksOf(ThemeKey);
+            int i = System.Array.IndexOf(tracks, Track);
+            AfterHour.Audio.AudioPrefs.SetTrack(ThemeKey, tracks[(i + 1) % tracks.Length]);
+            Changed?.Invoke();
+        }
         public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
         static void Save(string k, float v) { PlayerPrefs.SetFloat(P + k, v); Changed?.Invoke(); }

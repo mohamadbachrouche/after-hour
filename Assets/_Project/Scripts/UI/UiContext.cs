@@ -16,7 +16,7 @@ namespace AfterHour.UI
     public sealed class UiContext
     {
         public Arena Arena;
-        public System.Action OpenSettings, StartRun, QuitRun;
+        public System.Action OpenSettings, StartRun, QuitRun, ToTitle;
         public GameConfig Config => Arena.Config;
         public IRunFlow Flow => Arena.Get<IRunFlow>();
         public IShopView Shop => Arena.Get<IShopView>();

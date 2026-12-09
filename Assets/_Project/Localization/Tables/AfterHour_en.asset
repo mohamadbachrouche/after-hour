@@ -1496,8 +1496,36 @@ MonoBehaviour:
     m_Localized: Neon (original)
     m_Metadata:
       m_Items: []
-  - m_Id: 155272822644738
-    m_Localized: applies on the title screen
+  - m_Id: 159516023840768
+    m_Localized: Acid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812288
+    m_Localized: Deep / hypnotic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812289
+    m_Localized: Hard house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812290
+    m_Localized: Industrial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812291
+    m_Localized: Trance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812292
+    m_Localized: Warehouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812293
+    m_Localized: Track
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159516044812294
+    m_Localized: Main menu
     m_Metadata:
       m_Items: []
   references:

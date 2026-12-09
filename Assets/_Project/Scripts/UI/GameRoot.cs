@@ -71,6 +71,8 @@ namespace AfterHour.UI
             Rig = cam.gameObject.GetComponent<CameraRig>() ?? cam.gameObject.AddComponent<CameraRig>();
             Rig.Attach(Arena);
 
+            CaptureRenderDefaults();
+            ThemePrefs.Changed += RebuildArt;
             Art = new GameObject("Art").AddComponent<ArtDirector>();
             Art.transform.SetParent(transform, false);
             Art.Attach(Arena, Rig);
@@ -121,6 +123,41 @@ namespace AfterHour.UI
             var es = new GameObject("EventSystem", typeof(EventSystem));
             es.AddComponent<InputSystemUIInputModule>();
         }
+
+        // ---- live club-theme switch -------------------------------------------------------------------
+        // Global render state the club lighting modules change (fog, ambient, sun); restored before the other
+        // theme is built so nothing of the previous club leaks into the new one.
+        bool _fog; FogMode _fogMode; float _fogDensity; Color _fogColor, _ambient; UnityEngine.Rendering.AmbientMode _ambientMode; Light _sun;
+
+        void CaptureRenderDefaults()
+        {
+            _fog = RenderSettings.fog; _fogMode = RenderSettings.fogMode; _fogDensity = RenderSettings.fogDensity; _fogColor = RenderSettings.fogColor;
+            _ambientMode = RenderSettings.ambientMode; _ambient = RenderSettings.ambientLight; _sun = RenderSettings.sun;
+        }
+
+        void RestoreRenderDefaults()
+        {
+            RenderSettings.fog = _fog; RenderSettings.fogMode = _fogMode; RenderSettings.fogDensity = _fogDensity; RenderSettings.fogColor = _fogColor;
+            RenderSettings.ambientMode = _ambientMode; RenderSettings.ambientLight = _ambient; RenderSettings.sun = _sun;
+        }
+
+        /// <summary>
+        /// Swaps the whole art layer (club, lights, post, VFX, character models) for the newly active theme while the
+        /// arena keeps running: the simulation, the run, the UI and the audio stay as they are (the music player swaps
+        /// its track set itself on the same event).
+        /// </summary>
+        void RebuildArt()
+        {
+            if (Arena == null || Art == null) return;
+            Art.Detach();
+            RestoreRenderDefaults();
+            Art = new GameObject("Art").AddComponent<ArtDirector>();
+            Art.transform.SetParent(transform, false);
+            Art.Attach(Arena, Rig);
+            Resources.UnloadUnusedAssets();   // procedural textures/meshes of the old club
+        }
+
+        void OnDestroy() { ThemePrefs.Changed -= RebuildArt; }
 
         void Update()
         {

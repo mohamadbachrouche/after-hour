@@ -1,7 +1,6 @@
 using AfterHour.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace AfterHour.UI
@@ -31,7 +30,7 @@ namespace AfterHour.UI
         public void Init(Arena arena)
         {
             Arena = arena;
-            _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, StartRun = StartRun, QuitRun = QuitRun };
+            _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, StartRun = StartRun, QuitRun = QuitRun, ToTitle = ToTitle };
             Loc.Fallback = _ctx.ConfigFallback;
 
             var cgo = new GameObject("Canvas", typeof(RectTransform));
@@ -56,22 +55,8 @@ namespace AfterHour.UI
             Settings.Changed += OnSettingsChanged;
             ApplyPhase();
             if (UiTour.Requested) UiTour.Attach(this);
-            if (_reopenSettings) { _reopenSettings = false; OpenSettings(); }
         }
 
-        // set before a theme reload so the player lands back in the settings screen they were using
-        static bool _reopenSettings;
-
-        /// <summary>
-        /// The club style is built once per scene. When the player picked another style, reload the scene as soon as
-        /// it is safe (title screen), so a running game is never thrown away.
-        /// </summary>
-        void ReloadForThemeIfPending()
-        {
-            if (!ThemePrefs.Pending || Arena.Phase != RunPhase.Title) return;
-            _reopenSettings = _settingsOpen;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
 
         /// <summary>Debug tour hooks (UiTour only).</summary>
         public void OpenSettingsForTour(bool open) { _settingsOpen = open; ApplyPhase(); }
@@ -94,6 +79,9 @@ namespace AfterHour.UI
             var f = _ctx.Flow;
             if (f != null) f.GameOver(); else Arena.SetPhase(RunPhase.Title);
         }
+
+        /// <summary>From game over / win back to the title screen (difficulty, style, continue).</summary>
+        void ToTitle() { _settingsOpen = false; Arena.SetPhase(RunPhase.Title); ApplyPhase(); }
 
         void OpenSettings() { _settingsOpen = true; ApplyPhase(); }
         void CloseSettings() { _settingsOpen = false; ApplyPhase(); }
@@ -119,7 +107,6 @@ namespace AfterHour.UI
         void Update()
         {
             if (Arena == null || !Arena.IsInitialised) return;
-            ReloadForThemeIfPending();
             _hud.Tick(Time.unscaledDeltaTime, Arena.Phase);
             if (Time.unscaledTime >= _nextRefresh) { _nextRefresh = Time.unscaledTime + 0.1f; RefreshVisible(); }
             HandleKeys();

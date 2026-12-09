@@ -60,6 +60,31 @@ namespace AfterHour.Art
             BuildNumberPool();
         }
 
+        /// <summary>
+        /// Takes the whole art layer down so another one (e.g. the other club theme) can be attached to the same,
+        /// still running arena: stops listening, removes every entity visual it created, then destroys itself (club,
+        /// lights, post volumes, VFX pools and the character pool live under this object).
+        /// </summary>
+        public void Detach()
+        {
+            if (_arena != null && _arena.Events != null) { _arena.Events.EntitySpawned -= OnSpawned; _arena.Events.EntityRemoved -= OnRemoved; _arena.Events.DamageDealt -= OnDamage; }
+            foreach (var kv in _handles)
+            {
+                if (kv.Key == null) continue;
+                var vis = kv.Key.transform.Find("Visual");
+                if (vis == null) continue;
+                vis.name = "Visual(old)";            // the new layer's lookups by name must not find it
+                vis.gameObject.SetActive(false);
+                Destroy(vis.gameObject);
+            }
+            _handles.Clear(); _flashing.Clear();
+            _arena = null;
+            // inactive at once: Destroy only happens at the end of the frame, and the next layer's modules search
+            // the scene (e.g. for a directional key light) while building
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+
         void OnDestroy()
         {
             if (_arena != null && _arena.Events != null) { _arena.Events.EntitySpawned -= OnSpawned; _arena.Events.EntityRemoved -= OnRemoved; _arena.Events.DamageDealt -= OnDamage; }

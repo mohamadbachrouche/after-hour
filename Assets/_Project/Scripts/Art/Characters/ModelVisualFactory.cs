@@ -55,13 +55,20 @@ namespace AfterHour.Art
         readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Stack<CharacterModel>> _pool = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.Stack<CharacterModel>>();
         readonly System.Collections.Generic.Dictionary<GameObject, CharacterModel> _models = new System.Collections.Generic.Dictionary<GameObject, CharacterModel>();
         Transform _poolRoot;
+        /// <summary>Parent of the (inactive) pool; set to the ArtDirector so the pool dies with the art layer (live theme switch).</summary>
+        public Transform PoolParent;
 
         static bool Pooled(string role) => role == CharacterModels.Raver || role == CharacterModels.RaverGlow || role == CharacterModels.RaverTank || role == CharacterModels.RaverThrower;
         static string PoolKey(string role, bool elite) => elite ? role + "+e" : role;
 
         Transform PoolRoot()
         {
-            if (_poolRoot == null) { var go = new GameObject("CharacterPool"); go.SetActive(false); Object.DontDestroyOnLoad(go); _poolRoot = go.transform; }
+            if (_poolRoot == null)
+            {
+                var go = new GameObject("CharacterPool"); go.SetActive(false);
+                if (PoolParent != null) go.transform.SetParent(PoolParent, false); else Object.DontDestroyOnLoad(go);
+                _poolRoot = go.transform;
+            }
             return _poolRoot;
         }
 
@@ -136,7 +143,7 @@ namespace AfterHour.Art
             var lib = CharacterLibrary.Load();
             if (lib == null || lib.Entries.Count == 0) { Debug.LogWarning("[AfterHour] CharacterLibrary missing (Tools > AfterHour > Build Character Library); using primitives."); return; }
             if (!ToonMaterials.Available) Debug.LogWarning("[AfterHour] AfterHour/Toon material templates missing; characters use fallback materials.");
-            var factory = new ModelVisualFactory(art.Factory, lib, arena);
+            var factory = new ModelVisualFactory(art.Factory, lib, arena) { PoolParent = art.transform };
             art.Factory = factory;
             // prewarm the pool so mid-wave spawns never instantiate skinned models
             factory.Prewarm(CharacterModels.Raver, false, 16); factory.Prewarm(CharacterModels.RaverGlow, false, 10);
