@@ -85,7 +85,17 @@ The same moments are captured once per style. Left: Neon, right: Bunker.
 
 ### 2.4 Shared UI style
 
-Both styles use the same UI, restyled to sit "between neon and bunker": graphite panels, magenta-red and cyan accents, and the chunky Lilita One font, kept from the first build. Rarity colours (common, rare, epic, legendary) stay recognisable on the dark panels. Layout and behaviour are the same in both styles; only the world behind the UI changes. <!-- TODO ui palette: insert hex values (panel graphite, accent magenta-red, accent cyan, text, rarity colours) from the UI worker -->
+Both styles use the same UI, restyled to sit "between neon and bunker": graphite panels, magenta-red and cyan accents, and the chunky Lilita One font, kept from the first build. Rarity colours (common, rare, epic, legendary) stay recognisable on the dark panels. Layout and behaviour are the same in both styles; only the world behind the UI changes.
+
+| Role | Colour | Used for |
+|---|---|---|
+| Panel | graphite `#2B2E38`, darker steel `#16171F` | menus, cards, HUD frames |
+| Overlay | `#07080C` at 90 % (game over with a red cast, win with a teal cast) | full-screen screens |
+| Primary button | red-magenta `#ED215C` | Start, Next wave, Back, New run |
+| Secondary button | dark steel `#40454F` with a cyan strip `#33E0FF` | Settings, Shop, Style, Track |
+| Toggle on / off | teal `#0A9988` / grey `#4D4D52` | Screen shake, Light show, Play solo |
+| Edges | magenta `#FF3880`, cyan `#33E0FF` | thin neon edge on panels and bars |
+| Unchanged | gold, health red, XP green, ability blue, rarity colours | semantic HUD values |
 
 ---
 
