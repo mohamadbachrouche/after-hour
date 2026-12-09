@@ -24,7 +24,7 @@ The web game *After Hour* (Phaser 3, ~5,200 lines) was rebuilt as a Unity 6 game
 
 **Size.** About 16,400 lines of C# gameplay and presentation code, plus 1,950 lines of tests. There are 8 JSON config files, 364 localization keys in EN and DE, 7 character models and 4 music loops.
 
-**Tests.** 122 EditMode tests and 12 PlayMode tests, all green. There are 0 compiler warnings in our code.
+**Tests.** 123 EditMode tests and 12 PlayMode tests, all green. There are 0 compiler warnings in our code.
 
 ---
 
@@ -193,7 +193,7 @@ In endless mode all events repeat every 10 waves. The intermission screen shows 
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **122 / 122 passed** | wave formula + bands + events + elites/traits (16) · stats, armour, XP curve, shop prices, rerolls, offers, interest, Pfand loss (41) · player helpers (12) · boss math (9) · partner (10) · audio sidecars/beat math/files (11) · localization: every key in EN + DE, every code key exists, Unity tables = CSV (10) · ML contract + independent arenas (11) |
+| EditMode | **123 / 123 passed** | wave formula + bands + events + elites/traits (16) · stats, armour, XP curve, shop prices, rerolls, offers, interest, Pfand loss (41) · player helpers (12) · boss math (9) · partner (10) · audio sidecars/beat math/files/clip index (12) · localization: every key in EN + DE, every code key exists, Unity tables = CSV (10) · ML contract + independent arenas (11) |
 | PlayMode | **12 / 12 passed** | bot plays waves 1–3 with shop + level-ups (93 kills, level 4) · boss wave 10 spawns and is beaten, chest follows · death → game over · same seed = same run · each ability: hypnose freezes, mist teleports + slows, subwoofer / ult / surf damage, bats bite, dash invulnerable · shell smoke test |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game (it also handles level-up, shop, chest, next wave and endless). `-afterhourUiTour` captures every screen. `-afterhourShowcase` lines up all types and elites. `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir` |
 | Build | works | `Builds/Mac/AfterHour.app` (Apple Silicon, ~111 MB) starts and plays; no errors in the player log |
