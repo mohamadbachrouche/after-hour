@@ -49,6 +49,8 @@ namespace AfterHour.UI
             if (Booted) return;
             Booted = true;
             foreach (var a in Environment.GetCommandLineArgs()) if (a == AutoplayFlag) Autoplay = true;
+            if (WebLaunch.Autoplay) Autoplay = true;   // WebGL: ?autoplay=1
+            WebLaunch.ApplyTheme();                    // WebGL: ?theme=neon|bunker
 
             var cfg = Config != null ? Config.Build() : GameConfig.Defaults();
             var go = new GameObject("Arena");
