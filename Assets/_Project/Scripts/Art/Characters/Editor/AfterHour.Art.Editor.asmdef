@@ -1,0 +1,7 @@
+{
+  "name": "AfterHour.Art.Editor",
+  "rootNamespace": "AfterHour.Art.Editor",
+  "references": ["AfterHour","glTFast","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}
