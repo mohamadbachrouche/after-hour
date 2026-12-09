@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+    <style>.box{fill:#f4f1fb;stroke:#6b4fbf;stroke-width:1.5;rx:8}.core{fill:#ece6ff;stroke:#4b2fa0;stroke-width:2}.pres{fill:#e8f7f4;stroke:#1f8a77;stroke-width:1.5}.cfg{fill:#fff6e0;stroke:#c08a12;stroke-width:1.5}.ml{fill:#f3f3f3;stroke:#888;stroke-dasharray:5 4;stroke-width:1.5}.t{font-weight:bold}.s{font-size:11px;fill:#444}line,path.l{stroke:#444;stroke-width:1.4;fill:none}</style>
+  </defs>
+  <!-- Config -->
+  <rect class="cfg" x="20" y="20" width="200" height="110" rx="8"/>
+  <text x="120" y="45" text-anchor="middle" class="t">Shared config (JSON)</text>
+  <text x="120" y="65" text-anchor="middle" class="s">arena · tuning · enemies · waves</text>
+  <text x="120" y="81" text-anchor="middle" class="s">boss · abilities · economy · partner</text>
+  <text x="120" y="100" text-anchor="middle" class="s">→ GameConfig (same numbers for</text>
+  <text x="120" y="115" text-anchor="middle" class="s">game, tests and ML training)</text>
+  <!-- Arena -->
+  <rect class="core" x="270" y="20" width="430" height="300" rx="10"/>
+  <text x="485" y="44" text-anchor="middle" class="t">Arena (one self-contained world, several can run side by side)</text>
+  <text x="485" y="64" text-anchor="middle" class="s">FixedUpdate 60 Hz · seeded RNG · SimTime · Scheduler · Geometry (640×360 px) · RunState</text>
+  <rect class="box" x="290" y="80" width="190" height="60"/><text x="385" y="104" text-anchor="middle" class="t">Roster</text><text x="385" y="122" text-anchor="middle" class="s">entities by kind, fixed tick order</text>
+  <rect class="box" x="490" y="80" width="190" height="60"/><text x="585" y="104" text-anchor="middle" class="t">Services / Systems</text><text x="585" y="122" text-anchor="middle" class="s">Combat · WaveDirector · RunFlow · Boss</text>
+  <!-- bodies & brains -->
+  <rect class="box" x="290" y="155" width="390" height="150"/>
+  <text x="485" y="176" text-anchor="middle" class="t">Bodies (rules) ◄── command struct ── Brains (decisions)</text>
+  <text x="300" y="200" class="s">PlayerBody</text><text x="470" y="200" class="s">HumanInputBrain · BotPlayerBrain · (PlayerAgent)</text>
+  <text x="300" y="222" class="s">PartnerBody</text><text x="470" y="222" class="s">ScriptedPartnerBrain · (PartnerAgent)</text>
+  <text x="300" y="244" class="s">VampireBody ×4 types</text><text x="470" y="244" class="s">ScriptedVampireBrain · (VampireAgent)</text>
+  <text x="300" y="266" class="s">BossBody (Bvici)</text><text x="470" y="266" class="s">ScriptedBossBrain · (BossAgent)</text>
+  <text x="485" y="292" text-anchor="middle" class="s">only HumanInputBrain reads keyboard/mouse · (…Agent) = ML-Agents, behind AFTERHOUR_ML</text>
+  <!-- Events -->
+  <rect class="core" x="270" y="350" width="430" height="50" rx="10"/>
+  <text x="485" y="372" text-anchor="middle" class="t">ArenaEvents (per arena)</text>
+  <text x="485" y="390" text-anchor="middle" class="s">spawned · damage · killed · wave started/cleared · cues · blasts · fx · phase</text>
+  <!-- Presentation -->
+  <rect class="pres" x="760" y="20" width="200" height="380" rx="10"/>
+  <text x="860" y="44" text-anchor="middle" class="t">Presentation</text>
+  <text x="860" y="60" text-anchor="middle" class="s">listens only, never writes sim</text>
+  <rect class="pres" x="775" y="75" width="170" height="70" rx="6"/><text x="860" y="97" text-anchor="middle" class="t">ArtDirector</text><text x="860" y="114" text-anchor="middle" class="s">"Visual" child per entity</text><text x="860" y="129" text-anchor="middle" class="s">art modules: chars, club, fx, props</text>
+  <rect class="pres" x="775" y="155" width="170" height="55" rx="6"/><text x="860" y="177" text-anchor="middle" class="t">UIRoot (uGUI)</text><text x="860" y="194" text-anchor="middle" class="s">HUD + screens, Loc EN/DE</text>
+  <rect class="pres" x="775" y="220" width="170" height="55" rx="6"/><text x="860" y="242" text-anchor="middle" class="t">AudioDirector</text><text x="860" y="259" text-anchor="middle" class="s">SFX, music, beat clock</text>
+  <rect class="pres" x="775" y="285" width="170" height="50" rx="6"/><text x="860" y="306" text-anchor="middle" class="t">CameraRig</text><text x="860" y="322" text-anchor="middle" class="s">fixed 55° view, shake</text>
+  <text x="860" y="360" text-anchor="middle" class="s">UI → IRunFlow (buy, pick, next wave)</text>
+  <text x="860" y="376" text-anchor="middle" class="s">= player input, not feedback</text>
+  <!-- ML -->
+  <rect class="ml" x="20" y="180" width="200" height="140" rx="8"/>
+  <text x="120" y="204" text-anchor="middle" class="t">ML (disabled)</text>
+  <text x="120" y="224" text-anchor="middle" class="s">ML.Contract: observations,</text>
+  <text x="120" y="240" text-anchor="middle" class="s">actions, rewards (always built)</text>
+  <text x="120" y="260" text-anchor="middle" class="s">Agents + MLBrainInstaller</text>
+  <text x="120" y="276" text-anchor="middle" class="s">only with AFTERHOUR_ML</text>
+  <text x="120" y="296" text-anchor="middle" class="s">Training scene: 8 arenas</text>
+  <!-- GameRoot -->
+  <rect class="box" x="270" y="440" width="430" height="80"/>
+  <text x="485" y="465" text-anchor="middle" class="t">GameRoot (scene shell)</text>
+  <text x="485" y="485" text-anchor="middle" class="s">creates Arena → ArenaBootstrap.InstallAll ([ArenaInstaller] per feature)</text>
+  <text x="485" y="503" text-anchor="middle" class="s">→ attaches presentation · autoplay / screenshot / benchmark flags</text>
+  <!-- arrows -->
+  <path class="l" d="M220,75 L270,75" marker-end="url(#a)"/>
+  <path class="l" d="M485,320 L485,350" marker-end="url(#a)"/>
+  <path class="l" d="M700,375 L760,300" marker-end="url(#a)"/>
+  <path class="l" d="M760,370 C730,360 715,140 700,120" marker-end="url(#a)"/>
+  <path class="l" d="M220,250 L290,230" marker-end="url(#a)"/>
+  <path class="l" d="M485,440 L485,400" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,639 @@
+<!doctype html><html><head><meta charset='utf-8'><title>After Hour – Report</title><style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1b24; }
+h1 { color: #4b2fa0; border-bottom: 3px solid #e6359b; padding-bottom: 4px; font-size: 22pt; }
+h2 { color: #4b2fa0; margin-top: 22px; border-bottom: 1px solid #ddd; page-break-after: avoid; }
+h3 { color: #a0287a; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; page-break-inside: auto; }
+th, td { border: 1px solid #d8d2ea; padding: 4px 6px; vertical-align: top; }
+th { background: #efe9ff; }
+img { max-width: 100%; border-radius: 6px; margin: 4px 0; page-break-inside: avoid; }
+td img { max-width: 100%; }
+em { color: #555; }
+code { background: #f3f0fa; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+pre { background: #f3f0fa; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
+hr { border: none; border-top: 1px solid #ddd; }
+</style></head><body><h1>After Hour – Unity port: overnight report</h1>
+<p><em>HTW Berlin · Unternehmenssoftware capstone · built 8–9 December 2026 · Unity 6000.0.66f1 (URP) · private repo <code>after-hour</code></em></p>
+<hr />
+<h2>1. Summary</h2>
+<p>The web game <em>After Hour</em> (Phaser 3, ~5,200 lines) was rebuilt as a Unity 6 game. It has the same rules and numbers, the late-game changes from the brief, an AI partner, 3D "Brawl Stars"-style graphics, synthesised club music, English and German, and prepared but disabled ML-Agents code paths. It runs as a macOS app (<code>Builds/Mac/AfterHour.app</code>). The autoplay bot plays it end to end, through waves, shop, level-ups, chest, boss, game over, win and endless.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Milestone (brief §4)</th>
+<th>Status</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Setup, repo, docs, PORT_PLAN</td>
+<td><strong>done</strong></td>
+<td>m1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core gameplay (greybox)</td>
+<td><strong>done</strong></td>
+<td>m2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shared config, wave modifiers, elites, traits</td>
+<td><strong>done</strong></td>
+<td>m3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Abilities, chests, boss Bvici, win, endless, pause</td>
+<td><strong>done</strong></td>
+<td>m4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AI partner (scripted, F/G/H)</td>
+<td><strong>done</strong></td>
+<td>m5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Localization EN/DE (Unity Localization)</td>
+<td><strong>done</strong></td>
+<td>m6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Graphics pass (characters, club, lighting/VFX, UI, props)</td>
+<td><strong>done</strong></td>
+<td>m7</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Audio (4 synthesised club tracks, 43 SFX)</td>
+<td><strong>done</strong> (stretch goal "own MP3 + drop detection" not done)</td>
+<td>m8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ML preparation (disabled)</td>
+<td><strong>done</strong></td>
+<td>m9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Polish, performance, macOS build</td>
+<td><strong>done</strong></td>
+<td>m10</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Testing + report</td>
+<td><strong>done</strong></td>
+<td>m11</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size.</strong> About 16,400 lines of C# gameplay and presentation code, plus 1,950 lines of tests. There are 8 JSON config files, 364 localization keys in EN and DE, 7 character models and 4 music loops.</p>
+<p><strong>Tests.</strong> 122 EditMode tests and 12 PlayMode tests, all green. There are 0 compiler warnings in our code.</p>
+<hr />
+<h2>2. Screenshots</h2>
+<p>All images are 1920×1080 from the built app. They were captured automatically by <code>-afterhourUiTour</code>, <code>-afterhourAutoplay</code> and <code>-afterhourShowcase</code> (see §6).</p>
+<h3>Start screen (English / German)</h3>
+<p><img alt="Start screen EN" src="shots/report/en_title.png" />
+<em>Start screen: logo, difficulty as tempo (130/140/150/160 BPM), language toggle, settings.</em></p>
+<p><img alt="Start screen DE" src="shots/report/de_title.png" />
+<em>The same screen in German; the language switches immediately.</em></p>
+<h3>Gameplay</h3>
+<p><em>(These gameplay captures show the German HUD: the language preference was set to German by the German screenshot tour that ran just before.)</em></p>
+<p><img alt="Early wave" src="shots/report/game_early_wave3.png" />
+<em>Wave 3: the player (black coat and sunglasses) with the AI partner (SWAT, blue), ravers coming in from the exits, the moving club lights and the LED dance floor. Bvici is DJing at the booth.</em></p>
+<p><img alt="Late wave" src="shots/report/game_late_wave33.png" />
+<em>Wave 33: the late game, with all four vampire types, elites and traits. Up to 10 + wave vampires are alive at once.</em></p>
+<p><img alt="Late wave 27" src="shots/report/game_late_wave27.png" />
+<em>Wave 27 is a blackout wave: every 8th beat the lights go out except the strobe and the vampires' eyes. Tanks (big red), throwers (orange) and glowstick ravers (green) are visible, with a gold-outlined elite at the bottom left.</em></p>
+<p><img alt="Vampire types and elites" src="shots/report/game_vampire_types_elites.png" />
+<em>Showcase mode. The front row has the four vampire types: raver (purple hoodie), glowstick raver (neon green), tank (big red) and thrower (orange, with a bottle). The back row has the elite of each type: bigger, brighter, gold outline and aura. They are hypnotised, so they dance.</em></p>
+<p><img alt="Boss fight" src="shots/report/game_boss_bvici.png" />
+<em>Boss Bvici, fight 2 (wave 20): boss bar, boomerang vinyl discs and the scratch-dash telegraph line.</em></p>
+<h3>Run screens (English)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="HUD" src="shots/report/en_hud_wave1.png" /> <em>HUD: life, level/XP, weapon, partner + orders, wave, timer, Pfand tokens, Space/Q ability buttons with cooldowns.</em></td>
+<td><img alt="Level-up" src="shots/report/en_levelup.png" /> <em>Level-up: 4 upgrade cards in rarity colours, reroll.</em></td>
+</tr>
+<tr>
+<td><img alt="Intermission" src="shots/report/en_intermission_modifiers.png" /> <em>Intermission after wave 24, showing the modifiers of wave 25 (more HP, damage, speed, elites, traits).</em></td>
+<td><img alt="Shop" src="shots/report/en_shop.png" /> <em>The bar (shop): 4 items with rarity, stats, price, reroll.</em></td>
+</tr>
+<tr>
+<td><img alt="Chest" src="shots/report/en_chest.png" /> <em>Chest after a boss: swap the Q or Space ability, or keep.</em></td>
+<td><img alt="Boss HUD" src="shots/report/en_boss_hud.png" /> <em>Boss wave HUD.</em></td>
+</tr>
+<tr>
+<td><img alt="Pause" src="shots/report/en_pause_stats.png" /> <em>Pause: stats sheet.</em></td>
+<td><img alt="Pause items" src="shots/report/en_pause_items.png" /> <em>Pause: owned items.</em></td>
+</tr>
+<tr>
+<td><img alt="Settings" src="shots/report/en_settings.png" /> <em>Settings: music/SFX volume, screen shake, lights, language, difficulty, "Play solo".</em></td>
+<td><img alt="Game over" src="shots/report/en_gameover.png" /> <em>Game over screen with the wave reached and best wave.</em></td>
+</tr>
+<tr>
+<td><img alt="Win" src="shots/report/en_win.png" /> <em>Win screen after wave 40, with the option to continue in endless mode.</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Run screens (German)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="DE intermission" src="shots/report/de_intermission_modifiers.png" /> <em>Zwischenpause mit Modifikatoren der nächsten Welle.</em></td>
+<td><img alt="DE shop" src="shots/report/de_shop.png" /> <em>Die Bar mit den Original-Itemnamen.</em></td>
+</tr>
+<tr>
+<td><img alt="DE level-up" src="shots/report/de_levelup.png" /> <em>Level-Up-Karten.</em></td>
+<td><img alt="DE settings" src="shots/report/de_settings.png" /> <em>Einstellungen.</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Architecture</h2>
+<p><img alt="Architecture" src="architecture.svg" /></p>
+<p><strong>Main design decisions, in plain language:</strong></p>
+<ol>
+<li><strong>The simulation keeps the original pixel units.</strong> The arena is 640×360 "web pixels", and speeds are in px/s, exactly as in the Phaser code. The 3D world is just a view: 1 px = 5 cm, so the club is 32×18 m. Every number in <code>docs/PORT_PLAN.md</code> (with line references into the web game) can therefore be checked 1:1 against <code>Assets/_Project/Config/*.json</code>.</li>
+<li><strong>Body + brain.</strong> A <em>body</em> (PlayerBody, VampireBody, BossBody, PartnerBody) enforces the rules: speed, HP, cooldowns, collision. A <em>brain</em> only decides and returns a small command struct (<code>PlayerCommand</code>, <code>VampireCommand</code>, …). Swapping a brain never changes the rules. The human brain, the scripted brains, the test bot and a future neural network all plug into the same <code>Brain</code> slot. Only <code>HumanInputBrain</code> reads the keyboard and mouse.</li>
+<li><strong>Everything lives in an <code>Arena</code>.</strong> Each Arena has its own config, seeded random generator, event hub, roster of entities, services and run state. Nothing in the simulation is static, so several arenas run side by side (the training scene has 8). Features install themselves via <code>[ArenaInstaller]</code> methods (player, waves, run flow, boss, partner, ML), so the game scene, the tests and the training arena are set up identically.</li>
+<li><strong>Deterministic fixed-step simulation.</strong> The arena ticks at 60 Hz in a fixed order (entities by kind, then systems), with its own lightweight 2D collision (boxes and circles) instead of PhysX. The same seed gives the same run (tested), at any <code>Time.timeScale</code>.</li>
+<li><strong>The presentation only listens.</strong> Art, UI, audio, camera and VFX subscribe to arena events and read state; they never write simulation state. The art layer builds a <code>Visual</code> child per entity from <code>VisualKey</code>. If a model is missing, a coloured primitive appears. The graphics pass was done by independent <em>art modules</em> (characters, club, lighting/VFX, props), each in its own folder.</li>
+<li><strong>One shared config.</strong> All numbers live in JSON: spawn formula, wave bands, elites, traits, events, enemy stats, 72 items, 13 upgrades, boss, abilities and partner. Tuning never needs code, and the ML trainer uses the same files.</li>
+<li><strong>Damage in one place.</strong> <code>Combat.cs</code> ports <code>damageEnemy</code>, <code>killEnemy</code> and <code>blast</code>: multipliers, crits, lifesteal, knockback, burn and rewards. Every weapon, ability, item and the partner go through it.</li>
+</ol>
+<p>Docs: <code>docs/ARCHITECTURE.md</code> (developer view), <code>docs/PORT_PLAN.md</code> (every system and number of the web game), <code>docs/ASSUMPTIONS.md</code> (decisions taken alone), <code>docs/ML_CONTRACT.md</code>.</p>
+<hr />
+<h2>4. Changes compared with the web version</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Web game</th>
+<th>Unity port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max vampires alive</td>
+<td>20 + 2 × wave</td>
+<td><strong>10 + 1 × wave</strong> (<code>waves.json</code>: <code>maxAliveBase</code>, <code>maxAlivePerWave</code>)</td>
+</tr>
+<tr>
+<td>Type unlocks</td>
+<td>thrower 11, tank 21, glowstick 31</td>
+<td><strong>thrower 6, tank 14, glowstick 22</strong></td>
+</tr>
+<tr>
+<td>Late-game upgrades</td>
+<td>HP ×1.629 every 10 waves only</td>
+<td><strong>wave bands</strong> (below), elites, traits, wave events, on top of the original HP steps</td>
+</tr>
+<tr>
+<td>Rewards</td>
+<td>XP / Pfand per kill as listed</td>
+<td><strong>XP ×1.15, Pfand ×1.2</strong>, ramped in from ×0.85 of that at wave 1 to full at wave 12; elites ×3</td>
+</tr>
+<tr>
+<td>Endless</td>
+<td>+5 % enemy damage per wave</td>
+<td>+ <strong>6 % HP per wave</strong>, elite chance +0.5 %/wave (max 50 %), events repeat every 10 waves</td>
+</tr>
+<tr>
+<td>Boss name</td>
+<td>"Count 909"</td>
+<td><strong>Bvici</strong> (config <code>displayName</code>)</td>
+</tr>
+<tr>
+<td>Weapon swap</td>
+<td>F / wheel</td>
+<td><strong>R</strong> / wheel (F/G/H are partner orders)</td>
+</tr>
+<tr>
+<td>AI partner</td>
+<td>–</td>
+<td><strong>new</strong> (below)</td>
+</tr>
+<tr>
+<td>Graphics</td>
+<td>pixel art, 2D</td>
+<td>3D toon-shaded models, fixed 55° camera, dynamic club lighting, VFX, bloom</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>German</td>
+<td><strong>English + German</strong> (Unity Localization, switch at any time)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wave bands</strong> (<code>waves.json → bands</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Waves</th>
+<th>HP ×</th>
+<th>Damage ×</th>
+<th>Speed ×</th>
+<th>Elite chance</th>
+<th>Trait chance</th>
+<th>Extra weight for special types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td>6–10</td>
+<td>1.15</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td>11–15</td>
+<td>1.30</td>
+<td>1.10</td>
+<td>1.00</td>
+<td>4 %</td>
+<td>5 %</td>
+<td>–</td>
+</tr>
+<tr>
+<td>16–20</td>
+<td>1.45</td>
+<td>1.15</td>
+<td>1.03</td>
+<td>6 %</td>
+<td>8 %</td>
+<td>tank/thrower ×1.3</td>
+</tr>
+<tr>
+<td>21–25</td>
+<td>1.60</td>
+<td>1.25</td>
+<td>1.05</td>
+<td>8 %</td>
+<td>12 %</td>
+<td>×1.3–1.5</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>1.80</td>
+<td>1.35</td>
+<td>1.08</td>
+<td>11 %</td>
+<td>18 %</td>
+<td>×1.6–1.8</td>
+</tr>
+<tr>
+<td>31–35</td>
+<td>2.00</td>
+<td>1.45</td>
+<td>1.10</td>
+<td>14 %</td>
+<td>25 %</td>
+<td>×2.0</td>
+</tr>
+<tr>
+<td>36–40</td>
+<td>2.25</td>
+<td>1.60</td>
+<td>1.12</td>
+<td>18 %</td>
+<td>32 %</td>
+<td>×2.2</td>
+</tr>
+<tr>
+<td>41+ (endless)</td>
+<td>2.25 + 6 %/wave</td>
+<td>1.60 + 5 %/wave</td>
+<td>1.12</td>
+<td>20 % (+0.5 %/wave)</td>
+<td>40 %</td>
+<td>×2.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Elites</strong> have scale 1.35, HP ×2.5, damage ×1.25, speed ×1.05 and rewards ×3, plus one random trait. They get a gold outline and aura.</p>
+<p><strong>Traits</strong>, with the wave from which each unlocks:
+- <strong>armoured</strong> (11): −40 % damage taken.
+- <strong>fast</strong> (11): speed ×1.35.
+- <strong>shielded</strong> (14): the first hit is absorbed.
+- <strong>regenerating</strong> (18): +4 % max HP per second.
+- <strong>splitter</strong> (21): splits into 2 children with 40 % HP on death.
+- <strong>bloodlink</strong> (25): heals vampires within 60 px for 1.5 HP/s.</p>
+<p><strong>Wave events:</strong>
+- <strong>blackout:</strong> waves 7, 17, 27 and 37. The lights go out every 8th beat except the strobes and the eyes.
+- <strong>rush:</strong> waves 13, 23, 33 and 39. Spawn interval ×0.6, speed ×1.15, groups +1.
+- <strong>tank wave:</strong> waves 16, 26 and 36. Tank weight ×5.
+- <strong>glow party:</strong> waves 24 and 34. Glowstick weight ×5.</p>
+<p>In endless mode all events repeat every 10 waves. The intermission screen shows the next wave's band, events and unlocks as coloured chips.</p>
+<p><strong>Balancing the economy (brief §3.2).</strong> <code>Tools &gt; AfterHour &gt; Balance Probe</code> (<code>docs/balance_probe.md</code>) lets the bot play waves 1–30 twice. One run uses the original rules (cap 20+2w, original unlocks, no bands, no elites, rewards ×1). The other uses the new rules. Both use 3 seeds and keep the player alive. The probe compares level-ups and Pfand earned.
+- The first guess, ×1.6 XP and Pfand, gave +26 % levels and +60 % Pfand. Elites and the earlier tank and thrower unlocks already raise the reward per kill.
+- After calibration, at wave 30 the new rules give <strong>40.7 vs 41.3 levels (−2 %)</strong> and <strong>1,873 vs 1,885 Pfand (−1 %)</strong>, so the number of level-ups and shop purchases is the same as in the original.
+- The new rules have only about 64 % as many kills late in the game, but each kill is worth more.
+- Waves 25–40 are clearly harder: the vampires have 1.6–2.25× HP and 1.25–1.6× damage, with elites, traits and events on top. In the original these waves only had the ×1.629 HP step.</p>
+<p><strong>AI partner (new).</strong>
+- <strong>Body and weapon:</strong> a SWAT-style hero with its own pistol and HP. HP is 80 + 4/wave, damage 2 + 1 every 5 waves, cooldown 0.42 s, range 150 px.
+- <strong>Scripted brain:</strong> it follows the player 30–70 px away, behind them relative to the nearest threat. It steps back from vampires and targets the best threat in line of sight, scored by distance to itself plus half the distance to the player.
+- <strong>Orders:</strong> <strong>F</strong> follow, <strong>G</strong> hold position, <strong>H</strong> focus (shoot the vampire closest to the mouse when H was pressed).
+- <strong>Death:</strong> it respawns 15 s after going down, at the latest at the next wave start.
+- <strong>Settings:</strong> it can be switched off with "Play solo".</p>
+<hr />
+<h2>5. ML preparation (disabled)</h2>
+<p><strong>What exists:</strong>
+- <strong><code>AfterHour.ML.Contract</code></strong> (always compiled, no ML-Agents types):
+  - <code>ObservationBuilder</code> per role, with fixed-size, normalised float vectors: vampire 45, boss 46, partner 99, player 96 floats.
+  - <code>ActionDecoder</code>, which maps actions to the command structs.
+  - <code>RewardSpec</code> / <code>RewardTracker</code>, which compute rewards from arena events.
+  - <code>TrainingArena</code> + <code>TrainingConfig</code>, which loop runs forever with the bot.
+  - Covered by 11 EditMode tests, including a test that 4 arenas evolve independently and that the same seed gives the same result.
+- <strong><code>AfterHour.ML</code></strong> (only with the scripting define <strong><code>AFTERHOUR_ML</code></strong>):
+  - <code>VampireAgent</code>, <code>BossAgent</code>, <code>PartnerAgent</code> and <code>PlayerAgent</code>, each an ML-Agents <code>Agent</code> that also implements the matching brain interface. The heuristic is the scripted brain.
+  - <code>MLBrainInstaller</code>, which swaps the brains of spawned entities.
+  - Compiled and tested with the define on (in a copy of the project). The real project keeps it <strong>off</strong>, so the game always runs with scripted brains.
+- <strong>Training scene:</strong> <code>Assets/_Project/Scenes/Training.unity</code>, with 8 arenas in a grid, different seeds, no UI and no audio. It is built by <code>Tools &gt; AfterHour &gt; Build Training Scene</code>.
+- <strong>Configs:</strong> PPO configs in <code>ml/config/{vampire,boss,partner,player}.yaml</code>, with <code>ml/README.md</code>.
+- <strong>Packages:</strong> ML-Agents 4.0.0 + Inference Engine 2.4.1 are installed and compile.</p>
+<p><strong>Action spaces:</strong>
+- <strong>vampire:</strong> 2 continuous (move) + discrete throw.
+- <strong>boss:</strong> 2 continuous (move) + discrete attack choice (none, discs, scratch, bass, crowd).
+- <strong>partner:</strong> 4 continuous (move, aim) + discrete fire.
+- <strong>player:</strong> move, aim, fire, Space, Q, swap.</p>
+<p><strong>Episodes</strong> end on player death, win, N waves cleared (default 3) or a time limit (180 s). Full index-by-index tables are in <code>docs/ML_CONTRACT.md</code>.</p>
+<p><strong>To start training:</strong>
+1. Run <code>Tools &gt; AfterHour &gt; ML &gt; Enable ML define</code>.
+2. Install Python ML-Agents matching package 4.0 (<code>ml/README.md</code>).
+3. Build or open the Training scene and set <code>UseMl</code> on the training prefab (menu <code>…/Toggle UseMl in training prefab</code>).
+4. Run <code>mlagents-learn ml/config/vampire.yaml --run-id=vampire_01</code>, then press Play.
+5. Put the resulting <code>.onnx</code> into the <code>MLModels</code> asset to play against the trained brain. Nothing has been trained.</p>
+<hr />
+<h2>6. Test results</h2>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Result</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EditMode</td>
+<td><strong>122 / 122 passed</strong></td>
+<td>wave formula + bands + events + elites/traits (16) · stats, armour, XP curve, shop prices, rerolls, offers, interest, Pfand loss (41) · player helpers (12) · boss math (9) · partner (10) · audio sidecars/beat math/files (11) · localization: every key in EN + DE, every code key exists, Unity tables = CSV (10) · ML contract + independent arenas (11)</td>
+</tr>
+<tr>
+<td>PlayMode</td>
+<td><strong>12 / 12 passed</strong></td>
+<td>bot plays waves 1–3 with shop + level-ups (93 kills, level 4) · boss wave 10 spawns and is beaten, chest follows · death → game over · same seed = same run · each ability: hypnose freezes, mist teleports + slows, subwoofer / ult / surf damage, bats bite, dash invulnerable · shell smoke test</td>
+</tr>
+<tr>
+<td>Autoplay</td>
+<td>works</td>
+<td><code>-afterhourAutoplay</code> lets the bot play the built game (it also handles level-up, shop, chest, next wave and endless). <code>-afterhourUiTour</code> captures every screen. <code>-afterhourShowcase</code> lines up all types and elites. <code>-afterhourStartWave n</code>, <code>-afterhourGod</code>, <code>-afterhourShots dir</code></td>
+</tr>
+<tr>
+<td>Build</td>
+<td>works</td>
+<td><code>Builds/Mac/AfterHour.app</code> (Apple Silicon, ~111 MB) starts and plays; no errors in the player log</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Benchmark</strong> (built app, 1920×1080, MacBook Air M3, all effects on; <code>-afterhourBenchmark file.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Avg fps</th>
+<th>1 % low</th>
+<th>Vampires alive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wave 1, vSync off</td>
+<td><strong>787</strong></td>
+<td><strong>494</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Wave 29, vSync off</td>
+<td><strong>331</strong></td>
+<td><strong>230</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td>Wave 1, vSync on (normal setting)</td>
+<td>59.9</td>
+<td>47</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The real frame cost is about 3 ms at wave 29. The vSync-on numbers were measured while the game window was in the background behind the Claude app; macOS then throttles presentation and shows dips to ~12 fps in long runs. All numbers in <code>docs/bench/</code>. In a normal foreground window the game is vSync-locked at 60 fps.</p>
+<p><strong>Run it yourself:</strong></p>
+<pre><code class="language-bash">tools/test.sh EditMode
+</code></pre>
+<pre><code class="language-bash">tools/test.sh PlayMode
+</code></pre>
+<pre><code class="language-bash">tools/run_app.sh 60 -afterhourAutoplay -afterhourStartWave 29 -afterhourNoVsync -afterhourBenchmark /tmp/b.json
+</code></pre>
+<hr />
+<h2>7. Problems, known bugs, manual steps</h2>
+<p><strong>Problems solved during the night:</strong>
+- <strong>Usage limits.</strong> All parallel workers stopped at the same time; an hourly scheduled check-in plus resumed workers continued the run. <code>docs/PROGRESS.md</code> holds the exact state for any fresh session.
+- <strong>Stale git worktrees.</strong> Some worker worktrees started from the first commit, so the brief now begins with <code>git merge --ff-only main</code>.
+- <strong>URP shaders stripped in the player build.</strong> Materials created from <code>Shader.Find</code> came out pink or crashed, so materials are now cloned from Resources templates.
+- <strong>TextMesh Pro resources in batch mode.</strong> <code>ImportPackage</code> doesn't run before <code>-quit</code>, so the scene builder unpacks the package itself.
+- <strong>Unity Localization tables in the build.</strong> These need Addressables content, so the build script now builds it first. A CSV fallback stays in place.
+- <strong>glTFast job-safety exception on skinned models in batch import.</strong> Fixed by turning the jobs debugger off during import.
+- <strong>Balance.</strong> The first reward multipliers were far too generous; this was found and fixed with the balance probe.
+- <strong>Performance investigation:</strong>
+  - Changes: MSAA off with FXAA, 1 shadow cascade, max 4 lights per object, a character-model pool (no instantiation mid-wave) and a cap on floating damage numbers per frame.
+  - The remaining dips were traced with profiler markers to macOS throttling a background window, not to the game.</p>
+<p><strong>Known bugs and limitations:</strong>
+- <strong>Tank visuals.</strong> The tank uses the Quaternius zombie model scaled up; it reads as "big red brute" but looks blocky up close.
+- <strong>No real sprint animation for bats/mist.</strong> The player plays roll/cast clips instead.
+- <strong>Darkroom invisibility</strong> has no transparent look, because the toon shader is opaque.
+- <strong>Saving.</strong> A saved run restores items, level, Pfand and abilities, but not hero HP (full HP on continue) or Pfand lying on the floor.
+- <strong>Intermission interest.</strong> The amount of interest earned is not shown as its own line (the token total is shown).
+- <strong>Language setting.</strong> The screenshot tours set the language preference, which is stored in PlayerPrefs. Switch it on the start screen if needed.
+- <strong>Not done:</strong>
+  - The stretch goal of loading your own MP3s with beat/drop detection.
+  - A Windows build (optional in the brief).
+  - Mixamo animations; the Quaternius CC0 clips are used instead, see below.</p>
+<p><strong>By hand:</strong>
+- <strong>Mixamo (optional).</strong> The characters already have CC0 animations (idle, run, shoot, slash, roll, hit, death, wave/clap); dancing is procedural on the beat. If you want Mixamo clips (e.g. a real dance), see <code>docs/MIXAMO.md</code>. Mixamo files must stay in the git-ignored folder <code>Assets/_Project/ThirdParty/Mixamo/</code> because of their licence.
+- <strong>macOS Gatekeeper.</strong> The app is not signed. On first start, right-click → Open, or run <code>xattr -dr com.apple.quarantine Builds/Mac/AfterHour.app</code>.
+- <strong><code>Builds/</code> is not in git.</strong> Rebuild with the command in §8.</p>
+<hr />
+<h2>8. How to play</h2>
+<p><strong>Launch the app:</strong> open <code>Builds/Mac/AfterHour.app</code>. To rebuild it:</p>
+<pre><code class="language-bash">tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac
+</code></pre>
+<p><strong>Open in the Editor:</strong> use Unity Hub → Add → the repo folder (Unity 6000.0.66f1). Open <code>Assets/_Project/Scenes/Game.unity</code> and press Play. If the scene or config ever looks out of date, run <code>Tools &gt; AfterHour &gt; Build Game Scene</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W A S D</td>
+<td>move</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>aim</td>
+</tr>
+<tr>
+<td>Left mouse (hold)</td>
+<td>attack with the current weapon (pistols / katana)</td>
+</tr>
+<tr>
+<td>Right mouse</td>
+<td>Kick-Drum wave shot (with that item)</td>
+</tr>
+<tr>
+<td>R / mouse wheel</td>
+<td>swap pistols ↔ katana</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>movement ability (dash / bats / mist / crowdsurf); in the intermission: next wave</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>attack ability (ult pressure wave / subwoofer / hypnosis)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>open/close the bar (shop) in the intermission</td>
+</tr>
+<tr>
+<td>F / G / H</td>
+<td>partner: follow / hold position / focus my target</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>pause (stats, items, settings, quit run)</td>
+</tr>
+<tr>
+<td>M</td>
+<td>music on/off</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How a run works:</strong>
+- <strong>Waves.</strong> There are 40 waves. Waves 1–20 last 30 s and waves 21–40 last 45 s. Vampires enter in groups through the four EXIT doors; a green flash on the sign warns you 1 s before.
+- <strong>Rewards.</strong> Kills give XP, ult charge and sometimes Pfand tokens (walk over them or let the magnet pull them in).
+- <strong>Intermission.</strong> Between waves your regeneration heals you and interest is paid on saved Pfand. Choose your level-up cards, then press <strong>E</strong> for the bar: 4 items, reroll for 5 → 7 → 9 … Pfand. Tokens still lying around when a wave ends partly vanish (40 %).
+- <strong>Boss Bvici.</strong> He fights every 10 waves:
+  - fight 1: vinyl discs;
+  - fight 2: adds the scratch dash;
+  - fight 3: adds the bass drop (hide behind a pillar);
+  - fight 4: adds the crowd call.
+  - After fights 1–3 he flees to his coffin and a <strong>chest</strong> lets you swap your Q or Space ability. After wave 40 he turns to stone and you win; then you can continue in <strong>endless</strong> mode.
+- <strong>Difficulty is tempo.</strong> 130/140/150/160 BPM picks the music and makes the vampires walk and throw 10 % slower or up to 20 % faster.
+- <strong>Language.</strong> EN/DE is on the start screen and in Settings and switches instantly.</p>
+<p><strong>Tips:</strong>
+- Dash <em>through</em> trouble; you are invulnerable while dashing.
+- Ravers and tanks only hurt on contact, so kite them in circles.
+- Kill throwers early; their bottle lands where you are walking.
+- Hypnosis plus the katana is a strong combo against crowds.
+- Watch the intermission chips: "Rush" and "Tank wave" call for different builds.
+- In blackout waves follow the red eyes.
+- Tell the partner to <strong>hold (G)</strong> at a pillar during boss fights, and use <strong>focus (H)</strong> on elites.</p>
+<hr />
+<h2>9. Assets and licences</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Source</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 character models with animations (Business Man, SWAT, Hoodie Character, Punk, Adventurer, Zombie, Man in Suit)</td>
+<td>Quaternius via poly.pizza</td>
+<td>CC0 1.0</td>
+</tr>
+<tr>
+<td>Lilita One font</td>
+<td>Juan Montoreano, Google Fonts</td>
+<td>SIL OFL 1.1</td>
+</tr>
+<tr>
+<td>Club environment, props, VFX, UI sprites and icons, posters, textures</td>
+<td>procedural, made for this project</td>
+<td>own work</td>
+</tr>
+<tr>
+<td>Toon shader, FX shader</td>
+<td>written for this project</td>
+<td>own work</td>
+</tr>
+<tr>
+<td>Music (4 loops) and 43 SFX</td>
+<td>synthesised offline by <code>tools/audio/make_audio.py</code>, recreating the web game's WebAudio synths</td>
+<td>own work</td>
+</tr>
+</tbody>
+</table>
+<p>Details are in <code>CREDITS.md</code>. No paid assets and no Mixamo files are in the repository.</p>
+<hr />
+<h2>Appendix: who built what (orchestrator + workers)</h2>
+<p>The main session (Claude Opus 5.5) planned the architecture and wrote the Core: arena, roster, events, combat, run state, stats and config schema. It also did the integration, balancing, performance work, tests, screenshots and this report. Implementation was done by <strong>Claude Sonnet 5.5 workers</strong> in parallel git worktrees:
+- PORT_PLAN
+- player
+- vampires + waves
+- run flow + economy
+- boss
+- partner
+- shell/UI greybox
+- audio
+- localization
+- characters + toon shader
+- club environment
+- lighting/VFX
+- UI style
+- props
+- ML prep</p>
+<p>Haiku was not used: every task needed reading the large web game or Unity engineering, so Sonnet was the safer choice. The full log is in <code>docs/PROGRESS.md</code>.</p></body></html>

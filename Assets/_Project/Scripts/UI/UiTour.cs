@@ -44,8 +44,13 @@ namespace AfterHour.UI
         {
             yield return new WaitForSecondsRealtime(1.5f);
             var flow = _a.Get<IRunFlow>(); var rf = _a.Get<RunFlow>();
+            // options for the report: -afterhourLang de|en (whole tour in one language), -afterhourTourWave n
+            // (the intermission shows the modifiers of wave n+1)
+            string lang = AutoplayDirector.Arg("-afterhourLang") ?? "en";
+            int.TryParse(AutoplayDirector.Arg("-afterhourTourWave"), out int tourWave);
+            Settings.Language = lang;
             yield return Shot("title");
-            Settings.Language = "de"; yield return Shot("title_de", 0.5f); Settings.Language = "en";
+            if (lang == "en") { Settings.Language = "de"; yield return Shot("title_de", 0.5f); Settings.Language = "en"; }
             _ui.OpenSettingsForTour(true); yield return Shot("settings", 0.8f); _ui.OpenSettingsForTour(false);
             _ui.StartRunForTour();
             yield return new WaitForSecondsRealtime(0.5f);
@@ -53,6 +58,7 @@ namespace AfterHour.UI
             yield return Shot("hud_wave1", 4f);
             flow.TogglePause(); yield return Shot("pause", 1.0f); flow.TogglePause();
             // intermission (with pending level-up -> level-up screen first)
+            if (tourWave > 0) _a.Run.Wave = tourWave;
             flow.WaveCleared(); yield return new WaitForSecondsRealtime(0.3f);
             if (_a.Phase == RunPhase.LevelUp) { yield return Shot("levelup"); for (int i = 0; i < 6 && _a.Phase == RunPhase.LevelUp; i++) { flow.PickLevelUp(0); yield return null; } }
             yield return Shot("intermission");
