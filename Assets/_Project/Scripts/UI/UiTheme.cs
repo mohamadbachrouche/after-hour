@@ -9,21 +9,31 @@ namespace AfterHour.UI
     /// </summary>
     public static class UiTheme
     {
-        public static TMP_FontAsset Font;   // null = TMP default font
-        public static readonly Color Text = new Color(0.93f, 0.92f, 0.95f);
-        public static readonly Color TextDim = new Color(0.54f, 0.53f, 0.56f);
-        public static readonly Color Panel = new Color(0.05f, 0.04f, 0.07f, 0.92f);
-        public static readonly Color Overlay = new Color(0f, 0f, 0f, 0.72f);
-        public static readonly Color Button = new Color(0.9f, 0.12f, 0.19f, 1f);
-        public static readonly Color ButtonGhost = new Color(0.16f, 0.15f, 0.2f, 1f);
-        public static readonly Color ButtonDisabled = new Color(0.12f, 0.12f, 0.14f, 1f);
-        public static readonly Color Accent = new Color(0.9f, 0.12f, 0.19f);
-        public static readonly Color Marks = new Color(0.35f, 0.63f, 1f);
-        public static readonly Color Hp = new Color(0.77f, 0.79f, 0.84f);
-        public static readonly Color Xp = new Color(0.16f, 0.9f, 0.43f);
-        public static readonly Color Ability = new Color(0.55f, 0.05f, 0.1f);
-        public static readonly Color BarBack = new Color(0f, 0f, 0f, 0.55f);
-        public static readonly Color Good = new Color(0.3f, 0.9f, 0.45f);
+        static TMP_FontAsset _font; static bool _fontTried;
+        /// <summary>Chunky display font (Resources/UI/LilitaOneSDF, built by UiFontBuilder); null = TMP default.</summary>
+        public static TMP_FontAsset Font
+        {
+            get { if (!_fontTried) { _fontTried = true; _font = Resources.Load<TMP_FontAsset>("UI/LilitaOneSDF"); } return _font; }
+            set { _font = value; _fontTried = true; }
+        }
+        public static readonly Color Text = new Color(1f, 1f, 1f);
+        public static readonly Color TextDim = new Color(0.78f, 0.74f, 0.95f);
+        public static readonly Color Panel = new Color(0.30f, 0.22f, 0.58f, 0.97f);
+        public static readonly Color PanelDark = new Color(0.17f, 0.12f, 0.36f, 0.98f);
+        public static readonly Color Overlay = new Color(0.04f, 0.02f, 0.12f, 0.78f);
+        public static readonly Color Button = new Color(1f, 0.30f, 0.38f, 1f);
+        public static readonly Color ButtonGhost = new Color(0.45f, 0.42f, 0.95f, 1f);
+        public static readonly Color ButtonGreen = new Color(0.25f, 0.85f, 0.4f, 1f);
+        public static readonly Color ButtonDisabled = new Color(0.45f, 0.42f, 0.55f, 1f);
+        public static readonly Color Accent = new Color(1f, 0.35f, 0.5f);
+        public static readonly Color Gold = new Color(1f, 0.85f, 0.25f);
+        public static readonly Color Marks = new Color(1f, 0.85f, 0.25f);
+        public static readonly Color Hp = new Color(1f, 0.32f, 0.4f);
+        public static readonly Color Xp = new Color(0.3f, 0.95f, 0.5f);
+        public static readonly Color Ability = new Color(0.45f, 0.75f, 1f);
+        public static readonly Color BarBack = new Color(0.1f, 0.06f, 0.22f, 0.95f);
+        public static readonly Color Good = new Color(0.4f, 1f, 0.5f);
+        public static readonly Color Bad = new Color(1f, 0.42f, 0.42f);
 
         public const int SizeTitle = 96, SizeH1 = 64, SizeH2 = 40, SizeBody = 28, SizeSmall = 22, SizeHud = 26, SizeBanner = 84;
         public const float Margin = 36f;
