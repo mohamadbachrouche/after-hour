@@ -1,6 +1,6 @@
 # After Hour – Unity port: final report
 
-*HTW Berlin · Unternehmenssoftware capstone · built 8–9 December 2026 · Unity 6000.0.66f1 (URP) · public repo `mohamadbachrouche/after-hour`*
+*HTW Berlin · Unternehmenssoftware capstone · built 8–9 December 2026 · Unity 6000.0.66f1 (URP) · private repo `after-hour`*
 
 ---
 
@@ -463,7 +463,7 @@ The game is single-player and runs entirely on the player's computer. There is n
 |---|---|---|
 | **1. Mac app (zip)** | every Mac (Apple Silicon and Intel) | unzip `AfterHour-mac-universal.zip`, right-click `AfterHour.app` → **Open** → **Open** (only the first time, the app is not signed) |
 | **2. Browser (WebGL)** | Windows, Mac, Linux; Chrome, Edge, Firefox, Safari | open the hosted page, or unzip `AfterHour-webgl.zip`, run `python3 -m http.server 8000` in that folder (Windows: `py -m http.server 8000`) and open `http://localhost:8000`; click once so the music may start |
-| **3. Unity project** | Mac or Windows with Unity | install Git LFS, clone, open in Unity Hub with Unity 6000.0.66f1, open `Assets/_Project/Scenes/Game.unity`, press **Play** |
+| **3. Unity project** | Mac or Windows with Unity | get access to the private repo, install Git LFS, clone, open in Unity Hub with Unity 6000.0.66f1, open `Assets/_Project/Scenes/Game.unity`, press **Play** |
 | **4. Windows .exe** | Windows | someone with the *Windows Build Support (Mono)* module runs **Tools → AfterHour → Build Windows** and shares the zipped `Builds/Windows` folder |
 
 **Making the shareable files.** On the Mac that has the project:
@@ -479,11 +479,11 @@ This writes `Builds/dist/AfterHour-mac-universal.zip` (about 80 MB) and `Builds/
 **Hosting the browser version online (optional).** The WebGL folder is a static website, so any static host works:
 
 - **itch.io**: new project → kind "HTML" → upload `AfterHour-webgl.zip` → tick "This file will be played in the browser". The page can stay private (draft or restricted) and only be shared with the team.
-- **GitHub Pages**: free because the repo is public, but `Builds/` is not in git, so publish the WebGL files from a separate repository or a `gh-pages` branch.
+- **GitHub Pages**: the repo is private and Pages on private repos needs a paid plan, so use a separate public repository that only contains the WebGL files.
 
 The browser version accepts `?autoplay=1` (the bot plays by itself, useful for a demo on a projector) and `&theme=neon` or `&theme=bunker`.
 
-**Getting the source.** The GitHub repository `mohamadbachrouche/after-hour` is public, so anyone can clone it; teammates who push changes are added as collaborators (GitHub → Settings → Collaborators). Audio, fonts and 3D models are stored with Git LFS, so install it once (`git lfs install`) before cloning.
+**Getting the source.** The GitHub repository `after-hour` is private: the owner adds each teammate as a collaborator (GitHub → Settings → Collaborators). Audio, fonts and 3D models are stored with Git LFS, so install it once (`git lfs install`) before cloning.
 
 **What was tested.** The Mac app (Apple Silicon) was played by hand and by the bot. The universal app contains both architectures (`lipo -info`: x86_64 arm64). The browser build was served with `python3 -m http.server` and played in a browser (title, new run, wave 1, sound effects, no console errors; `docs/shots/webgl/`). Its frame rate in a visible browser window and the Windows build were not measured here: this Mac's Unity has no Windows module.
 

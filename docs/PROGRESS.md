@@ -1,6 +1,24 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-09 05:56 (run finished – everything in SPEC §7 done)
+**Last heartbeat:** 2026-12-09 15:00 (Original-theme run, milestone 1)
+
+# >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
+## Original run – status
+| # | Milestone | Status |
+|---|---|---|
+| 1 | Setup (private repo, 3d-brawl-stars + 3d-final pushed/verified, resume task `after-hour-original-resume` hourly, Playwright chromium installed, plan) | in progress |
+| 2–10 | see ORIGINAL_THEME_PLAN.md | pending |
+
+## Original run – exact next step
+- Workers running: presentation spec + PARITY.md; capture harness + image extraction; audio rendering.
+
+## Original run – worker / model log
+| Task | Model | Result |
+|---|---|---|
+
+---
+# (previous run, 3D port – archived on branch 3d-brawl-stars)
+
 
 ## Status per milestone (SPEC §4)
 | # | Milestone | Status |

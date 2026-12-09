@@ -22,7 +22,7 @@ Details and other options (itch.io hosting, Windows .exe): **[docs/PLAYING.md](d
 
 Follow these steps exactly and your copy will match everyone else's.
 
-1. **Get access.** The repo is public, so anyone can clone it. To push changes, accept the collaborator invite (or fork and open a pull request).
+1. **Get access.** Accept the collaborator invite to this private repo.
 2. **Install Git LFS, before cloning.** Models, audio and fonts are stored with Git LFS.
    ```bash
    brew install git-lfs   # Mac; on Windows Git LFS comes with Git for Windows
