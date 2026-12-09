@@ -19,6 +19,8 @@ namespace AfterHour.Art.Original
             go.transform.SetParent(art.transform, false);
             var stage = go.AddComponent<OriginalStage>();
             stage.Attach(arena, rig, art);
+            var chars = stage.Get<OriginalCharacters>();
+            if (chars != null) art.Factory = chars.Factory;
         }
     }
 
@@ -53,6 +55,8 @@ namespace AfterHour.Art.Original
             Add(new OriginalClub());
             Add(new OriginalDecor());
             Add(new OriginalLights());
+            Add(new OriginalFx());            // characters, pickups, projectiles and generic effects (spec sections e, f)
+            Add(new OriginalCharacters());
         }
 
         void Add(IPart p)

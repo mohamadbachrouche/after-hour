@@ -154,7 +154,7 @@ namespace AfterHour.Player
             var at = Position;
             var st = Stats; var c = Abil;
             Arena.Events.RaiseCue(Cue.Subwoofer, at);
-            Arena.Events.RaiseAttackFx("subwoofer_box", at, new Vector2(c.subwooferPulses * c.subwooferPulseGap + 0.3f, c.subwooferPulses));   // presentation only: box lifetime, pulse count
+            Arena.Events.RaiseAttackFx("subwoofer_box", at, new Vector2((c.subwooferPulses - 1) * c.subwooferPulseGap + 0.3f, c.subwooferPulses));   // presentation only: box lifetime, pulse count
             for (int k = 0; k < c.subwooferPulses; k++)
                 Arena.Scheduler.After(k * c.subwooferPulseGap, () =>
                 {
