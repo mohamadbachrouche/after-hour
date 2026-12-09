@@ -23,3 +23,6 @@ post-processing profiles were written for this project.
 
 ## Small props (Graphics pass, `Assets/_Project/Scripts/Art/Props/`)
 Pfand token, tracers, wave shot, vinyl disc, bottle, shards and chest are procedural (primitives + generated meshes), no third-party assets.
+
+## Music
+All 24 club music loops (`Assets/_Project/Audio/Music/`) are synthesised by `tools/audio/` (numpy/scipy), no samples, no third-party material.

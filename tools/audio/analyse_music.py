@@ -1,5 +1,9 @@
 """Objective checks for the club music loops (we cannot listen). Run from the repo root:
-    uv run --with numpy --with scipy python tools/audio/analyse_music.py [--old DIR] [bpm ...]
+    uv run --with numpy --with scipy --with soundfile python tools/audio/analyse_music.py            # compact table of all 24 OGGs
+    uv run --with numpy --with scipy --with soundfile python tools/audio/analyse_music.py --detail bunker/deep_130 [...]
+    uv run --with numpy --with scipy --with soundfile python tools/audio/analyse_music.py --compare OLD.wav neon/trance_140
+Compact table: kick-on-every-beat % in groove/drop and in the breakdown, RMS/peak/LUFS~, seam step, duration check
+(272 beats at the BPM). --detail prints the old per-section report. WAV and OGG are both readable.
 
 Per file prints: peak / RMS / approx LUFS / DC, loop-seam jump, per-section kick detection
 (40-100 Hz onset on every quarter note), per-section band energy split (sub/low/mid/high) and the share of
@@ -26,9 +30,82 @@ def bp(x, lo, hi, sr):
     return sosfilt(sos, x)
 
 
+def load(path):
+    if path.endswith(".wav"):
+        sr, d = wavfile.read(path)
+        return sr, d.astype(np.float64) / 32768.0
+    import soundfile as sf
+    d, sr = sf.read(path, dtype="float64")
+    return sr, d
+
+
+def kick_stats(mono, sr, bpm, sidecar):
+    """Per section kind: % of quarter notes with a 40-100 Hz hit (same detector as the detail report)."""
+    low = bp(mono, 40, 100, sr)
+    hop = int(0.005 * sr)
+    nfr = len(low) // hop
+    env = np.sqrt((low[:nfr * hop].reshape(nfr, hop) ** 2).mean(axis=1))
+    beat = 60.0 / bpm
+    peaks, pres = [], []
+    for b in range(sidecar["totalBeats"]):
+        i = int(round(b * beat * sr / hop))
+        peaks.append(env[max(i, 0):min(i + 30, nfr)].max())
+        pre = env[max(i - 8, 0):max(i - 2, 1)]
+        pres.append(pre.mean() if len(pre) else 0.0)
+    peaks, pres = np.array(peaks), np.array(pres)
+    drop = [s for s in sidecar["sections"] if s["kind"] == "drop"][0]
+    ref = np.median(peaks[drop["startBeat"]:drop["startBeat"] + drop["lengthBeats"]])
+    out = {}
+    for s in sidecar["sections"]:
+        sl = slice(s["startBeat"], s["startBeat"] + s["lengthBeats"])
+        hit = ((peaks[sl] >= 0.4 * ref) & (peaks[sl] >= 2.0 * pres[sl])).mean() * 100
+        out.setdefault(s["kind"], []).append(hit)
+    return {k: float(np.mean(v)) for k, v in out.items()}
+
+
+def row(theme, track, bpm):
+    sc = json.load(open(os.path.join(MUS, theme.capitalize(), f"{track}_{bpm}.json")))
+    path = os.path.join(MUS, theme.capitalize(), f"{track}_{bpm}.ogg")
+    sr, y = load(path)
+    mono = y.mean(axis=1)
+    ks = kick_stats(mono, sr, bpm, sc)
+    wrap = np.concatenate([y[-2000:], y[:2000]], axis=0)
+    stp = np.abs(np.diff(wrap, axis=0)).max(axis=1)
+    seam = stp[1999]
+    local = np.delete(stp, 1999).max() + 1e-9
+    dur_ok = abs(len(y) / sr - 272 * 60.0 / bpm) < 0.01 and sc["totalBeats"] == 272 and abs(sc["loopSeconds"] - len(y) / sr) < 0.01
+    size = os.path.getsize(path) / 1e6
+    return (f"{theme[0]}/{track:10s} {bpm}  {ks.get('normal', 0):5.0f} {ks.get('drop', 0):5.0f} {ks.get('breakdown', 0):5.0f}  "
+            f"{20 * np.log10(np.sqrt((y ** 2).mean())):6.1f} {20 * np.log10(np.abs(y).max()):6.1f} {_lufs(y.T):6.1f}  "
+            f"{seam:.4f} {seam / local:4.2f}  {len(y) / sr:6.1f} {'ok' if dur_ok else 'BAD'}  {size:4.2f}"), size
+
+
+def table():
+    print("theme/track    bpm  grv%  drp%  brk%   rms   peak   LUFS~  seam  s/loc  dur(s)       MB")
+    tot = 0.0
+    for theme, tracks in (("bunker", ["warehouse", "deep", "industrial"]), ("neon", ["hardhouse", "trance", "acid"])):
+        for t in tracks:
+            for b in (130, 140, 150, 160):
+                r, sz = row(theme, t, b)
+                tot += sz
+                print(r)
+    print(f"total {tot:.1f} MB")
+
+
+def compare(old_wav, spec):
+    theme, name = spec.split("/")
+    track, bpm = name.rsplit("_", 1)
+    sr, a = load(old_wav)
+    _, b = load(os.path.join(MUS, theme.capitalize(), name + ".ogg"))
+    n = min(len(a), len(b))
+    a, b = a[:n].mean(axis=1), b[:n].mean(axis=1)
+    c = float(np.corrcoef(a, b)[0, 1])
+    print(f"{spec} vs {os.path.basename(old_wav)}: len {len(a)} samples, correlation {c:.4f}, "
+          f"rms old {np.sqrt((a ** 2).mean()):.4f} new {np.sqrt((b ** 2).mean()):.4f}")
+
+
 def analyse(path, bpm, sidecar):
-    sr, d = wavfile.read(path)
-    y = d.astype(np.float64) / 32768.0
+    sr, y = load(path)
     mono = y.mean(axis=1)
     print(f"--- {os.path.basename(path)}  sr={sr} ch={y.shape[1]} len={len(y) / sr:.2f}s")
     pk = np.abs(y).max()
@@ -100,14 +177,17 @@ def analyse(path, bpm, sidecar):
 
 def main():
     args = sys.argv[1:]
-    d = MUS
-    if args and args[0] == "--old":
-        d = args[1]
-        args = args[2:]
-    bpms = [int(a) for a in args] or [130, 140, 150, 160]
-    for b in bpms:
-        sc = json.load(open(os.path.join(MUS, f"club_{b}.json")))
-        analyse(os.path.join(d, f"club_{b}.wav"), b, sc)
+    if args and args[0] == "--compare":
+        compare(args[1], args[2])
+        return
+    if args and args[0] == "--detail":
+        for spec in args[1:]:
+            theme, name = spec.split("/")
+            track, bpm = name.rsplit("_", 1)
+            d = os.path.join(MUS, theme.capitalize())
+            analyse(os.path.join(d, name + ".ogg"), int(bpm), json.load(open(os.path.join(d, name + ".json"))))
+        return
+    table()
 
 
 if __name__ == "__main__":

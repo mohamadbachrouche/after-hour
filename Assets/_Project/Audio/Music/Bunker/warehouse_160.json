@@ -1,0 +1,54 @@
+{
+  "bpm": 160,
+  "style": "warehouse",
+  "beatsPerBar": 4,
+  "totalBeats": 272,
+  "loopSeconds": 102.0,
+  "sampleRate": 44100,
+  "sections": [
+    {
+      "startBeat": 0,
+      "lengthBeats": 64,
+      "kind": "normal",
+      "name": "Groove"
+    },
+    {
+      "startBeat": 64,
+      "lengthBeats": 32,
+      "kind": "breakdown",
+      "name": "Bridge"
+    },
+    {
+      "startBeat": 96,
+      "lengthBeats": 32,
+      "kind": "buildup",
+      "name": "Build-up"
+    },
+    {
+      "startBeat": 128,
+      "lengthBeats": 64,
+      "kind": "drop",
+      "name": "Drop"
+    },
+    {
+      "startBeat": 192,
+      "lengthBeats": 32,
+      "kind": "normal",
+      "name": "Bridge"
+    },
+    {
+      "startBeat": 224,
+      "lengthBeats": 16,
+      "kind": "buildup",
+      "name": "Build-up"
+    },
+    {
+      "startBeat": 240,
+      "lengthBeats": 32,
+      "kind": "drop",
+      "name": "Drop"
+    }
+  ],
+  "track": "warehouse",
+  "theme": "bunker"
+}
