@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-10 04:19 (M1–M9 tagged m12–m20; builds in Builds/dist; next: M10 report worker)
+**Last heartbeat:** 2026-12-10 04:55 (report worker: screenshots, REPORT.md + PDF, README, PLAYING, CREDITS done on its branch; waiting for merge, tag m21)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

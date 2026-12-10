@@ -1,29 +1,41 @@
 # After Hour
 
-A top-down vampire survival game set in a Berlin techno club, rebuilt in **Unity 6** from our original Phaser web game.
+A top-down vampire survival game set in a club, built in **Unity 6** from Philipp's web game (`reference/After_Hour.html`, Phaser).
 HTW Berlin · Unternehmenssoftware group project.
 
-| Bunker style | Neon style |
-|---|---|
-| ![Bunker](docs/shots/report2/bunker_hud_early_wave3.png) | ![Neon](docs/shots/report2/neon_hud_early_wave3.png) |
+**The game now looks, sounds and feels like Philipp's original**: his pixel art (640×360 canvas, scaled up without smoothing), his
+HTML-style menus and HUD (Cascadia Mono), his music (four tracks, one per tempo) and his sound effects. On top of that it has the
+new features: AI partner, elite vampires with traits, wave events, a 40-wave run with a boss ("Count 909") every 10 waves, English and German,
+a **Classic** rules preset that plays like the original, and your own songs as music.
 
-40 waves, a boss every 10 waves, an AI partner, a shop between waves, two club styles (Neon / Bunker) with three techno tracks each, English and German.
+| Early wave | Late wave (33) |
+|---|---|
+| ![Early wave](docs/shots/original/en_hud_early_wave3.png) | ![Late wave](docs/shots/original/en_late_wave33.png) |
+
+| Elites and traits | Intermission with next-wave chips |
+|---|---|
+| ![Elites](docs/shots/original/en_elites_traits.png) | ![Intermission](docs/shots/original/en_intermission_chips.png) |
+
+The full report with side-by-side comparisons against the web game is in **[docs/REPORT.pdf](docs/REPORT.pdf)** (source: [docs/REPORT.md](docs/REPORT.md)).
+
+> **The earlier 3D "Brawl Stars" version** (toon-shaded characters, Neon / Bunker club styles, generated techno) lives on the branch
+> `3d-brawl-stars` (tag `3d-final`). See section 7 of the report for how to run it. `main` only contains the Original look.
 
 ## Just want to play?
 
 You don't need Unity or this repo. Ask the team for a ready-made build:
 
-- **Mac:** `AfterHour-mac-universal.zip`. Unzip it, then right-click the app, choose **Open** and confirm **Open** (first start only; the app is unsigned).
-- **Windows / any browser:** `AfterHour-webgl.zip`. Unzip it, open a terminal in that folder, run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), open <http://localhost:8000> and click once so the music starts.
+- **Mac:** `AfterHour-mac-universal.zip` (53 MB). Unzip it, then right-click the app, choose **Open** and confirm **Open** (first start only; the app is unsigned).
+- **Windows / any browser:** `AfterHour-webgl.zip` (29 MB). Unzip it, open a terminal in that folder, run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), open <http://localhost:8000> and click once so the music starts. (Own songs are not available in the browser build.)
 
 Details and other options (itch.io hosting, Windows .exe): **[docs/PLAYING.md](docs/PLAYING.md)**.
 
 ## Set up the project (teammates)
 
-Follow these steps exactly and your copy will match everyone else's.
+The repo is **private**: the owner has to invite you as a collaborator first.
 
-1. **Get access.** Accept the collaborator invite to this private repo.
-2. **Install Git LFS, before cloning.** Models, audio and fonts are stored with Git LFS.
+1. **Get access.** Accept the collaborator invite for `mohamadbachrouche/after-hour`.
+2. **Install Git LFS, before cloning.** Images, audio and fonts are stored with Git LFS.
    ```bash
    brew install git-lfs   # Mac; on Windows Git LFS comes with Git for Windows
    git lfs install
@@ -32,7 +44,7 @@ Follow these steps exactly and your copy will match everyone else's.
    ```bash
    git clone https://github.com/mohamadbachrouche/after-hour.git
    ```
-   If you already cloned without LFS (no sound, coloured blocks instead of characters), run `git lfs pull` in the folder.
+   If you already cloned without LFS (no sound, pink/missing sprites), run `git lfs pull` in the folder.
 4. **Install Unity 6000.0.66f1** via Unity Hub. Use exactly this version; another version will "upgrade" and change project files.
    Add the build modules you need (Mac / Windows / WebGL Build Support).
 5. **Open it.** Unity Hub → **Add** → pick the cloned folder. The first import takes a few minutes.
@@ -40,8 +52,8 @@ Follow these steps exactly and your copy will match everyone else's.
 7. **Build (optional).** Menu **Tools → AfterHour → Build macOS Universal App / Build WebGL / Build Windows**.
    Output goes to `Builds/` (not in git); `tools/package.sh` zips it into `Builds/dist/` for sharing.
 
-Not shared between devices (on purpose): your language, club style, track, volume, difficulty, best score and saved run.
-Everyone starts on English / Bunker / Normal and picks their own in **Settings**.
+Not shared between devices (on purpose): your language, rules preset, tempo, volumes, best score and saved run.
+Everyone starts on English / After Hour rules / Normal (140 BPM) and picks their own on the title screen or in **Settings**.
 
 Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mixamo files (see `.gitignore` and [docs/MIXAMO.md](docs/MIXAMO.md)).
 
@@ -63,7 +75,9 @@ Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mi
 
 ## Documentation
 
-- [docs/REPORT.pdf](docs/REPORT.pdf) – final report (both styles, music, tests, benchmarks, §12 playing on your own device)
+- [docs/REPORT.pdf](docs/REPORT.pdf) – final report (what changed, web game vs Unity side by side, tests, benchmark, how to play)
 - [docs/PLAYING.md](docs/PLAYING.md) – all ways to play or build
+- [docs/ART_TODO_PHILIPP.md](docs/ART_TODO_PHILIPP.md) – the sprites Philipp still needs to draw (partner, elites, traits)
+- [docs/PARITY.md](docs/PARITY.md) – every visual / UI / audio item of the web game and its status in Unity
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – how the code is structured
-- [docs/SPEC.md](docs/SPEC.md) – the original brief
+- [docs/SPEC.md](docs/SPEC.md) – the original brief · [docs/ORIGINAL_THEME_PLAN.md](docs/ORIGINAL_THEME_PLAN.md) – plan of the Original look
