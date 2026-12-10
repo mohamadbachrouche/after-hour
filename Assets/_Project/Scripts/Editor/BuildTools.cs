@@ -37,7 +37,7 @@ namespace AfterHour.Editor
         [MenuItem("Tools/AfterHour/Build WebGL")]
         public static void BuildWebGL()
         {
-            PrepareContent();
+            PrepareContent(BuildTarget.WebGL);
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.threadsSupport = false;
@@ -51,14 +51,18 @@ namespace AfterHour.Editor
 
         static void BuildStandalone(string path, BuildTarget target, UnityEditor.Build.OSArchitecture? arch)
         {
-            PrepareContent();
+            PrepareContent(target);
             if (arch.HasValue) UnityEditor.OSXStandalone.UserBuildSettings.architecture = arch.Value;
             Run(path, target);
         }
 
         // Rebuilds the scene + audio index + Addressables so the build always matches the code/config.
-        static void PrepareContent()
+        static void PrepareContent(BuildTarget target)
         {
+            // Addressables (localization tables) are built for the ACTIVE target: switch first, or a Mac build
+            // ships the bundles of the last WebGL build and logs "missing …/aa/WebGL/localization-*.bundle"
+            if (EditorUserBuildSettings.activeBuildTarget != target)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildPipeline.GetBuildTargetGroup(target), target);
             SceneBuilder.BuildAll();
             // The audio index is what puts every clip into the player; refuse to ship a silent build.
             if (!AfterHour.Audio.Editor.AudioImportPostprocessor.RebuildLibrary())
