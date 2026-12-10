@@ -17,7 +17,7 @@ This report covers the second run of the project. In the first run the web game 
 | Menus and HUD | Every overlay recreated 1:1 as uGUI in his HTML/CSS layout (1 cqw = 1 % of the game width), font **Cascadia Mono**. |
 | Audio | His four music tracks (130 / 140 / 150 / 160 BPM) and 42 sound effects, rendered from his Web-Audio code unchanged; light show synchronised to the music clock. |
 | Own songs | Port of his "choose own songs" feature (tempo and section detection). |
-| New (not in the web game) | Language switch English / German, rules preset **After Hour** (our extended rules) / **Classic** (original rules), AI partner, elite vampires and traits, wave events, wave-modifier chips, Original Tempo option. |
+| New (not in the web game) | Language switch English / German, rules preset **After Hour** (our extended rules) / **Classic** (original rules), AI partner, elite vampires and traits, wave events, wave-modifier chips. |
 | Removed | All 3D models, shaders, the Neon/Bunker themes, the generated music and its tools. A test (`OriginalOnlyTests`) fails if any of it comes back. |
 
 ### Status per milestone (tags m12–m21)
@@ -138,7 +138,7 @@ All images are 1920×1080 from the built Mac app (`tools/report/capture_report_s
 |---|---|
 | ![](shots/original/en_title.png) | ![](shots/original/de_title.png) |
 
-The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), the new **Original tempo** button (a random one of his four tracks per run), **Choose own songs**, New run, and two new rows: **Sprache / Language** and **Regeln / Rules** (After Hour / Classic), plus a Settings button.
+The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his **Original tempo** button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), **Choose own songs**, New run, and two new rows: **Sprache / Language** and **Regeln / Rules** (After Hour / Classic), plus a Settings button.
 
 The pause screen holds the settings (music and effects volume, "Choose songs", screen shake, light show, play solo, language, test mode), his item list on the left and the stat list on the right:
 
