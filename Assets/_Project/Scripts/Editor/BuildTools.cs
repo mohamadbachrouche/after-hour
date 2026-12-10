@@ -46,6 +46,7 @@ namespace AfterHour.Editor
             PlayerSettings.WebGL.initialMemorySize = 256;
             PlayerSettings.WebGL.memoryGrowthMode = WebGLMemoryGrowthMode.Geometric;
             PlayerSettings.WebGL.nameFilesAsHashes = false;
+            PlayerSettings.defaultWebScreenWidth = 960; PlayerSettings.defaultWebScreenHeight = 540;   // 16:9 like the original's 640x360 canvas
             Run("Builds/WebGL", BuildTarget.WebGL);
         }
 
