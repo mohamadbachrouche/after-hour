@@ -17,7 +17,8 @@ This report covers the second run of the project. In the first run the web game 
 | Menus and HUD | Every overlay recreated 1:1 as uGUI in his HTML/CSS layout (1 cqw = 1 % of the game width), font **Cascadia Mono**. |
 | Audio | His four music tracks (130 / 140 / 150 / 160 BPM) and 42 sound effects, rendered from his Web-Audio code unchanged; light show synchronised to the music clock. |
 | Own songs | Port of his "choose own songs" feature (tempo and section detection). |
-| New (not in the web game) | Language switch English / German, rules preset **After Hour** (our extended rules) / **Classic** (original rules), AI partner, elite vampires and traits, wave events, wave-modifier chips. |
+| New (not in the web game) | Language switch English / German, AI partner, elite vampires and traits, wave events, wave-modifier chips (the **After Hour** rules). |
+| Classic rules | The **Classic** rules preset (original rules) is no longer on `main`; it lives on branch `classic-rules`, tag `classic-final` (section 3.9). |
 | Removed | All 3D models, shaders, the Neon/Bunker themes, the generated music and its tools. A test (`OriginalOnlyTests`) fails if any of it comes back. |
 
 ### Status per milestone (tags m12–m21)
@@ -41,7 +42,7 @@ Worker/model log: `docs/PROGRESS.md`. Decisions taken without asking: `docs/ASSU
 
 ## 2. Philipp's web game vs the Unity Original, side by side
 
-**How it was measured.** `tools/original/` runs the web game headlessly (Playwright + Chromium) with a seeded random generator, a controllable clock and test-mode wave selection, and takes 1920×1080 screenshots of 19 scenes. The Unity build is started with the same scene (Classic preset, German, same seed) and screenshots it at the same size. `tools/original/parity_score.py` compares them. The left picture below is always the **web game**, the right one **Unity**. Full comparisons including heat maps are in `docs/parity/compare/`.
+**How it was measured.** `tools/original/` runs the web game headlessly (Playwright + Chromium) with a seeded random generator, a controllable clock and test-mode wave selection, and takes 1920×1080 screenshots of 19 scenes. The Unity build is started with the same scene (Classic preset, German, same seed) and screenshots it at the same size. `tools/original/parity_score.py` compares them. These captures were made before Classic was removed from `main`; the Classic preset and the Unity-side parity tooling now live on branch `classic-rules` (tag `classic-final`). The left picture below is always the **web game**, the right one **Unity**. Full comparisons including heat maps are in `docs/parity/compare/`.
 
 **Scores** (`docs/parity/SCORES.md`). SSIM: 1.00 = identical. "UI" = only the HTML overlay pixels, "canvas static" = the 640×360 canvas without moving things (vampires, player, beams, effects).
 
@@ -130,7 +131,7 @@ The sound of the game cannot be shown in a PDF; it was checked by the numbers ab
 
 ## 3. Screenshots of the planned changes in the Original look
 
-All images are 1920×1080 from the built Mac app (`tools/report/capture_report_shots.sh`), rules preset **After Hour**, in `docs/shots/original/`. English on the left, German on the right.
+All images are 1920×1080 from the built Mac app (`tools/report/capture_report_shots.sh`), **After Hour** rules, in `docs/shots/original/`. English on the left, German on the right.
 
 ### 3.1 Title and settings
 
@@ -138,7 +139,7 @@ All images are 1920×1080 from the built Mac app (`tools/report/capture_report_s
 |---|---|
 | ![](shots/original/en_title.png) | ![](shots/original/de_title.png) |
 
-The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his **Original tempo** button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), **Choose own songs**, New run, and two new rows: **Sprache / Language** and **Regeln / Rules** (After Hour / Classic), plus a Settings button.
+The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his **Original tempo** button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), **Choose own songs** and New run, laid out and centred exactly like his start screen. The only addition is the **Sprache / Language** row below it. Settings are in the pause menu (gear icon or Esc).
 
 The pause screen holds the settings (music and effects volume, "Choose songs", screen shake, light show, play solo, language, test mode), his item list on the left and the stat list on the right:
 
@@ -170,7 +171,7 @@ Late wave (wave 33, god mode so the bot survives): many more vampires, elites an
 
 ### 3.4 Wave events
 
-**Blackout** (waves 7, 17, 27, 37 in the After Hour preset): the lights go out except the strobes and the vampires' eyes.
+**Blackout** (waves 7, 17, 27, 37): the lights go out except the strobes and the vampires' eyes.
 
 | English | German |
 |---|---|
@@ -218,13 +219,9 @@ The AI partner is a **cyan palette swap of the hero sprite** with a small "AI" t
 |---|---|
 | ![](shots/original/en_gameover.png) | ![](shots/original/en_win.png) |
 
-### 3.9 Classic preset
+### 3.9 Classic rules (moved to their own branch)
 
-`Classic` = the original rules: 20 + 2 × wave vampires, original unlocks (11 / 21 / 31), no elites, traits or events, rewards ×1, no partner, and the language switches to German.
-
-| Title (Classic selected) | Wave 1 (no partner in the HUD) |
-|---|---|
-| ![](shots/original/classic_title.png) | ![](shots/original/classic_wave1.png) |
+The **Classic** rules preset (Philipp's original rules: 20 + 2 × wave vampires, unlocks at 11 / 21 / 31, no elites, traits, events or partner) has been removed from `main`. After Hour is the only rule set there. Classic is kept unchanged on branch **`classic-rules`** (tag **`classic-final`**), together with its tests (`ClassicPresetTests`, the Classic armchair check) and the Unity half of the parity tooling (`ParityTour`, `-afterhourPreset classic`, `tools/original/parity_score.py`) and the balance probe that compared both rule sets.
 
 ## 4. Remaining differences and why
 
@@ -238,7 +235,7 @@ The AI partner is a **cyan palette swap of the hero sprite** with a small "AI" t
 | Weapon label shows **[R]** instead of **[Q]** | In Unity R swaps weapons; F/G/H are the partner orders, so the weapon key moved (A6). | H02 |
 | Effects volume default **100 %** (web: 35 %) | His effect clips are rendered at his volume 100 %; the slider shows the saved value. | G02 |
 | Banner animation timing, crosshair position, "best wave" line | The web capture runs the CSS animation on real time under a fake clock; the capture has no mouse pointer; the best wave depends on the save. Not visible differences in play. | H12, P34 |
-| Start screen and settings centred differently | The new rows (language, rules, settings button, own songs) make the block taller. | – |
+| Settings (pause) centred differently | Its new rows (language, own songs, play solo) make the block taller. The start screen keeps his centring; the language row hangs below his rows without moving them. | – |
 | **Traits have no text labels**, no endless-damage indicator | Traits are shown only by tint and effects on the vampires. | Y16, Y18 |
 | Dead code in the original is not shown: B/W strobe, boss "phase 2", "E: Bar" prompt; `levelup` sound is silent | These never appear in the web game either (A23, A25). | L18, B22, P35 |
 | Touch controls not ported | Desktop only. | H16 |
@@ -251,8 +248,8 @@ The AI partner is a **cyan palette swap of the hero sprite** with a small "AI" t
 | A18 | 640×360 render texture, point filter, FIT letterbox (not forced to whole-number steps; at 1920×1080 and 2560×1440 it is whole-number anyway); Gamma colour space. |
 | A19 | Font Cascadia Mono (SIL OFL). His CSS stack starts with `ui-monospace`, which is SF Mono on a Mac and may not be redistributed; Cascadia Mono is the first redistributable family of his stack and is what Windows shows. |
 | A20 | The boss is **Count 909** again (the 3D run had called him Bvici). |
-| A21 | Classic preset (original rules, German, no partner); After Hour stays the default. |
-| A22 | The armchair moves one floor tile (32 px) to the right in the After Hour preset so the gaps to the sofa and pillar stay walkable. |
+| A21 | Classic preset (original rules, German, no partner); later removed from `main`, kept on branch `classic-rules` (tag `classic-final`). |
+| A22 | The armchair moves one floor tile (32 px) to the right in the After Hour rules so the gaps to the sofa and pillar stay walkable. |
 | A23, A25 | Original quirks: dead code not shown, silent `levelup`, shards, invisible strobe. |
 | A24 | Crates drawn but not solid; decor has its own seeded generator. |
 | A26 | Audio: only his tracks and sounds; the music never stops after the first run starts; Original Tempo; a few Unity-only sounds (partner, elite spawn, shield break, split, XP pickup, hover) are our own and level-matched. |
@@ -275,17 +272,17 @@ Only `partner_pistol` is wired in the code today; the other keys are agreed name
 
 ### 5.1 Test results
 
-Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (run on 2026-12-10 for the m20 build).
+Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-10 after the Classic preset was removed from `main`).
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **150 / 150 passed** (2.0 s) | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · Classic preset · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
-| PlayMode | **27 / 27 passed** (18.8 s) | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
-| Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en`, `-afterhourPreset classic`, `-afterhourParity` |
-| Parity | see section 2 | 19 scenes scored, 46 audio clips scored |
+| EditMode | **144 / 144 passed** (1.7 s) | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
+| PlayMode | **27 / 27 passed** (18.9 s) | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
+| Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
+| Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
 | WebGL | starts, no console errors | headless check of the 960×540 canvas build |
 
-I did not re-run the tests for this report (no Unity run was needed); the numbers are the saved results of the m20 test run.
+The six Classic tests (5 in `ClassicPresetTests`, 1 armchair check) moved to branch `classic-rules`; all other tests are unchanged.
 
 ### 5.2 Benchmark
 
@@ -338,16 +335,16 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 - A run is **40 waves**: waves 1–20 last 30 s, waves 21–40 last 45 s. Every **10th wave** (10, 20, 30, 40) is a **boss wave against Count 909** and ends when he is dead (no timer).
 - Killing vampires gives XP, ultimate charge and **Pfand tokens** (marks). Enough XP means a **level-up**: pick 1 of 4 upgrades.
 - After each wave comes the **intermission**: no regeneration; walk around, press **E** at the bar for the **shop** (buy items, reroll), **Space** starts the next wave. After a boss a **loot crate** appears: walk into it and pick a new ability (Q or Space slot) or keep yours.
-- Chips in the intermission show what the next wave brings (After Hour preset): tougher vampires, harder bites, faster vampires, elites, traits, events.
-- In the After Hour preset **elites** (gold outline, ×2.5 HP, one random trait), **traits** (armoured, fast, shielded, regenerating, splitter, bloodlink) and **events** (blackout, rush, tank wave, glow party) get more common with the wave number. The **AI partner** fights with you.
+- Chips in the intermission show what the next wave brings: tougher vampires, harder bites, faster vampires, elites, traits, events.
+- **Elites** (gold outline, ×2.5 HP, one random trait), **traits** (armoured, fast, shielded, regenerating, splitter, bloodlink) and **events** (blackout, rush, tank wave, glow party) get more common with the wave number. The **AI partner** fights with you.
 - If you die: dance party, then New run / Settings / Main menu. After beating wave 40 you can **continue endlessly** (vampires get tougher every wave).
 
 ### 6.3 Settings
 
-- **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, the game tempo follows the track); **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately); **Regeln / Rules** (After Hour = default, Classic = original rules); Settings.
+- **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch `classic-rules`).
 - **Settings (pause menu, gear icon in the HUD):** music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), language, test mode (his cheat shop).
 - **Own songs:** "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder `AfterHour Songs` in your Music folder.
-- Language, preset, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English, After Hour rules, Normal.
+- Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.
 
 ### 6.4 How teammates get the game
 

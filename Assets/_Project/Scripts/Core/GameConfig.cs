@@ -96,9 +96,6 @@ namespace AfterHour.Core
         public Vector2[] pillars = { new Vector2(135, 108), new Vector2(135, 210), new Vector2(472, 108), new Vector2(472, 210) };
         public Rect barZone = new Rect(515, 90, 97, 202);
         public Vector2 sofaPos = new Vector2(13, 150), armchairPos = new Vector2(45, 114);
-        /// <summary>Armchair position of the original (ARMCHAIR); the AfterHour preset moves it one 32 px floor tile right
-        /// (arena.json armchairPos + box "armchair"), the Classic preset moves it back.</summary>
-        public Vector2 origArmchairPos = new Vector2(45, 114);
         public float lampY = 13f, axis = 323f;
         public float[] lampX = { 163, 203, 243, 283, 323, 363, 403, 443, 483 };
         /// <summary>Clamp rectangle for ability targets (x 20..620, y 30..334).</summary>
@@ -265,12 +262,10 @@ namespace AfterHour.Core
         public int groupBase = 1, groupEveryWaves = 5; public float groupProgressBonus = 2f;
         /// <summary>NEW: max alive = maxAliveBase + maxAlivePerWave * wave (original: 20 + 2w).</summary>
         public float maxAliveBase = 10f, maxAlivePerWave = 1f;
-        public float origMaxAliveBase = 20f, origMaxAlivePerWave = 2f;
         public float spawnJitterX = 14f, spawnJitterY = 4f;
         public float exitWeightBase = 0.35f, exitWeightDistDiv = 100f;
         [Header("Type unlocks (NEW: earlier than original 11/21/31)")]
         public int[] typeUnlockWave = { 1, 22, 14, 6 };       // raver, glow, tank, thrower
-        public int[] origTypeUnlockWave = { 1, 31, 21, 11 };
         [Header("HP scaling (original): 1.05^10 per 10 waves")]
         public float hpStepBase = 1.6288946f; public int hpStepWaves = 10;
         public float endlessDmgPerWave = 0.05f;

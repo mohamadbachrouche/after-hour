@@ -1616,10 +1616,6 @@ MonoBehaviour:
     m_Localized: Wrong password
     m_Metadata:
       m_Items: []
-  - m_Id: 332566124027923
-    m_Localized: Regeln / Rules
-    m_Metadata:
-      m_Items: []
   - m_Id: 332566124027924
     m_Localized: Choose songs
     m_Metadata:

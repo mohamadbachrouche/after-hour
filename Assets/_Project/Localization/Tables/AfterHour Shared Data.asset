@@ -1603,10 +1603,6 @@ MonoBehaviour:
     m_Key: set.pass.wrong
     m_Metadata:
       m_Items: []
-  - m_Id: 332566124027923
-    m_Key: set.rules
-    m_Metadata:
-      m_Items: []
   - m_Id: 332566124027924
     m_Key: set.songs
     m_Metadata:

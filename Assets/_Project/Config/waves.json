@@ -16,8 +16,6 @@
     "groupProgressBonus": 2.0,
     "maxAliveBase": 10.0,
     "maxAlivePerWave": 1.0,
-    "origMaxAliveBase": 20.0,
-    "origMaxAlivePerWave": 2.0,
     "spawnJitterX": 14.0,
     "spawnJitterY": 4.0,
     "exitWeightBase": 0.3499999940395355,
@@ -27,12 +25,6 @@
         22,
         14,
         6
-    ],
-    "origTypeUnlockWave": [
-        1,
-        31,
-        21,
-        11
     ],
     "hpStepBase": 1.628894567489624,
     "hpStepWaves": 10,

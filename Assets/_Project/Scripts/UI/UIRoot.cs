@@ -72,7 +72,6 @@ namespace AfterHour.UI
             Settings.Changed += OnSettingsChanged;
             ApplyPhase();
             if (UiTour.Requested) UiTour.Attach(this);
-            else if (ParityTour.Requested) ParityTour.Attach(this);
         }
 
         /// <summary>Debug tour hooks (UiTour only).</summary>
@@ -101,7 +100,7 @@ namespace AfterHour.UI
             if (f != null) f.GameOver(); else Arena.SetPhase(RunPhase.Title);
         }
 
-        /// <summary>From game over / win back to the title screen (difficulty, rules, continue).</summary>
+        /// <summary>From game over / win back to the title screen (difficulty, continue).</summary>
         void ToTitle() { _settingsOpen = false; Arena.SetPhase(RunPhase.Title); ApplyPhase(); }
 
         void OpenSettings() { _settingsOpen = true; ApplyPhase(); }

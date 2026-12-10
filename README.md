@@ -6,7 +6,7 @@ HTW Berlin · Unternehmenssoftware group project.
 **The game now looks, sounds and feels like Philipp's original**: his pixel art (640×360 canvas, scaled up without smoothing), his
 HTML-style menus and HUD (Cascadia Mono), his music (four tracks, one per tempo) and his sound effects. On top of that it has the
 new features: AI partner, elite vampires with traits, wave events, a 40-wave run with a boss ("Count 909") every 10 waves, English and German,
-a **Classic** rules preset that plays like the original, and your own songs as music.
+and your own songs as music. The **Classic** rules preset (plays like the original) lives on branch `classic-rules` (tag `classic-final`).
 
 | Early wave | Late wave (33) |
 |---|---|
@@ -52,8 +52,8 @@ The repo is **private**: the owner has to invite you as a collaborator first.
 7. **Build (optional).** Menu **Tools → AfterHour → Build macOS Universal App / Build WebGL / Build Windows**.
    Output goes to `Builds/` (not in git); `tools/package.sh` zips it into `Builds/dist/` for sharing.
 
-Not shared between devices (on purpose): your language, rules preset, tempo, volumes, best score and saved run.
-Everyone starts on English / After Hour rules / Normal (140 BPM) and picks their own on the title screen or in **Settings**.
+Not shared between devices (on purpose): your language, tempo, volumes, best score and saved run.
+Everyone starts on English / Normal (140 BPM) and picks their own on the title screen or in **Settings** (gear icon or Esc).
 
 Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mixamo files (see `.gitignore` and [docs/MIXAMO.md](docs/MIXAMO.md)).
 

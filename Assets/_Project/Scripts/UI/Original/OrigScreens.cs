@@ -55,13 +55,13 @@ namespace AfterHour.UI
         }
     }
 
-    /// <summary>Title screen (#start): AFTER HOUR, difficulty row, own songs row, Weiterspielen / Neuer Run, plus language, rules and settings.</summary>
+    /// <summary>Title screen (#start): AFTER HOUR, difficulty row, own songs row, Weiterspielen / Neuer Run, plus the language row (the only addition to the original).</summary>
     public sealed class StartScreen : UiScreen
     {
         static readonly int[] Bpms = { 130, 140, 150, 160 };
         readonly OrigButton[] _diff = new OrigButton[5];
-        TextMeshProUGUI _title; OrigButton _cont, _start, _settings, _de, _en, _rAh, _rClassic;
-        TextMeshProUGUI _langLabel, _rulesLabel;
+        TextMeshProUGUI _title; OrigButton _cont, _start, _de, _en;
+        TextMeshProUGUI _langLabel;
         readonly StartSongsRow _songs = new StartSongsRow();
         GameObject _contGo;
 
@@ -87,16 +87,17 @@ namespace AfterHour.UI
             var brow = MRow(o, "Buttons");
             _cont = Btn(brow, "", () => { if (Ctx.Arena?.Get<AfterHour.Items.RunFlow>()?.ContinueSavedRun() != true) Ctx.StartRun?.Invoke(); }, false); _contGo = _cont.gameObject;
             _start = Btn(brow, "", () => Ctx.StartRun?.Invoke(), false);
-            var lrow = MRow(o, "Lang");
+            // Language row (our only addition): hangs below the Neuer Run row outside the layout, so the column
+            // (title, difficulty, songs, buttons) stays centred exactly like #start in the web game.
+            var lwrap = OK.Rect(brow.parent, "LangWrap");
+            OK.V(lwrap, 0, TextAnchor.UpperCenter, false).GetComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+            OK.Place(lwrap, new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), 0f, -2.1f, 0f, 0f);   // .ov gap 1.1cqw + .row margin-top 1cqw
+            var fit = lwrap.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>();
+            fit.horizontalFit = fit.verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
+            var lrow = OK.Row(lwrap, "Lang", 1f, TextAnchor.MiddleCenter, true);
             _langLabel = OK.Label(lrow, "", 1.3f, OrigColors.Muted);
             _de = Btn(lrow, "Deutsch", () => { Settings.Language = "de"; Refresh(); }, true, 1.3f);
             _en = Btn(lrow, "English", () => { Settings.Language = "en"; Refresh(); }, true, 1.3f);
-            var rrow = MRow(o, "Rules");
-            _rulesLabel = OK.Label(rrow, "", 1.3f, OrigColors.Muted);
-            _rAh = Btn(rrow, "After Hour", () => Settings.Preset = RulesPreset.AfterHour, true, 1.3f);
-            _rClassic = Btn(rrow, "Classic", () => Settings.Preset = RulesPreset.Classic, true, 1.3f);
-            var strow = MRow(o, "Set");
-            _settings = Btn(strow, "", () => Ctx.OpenSettings?.Invoke(), true, 1.3f);
         }
 
         public override void Refresh()
@@ -109,9 +110,6 @@ namespace AfterHour.UI
             OK.SetText(_start.Label, Loc.T("ui.start"));
             OK.SetText(_langLabel, Loc.T("set.language") + ":");
             _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";
-            OK.SetText(_rulesLabel, Loc.T("set.rules") + ":");
-            _rAh.On = Settings.Preset == RulesPreset.AfterHour; _rClassic.On = Settings.Preset == RulesPreset.Classic;
-            OK.SetText(_settings.Label, Loc.T("ui.settings"));
             var rf = Ctx.Arena?.Get<AfterHour.Items.RunFlow>();
             bool has = rf != null && rf.HasSavedRun;
             OK.SetActive(_contGo, has);

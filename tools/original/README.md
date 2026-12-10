@@ -25,9 +25,7 @@ loaded via `file://`, and Phaser 4.2.1 is served from `vendor/phaser.min.js` thr
 ## Parity scoring (web original vs Unity build)
 | Script | What it does |
 |---|---|
-| `parity_score.py` | Scores `docs/parity/original/*` against `docs/parity/unity/*` (same scenario names): SSIM + mean abs difference on the full screenshot, on the UI-only pixels and on the static canvas area; writes `docs/parity/compare/<scenario>.png` (side by side + heat maps), `docs/parity/SCORES.md`, `scores.json`. `uv run --with pillow --with numpy --with scikit-image --with scipy python tools/original/parity_score.py` |
 | `audio_score.py` | Log-mel similarity + loudness/length difference of every music track and SFX: offline render vs the clip as Unity imports it (dumped with `AfterHour.Editor.ParityTools.DumpAudio`). Writes `docs/parity/AUDIO_SCORES.md`. |
 
-Unity side: build (`tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`), then
-`tools/run_app.sh 240 -afterhourPreset classic -afterhourParity "$PWD/docs/parity/unity"` (optionally `-afterhourParityOnly a,b`).
-`ParityTour` (Scripts/UI) replays the scenarios with UI entry points and `IRunFlow`; it resets lang/bpm/run save afterwards.
+The screenshot comparison (`parity_score.py`, Unity's `ParityTour` / `-afterhourParity`) needs the Classic rules, so it lives on branch
+`classic-rules` (tag `classic-final`) with the Classic preset. The captures and scores in `docs/parity/` were made there.

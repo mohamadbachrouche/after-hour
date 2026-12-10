@@ -317,7 +317,6 @@ set.opt.bunker,Bunker,Bunker
 set.opt.neon,Neon,Neon
 set.pass,Password,Passwort
 set.pass.wrong,Wrong password,Falsches Passwort
-set.rules,Regeln / Rules,Regeln / Rules
 set.sfx,Effects,Effekte
 set.shake,Screen shake,Bildschirm wackeln
 set.solo,Play solo,Allein spielen

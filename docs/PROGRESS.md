@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-10 04:35 (Original run FINISHED – milestones 1–10 tagged m12–m21; report docs/REPORT.md/.pdf pushed; resume task disabled)
+**Last heartbeat:** 2026-12-10 14:30 (Classic rules removed from main → branch `classic-rules` + tag `classic-final`; start screen re-centred like the original; EditMode 144/144, PlayMode 27/27; report/PDF updated)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -14,6 +14,10 @@
 - M1: repo private; branch `3d-brawl-stars` + tag `3d-final` pushed and verified on GitHub; resume task; Playwright chromium; docs/ORIGINAL_THEME_PLAN.md; capture runner tools/original/capture.py (16 scenarios → docs/parity/original/).
 - M2 (images): 16 ASSETS + 114 ICONS + 113 decor frames + 8 generated textures extracted (Assets/_Project/Art/Original, manifest.json); Cascadia Mono fonts; Phaser 4.2.1 vendored for the harness.
 - M3 foundation (commit cfeb8be): 3D presentation + ThemePrefs removed; gamma colour space; CameraRig = 640x360 RT pixel camera with FIT letterbox; PImage/PGraphics (Phaser image/graphics); OriginalSpriteLibrary (Tools/AfterHour/Build Original Sprite Library); OriginalStage parts; OriginalClub static club; snapshot tool `AH_GFX=1 tools/unity.sh snap -quit -executeMethod AfterHour.Art.Editor.OriginalSnapshot.Run -afterhourNoAudio -snapOut <png> -snapSeconds 4 [-snapWave N]`. EditMode 123/123, PlayMode 17/17 (3 ThemeTests deleted).
+
+## Classic rules moved off main (2026-12-10)
+- Branch `classic-rules` + annotated tag `classic-final` = main at eb97a49 (with Classic). Never delete or rewrite that branch.
+- main: RulesPreset.cs, Settings.Preset, the Regeln/Rules row, the start-screen Settings button, waves.json/arena orig* fields, ParityTour, BalanceProbe, parity_score.py, ClassicPresetTests and the Classic armchair test removed. Language row hangs below the original #start column (ignoreLayout) so the column is centred exactly like the web game.
 
 ## Original run – exact next step
 - None: the run is finished (tag m21). Possible follow-ups: Philipp draws the partner frames (docs/ART_TODO_PHILIPP.md), solid crates in the sim (OriginalDecor.CrateBlocks), WebGL fps in a visible browser, Windows build.

@@ -249,7 +249,7 @@ namespace AfterHour.UI
                 OK.SetText(_bossNum, Mathf.CeilToInt(boss.Hp) + " / " + Mathf.CeilToInt(boss.MaxHp));
             }
             var help = Loc.T("hud.help");
-            if (partner == null) help = help.Replace(" · F G H Partner", "").Replace(" · F G H partner", "");   // solo / Classic: no partner keys
+            if (partner == null) help = help.Replace(" · F G H Partner", "").Replace(" · F G H partner", "");   // solo: no partner keys
             OK.SetText(_help, help);
         }
 
