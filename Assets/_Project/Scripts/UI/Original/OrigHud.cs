@@ -40,7 +40,7 @@ namespace AfterHour.UI
 
         BarRef MakeBar(Transform parent, Color fill, string name, float widthCqw = 14f, float heightCqw = 0.9f, float border = 0.15f)
         {
-            var b = new BarRef();
+            var b = new BarRef(); border = Cqw.Bw(border);
             b.Box = OK.MakeBox(parent, name, OrigColors.Track, OrigColors.Black, border);
             OK.Le(b.Box.Rt, widthCqw + 2 * border, heightCqw + 2 * border, 0, 0);
             b.Glow = null;

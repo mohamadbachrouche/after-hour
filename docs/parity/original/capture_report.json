@@ -1,86 +1,6 @@
 [
  {
-  "scenario": "start_screen",
-  "status": "ok",
-  "state_wave": [
-   "ready",
-   0
-  ]
- },
- {
-  "scenario": "settings_pause",
-  "status": "ok",
-  "state_wave": [
-   "paused",
-   1
-  ]
- },
- {
-  "scenario": "wave1_3s",
-  "status": "ok",
-  "state_wave": [
-   "wave",
-   1
-  ]
- },
- {
-  "scenario": "wave5_mid",
-  "status": "ok",
-  "state_wave": [
-   "wave",
-   5
-  ]
- },
- {
-  "scenario": "intermission",
-  "status": "ok",
-  "state_wave": [
-   "intermission",
-   1
-  ]
- },
- {
-  "scenario": "shop_bar",
-  "status": "ok",
-  "state_wave": [
-   "shop",
-   1
-  ]
- },
- {
-  "scenario": "level_up",
-  "status": "ok",
-  "state_wave": [
-   "levelup",
-   1
-  ]
- },
- {
-  "scenario": "chest_after_boss",
-  "status": "ok",
-  "state_wave": [
-   "intermission",
-   10
-  ]
- },
- {
-  "scenario": "chest_overlay",
-  "status": "ok",
-  "state_wave": [
-   "chest",
-   10
-  ]
- },
- {
-  "scenario": "boss_wave10",
-  "status": "ok",
-  "state_wave": [
-   "wave",
-   10
-  ]
- },
- {
-  "scenario": "blackout",
+  "scenario": "lights_red_fixed",
   "status": "ok",
   "state_wave": [
    "wave",
@@ -88,43 +8,19 @@
   ]
  },
  {
-  "scenario": "game_over",
+  "scenario": "lights_white_fixed",
   "status": "ok",
   "state_wave": [
-   "gameover",
-   4
+   "wave",
+   3
   ]
  },
  {
-  "scenario": "win",
+  "scenario": "blackout_fixed",
   "status": "ok",
   "state_wave": [
-   "won",
-   40
-  ]
- },
- {
-  "scenario": "test_shop",
-  "status": "ok",
-  "state_wave": [
-   "paused",
-   1
-  ]
- },
- {
-  "scenario": "abort_confirm",
-  "status": "ok",
-  "state_wave": [
-   "paused",
-   1
-  ]
- },
- {
-  "scenario": "muschel_password",
-  "status": "ok",
-  "state_wave": [
-   "paused",
-   1
+   "wave",
+   3
   ]
  }
 ]

@@ -74,7 +74,7 @@ namespace AfterHour.UI
         void ToTitle()
         {
             _god = false; Time.timeScale = 1f;
-            if (_lights != null) _lights.PinBlackout = false;
+            if (_lights != null) _lights.Unpin();
             _ui.OpenSettingsForTour(false); _ui.OpenTestShopForTour(false);
             Settings.TestMode = false; Settings.Muschel = false;
             if (_a.Phase == RunPhase.Paused) Flow.TogglePause();
@@ -162,6 +162,25 @@ namespace AfterHour.UI
                 yield return Begin(true); yield return Wait(0.5f); Jump(3); yield return Wait(4f);
                 if (_lights != null) { _lights.PinBlackout = true; _lights.ForceBlackoutNow(); }
                 yield return Wait(0.1f); yield return Shot("blackout");
+            }
+            // deterministic light show: colour and targets frozen the same way in the web capture (CLUB.lightRed / lampState), so the beams can be compared pixel by pixel
+            if (On("lights_red_fixed"))
+            {
+                yield return Begin(true); yield return Wait(0.5f); Jump(3); yield return Wait(4f);
+                if (_lights != null) _lights.PinLamps(true, 0, 1, 2, 0, 1);
+                yield return Wait(0.3f); yield return Shot("lights_red_fixed");
+            }
+            if (On("lights_white_fixed"))
+            {
+                yield return Begin(true); yield return Wait(0.5f); Jump(3); yield return Wait(4f);
+                if (_lights != null) _lights.PinLamps(false, 0, 1, 2, 0, 1);
+                yield return Wait(0.3f); yield return Shot("lights_white_fixed");
+            }
+            if (On("blackout_fixed"))
+            {
+                yield return Begin(true); yield return Wait(0.5f); Jump(3); yield return Wait(4f);
+                if (_lights != null) { _lights.PinLamps(false, 0, 1, 2, 0, 1); _lights.PinBlackout = true; _lights.ForceBlackoutNow(); }
+                yield return Wait(0.1f); yield return Shot("blackout_fixed");
             }
             if (On("game_over"))
             {

@@ -75,6 +75,15 @@ namespace AfterHour.Art.Original
         /// <summary>Test/parity hook: draws the dark layer now.</summary>
         public void ForceBlackoutNow() { RenderDark(); SetBlackout(true); }
         public bool LightRed => _lightRed;
+        bool _frozen;
+        /// <summary>Parity hook: freezes the show on one colour and one target per lamp pair (r1, w1, r2, w2, rc) and suppresses the periodic blackout / drop, so the beams can be compared 1:1 with the web capture.</summary>
+        public void PinLamps(bool red, int r1, int w1, int r2, int w2, int rc)
+        {
+            _lampState["r1"] = r1; _lampState["w1"] = w1; _lampState["r2"] = r2; _lampState["w2"] = w2; _lampState["rc"] = rc;
+            _lightRed = red; _sweepBeats = 0; _allRedUntil = -1; _frozen = true; SetBlackout(false);
+        }
+        /// <summary>Ends <see cref="PinLamps"/> and <see cref="PinBlackout"/>.</summary>
+        public void Unpin() { _frozen = false; PinBlackout = false; }
         /// <summary>Beat position of the light clock (music position, or the free-running clock without music); the dance party moves to it.</summary>
         public double BeatPos { get; private set; }
         /// <summary>Raised whenever the blackout turns on/off (the characters show eyes during it).</summary>
@@ -234,7 +243,7 @@ namespace AfterHour.Art.Original
         /// <summary>switchLights: swap colour, pick new targets (sweepBeats &gt; 0 = slow pan). Does nothing if the Lights setting is off.</summary>
         void SwitchLights(double pos, double sweepBeats)
         {
-            if (!Settings.Lights) return;
+            if (!Settings.Lights || _frozen) return;
             _lightRed = !_lightRed;
             var pairs = new List<string>();
             foreach (var l in Lamps) if (l.red == _lightRed && !pairs.Contains(l.pair)) pairs.Add(l.pair);
@@ -271,7 +280,7 @@ namespace AfterHour.Art.Original
             _camFlash.Clear().FillStyle(0xffffff, 1f).FillRect(-40, -40, Px.W + 80, Px.H + 80);
             _camFlashLeft = CamFlashDuration; _camFlash.Visible = true; _camFlash.Alpha = 1f;
             if (Settings.ScreenShake) _a.Events.RaiseShake(0.014f, 0.38f);
-            _allRedUntil = pos + 2;
+            if (!_frozen) _allRedUntil = pos + 2;
             SetBlackout(false);
         }
 
@@ -292,6 +301,7 @@ namespace AfterHour.Art.Original
         {
             bool wave = _a.Phase == RunPhase.Playing;
             bool dark = wave && (kind == "normal" || kind == "drop") && beat >= _allRedUntil && beat % BlackoutEvery == BlackoutEvery - 1;
+            if (_frozen) dark = false;
             if (wave && PinBlackout) dark = true;                              // parity tour: the web capture pins the blackout
             if (wave && _eventDark && beat >= _allRedUntil) dark = true;      // Unity wave event "blackout": dark all wave long
             if (dark) RenderDark();

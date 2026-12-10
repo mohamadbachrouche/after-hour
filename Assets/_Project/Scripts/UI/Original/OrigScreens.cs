@@ -24,6 +24,7 @@ namespace AfterHour.UI
 
         public static Box Card(Transform parent, Color border, float widthCqw, float minHCqw, float borderCqw = 0.3f, float padV = 1.2f, float padH = 1f)
         {
+            borderCqw = Cqw.Bw(borderCqw);
             var b = OK.MakeBox(parent, "Card", OrigColors.Panel, border, borderCqw, true);
             OK.V(b.Rt, 0.5f, TextAnchor.UpperCenter, true, borderCqw + padH, borderCqw + padH, borderCqw + padV, borderCqw + padV);
             OK.Le(b.Rt, widthCqw, -1, 0, 0, minHCqw);
@@ -236,7 +237,7 @@ namespace AfterHour.UI
             var it = Ctx.Config.Economy.Item(offer.ItemId);
             int tier = it != null ? it.rarity : 0;
             var rc = OrigColors.RarityColor(tier);
-            var card = CardParts.Card(_cards, rc, 19.95f, 24f);
+            var card = CardParts.Card(_cards, rc, 19.95f, 24f + 2f * 1.2f + 2f * Cqw.Bw(0.3f));   // div.card is content-box: min-height 24cqw + padding + border
             if (offer.Sold) card.Rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.4f;
             CardParts.Head(card.Rt, OrigIcons.ForItem(offer.ItemId), 6.4f, Ctx.ItemName(offer.ItemId), Loc.T("rarity." + tier), rc);
             CardParts.Desc(card.Rt, Ctx.ItemDesc(offer.ItemId));

@@ -16,6 +16,8 @@ namespace AfterHour.UI
         /// <summary>Design units per cqw.</summary>
         public const float Unit = DesignWidth / 100f;
         public static float U(float cqw) => cqw * Unit;
+        /// <summary>CSS border width as the browser paints it: whole device pixels, rounded down, at least 1 (0.15cqw = 2.88 px is drawn 2 px wide).</summary>
+        public static float Bw(float cqw) => cqw <= 0f ? 0f : Mathf.Max(1f, Mathf.Floor(cqw * Unit + 0.001f)) / Unit;
     }
 
     /// <summary>
@@ -85,6 +87,23 @@ namespace AfterHour.UI
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = wrap, filterMode = f, hideFlags = HideFlags.HideAndDontSave };
             return t;
+        }
+
+        static readonly System.Collections.Generic.Dictionary<int, Sprite> _dash = new System.Collections.Generic.Dictionary<int, Sprite>();
+
+        /// <summary>One period (3 x width) of a dashed border edge: 2 x width opaque, 1 x width clear. 1 texel = 1 design unit (ppu 100 = canvas reference).</summary>
+        public static Sprite Dash(bool horizontal, int width)
+        {
+            width = Mathf.Max(1, width);
+            int key = width * 2 + (horizontal ? 1 : 0);
+            if (_dash.TryGetValue(key, out var sp)) return sp;
+            int n = 3 * width;
+            var t = Tex(horizontal ? n : 1, horizontal ? 1 : n, TextureWrapMode.Repeat, FilterMode.Point);
+            for (int i = 0; i < n; i++) t.SetPixel(horizontal ? i : 0, horizontal ? 0 : i, new Color(1, 1, 1, i < 2 * width ? 1f : 0f));
+            t.Apply();
+            sp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            _dash[key] = sp;
+            return sp;
         }
 
         /// <summary>9-sliced rounded square (radius 4 px of 16) for checkboxes.</summary>

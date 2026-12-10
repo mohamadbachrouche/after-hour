@@ -235,6 +235,7 @@ namespace AfterHour.UI
         void Tile(Transform parent, string icon, int n, Color border, string name, string rarity, Color rarityColor, string desc, ItemDef it, bool dashed)
         {
             var b = OK.MakeBox(parent, "Tile", OrigColors.Page, border, 0.2f, true);
+            b.SetDashed(dashed);
             OK.Le(b.Rt, 3.46f, 3.46f, 0, 0);
             var ic = OK.Rect(b.Rt, "Icon"); ic.anchorMin = new Vector2(0.1f, 0.1f); ic.anchorMax = new Vector2(0.9f, 0.9f); ic.offsetMin = ic.offsetMax = Vector2.zero;
             var img = ic.gameObject.AddComponent<Image>(); img.sprite = OrigIcons.Sprite(icon); img.preserveAspect = true; img.raycastTarget = false;
@@ -318,19 +319,20 @@ namespace AfterHour.UI
         void Row(string key, string value, float raw, string tip, bool plain)
         {
             var li = OK.Rect(_statList, "Li");
-            OK.H(li, 1f, TextAnchor.UpperLeft, false, 0, 0, 0, 0.1f);
+            float bwl = Cqw.Bw(0.1f);
+            OK.H(li, 1f, TextAnchor.UpperLeft, false, 0, 0, 0, bwl);
             var hit = li.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0); hit.raycastTarget = true;
             var under = OK.Panel(li, "Border", OrigColors.Track); OK.Ignore(under.rectTransform);
             under.rectTransform.anchorMin = Vector2.zero; under.rectTransform.anchorMax = new Vector2(1, 0);
             under.rectTransform.pivot = new Vector2(0.5f, 0); under.rectTransform.offsetMin = under.rectTransform.offsetMax = Vector2.zero;
-            under.rectTransform.sizeDelta = new Vector2(0, Cqw.U(0.1f));
+            under.rectTransform.sizeDelta = new Vector2(0, Cqw.U(bwl));
             var name = OK.Label(li, Loc.T("stat." + key), 1.25f, OrigColors.Text, false, TextAlignmentOptions.TopLeft);
             name.margin = Vector4.zero;
             bool up = !plain && ((raw > 0 && !OrigFmt.Low(key)) || (raw < 0 && OrigFmt.Low(key)));
             bool down = !plain && !up && raw != 0;
             var val = OK.Para(li, value, 1.25f, up ? OrigColors.Green : down ? OrigColors.Bad : OrigColors.Text, 0f, false, TextAlignmentOptions.TopRight);
             var tb = val.GetComponent<TextBox>(); tb.Fill = false; tb.MaxWidth = Mathf.Max(Cqw.U(4f), Cqw.U(17.4f) - name.GetPreferredValues(name.text).x - Cqw.U(1f));
-            OK.Le(name, -1, -1, 1, 0); OK.Le(li, -1, -1, 1, 0, 2f);
+            OK.Le(name, -1, -1, 1, 0); OK.Le(li, -1, -1, 1, 0, 1.6f * 1.25f + bwl);   // line-height 1.6 x 1.25cqw + the 1 px bottom border
             if (!string.IsNullOrEmpty(tip)) { var ts = li.gameObject.AddComponent<TipSource>(); ts.Tip = Ctx.Tip; string tt = tip; ts.Text = () => tt; }
         }
     }
@@ -350,7 +352,7 @@ namespace AfterHour.UI
             var view = OK.Rect(sv, "Viewport"); OK.Fill(view); view.gameObject.AddComponent<RectMask2D>();
             var content = OK.Rect(view, "Content"); content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(0.5f, 1);
             content.offsetMin = content.offsetMax = Vector2.zero;
-            OK.V(content, 0.5f, TextAnchor.UpperLeft, true, 0.3f, 1.1f, 0.3f, 0.3f);
+            OK.V(content, 0.5f, TextAnchor.UpperLeft, true, 0.3f, 1.1f, 0.3f + 0.6f, 0.3f);   // + h2 margin-top 0.6cqw
             var cf = content.gameObject.AddComponent<ContentSizeFitter>(); cf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.viewport = view; sr.content = content; sr.horizontal = false; sr.vertical = true; sr.movementType = ScrollRect.MovementType.Clamped; sr.scrollSensitivity = 30f;
             _h2a = OK.Label(content, "", 1.5f, Color.white, true, TextAlignmentOptions.Left);
@@ -386,7 +388,8 @@ namespace AfterHour.UI
                 if (n++ % 5 == 0) row = OK.Row(_ups, "Row", 0.7f, TextAnchor.UpperLeft, true);
                 var u = up; bool mine = run.Picks.Exists(p => p.id == u.id);
                 var c = OK.MakeBox(row, "UCard", mine ? OrigColors.Hex("1d2620") : OrigColors.Panel, mine ? OrigColors.Green : OrigColors.Edge, 0.2f);
-                OK.V(c.Rt, 0.3f, TextAnchor.UpperLeft, true, 0.8f, 0.8f, 0.7f, 0.7f); OK.Le(c.Rt, (W - 4 * 0.7f) / 5f, -1, 0, 0);
+                c.SetDashed(true); float bwu = Cqw.Bw(0.2f);
+                OK.V(c.Rt, 0.3f, TextAnchor.UpperLeft, true, bwu + 0.6f, bwu + 0.6f, bwu + 0.5f, bwu + 0.5f); OK.Le(c.Rt, (W - 4 * 0.7f) / 5f, -1, 0, 0);
                 if (!mine) c.Rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.65f;
                 var head = OK.Row(c.Rt, "Head", 0.5f, TextAnchor.MiddleLeft, false);
                 OK.Icon(head, OrigIcons.ForUpgrade(u.id), 2.6f);
@@ -408,7 +411,8 @@ namespace AfterHour.UI
                 if (n++ % 7 == 0) row = OK.Row(_items, "Row", 0.7f, TextAnchor.UpperLeft, true);
                 var i2 = it; bool on = run.Owned.Contains(it.id); var rc = OrigColors.RarityColor(it.rarity);
                 var c = OK.MakeBox(row, "TCard", on ? OrigColors.Hex("26222e") : OrigColors.Panel, rc, 0.25f, true);
-                OK.V(c.Rt, 0.2f, TextAnchor.UpperCenter, true, 0.85f, 0.85f, 0.85f, 0.85f); OK.Le(c.Rt, (W - 6 * 0.7f) / 7f, -1, 0, 0);
+                float bwt = Cqw.Bw(0.25f);
+                OK.V(c.Rt, 0.2f, TextAnchor.UpperCenter, true, bwt + 0.6f, bwt + 0.6f, bwt + 0.6f, bwt + 0.6f); OK.Le(c.Rt, (W - 6 * 0.7f) / 7f, -1, 0, 0);
                 if (!on) c.Rt.gameObject.AddComponent<CanvasGroup>().alpha = 0.55f;
                 OK.Icon(c.Rt, OrigIcons.ForItem(it.id), 3.6f);
                 OK.Label(c.Rt, Ctx.ItemName(it.id), 1.15f, rc, true);
@@ -426,7 +430,7 @@ namespace AfterHour.UI
 
         OrigButton UB(Transform parent, string text, Color c, System.Action click)
         {
-            var b = OK.Button(parent, text, click, true, 1f, "Ub", 0.2f, 0f);
+            var b = OK.Button(parent, text, click, true, 1f, "Ub", 0.2f, 0f, false, 0.15f);
             b.NormalBorder = c; b.Label.color = c; b.Apply();
             OK.Le(b, -1, -1, 1, 0); b.gameObject.AddComponent<CanvasGroup>();
             return b;
