@@ -59,8 +59,9 @@ namespace AfterHour.UI
     {
         static readonly int[] Bpms = { 130, 140, 150, 160 };
         readonly OrigButton[] _diff = new OrigButton[5];
-        TextMeshProUGUI _title; OrigButton _cont, _start, _songs, _settings, _de, _en, _rAh, _rClassic;
+        TextMeshProUGUI _title; OrigButton _cont, _start, _settings, _de, _en, _rAh, _rClassic;
         TextMeshProUGUI _langLabel, _rulesLabel;
+        readonly StartSongsRow _songs = new StartSongsRow();
         GameObject _contGo;
 
         RectTransform MRow(Transform parent, string name, float gap = 1f)
@@ -81,7 +82,7 @@ namespace AfterHour.UI
             }
             _diff[4] = Btn(row, "", () => { Settings.OriginalTempo = true; Refresh(); }, true);   // Original Tempo: random track per pass, game tempo follows it
             var srow = MRow(o, "Songs");
-            _songs = Btn(srow, "", null, true); _songs.SetDisabled(true);
+            _songs.Build(Ctx, srow);   // "Eigene Songs wählen" + status text
             var brow = MRow(o, "Buttons");
             _cont = Btn(brow, "", () => { if (Ctx.Arena?.Get<AfterHour.Items.RunFlow>()?.ContinueSavedRun() != true) Ctx.StartRun?.Invoke(); }, false); _contGo = _cont.gameObject;
             _start = Btn(brow, "", () => Ctx.StartRun?.Invoke(), false);
@@ -103,7 +104,7 @@ namespace AfterHour.UI
             for (int i = 0; i < 4; i++) { OK.SetText(_diff[i].Label, Loc.T("ui.diff." + Bpms[i])); _diff[i].On = !Settings.OriginalTempo && Settings.FixedBpm == Bpms[i]; }
             OK.SetText(_diff[4].Label, Loc.T("ui.diff.orig"));
             _diff[4].On = Settings.OriginalTempo;
-            OK.SetText(_songs.Label, Loc.T("ui.songs.pick"));
+            _songs.Refresh();
             OK.SetText(_start.Label, Loc.T("ui.start"));
             OK.SetText(_langLabel, Loc.T("set.language") + ":");
             _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";

@@ -103,6 +103,7 @@ namespace AfterHour.UI
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();
             UI.Rig = Rig;
+            UI.Songs = Audio != null ? Audio.Music : null;
             UI.transform.SetParent(transform, false);
             UI.BeforeStartRun = ApplyStartSettings;
             UI.Init(Arena);
@@ -123,7 +124,10 @@ namespace AfterHour.UI
             if (Audio == null || Art == null) return;
             _stage = Art.GetComponentInChildren<AfterHour.Art.Original.OriginalStage>();
             if (_stage != null) _stage.Music = Audio.SampleMusic;
+            var own = Audio.Music.Own;
+            if (own != null && !_ownWired) { _ownWired = true; own.FilesChosen += _ => { if (Settings.MusicMuted) Settings.MusicMuted = false; }; }   // setFiles: if (!music) setMusic(true)
         }
+        bool _ownWired;
 
         /// <summary>
         /// Original Tempo: the tempo of the playing track becomes the HUD BPM and the game tempo eases towards it
@@ -134,9 +138,11 @@ namespace AfterHour.UI
             if (Audio == null || Arena == null) return;
             if (_stage == null) WireMusic();
             var m = Audio.Music;
+            // own songs fit the run tempo: the difficulty BPM, or in Original Tempo the club track's (setTempo)
+            if (m.Own != null) m.Own.SetRunTempo(Settings.OriginalTempo, Settings.OriginalTempo ? (m.Playing ? m.CurrentBpm : Settings.LiveBpm) : Settings.FixedBpm);
             if (!m.Playing || !m.OriginalTempo || Arena.Phase == RunPhase.Title) return;
-            Settings.LiveBpm = m.CurrentBpm;
-            float target = Arena.TempoForBpm(m.CurrentBpm);
+            Settings.LiveBpm = Mathf.RoundToInt(m.TempoBpm);   // an own song in Original Tempo sets its own tempo
+            float target = Arena.TempoForBpm(m.TempoBpm);
             Arena.Tempo += (target - Arena.Tempo) * Mathf.Min(1f, Time.unscaledDeltaTime / 1.5f);
         }
 

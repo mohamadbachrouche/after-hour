@@ -21,7 +21,7 @@ namespace AfterHour.UI
     /// Pause / settings overlay (#ov-pause): item grid with tooltips (left), stats sheet (right), "Einstellungen" with
     /// volume sliders, checkboxes, language, test mode (password 1234, jump to wave, test shop), Weiter / Run abbrechen
     /// with confirmation and Frau Muschel. Outside a run (start, game over, win) it opens as a plain settings page
-    /// (no items/stats, "Zurück" instead of Weiter). Own-songs controls are disabled placeholders.
+    /// (no items/stats, "Zurück" instead of Weiter). Own songs: see <see cref="SongsPanel"/>.
     /// </summary>
     public sealed class PauseScreen : UiScreen
     {
@@ -31,7 +31,8 @@ namespace AfterHour.UI
         TextMeshProUGUI _title, _itemsHead, _statsHead, _musicL, _sfxL, _musicOut, _sfxOut, _passL, _passMsg, _muschelMsg, _confirmAsk, _jumpL, _langL;
         OrigRange _music, _sfx;
         OrigCheck _shake, _lights, _solo;
-        OrigButton _songs, _test, _resume, _abort, _yes, _no, _passOk, _jump, _testShop, _muschel, _muschelOk, _de, _en;
+        SongsPanel _songsPanel;
+        OrigButton _test, _resume, _abort, _yes, _no, _passOk, _jump, _testShop, _muschel, _muschelOk, _de, _en;
         TMP_InputField _pass, _wave, _muschelInput;
         string _itemSig = "", _statSig = "";
         public bool SettingsOnly => Ctx.SettingsOnly != null && Ctx.SettingsOnly();
@@ -45,7 +46,7 @@ namespace AfterHour.UI
             var vol = OK.Col(o, "Vol", 0.8f, TextAnchor.UpperCenter, false);
             _musicL = VolRow(vol, out _music, out _musicOut, v => Settings.MusicVolume = v / 100f);
             _sfxL = VolRow(vol, out _sfx, out _sfxOut, v => Settings.SfxVolume = v / 100f);
-            var mrow = OK.Row(o, "MusicRow", 1f); _songs = Btn(mrow, "", null, true); _songs.SetDisabled(true);
+            _songsPanel = new SongsPanel(); _songsPanel.Build(Ctx, o);   // music row, BPM row, song map (own songs)
             _shake = OK.Check(o, "", Settings.ScreenShake, v => Settings.ScreenShake = v);
             _lights = OK.Check(o, "", Settings.Lights, v => Settings.Lights = v);
             _solo = OK.Check(o, "", Settings.PlaySolo, v => Settings.PlaySolo = v); _soloRow = _solo.gameObject;
@@ -167,7 +168,7 @@ namespace AfterHour.UI
             OK.SetText(_musicL, Loc.T("set.music")); OK.SetText(_sfxL, Loc.T("set.sfx"));
             _music.SetValue(Mathf.RoundToInt(Settings.MusicVolume * 100f), false); _sfx.SetValue(Mathf.RoundToInt(Settings.SfxVolume * 100f), false);
             OK.SetText(_musicOut, _music.Value + " %"); OK.SetText(_sfxOut, _sfx.Value + " %");
-            OK.SetText(_songs.Label, Loc.T("set.songs"));
+            _songsPanel.Refresh();
             OK.SetText(_shake.Label, Loc.T("set.shake")); _shake.Set(Settings.ScreenShake, false);
             OK.SetText(_lights.Label, Loc.T("set.lights")); _lights.Set(Settings.Lights, false);
             OK.SetText(_solo.Label, Loc.T("set.solo")); _solo.Set(Settings.PlaySolo, false);

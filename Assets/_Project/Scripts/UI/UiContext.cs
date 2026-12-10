@@ -17,6 +17,9 @@ namespace AfterHour.UI
         public Arena Arena;
         public System.Action OpenSettings, CloseSettings, StartRun, QuitRun, ToTitle;
         public OrigTooltip Tip;
+        /// <summary>The music player (own songs, song map); null when the game runs without audio.</summary>
+        public AfterHour.Audio.MusicPlayer Music;
+        public AfterHour.Audio.OwnSongs Songs => Music != null ? Music.Own : null;
         /// <summary>True while the "Einstellungen" overlay is open outside of a run (start / game over / win).</summary>
         public System.Func<bool> SettingsOnly;
         public GameConfig Config => Arena.Config;
