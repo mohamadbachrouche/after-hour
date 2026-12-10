@@ -1842,6 +1842,27 @@ MonoBehaviour:
     m_Localized: Drop
     m_Metadata:
       m_Items: []
+  - m_Id: 569706061750272
+    m_Localized: Vampires 10 % slower than normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527488
+    m_Localized: Vampires at normal speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527489
+    m_Localized: Vampires 10 % faster than normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527490
+    m_Localized: Vampires 20 % faster than normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527491
+    m_Localized: "The music sets the vampires' speed \u2013 it changes with every
+      song"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

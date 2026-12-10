@@ -105,6 +105,20 @@ namespace AfterHour.Tests
             foreach (var t in _cfg.Enemies.types) Assert.IsTrue(_keys.Contains("enemy." + t.id), "enemy." + t.id);
         }
 
+        [Test] public void DifficultyHoverHintsExistInBothLanguages()
+        {
+            var seen = new HashSet<string>();
+            for (int i = 0; i < 5; i++)
+            {
+                string k = StartScreen.HintKey(i);
+                Assert.IsTrue(_keys.Contains(k), "hint key " + k);
+                seen.Add(k);
+            }
+            Assert.AreEqual(5, seen.Count, "every difficulty button has its own hint");
+            foreach (var r in _rows)
+                if (r[0].StartsWith("ui.diff.hint.")) { Assert.IsNotEmpty(r[1], "en " + r[0]); Assert.IsNotEmpty(r[2], "de " + r[0]); }
+        }
+
         [Test] public void UnityStringTablesContainExactlyTheCsvKeys()
         {
             var coll = LocalizationEditorSettings.GetStringTableCollection(Loc.TableName);

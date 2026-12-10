@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-10 14:30 (Classic rules removed from main → branch `classic-rules` + tag `classic-final`; start screen re-centred like the original; EditMode 144/144, PlayMode 27/27; report/PDF updated)
+**Last heartbeat:** 2026-12-10 15:10 (difficulty hover hint on the title screen; EditMode 145/145, PlayMode 28/28)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

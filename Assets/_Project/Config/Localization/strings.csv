@@ -397,6 +397,11 @@ ui.diff.140,Normal · 140 BPM,Normal · 140 BPM
 ui.diff.150,Medium · 150 BPM,Mittel · 150 BPM
 ui.diff.160,Hard · 160 BPM,Schwer · 160 BPM
 ui.diff.orig,Original tempo,Original Tempo
+ui.diff.hint.130,Vampires 10 % slower than normal,Vampire 10 % langsamer als normal
+ui.diff.hint.140,Vampires at normal speed,Vampire normal schnell
+ui.diff.hint.150,Vampires 10 % faster than normal,Vampire 10 % schneller als normal
+ui.diff.hint.160,Vampires 20 % faster than normal,Vampire 20 % schneller als normal
+ui.diff.hint.orig,The music sets the vampires' speed – it changes with every song,Die Musik bestimmt das Tempo der Vampire – es wechselt mit jedem Song
 ui.difficulty,Difficulty,Schwierigkeit
 ui.menu,Main menu,Hauptmenü
 ui.none,—,—

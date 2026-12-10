@@ -359,7 +359,8 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 </tbody>
 </table>
-<p>The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his <strong>Original tempo</strong> button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), <strong>Choose own songs</strong> and New run, laid out and centred exactly like his start screen. The only addition is the <strong>Sprache / Language</strong> row below it. Settings are in the pause menu (gear icon or Esc).</p>
+<p>The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his <strong>Original tempo</strong> button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), <strong>Choose own songs</strong> and New run, laid out and centred exactly like his start screen. The only additions are the <strong>Sprache / Language</strong> row below it and a <strong>hover hint</strong>: with the mouse over a difficulty button, one muted line under the row says what it does to the vampires (Easy "10 % slower than normal" … Hard "20 % faster than normal"; Original tempo "The music sets the vampires' speed – it changes with every song"). Settings are in the pause menu (gear icon or Esc).</p>
+<p><img alt="" src="shots/original/de_title_hint.png" /></p>
 <p>The pause screen holds the settings (music and effects volume, "Choose songs", screen shake, light show, play solo, language, test mode), his item list on the left and the stat list on the right:</p>
 <table>
 <thead>
@@ -707,12 +708,12 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tbody>
 <tr>
 <td>EditMode</td>
-<td><strong>144 / 144 passed</strong> (1.7 s)</td>
+<td><strong>145 / 145 passed</strong> (1.7 s)</td>
 <td>economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules</td>
 </tr>
 <tr>
 <td>PlayMode</td>
-<td><strong>27 / 27 passed</strong> (18.9 s)</td>
+<td><strong>28 / 28 passed</strong> (18.9 s)</td>
 <td>the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test</td>
 </tr>
 <tr>
@@ -883,7 +884,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </ul>
 <h3>6.3 Settings</h3>
 <ul>
-<li><strong>Title screen:</strong> difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or <strong>Original tempo</strong> (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); <strong>Choose own songs</strong>; New run / Continue; <strong>Sprache / Language</strong> (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch <code>classic-rules</code>).</li>
+<li><strong>Title screen:</strong> difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or <strong>Original tempo</strong> (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); hovering a button shows what it does to the vampires' speed; <strong>Choose own songs</strong>; New run / Continue; <strong>Sprache / Language</strong> (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch <code>classic-rules</code>).</li>
 <li><strong>Settings (pause menu, gear icon in the HUD):</strong> music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), language, test mode (his cheat shop).</li>
 <li><strong>Own songs:</strong> "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder <code>AfterHour Songs</code> in your Music folder.</li>
 <li>Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.</li>

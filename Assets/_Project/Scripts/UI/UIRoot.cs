@@ -76,6 +76,8 @@ namespace AfterHour.UI
 
         /// <summary>Debug tour hooks (UiTour only).</summary>
         public void OpenSettingsForTour(bool open) { _settingsOpen = open; ApplyPhase(); }
+        /// <summary>UI tour: show the difficulty hover hint of button <paramref name="index"/> on the title screen (-1 hides it).</summary>
+        public void HoverDifficultyForTour(int index) => _start.HoverForTour(index);
         public void OpenTestShopForTour(bool open) { _testShopOpen = open; ApplyPhase(); }
         public void StartRunForTour() { StartRun(); }
         public void PauseConfirmForTour() { _pause.TourShowConfirm(); }

@@ -487,6 +487,20 @@ namespace AfterHour.UI
         public void Hide() { if (_go != null) _go.SetActive(false); }
     }
 
+    /// <summary>
+    /// Reports pointer enter/exit of its element (true/false) and "exit" when the element is hidden mid-hover, so a
+    /// hint shown on hover never sticks. Sits next to the element's own hover handler (Unity calls both).
+    /// </summary>
+    public sealed class HoverRelay : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        public Action<bool> Changed;
+        bool _on;
+        public void OnPointerEnter(PointerEventData e) { _on = true; Changed?.Invoke(true); }
+        public void OnPointerExit(PointerEventData e) { Set(false); }
+        void OnDisable() { Set(false); }
+        void Set(bool v) { if (_on == v) return; _on = v; Changed?.Invoke(v); }
+    }
+
     /// <summary>Hover source for <see cref="OrigTooltip"/>: shows <see cref="Text"/> while the pointer is over the element.</summary>
     public sealed class TipSource : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler
     {

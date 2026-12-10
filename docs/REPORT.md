@@ -139,7 +139,9 @@ All images are 1920×1080 from the built Mac app (`tools/report/capture_report_s
 |---|---|
 | ![](shots/original/en_title.png) | ![](shots/original/de_title.png) |
 
-The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his **Original tempo** button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), **Choose own songs** and New run, laid out and centred exactly like his start screen. The only addition is the **Sprache / Language** row below it. Settings are in the pause menu (gear icon or Esc).
+The title screen has his difficulty buttons (tempo = difficulty: 130 / 140 / 150 / 160 BPM), his **Original tempo** button (his four tracks in random order, a new pick after every play-through, never the same twice in a row; the game tempo follows the track), **Choose own songs** and New run, laid out and centred exactly like his start screen. The only additions are the **Sprache / Language** row below it and a **hover hint**: with the mouse over a difficulty button, one muted line under the row says what it does to the vampires (Easy "10 % slower than normal" … Hard "20 % faster than normal"; Original tempo "The music sets the vampires' speed – it changes with every song"). Settings are in the pause menu (gear icon or Esc).
+
+![](shots/original/de_title_hint.png)
 
 The pause screen holds the settings (music and effects volume, "Choose songs", screen shake, light show, play solo, language, test mode), his item list on the left and the stat list on the right:
 
@@ -276,8 +278,8 @@ Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (r
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **144 / 144 passed** (1.7 s) | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
-| PlayMode | **27 / 27 passed** (18.9 s) | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
+| EditMode | **145 / 145 passed** (1.7 s) | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
+| PlayMode | **28 / 28 passed** (18.9 s) | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
 | WebGL | starts, no console errors | headless check of the 960×540 canvas build |
@@ -341,7 +343,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 
 ### 6.3 Settings
 
-- **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch `classic-rules`).
+- **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); hovering a button shows what it does to the vampires' speed; **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch `classic-rules`).
 - **Settings (pause menu, gear icon in the HUD):** music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), language, test mode (his cheat shop).
 - **Own songs:** "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder `AfterHour Songs` in your Music folder.
 - Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.

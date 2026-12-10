@@ -49,6 +49,8 @@ namespace AfterHour.UI
             int.TryParse(AutoplayDirector.Arg("-afterhourTourWave"), out int tourWave);
             Settings.Language = lang;
             yield return Shot("start");
+            _ui.HoverDifficultyForTour(4); yield return Shot("start_hint", 0.6f);
+            _ui.HoverDifficultyForTour(3); yield return Shot("start_hint_hard", 0.6f); _ui.HoverDifficultyForTour(-1);
             _ui.OpenSettingsForTour(true); yield return Shot("settings", 0.8f); _ui.OpenSettingsForTour(false);
             _ui.StartRunForTour();
             yield return new WaitForSecondsRealtime(0.5f);

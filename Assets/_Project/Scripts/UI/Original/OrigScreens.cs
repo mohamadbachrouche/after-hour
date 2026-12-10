@@ -61,7 +61,8 @@ namespace AfterHour.UI
         static readonly int[] Bpms = { 130, 140, 150, 160 };
         readonly OrigButton[] _diff = new OrigButton[5];
         TextMeshProUGUI _title; OrigButton _cont, _start, _de, _en;
-        TextMeshProUGUI _langLabel;
+        TextMeshProUGUI _langLabel, _hint;
+        int _hintIndex = -1;   // difficulty button under the pointer (0-3 fixed tempos, 4 Original Tempo), -1 none
         readonly StartSongsRow _songs = new StartSongsRow();
         GameObject _contGo;
 
@@ -82,6 +83,21 @@ namespace AfterHour.UI
                 _diff[i] = Btn(row, "", () => { Settings.Bpm = bpm; Refresh(); }, true);
             }
             _diff[4] = Btn(row, "", () => { Settings.OriginalTempo = true; Refresh(); }, true);   // Original Tempo: random track per pass, game tempo follows it
+            // Hover hint (our addition): one muted line in the gap under the row says what the tempo does to the
+            // vampires. Outside the layout, so the column stays where the web game has it.
+            var hwrap = OK.Rect(row.parent, "DiffHint"); OK.Ignore(hwrap);
+            OK.Place(hwrap, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), 0f, -1.05f, 90f, 2f);   // middle of the 2.1cqw gap to the songs row
+            _hint = OK.Label(hwrap, "", 1.2f, OrigColors.Muted); OK.Fill(_hint.rectTransform);
+            _hint.gameObject.SetActive(false);
+            for (int i = 0; i < 5; i++)
+            {
+                int k = i;
+                _diff[i].gameObject.AddComponent<HoverRelay>().Changed = on =>
+                {
+                    if (on) _hintIndex = k; else if (_hintIndex == k) _hintIndex = -1;
+                    ShowHint();
+                };
+            }
             var srow = MRow(o, "Songs");
             _songs.Build(Ctx, srow);   // "Eigene Songs wählen" + status text
             var brow = MRow(o, "Buttons");
@@ -100,12 +116,27 @@ namespace AfterHour.UI
             _en = Btn(lrow, "English", () => { Settings.Language = "en"; Refresh(); }, true, 1.3f);
         }
 
+        /// <summary>Localization key of the hover hint for difficulty button <paramref name="index"/> (0-3 = 130..160 BPM, 4 = Original Tempo).</summary>
+        public static string HintKey(int index) => index >= 0 && index < 4 ? "ui.diff.hint." + Bpms[index] : "ui.diff.hint.orig";
+
+        /// <summary>UI tour only: show the hint as if the pointer were over difficulty button <paramref name="index"/> (-1 hides it).</summary>
+        public void HoverForTour(int index) { _hintIndex = index; ShowHint(); }
+
+        void ShowHint()
+        {
+            if (_hint == null) return;
+            bool on = _hintIndex >= 0;
+            if (on) OK.SetText(_hint, Loc.T(HintKey(_hintIndex)));
+            OK.SetActive(_hint.gameObject, on);
+        }
+
         public override void Refresh()
         {
             OK.SetText(_title, Loc.T("ui.title"));
             for (int i = 0; i < 4; i++) { OK.SetText(_diff[i].Label, Loc.T("ui.diff." + Bpms[i])); _diff[i].On = !Settings.OriginalTempo && Settings.FixedBpm == Bpms[i]; }
             OK.SetText(_diff[4].Label, Loc.T("ui.diff.orig"));
             _diff[4].On = Settings.OriginalTempo;
+            ShowHint();
             _songs.Refresh();
             OK.SetText(_start.Label, Loc.T("ui.start"));
             OK.SetText(_langLabel, Loc.T("set.language") + ":");

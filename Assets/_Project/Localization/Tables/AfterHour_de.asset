@@ -1845,6 +1845,27 @@ MonoBehaviour:
     m_Localized: Drop
     m_Metadata:
       m_Items: []
+  - m_Id: 569706061750272
+    m_Localized: Vampire 10 % langsamer als normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527488
+    m_Localized: Vampire normal schnell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527489
+    m_Localized: Vampire 10 % schneller als normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527490
+    m_Localized: Vampire 20 % schneller als normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 569706078527491
+    m_Localized: "Die Musik bestimmt das Tempo der Vampire \u2013 es wechselt mit
+      jedem Song"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

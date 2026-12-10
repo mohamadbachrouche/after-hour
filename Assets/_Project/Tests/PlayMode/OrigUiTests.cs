@@ -56,6 +56,21 @@ namespace AfterHour.Tests.PlayMode
         }
 
         [Test]
+        public void HoverRelayReportsEnterExitAndHide()
+        {
+            var b = OK.Button(Canvas(), "x", null, true);
+            var log = new System.Collections.Generic.List<bool>();
+            b.gameObject.AddComponent<HoverRelay>().Changed = on => log.Add(on);
+            var relay = b.GetComponent<HoverRelay>();
+            relay.OnPointerEnter(null); relay.OnPointerExit(null);
+            CollectionAssert.AreEqual(new[] { true, false }, log);
+            relay.OnPointerEnter(null); b.gameObject.SetActive(false);   // hidden while hovered: the hint must go away
+            CollectionAssert.AreEqual(new[] { true, false, true, false }, log);
+            relay.OnPointerExit(null);                                    // no duplicate exit
+            Assert.AreEqual(4, log.Count);
+        }
+
+        [Test]
         public void CqwRootScalesTheDesignSpace()
         {
             var t = Canvas();
