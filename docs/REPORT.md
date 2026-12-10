@@ -66,7 +66,7 @@ Worker/model log: `docs/PROGRESS.md`. Decisions taken without asking: `docs/ASSU
 
 Reading the numbers: the **static canvas matches at 0.95**; the remaining difference is random content (see section 4). The blackout scene scores 0.71 in the random version only because each side picks different lamp targets and colours; with the lamps frozen the canvas scores **0.998**. The parity pass raised the mean full SSIM from 0.830 to 0.849 on the 16 original scenarios (Chrome paints CSS borders in whole pixels, dashed borders, shop card heights and stat-row pitch were the real differences found and fixed).
 
-**Parity table.** `docs/PARITY.md` lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): **315 done** (verified in screenshots or by reading the cited original lines), **27 differ** (reason given, section 4), **7 n/a** (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).
+**Parity table.** `docs/PARITY.md` lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): **316 done** (verified in screenshots or by reading the cited original lines), **26 differ** (reason given, section 4), **7 n/a** (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).
 
 ### 2.1 Screen by screen (left: web game, right: Unity; Classic preset, German)
 
@@ -238,7 +238,6 @@ The AI partner is a **cyan palette swap of the hero sprite** with a small "AI" t
 | Weapon label shows **[R]** instead of **[Q]** | In Unity R swaps weapons; F/G/H are the partner orders, so the weapon key moved (A6). | H02 |
 | Effects volume default **100 %** (web: 35 %) | His effect clips are rendered at his volume 100 %; the slider shows the saved value. | G02 |
 | Banner animation timing, crosshair position, "best wave" line | The web capture runs the CSS animation on real time under a fake clock; the capture has no mouse pointer; the best wave depends on the save. Not visible differences in play. | H12, P34 |
-| Chest opens about 12 px earlier (row still marked "differs") | Fixed after the parity pass: the trigger is measured from the feet like the original (`y + 12`, CORE request P1). | B24 |
 | Start screen and settings centred differently | The new rows (language, rules, settings button, own songs) make the block taller. | – |
 | **Traits have no text labels**, no endless-damage indicator | Traits are shown only by tint and effects on the vampires. | Y16, Y18 |
 | Dead code in the original is not shown: B/W strobe, boss "phase 2", "E: Bar" prompt; `levelup` sound is silent | These never appear in the web game either (A23, A25). | L18, B22, P35 |

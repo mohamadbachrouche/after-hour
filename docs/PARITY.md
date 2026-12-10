@@ -2,12 +2,12 @@
 
 ## Summary (milestone 8 parity pass)
 
-- **Rows:** 349 total - 315 done (verified in snapshots/tour shots or by code review against the cited original lines), 27 differs (reason in the note), 7 n/a (dead code in the original / own songs worker).
+- **Rows:** 349 total - 316 done (verified in snapshots/tour shots or by code review against the cited original lines), 26 differs (reason in the note), 7 n/a (dead code in the original / own songs worker).
 - **Scores (Classic preset, German, 16 original scenarios, web vs Unity build at 1920x1080):** mean full SSIM 0.830 -> 0.849, UI-only SSIM 0.763 -> 0.804, static canvas SSIM 0.952 -> 0.957. Three new deterministic scenarios (`lights_red_fixed`, `lights_white_fixed`, `blackout_fixed`, lamp colour/targets frozen identically on both sides) are scored in `docs/parity/SCORES.md`.
 - **Blackout (SSIM 0.65-0.72 in the random scenario) is not a rendering difference:** with frozen lamps the beams, spots and the dark layer match (blackout_fixed canvas SSIM 0.998, lights_white_fixed beams identical). The old score came from random lamp targets/colour (music-driven beat clock vs fake clock in the capture).
 - **Real differences found and fixed:** CSS borders are painted in whole pixels by Chrome (0.15cqw = 2 px, 0.2cqw = 3 px) - Unity drew fractional borders, which made HUD bars 2 px too tall and pushed every label down; dashed borders (level-upgrade cards, pause tiles) were drawn solid; shop card min-height is content-box (27cqw, was 26); stat rows 39.4 px pitch; button sizes in the test shop; test-shop h2 margin.
 - **Intentional differences (new elements):** language row, rules row (After Hour / Classic) and settings button on the start screen; "Allein spielen" and language rows in the settings; Einstellungen / Hauptmenue buttons on game over; partner (placeholder sprite, HUD, orders), elite/trait looks, wave modifier chips and event banners; `[R]` weapon key label; effects volume default 100 %.
-- **Remaining differences with reasons:** random content (decor scatter, lamp targets/colour per beat, vampire positions, shop/level offers - Unity uses the arena RNG and the real music clock); banner animation timing (CSS animation runs on real time under the fake clock in the capture); crosshair position (no pointer in the capture); chest opens ~12 px earlier (CORE request); best-wave line depends on the save; start screen / settings are centred differently because of the extra rows.
+- **Remaining differences with reasons:** random content (decor scatter, lamp targets/colour per beat, vampire positions, shop/level offers - Unity uses the arena RNG and the real music clock); banner animation timing (CSS animation runs on real time under the fake clock in the capture); crosshair position (no pointer in the capture); best-wave line depends on the save; start screen / settings are centred differently because of the extra rows.
 
 
 One line per visual, UI and audio item of `reference/After_Hour.html` (Philipp's web game). Details and exact numbers: `docs/ORIGINAL_PRESENTATION.md`
@@ -175,7 +175,7 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | B21 | boss | 30 marks dropped at defeat | L4587 | done |  |
 | B22 | boss | Phase 2 visuals (dead code) | L4346-4358 | n/a: dead code in the original, not implemented | do not implement |
 | B23 | boss | Chest after boss: gold crate + glow + TRUHE text | L4180-4186 | done (verified) |  |
-| B24 | boss | Chest open on walk-in (within 20 px) | L4015 | differs: chest opens ~12 px earlier: RunFlow.SimTick measures from the body position, the original from y+12 (CORE request in docs/CORE_REQUESTS.md); the capture nudges the hero |  |
+| B24 | boss | Chest open on walk-in (within 20 px) | L4015 | done: RunFlow measures from y + 12 like the original (CORE request P1, fixed) |  |
 | F01 | fx | Blast ring (ellipse stroke x2 + fill) over dur | L3646-3660 | done (code review against the cited original lines) |  |
 | F02 | fx | Blast sparks 14 / 32 with colours and Quad.Out | L3662-3672 | done (code review against the cited original lines) |  |
 | F03 | fx | Big blast core circle + flash + shake | L3637-3645 | done (code review against the cited original lines) |  |

@@ -276,7 +276,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tbody>
 </table>
 <p>Reading the numbers: the <strong>static canvas matches at 0.95</strong>; the remaining difference is random content (see section 4). The blackout scene scores 0.71 in the random version only because each side picks different lamp targets and colours; with the lamps frozen the canvas scores <strong>0.998</strong>. The parity pass raised the mean full SSIM from 0.830 to 0.849 on the 16 original scenarios (Chrome paints CSS borders in whole pixels, dashed borders, shop card heights and stat-row pitch were the real differences found and fixed).</p>
-<p><strong>Parity table.</strong> <code>docs/PARITY.md</code> lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): <strong>315 done</strong> (verified in screenshots or by reading the cited original lines), <strong>27 differ</strong> (reason given, section 4), <strong>7 n/a</strong> (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).</p>
+<p><strong>Parity table.</strong> <code>docs/PARITY.md</code> lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): <strong>316 done</strong> (verified in screenshots or by reading the cited original lines), <strong>26 differ</strong> (reason given, section 4), <strong>7 n/a</strong> (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).</p>
 <h3>2.1 Screen by screen (left: web game, right: Unity; Classic preset, German)</h3>
 <p><strong>Start screen</strong> (full SSIM 0.839)</p>
 <p><img alt="start" src="shots/parity_pairs/start_screen.jpg" /></p>
@@ -595,11 +595,6 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>Banner animation timing, crosshair position, "best wave" line</td>
 <td>The web capture runs the CSS animation on real time under a fake clock; the capture has no mouse pointer; the best wave depends on the save. Not visible differences in play.</td>
 <td>H12, P34</td>
-</tr>
-<tr>
-<td>Chest opens about 12 px earlier (row still marked "differs")</td>
-<td>Fixed after the parity pass: the trigger is measured from the feet like the original (<code>y + 12</code>, CORE request P1).</td>
-<td>B24</td>
 </tr>
 <tr>
 <td>Start screen and settings centred differently</td>

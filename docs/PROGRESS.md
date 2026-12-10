@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-10 04:55 (report worker: screenshots, REPORT.md + PDF, README, PLAYING, CREDITS done on its branch; waiting for merge, tag m21)
+**Last heartbeat:** 2026-12-10 04:35 (Original run FINISHED – milestones 1–10 tagged m12–m21; report docs/REPORT.md/.pdf pushed; resume task disabled)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
@@ -16,6 +16,9 @@
 - M3 foundation (commit cfeb8be): 3D presentation + ThemePrefs removed; gamma colour space; CameraRig = 640x360 RT pixel camera with FIT letterbox; PImage/PGraphics (Phaser image/graphics); OriginalSpriteLibrary (Tools/AfterHour/Build Original Sprite Library); OriginalStage parts; OriginalClub static club; snapshot tool `AH_GFX=1 tools/unity.sh snap -quit -executeMethod AfterHour.Art.Editor.OriginalSnapshot.Run -afterhourNoAudio -snapOut <png> -snapSeconds 4 [-snapWave N]`. EditMode 123/123, PlayMode 17/17 (3 ThemeTests deleted).
 
 ## Original run – exact next step
+- None: the run is finished (tag m21). Possible follow-ups: Philipp draws the partner frames (docs/ART_TODO_PHILIPP.md), solid crates in the sim (OriginalDecor.CrateBlocks), WebGL fps in a visible browser, Windows build.
+
+## Original run – earlier next-step notes (historical)
 - Waiting for workers: presentation spec docs/ORIGINAL_PRESENTATION.md + docs/PARITY.md; audio renders (tools/original/audio). Then: club decor/lights worker (M3), characters/FX worker (M4), UI worker (M5), audio integration (M6). Generated music (Audio/Music Neon/Bunker) and tools/audio/make_audio*.py are still in the tree: delete when the original music is integrated.
 
 ## Original run – worker / model log
