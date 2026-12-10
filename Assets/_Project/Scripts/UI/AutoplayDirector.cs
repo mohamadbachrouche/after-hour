@@ -99,8 +99,9 @@ namespace AfterHour.UI
             if (ad != null && ad.Music.Playing)
             {
                 var mp = ad.Music.Clock.Current;
-                music = $"{AfterHour.Audio.AudioLibrary.TrackNameOf(ad.Music.CurrentBpm)}@{ad.Music.CurrentBpm} level={ad.Music.Level:F2} part={mp.PartName}({mp.PartKind}) beat={mp.Beat:F1}{(ad.Music.OriginalTempo ? " orig" : "")}";
+                music = $"{AfterHour.Audio.AudioLibrary.TrackNameOf(ad.Music.CurrentBpm)}@{ad.Music.CurrentBpm} level={ad.Music.Level:F2} part={mp.PartName}({mp.PartKind}) beat={mp.Beat:F1}{(ad.Music.OriginalTempo ? " orig" : "")} {ad.Music.Own.DebugLine()} arenaTempo={Arena.Tempo:F2}";
             }
+            else if (ad != null && ad.Music.Own.Active) music = ad.Music.Own.DebugLine();
             Debug.Log($"[AfterHour] AudioProbe t={now:F0}s rms={rms:F4} peak={peak:F3} sourcesPlaying={playing} music={music} sfxPlayed={ad?.PlayCount} phase={Arena.Phase}");
         }
 

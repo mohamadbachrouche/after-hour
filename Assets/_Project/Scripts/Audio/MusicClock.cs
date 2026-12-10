@@ -45,6 +45,29 @@ namespace AfterHour.Audio
 
         public void Stop() { _running = false; Current = default; }
 
+        long _extBeat = -1; int _extDrop = -1, _extSerial = -1;
+
+        /// <summary>
+        /// Same beat / drop events for a position that does not come from a rendered track (the player's own song, <see cref="OwnSongs"/>):
+        /// a beat event for every whole beat of <paramref name="p"/> and a drop event on the first beat of a drop start
+        /// (the original's dropId). <paramref name="source"/> changes with every new song so the beat counter restarts.
+        /// </summary>
+        public void TickExternal(in MusicPos p, int source)
+        {
+            Current = p;
+            if (source != _extSerial) { _extSerial = source; _extBeat = -1; _extDrop = -1; }
+            long beat = (long)Math.Floor(p.Beat);
+            long first = _extBeat + 1;
+            if (beat - first >= MaxCatchUpBeats) first = beat - MaxCatchUpBeats + 1;
+            for (long b = first; b <= beat; b++)
+            {
+                if (_arena == null) break;
+                _arena.Events.RaiseBeat();
+            }
+            if (p.PartKind == "drop" && p.PartProgress * p.PartBeats < 1f && p.PartId != _extDrop) { _extDrop = p.PartId; _arena?.Events.RaiseDrop(); }
+            _extBeat = beat;
+        }
+
         /// <summary>Position at an audio-system time (AudioSettings.dspTime). Not Running when no track is playing.</summary>
         public MusicPos Sample(double dspNow)
         {

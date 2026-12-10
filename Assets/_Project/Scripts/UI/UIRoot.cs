@@ -20,6 +20,8 @@ namespace AfterHour.UI
         public CameraRig Rig;
         /// <summary>Set by GameRoot: called right before a run starts (apply difficulty / solo setting).</summary>
         public System.Action BeforeStartRun;
+        /// <summary>Set by GameRoot: the music player with the own-songs feature (null without audio).</summary>
+        public AfterHour.Audio.MusicPlayer Songs;
 
         UiContext _ctx;
         Canvas _canvas;
@@ -39,6 +41,7 @@ namespace AfterHour.UI
             Arena = arena;
             _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, CloseSettings = CloseSettings, StartRun = StartRun, QuitRun = QuitRun, ToTitle = ToTitle };
             _ctx.SettingsOnly = () => Arena.Phase != RunPhase.Paused;
+            _ctx.Music = Songs;
             Loc.Fallback = _ctx.ConfigFallback;
 
             var cgo = new GameObject("Canvas", typeof(RectTransform));

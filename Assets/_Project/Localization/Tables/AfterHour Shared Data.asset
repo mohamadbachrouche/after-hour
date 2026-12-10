@@ -1759,6 +1759,78 @@ MonoBehaviour:
     m_Key: float.regen
     m_Metadata:
       m_Items: []
+  - m_Id: 406847143010304
+    m_Key: set.songs.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593216
+    m_Key: set.songs.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593217
+    m_Key: set.songs.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593218
+    m_Key: songs.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593219
+    m_Key: songs.web
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593220
+    m_Key: songs.chosen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593221
+    m_Key: songs.now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593222
+    m_Key: songs.now.orig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593223
+    m_Key: songs.status.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593224
+    m_Key: songs.status.bpm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593225
+    m_Key: songs.status.drops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593226
+    m_Key: songs.status.cannot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593227
+    m_Key: songs.status.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593228
+    m_Key: songs.status.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593229
+    m_Key: songs.map.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593230
+    m_Key: songs.map.breakdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593231
+    m_Key: songs.map.buildup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593232
+    m_Key: songs.map.drop
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

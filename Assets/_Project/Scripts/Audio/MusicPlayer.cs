@@ -36,6 +36,10 @@ namespace AfterHour.Audio
         /// <summary>Tempo of the track that plays now (0 before the first run start).</summary>
         public int CurrentBpm => _cur != null ? _cur.Sc.bpm : 0;
         public bool Playing => _cur != null;
+        /// <summary>The player's own songs (Philipp's "eigene Songs"): while one plays it replaces the club tracks for ears, lights and (Original Tempo) the game tempo.</summary>
+        public OwnSongs Own { get; private set; }
+        /// <summary>Tempo the game follows in Original Tempo: the own song's beat tempo while it plays, else the club track's.</summary>
+        public float TempoBpm => Own != null && Own.Active ? (float)(System.Math.Floor(Own.BeatBpm * 10 + 0.5) / 10) : CurrentBpm;
         /// <summary>True when the current run uses Original Tempo (random track per pass).</summary>
         public bool OriginalTempo => _orig;
         /// <summary>The level the sources are at right now (0 when muted, 1 at the wave level and music volume 100 %).</summary>
@@ -48,7 +52,7 @@ namespace AfterHour.Audio
         int _srcFlip;
         bool _orig, _ducked;
         int _lastPick = -1, _prepared;
-        float _gain = -1f, _tc = VolumeTimeConstant, _lastVol = -1f;
+        float _gain = -1f, _tc = VolumeTimeConstant, _lastVol = -1f, _synthMix = 1f;
         Voice _old;
 
         void Awake()
@@ -57,6 +61,7 @@ namespace AfterHour.Audio
             _src[0] = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
             _src[1] = gameObject.AddComponent<AudioSource>();
             foreach (var s in _src) { s.playOnAwake = false; s.spatialBlend = 0f; s.loop = false; s.volume = 0f; }
+            Own = gameObject.AddComponent<OwnSongs>();
         }
 
         public void Bind(Arena arena, AudioLibrary library)
@@ -104,7 +109,9 @@ namespace AfterHour.Audio
         public int PrepareRun(bool originalTempo, int fixedBpm)
         {
             _prepared = originalTempo ? AudioLibrary.TrackBpms[PickOrigIndex()] : 0;
-            return originalTempo ? _prepared : fixedBpm;
+            int bpm = originalTempo ? _prepared : fixedBpm;
+            Own.SetRunTempo(originalTempo, bpm);                                  // own songs fit the run tempo (or keep theirs)
+            return originalTempo && Own.Active ? Mathf.RoundToInt(TempoBpm) : bpm;   // Original Tempo + own song: the song's tempo (ClubAudio.tempo())
         }
 
         void BeginRun()
@@ -184,6 +191,7 @@ namespace AfterHour.Audio
         /// <summary>The light show's view of the music right now (Running = false before the first run start).</summary>
         public MusicPos Sample()
         {
+            if (Own.Active) return Own.Sample(AudioSettings.dspTime);
             if (_cur == null) return default;
             double dsp = AudioSettings.dspTime;
             Advance(dsp);
@@ -202,14 +210,35 @@ namespace AfterHour.Audio
                 _gain += (target - _gain) * (1f - Mathf.Exp(-dt / _tc));
                 if (Mathf.Abs(target - _gain) < 1e-4f) _gain = target;
             }
-            if (_cur != null && _cur.Src != null) _cur.Src.volume = _gain;
-            if (_next != null && _next.Src != null) _next.Src.volume = _gain;
+            // an own song replaces the club track: its source plays, the track keeps running silently (synthBus fades with 0.05 s)
+            float mixTarget = Own.Active ? 0f : 1f;
+            _synthMix += (mixTarget - _synthMix) * (1f - Mathf.Exp(-dt / VolumeTimeConstant));
+            if (Mathf.Abs(mixTarget - _synthMix) < 1e-3f) _synthMix = mixTarget;
+            Own.Volume = Mathf.Max(0f, _gain);
+            if (_cur != null && _cur.Src != null) _cur.Src.volume = _gain * _synthMix;
+            if (_next != null && _next.Src != null) _next.Src.volume = _gain * _synthMix;
 
+            if (Own.Active) Clock.TickExternal(Own.Sample(AudioSettings.dspTime), Own.SongSerial);
             if (_cur == null) return;
             double dsp = AudioSettings.dspTime;
             Advance(dsp);
             if (_old != null && dsp > _old.Start + _old.Length + 2.0) { Release(_old); _old = null; }
-            Clock.Tick(dsp);
+            if (!Own.Active) Clock.Tick(dsp);
+        }
+
+        /// <summary>The song map (Music.timeline()): per-bar part kinds and the current bar of the own song or of the club track; false before any music.</summary>
+        public bool Timeline(out SongPart[] kinds, out double bar)
+        {
+            if (Own.Active && Own.Timeline(out kinds, out bar)) return true;
+            kinds = null; bar = 0;
+            if (_cur == null || _cur.Sc == null || _cur.Sc.parts == null) return false;
+            int total = _cur.Sc.totalBars;
+            kinds = new SongPart[total];
+            foreach (var p in _cur.Sc.parts)
+                for (int i = 0; i < p.bars && p.startBar + i < total; i++)
+                    kinds[p.startBar + i] = p.kind == "breakdown" ? SongPart.Breakdown : p.kind == "buildup" ? SongPart.Buildup : p.kind == "drop" ? SongPart.Drop : SongPart.Normal;
+            bar = Clock.Sample(AudioSettings.dspTime).Beat / 4.0 % total;
+            return true;
         }
 
         public static int NearestPreset(int bpm)

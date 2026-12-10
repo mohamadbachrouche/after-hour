@@ -1774,6 +1774,78 @@ MonoBehaviour:
     m_Localized: +{0} HP
     m_Metadata:
       m_Items: []
+  - m_Id: 406847143010304
+    m_Localized: Other songs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593216
+    m_Localized: Next song
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593217
+    m_Localized: Own music off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593218
+    m_Localized: Choose the folder with your songs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593219
+    m_Localized: Own songs are not available in the browser version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593220
+    m_Localized: '{0} songs chosen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593221
+    m_Localized: "\u266A {0} ({1} songs) \xB7 plays at {2} BPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593222
+    m_Localized: "\u266A {0} ({1} songs) \xB7 original tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593223
+    m_Localized: "loading \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593224
+    m_Localized: "detecting BPM \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593225
+    m_Localized: "detecting drops \u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593226
+    m_Localized: cannot play {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593227
+    m_Localized: no audio files in the folder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593228
+    m_Localized: 'folder is empty: put songs in it, then choose again'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593229
+    m_Localized: normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593230
+    m_Localized: Breakdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593231
+    m_Localized: Build-up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406847155593232
+    m_Localized: Drop
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

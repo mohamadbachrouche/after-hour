@@ -435,3 +435,21 @@ win.endless,Continue endless,Endlos weiter
 win.new,New run,Neuer Run
 win.sub,Survived all {0} waves · Pfand tokens: {1},Alle {0} Wellen überlebt · Pfandmarken: {1}
 win.title,Run complete,Run geschafft
+set.songs.other,Other songs,Andere Songs
+set.songs.next,Next song,Nächster Song
+set.songs.off,Own music off,Eigene Musik aus
+songs.prompt,Choose the folder with your songs,Ordner mit deinen Songs wählen
+songs.web,Own songs are not available in the browser version,Eigene Songs gibt es nur in der Desktop-Version
+songs.chosen,{0} songs chosen,{0} Songs gewählt
+songs.now,♪ {0} ({1} songs) · plays at {2} BPM,♪ {0} ({1} Songs) · läuft mit {2} BPM
+songs.now.orig,♪ {0} ({1} songs) · original tempo,♪ {0} ({1} Songs) · Original-Tempo
+songs.status.loading,loading …,lädt …
+songs.status.bpm,detecting BPM …,erkenne BPM …
+songs.status.drops,detecting drops …,erkenne Drops …
+songs.status.cannot,cannot play {0},kann {0} nicht abspielen
+songs.status.none,no audio files in the folder,keine Audiodateien im Ordner
+songs.status.empty,"folder is empty: put songs in it, then choose again","Ordner ist leer: Songs hineinlegen, dann nochmal wählen"
+songs.map.normal,normal,normal
+songs.map.breakdown,Breakdown,Breakdown
+songs.map.buildup,Build-up,Build-up
+songs.map.drop,Drop,Drop
