@@ -99,6 +99,18 @@ namespace AfterHour.UI
             }
         }
         public void SetBorder(Color c) { foreach (var e in Edges) e.color = c; }
+        /// <summary>border-style: dashed. Chrome draws dashes of 2 x width with gaps of 1 x width (3 px wide border: 6 on, 3 off).</summary>
+        public void SetDashed(bool on)
+        {
+            if (!on || Edges == null) return;
+            float w = Mathf.Max(1f, Cqw.U(BorderCqw));
+            for (int i = 0; i < Edges.Length; i++)
+            {
+                var e = Edges[i]; if (e == null) continue;
+                e.sprite = OrigSprites.Dash(i < 2, Mathf.RoundToInt(w));
+                e.type = Image.Type.Tiled;
+            }
+        }
         public void SetColors(Color bg, Color border) { Bg.color = bg; SetBorder(border); }
     }
 
@@ -184,6 +196,7 @@ namespace AfterHour.UI
         /// <summary>border: Xcqw solid + background (content-box semantics are handled by the caller's padding, which must include the border).</summary>
         public static Box MakeBox(Transform parent, string name, Color bg, Color border, float borderCqw, bool raycast = false)
         {
+            borderCqw = Cqw.Bw(borderCqw);
             var b = new Box { BorderCqw = borderCqw };
             b.Rt = Rect(parent, name);
             b.Bg = b.Rt.gameObject.AddComponent<Image>(); b.Bg.color = bg; b.Bg.raycastTarget = raycast;
@@ -252,10 +265,11 @@ namespace AfterHour.UI
 
         /// <summary>.btn (red border) / .btn.ghost (grey border) with hover = red fill, optional .diff on-state.</summary>
         public static OrigButton Button(Transform parent, string text, Action click, bool ghost = false, float fontCqw = 1.5f, string name = "Btn",
-            float padVCqw = 0.7f, float padHCqw = 1.8f, bool bold = false)
+            float padVCqw = 0.7f, float padHCqw = 1.8f, bool bold = false, float borderCqw = 0.2f)
         {
-            var box = MakeBox(parent, name, OrigColors.Panel, ghost ? OrigColors.Edge : OrigColors.Red, 0.2f, true);
-            H(box.Rt, 0, TextAnchor.MiddleCenter, true, 0.2f + padHCqw, 0.2f + padHCqw, 0.2f + padVCqw, 0.2f + padVCqw);
+            borderCqw = Cqw.Bw(borderCqw);
+            var box = MakeBox(parent, name, OrigColors.Panel, ghost ? OrigColors.Edge : OrigColors.Red, borderCqw, true);
+            H(box.Rt, 0, TextAnchor.MiddleCenter, true, borderCqw + padHCqw, borderCqw + padHCqw, borderCqw + padVCqw, borderCqw + padVCqw);
             var lab = Label(box.Rt, text, fontCqw, Color.white, bold);
             var b = box.Rt.gameObject.AddComponent<OrigButton>();
             b.Box = box; b.Label = lab; b.NormalBorder = ghost ? OrigColors.Edge : OrigColors.Red; b.Click = click;
@@ -299,7 +313,8 @@ namespace AfterHour.UI
         {
             var box = MakeBox(parent, "Input", OrigColors.Panel, OrigColors.Edge, 0.15f, true);
             Le(box.Rt, widthCqw, -1);
-            V(box.Rt, 0, TextAnchor.MiddleCenter, true, 0.15f + 0.6f, 0.15f + 0.6f, 0.15f + 0.3f, 0.15f + 0.3f);
+            float bwi = Cqw.Bw(0.15f);
+            V(box.Rt, 0, TextAnchor.MiddleCenter, true, bwi + 0.6f, bwi + 0.6f, bwi + 0.3f, bwi + 0.3f);
             var view = Rect(box.Rt, "Viewport"); view.gameObject.AddComponent<RectMask2D>();
             var txt = Label(view, "", fontCqw, Color.white, false, TextAlignmentOptions.Left); Fill(txt.rectTransform);
             txt.textWrappingMode = TextWrappingModes.NoWrap; txt.raycastTarget = false;
