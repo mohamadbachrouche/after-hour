@@ -80,7 +80,7 @@ namespace AfterHour.Art.Original
         public void PinLamps(bool red, int r1, int w1, int r2, int w2, int rc)
         {
             _lampState["r1"] = r1; _lampState["w1"] = w1; _lampState["r2"] = r2; _lampState["w2"] = w2; _lampState["rc"] = rc;
-            _lightRed = red; _sweepBeats = 0; _allRedUntil = -1; _frozen = true;
+            _lightRed = red; _sweepBeats = 0; _allRedUntil = -1; _frozen = true; SetBlackout(false);
         }
         /// <summary>Ends <see cref="PinLamps"/> and <see cref="PinBlackout"/>.</summary>
         public void Unpin() { _frozen = false; PinBlackout = false; }

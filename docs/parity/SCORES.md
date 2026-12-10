@@ -7,20 +7,23 @@ Side-by-side + heat maps: `docs/parity/compare/<scenario>.png`.
 
 | scenario | full SSIM | full MAD | UI SSIM | UI MAD | UI area | canvas SSIM (static) | canvas MAD (static) | static area | canvas SSIM (all) |
 |---|---|---|---|---|---|---|---|---|---|
-| [start_screen](compare/start_screen.png) | 0.832 | 10.7 | 0.823 | 11.3 | 95% | 0.971 | 0.5 | 72% | 0.843 |
-| [settings_pause](compare/settings_pause.png) | 0.798 | 12.5 | 0.787 | 13.2 | 95% | 0.978 | 0.4 | 91% | 0.909 |
-| [wave1_3s](compare/wave1_3s.png) | 0.833 | 13.2 | 0.616 | 28.0 | 14% | 0.958 | 0.9 | 68% | 0.803 |
-| [wave5_mid](compare/wave5_mid.png) | 0.876 | 8.8 | 0.711 | 20.5 | 22% | 0.973 | 0.5 | 75% | 0.861 |
-| [intermission](compare/intermission.png) | 0.895 | 9.7 | 0.804 | 14.7 | 49% | 0.979 | 0.7 | 89% | 0.914 |
-| [shop_bar](compare/shop_bar.png) | 0.818 | 10.5 | 0.818 | 10.5 | 100% | 0.981 | 0.5 | 90% | 0.921 |
-| [level_up](compare/level_up.png) | 0.930 | 4.0 | 0.926 | 4.2 | 95% | 0.978 | 0.5 | 93% | 0.917 |
-| [chest_after_boss](compare/chest_after_boss.png) | 0.829 | 14.1 | 0.670 | 23.5 | 50% | 0.968 | 0.9 | 92% | 0.909 |
-| [chest_overlay](compare/chest_overlay.png) | 0.932 | 3.5 | 0.932 | 3.5 | 100% | 0.966 | 1.0 | 92% | 0.904 |
-| [boss_wave10](compare/boss_wave10.png) | 0.855 | 11.2 | 0.630 | 29.7 | 19% | 0.953 | 1.2 | 81% | 0.853 |
-| [blackout](compare/blackout.png) | 0.655 | 16.9 | 0.523 | 29.8 | 16% | 0.652 | 14.7 | 100% | 0.652 |
-| [game_over](compare/game_over.png) | 0.923 | 3.5 | 0.919 | 3.7 | 95% | 0.974 | 0.5 | 67% | 0.840 |
-| [win](compare/win.png) | 0.894 | 6.1 | 0.889 | 6.4 | 95% | 0.977 | 0.5 | 92% | 0.915 |
-| [test_shop](compare/test_shop.png) | 0.630 | 12.5 | 0.610 | 13.2 | 95% | 0.977 | 0.6 | 92% | 0.915 |
-| [abort_confirm](compare/abort_confirm.png) | 0.789 | 13.5 | 0.777 | 14.2 | 95% | 0.976 | 0.6 | 92% | 0.915 |
-| [muschel_password](compare/muschel_password.png) | 0.791 | 13.1 | 0.780 | 13.8 | 95% | 0.976 | 0.6 | 93% | 0.921 |
-| **mean** | 0.830 | 10.2 | 0.763 | 15.0 | 71% | 0.952 | 1.5 | 86% | 0.875 |
+| [start_screen](compare/start_screen.png) | 0.839 | 10.8 | 0.831 | 11.3 | 95% | 0.974 | 0.4 | 71% | 0.833 |
+| [settings_pause](compare/settings_pause.png) | 0.810 | 12.4 | 0.800 | 13.1 | 95% | 0.979 | 0.4 | 91% | 0.909 |
+| [wave1_3s](compare/wave1_3s.png) | 0.834 | 13.2 | 0.742 | 24.0 | 14% | 0.952 | 0.9 | 72% | 0.783 |
+| [wave5_mid](compare/wave5_mid.png) | 0.860 | 11.0 | 0.705 | 23.9 | 22% | 0.965 | 0.7 | 69% | 0.818 |
+| [intermission](compare/intermission.png) | 0.913 | 9.0 | 0.840 | 13.2 | 49% | 0.981 | 0.5 | 90% | 0.920 |
+| [shop_bar](compare/shop_bar.png) | 0.904 | 6.6 | 0.904 | 6.6 | 100% | 0.982 | 0.4 | 90% | 0.920 |
+| [level_up](compare/level_up.png) | 0.928 | 4.6 | 0.924 | 4.8 | 95% | 0.981 | 0.2 | 92% | 0.918 |
+| [chest_after_boss](compare/chest_after_boss.png) | 0.848 | 13.2 | 0.711 | 21.5 | 50% | 0.968 | 0.6 | 92% | 0.909 |
+| [chest_overlay](compare/chest_overlay.png) | 0.938 | 3.5 | 0.938 | 3.5 | 100% | 0.967 | 0.6 | 92% | 0.904 |
+| [boss_wave10](compare/boss_wave10.png) | 0.873 | 10.3 | 0.709 | 26.3 | 19% | 0.962 | 0.9 | 80% | 0.858 |
+| [blackout](compare/blackout.png) | 0.712 | 13.9 | 0.689 | 24.3 | 12% | 0.718 | 12.1 | 100% | 0.718 |
+| [game_over](compare/game_over.png) | 0.924 | 3.9 | 0.920 | 4.0 | 95% | 0.977 | 0.5 | 65% | 0.800 |
+| [win](compare/win.png) | 0.901 | 5.9 | 0.895 | 6.3 | 95% | 0.977 | 0.4 | 91% | 0.906 |
+| [test_shop](compare/test_shop.png) | 0.697 | 9.9 | 0.680 | 10.4 | 95% | 0.977 | 0.5 | 92% | 0.919 |
+| [abort_confirm](compare/abort_confirm.png) | 0.799 | 13.4 | 0.788 | 14.1 | 95% | 0.979 | 0.4 | 92% | 0.915 |
+| [muschel_password](compare/muschel_password.png) | 0.800 | 13.1 | 0.789 | 13.8 | 95% | 0.977 | 0.5 | 92% | 0.916 |
+| [lights_red_fixed](compare/lights_red_fixed.png) | 0.654 | 10.2 | 0.548 | 13.9 | 64% | 0.859 | 1.3 | 57% | 0.731 |
+| [lights_white_fixed](compare/lights_white_fixed.png) | 0.919 | 6.1 | 0.883 | 9.1 | 62% | 0.864 | 1.3 | 68% | 0.718 |
+| [blackout_fixed](compare/blackout_fixed.png) | 0.847 | 5.1 | 0.677 | 13.5 | 32% | 0.998 | 0.3 | 9% | 0.970 |
+| **mean** | 0.842 | 9.3 | 0.788 | 13.6 | 68% | 0.949 | 1.2 | 79% | 0.861 |
