@@ -6,9 +6,15 @@ actions, rewards): `docs/ML_CONTRACT.md`.
 
 ## One-time setup
 
-1. Python 3.10.x venv, then `pip install mlagents==1.1.0` (ML-Agents Release 22/23, matches the Unity
-   package `com.unity.ml-agents` 4.0). If pip pulls a newer protobuf/torch combination that breaks, pin
-   `protobuf==3.20.3`.
+1. Python 3.10.x venv, then install ML-Agents 1.1.0 (Release 22/23, matches the Unity package
+   `com.unity.ml-agents` 4.0). Tested on a MacBook Air M3 (2026-12-19), outside the repo:
+   ```
+   uv venv --python 3.10 mlenv && export VIRTUAL_ENV=$PWD/mlenv
+   echo "grpcio==1.62.2" > overrides.txt          # the pinned grpcio 1.48.2 has no arm64 wheel and does not build
+   uv pip install --override overrides.txt mlagents==1.1.0 "torch==2.4.1" "setuptools<70" "protobuf==3.20.3"
+   ```
+   `setuptools<70`: mlagents imports `pkg_resources`. `torch==2.4.1`: newer PyTorch needs `onnxscript` to export
+   the `.onnx`, and onnxscript needs a protobuf that breaks mlagents. Do not install onnxscript.
 2. In Unity: `Tools > AfterHour > ML > Enable ML define` (adds `AFTERHOUR_ML` to Standalone, scripts recompile).
 3. `Tools > AfterHour > Build Training Scene` (creates `Assets/_Project/Scenes/Training.unity`, 8 arenas)
    and `Tools > AfterHour > ML > Toggle UseMl in training prefab` (turns `TrainingConfig.UseMl` on in
@@ -31,7 +37,8 @@ mlagents-learn ml/config/player.yaml --run-id=player_01
 ```
 Then open `Training.unity` and press Play (the trainer connects on port 5004). Add `--resume` / `--force`
 to continue / overwrite a run. For faster training build a standalone player of the Training scene
-and use `--env=<build> --num-envs=4 --no-graphics`. TensorBoard: `tensorboard --logdir results`.
+and use `--env=<build> --num-envs=3 --no-graphics` (3 copies were the sweet spot on the M3 Air, see
+`docs/ML_BENCHMARK.md`). TensorBoard: `tensorboard --logdir results`.
 Results land in `results/<run-id>/<BehaviorName>.onnx`.
 
 ## Plug a trained model back in

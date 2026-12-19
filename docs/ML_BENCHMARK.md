@@ -60,7 +60,7 @@ Three game copies run ~2.2× faster than one; that is the setting to use (the M3
 So one night has room for 3–4 complete rounds (reward fixes, retries, late-wave curriculum). The step counts are
 the uncertain part: if the team behaviour needs 20–30 M steps it is still only ~3–4 h.
 
-### Problems found (not fixed, see `docs/ML_TODO.md`)
+### Problems found (both fixed on 2026-12-19)
 
 1. **`TrainingConfig` is not saved in the prefab.** It is declared inside `TrainingArena.cs`; Unity only serializes a
    MonoBehaviour from a file with its own name, so the prefab holds a missing script (`m_Script: {fileID: 0}`) and
@@ -68,9 +68,19 @@ the uncertain part: if the team behaviour needs 20–30 M steps it is still only
 2. **The agents get no data.** Every decision logs `Fewer observations (0) made than vector observation size (99)`,
    the partner never completes an episode and the vampires' mean reward stays exactly 0. The training loop runs
    (so the speed numbers hold: same network size, same simulation), but nothing would be learned yet.
+   Cause: `MLBrainInstaller.Attach` added the `DecisionRequester` before the agent; its `[RequireComponent(typeof(Agent))]`
+   made Unity add a plain base `Agent`, which received every decision while ours was never asked.
+
+### Check after the fixes (3 game copies, 300 k steps each)
+
+| Run | Steps per second | Result |
+|---|---|---|
+| Partner | 2,770 | episodes end, mean reward +4 to +6 per episode, 0 observation warnings |
+| Vampires | 3,040 | mean reward about -0.045 per vampire life, 0 observation warnings |
+
+The speed is the same as before, so the time estimate above stands. Exporting the `.onnx` works with `torch==2.4.1`.
 
 ### Python setup that worked
 
-Python 3.10 venv via `uv`, `mlagents==1.1.0` with an override `grpcio==1.62.2` (the pinned 1.48.2 has no wheel and does
-not build), and `setuptools<70` (mlagents imports `pkg_resources`). PyTorch 2.14.1. Exporting the `.onnx` at the end
-also needs `onnxscript`.
+See `ml/README.md` (Python 3.10, `mlagents==1.1.0`, override `grpcio==1.62.2`, `setuptools<70`, `torch==2.4.1`,
+`protobuf==3.20.3`). The speed numbers above were measured with PyTorch 2.14.1; 2.4.1 is what exports the model.

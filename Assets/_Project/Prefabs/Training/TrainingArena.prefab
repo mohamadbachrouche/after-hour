@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1248740956400752554}
   - component: {fileID: 8932623015668306853}
   - component: {fileID: 8313502981391889900}
-  - component: {fileID: 7988629821313308794}
+  - component: {fileID: 5754017755958261996}
   m_Layer: 0
   m_Name: TrainingArena
   m_TagString: Untagged
@@ -50,6 +50,8 @@ MonoBehaviour:
   WorldScale: 0.025
   AutoTick: 1
   Tempo: 1
+  StepMsAccum: 0
+  StepCountAccum: 0
 --- !u!114 &8313502981391889900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,7 +67,7 @@ MonoBehaviour:
   ConfigAsset: {fileID: 11400000, guid: 86511be2a85f044d2897a96067712313, type: 2}
   Seed: 0
   AutoStart: 1
---- !u!114 &7988629821313308794
+--- !u!114 &5754017755958261996
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -74,7 +76,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2227310581114847226}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: fcdfa625927b0495ebfbdaa4e91a81c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   UseMl: 0

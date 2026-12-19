@@ -4,9 +4,10 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 
 ## Fix first (found by the speed test, see `docs/ML_BENCHMARK.md`)
 
-- [ ] Move `TrainingConfig` into its own file `TrainingConfig.cs` (today the prefab loses it, so `UseMl` can never be switched on).
-- [ ] Agents send 0 observations, the partner never ends an episode, vampire reward stays 0: find out why before any real training.
-- [ ] `ml/README.md`: Python setup notes (grpcio override, `setuptools<70`, `onnxscript`).
+- [x] Move `TrainingConfig` into its own file `TrainingConfig.cs` (the prefab lost it, so `UseMl` could never be switched on). Test: `TrainingPrefabKeepsItsConfigAndMlStaysOff`.
+- [x] Agents sent 0 observations, no episode ended, reward stayed 0. Cause: `DecisionRequester` was added before the agent, so its
+      `[RequireComponent(typeof(Agent))]` added a plain base `Agent` that got every decision. Fixed in `MLBrainInstaller.Attach`.
+- [x] `ml/README.md`: Python setup notes (grpcio override, `setuptools<70`, `torch==2.4.1`).
 
 ## Training
 

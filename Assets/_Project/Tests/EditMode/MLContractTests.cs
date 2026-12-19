@@ -218,6 +218,17 @@ namespace AfterHour.Tests
         }
 
         [Test]
+        public void TrainingPrefabKeepsItsConfigAndMlStaysOff()
+        {
+            // TrainingConfig must live in its own file, or the prefab stores a missing script and UseMl is lost
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Training/TrainingArena.prefab");
+            Assert.IsNotNull(prefab, "training prefab exists");
+            var cfg = prefab.GetComponent<TrainingConfig>();
+            Assert.IsNotNull(cfg, "TrainingConfig is saved in the prefab (not a missing script)");
+            Assert.IsFalse(cfg.UseMl, "ML stays off by default: the game plays with scripted brains");
+        }
+
+        [Test]
         public void EpisodeEndsAndRunRestarts()
         {
             var ta = MakeArena(77);

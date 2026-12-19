@@ -112,6 +112,8 @@ namespace AfterHour.ML
         T Attach<T>(SimEntity e, AgentRole role) where T : AfterHourAgent
         {
             var go = e.gameObject;
+            var existing = go.GetComponent<T>();
+            if (existing != null) return existing;   // already an agent: never stack a second one
             bool wasActive = go.activeSelf;
             go.SetActive(false);   // configure before Agent.OnEnable initialises the policy
             var bp = go.AddComponent<BehaviorParameters>();
@@ -121,11 +123,14 @@ namespace AfterHour.ML
             var model = _models != null ? _models.For(role) : null;
             if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
             else bp.BehaviorType = BehaviorType.Default;
+            // The agent must exist BEFORE the DecisionRequester: DecisionRequester has
+            // [RequireComponent(typeof(Agent))], so adding it first makes Unity add a plain base Agent that
+            // then receives every decision (0 observations, no actions, no episode ends) instead of ours.
+            var agent = go.AddComponent<T>();
+            agent.Setup(_a, _training, e);
             var dr = go.AddComponent<DecisionRequester>();
             dr.DecisionPeriod = MLContract.DecisionPeriod(role);
             dr.TakeActionsBetweenDecisions = false;
-            var agent = go.AddComponent<T>();
-            agent.Setup(_a, _training, e);
             go.SetActive(wasActive);
             return agent;
         }
