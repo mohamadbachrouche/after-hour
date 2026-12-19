@@ -4,7 +4,31 @@ Nothing is trained or shipped; this folder only prepares it. The ML code is comp
 scripting define `AFTERHOUR_ML` is set, so the normal game is unaffected. Interface details (vectors,
 actions, rewards): `docs/ML_CONTRACT.md`.
 
-## One-time setup
+## Quick start (ready, not started yet)
+
+Everything below runs from the repo root. ML stays off in the game and in this repo: the define is only
+switched on in a copy of the project (`~/.afterhour-ml/project`), and the training app plays scripted until
+`mlagents-learn` starts it with `-afterhourTrain <role>`.
+
+```
+tools/ml/setup_env.sh                # once: Python env in ~/.afterhour-ml/venv
+tools/ml/build_training.sh           # after every code/config change: Builds/Training/AfterHourTraining.app
+tools/ml/train.sh partner --check    # optional 20k-step setup check in a temp folder (~1 min)
+tools/ml/train.sh partner            # 1st: partner learns (PPO), vampires scripted, start waves 1-30
+tools/ml/train.sh vampire            # 2nd: vampire team learns (MA-POCA), partner scripted, start waves 8-30
+```
+
+- Run ids default to `<role>_<date>_<time>`; pass a name as 2nd argument, `--resume` to continue.
+- Results and models: `ml/results/<run-id>/` (git-ignored). TensorBoard: `tensorboard --logdir ml/results`
+  (`~/.afterhour-ml/venv/bin/tensorboard`).
+- `AH_NUM_ENVS` (default 3 game copies) and `AH_START_WAVES` (e.g. `12-35`) override the defaults.
+- The Mac stays awake while it trains (`caffeinate`). Expected time: partner ~20-30 min, vampire team ~1.5-3 h
+  (`docs/ML_BENCHMARK.md`).
+- Each episode starts at a random wave in the range (boss waves skipped) with a matching build and lasts
+  3 waves. Starting later matters: from wave 1 the bot player was almost never hit, so the vampire team got
+  no reward at all; with 8-30 the team reward is about +1 to +2 per episode.
+
+## One-time setup (manual, what setup_env.sh does)
 
 1. Python 3.10.x venv, then install ML-Agents 1.1.0 (Release 22/23, matches the Unity package
    `com.unity.ml-agents` 4.0). Tested on a MacBook Air M3 (2026-12-19), outside the repo:

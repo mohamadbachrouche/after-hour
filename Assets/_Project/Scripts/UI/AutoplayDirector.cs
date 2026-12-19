@@ -108,16 +108,7 @@ namespace AfterHour.UI
         /// <summary>Gives the run a build roughly matching wave n, then starts that wave.</summary>
         void JumpToWave(int n)
         {
-            var flow = Arena.Get<IRunFlow>() as RunFlow;
-            if (flow == null || n <= 1) return;
-            var run = Arena.Run;
-            string[] ups = { "u_dmg", "u_atk", "u_hp", "u_pdmg", "u_armor", "u_range", "u_crit" };
-            for (int i = 0; i < n; i++) run.Picks.Add(new UpgradePick(ups[i % ups.Length], Mathf.Min(4, n / 10)));
-            run.Level = n; run.Recalc();
-            var body = Arena.Get<IPlayerInfo>()?.Body;
-            if (body != null) { body.MaxHp = run.Stats.maxHp; body.Hp = body.MaxHp; }
-            foreach (var v in new System.Collections.Generic.List<SimEntity>(Arena.Roster.Of(EntityKind.Vampire))) Arena.Get<ICombat>()?.Kill((HostileBody)v, false);
-            flow.StartWave(n);
+            (Arena.Get<IRunFlow>() as RunFlow)?.JumpToWave(n);
         }
 
         /// <summary>

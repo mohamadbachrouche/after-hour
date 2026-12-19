@@ -105,6 +105,24 @@ namespace AfterHour.Items
             _a.Events.RaiseWaveStarted(n);
         }
 
+        /// <summary>
+        /// Jumps the running game to wave n with a build roughly matching that wave (n upgrade picks, level n,
+        /// full HP), clears the floor and starts the wave. Used by autoplay (-afterhourStartWave) and by
+        /// training episodes that start at later waves.
+        /// </summary>
+        public void JumpToWave(int n)
+        {
+            if (n <= 1) return;
+            var run = Run;
+            string[] ups = { "u_dmg", "u_atk", "u_hp", "u_pdmg", "u_armor", "u_range", "u_crit" };
+            for (int i = 0; i < n; i++) run.Picks.Add(new UpgradePick(ups[i % ups.Length], Mathf.Min(4, n / 10)));
+            run.Level = n; run.Recalc();
+            var body = _a.Get<IPlayerInfo>()?.Body;
+            if (body != null) { body.MaxHp = run.Stats.maxHp; body.Hp = body.MaxHp; }
+            foreach (var v in new List<SimEntity>(_a.Roster.Of(EntityKind.Vampire))) _a.Get<ICombat>()?.Kill((HostileBody)v, false);
+            StartWave(n);
+        }
+
         /// <summary>Wave over (timer ran out or boss defeated): port of endWave.</summary>
         public void WaveCleared()
         {

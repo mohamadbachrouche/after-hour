@@ -1,4 +1,7 @@
+using System;
 using UnityEngine;
+
+using AfterHour.Core;
 
 namespace AfterHour.ML
 {
@@ -23,5 +26,64 @@ namespace AfterHour.ML
         public int EpisodeWaves = 3;
         [Tooltip("Run the bot (BotPlayerBrain) as player when MlPlayer is off or ML is disabled.")]
         public bool BotPlayer = true;
+        [Tooltip("Each episode starts at a random wave in StartWaveMin..StartWaveMax (boss waves skipped), with a matching build. 1..1 = from the start.")]
+        public int StartWaveMin = 1, StartWaveMax = 1;
+
+        /// <summary>
+        /// Training app switches (a standalone build of Training.unity, started by mlagents-learn with
+        /// <c>--env-args</c>): <c>-afterhourTrain partner,vampire,player,boss</c> turns ML on for exactly those roles
+        /// (the others stay scripted), <c>-afterhourStartWaves 8-30</c> sets the start-wave range,
+        /// <c>-afterhourEpisodeWaves n</c> and <c>-afterhourMaxVampireAgents n</c> override the limits.
+        /// Without these arguments nothing changes. Returns true if any switch was found.
+        /// </summary>
+        public bool ApplyCommandLine(string[] args)
+        {
+            if (args == null) return false;
+            bool any = false;
+            string train = Arg(args, "-afterhourTrain");
+            if (train != null)
+            {
+                var roles = train.ToLowerInvariant().Split(new[] { ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
+                UseMl = true;
+                MlPartner = Array.IndexOf(roles, "partner") >= 0;
+                MlVampires = Array.IndexOf(roles, "vampire") >= 0 || Array.IndexOf(roles, "vampires") >= 0;
+                MlPlayer = Array.IndexOf(roles, "player") >= 0;
+                MlBoss = Array.IndexOf(roles, "boss") >= 0;
+                any = true;
+            }
+            string waves = Arg(args, "-afterhourStartWaves");
+            if (waves != null)
+            {
+                var parts = waves.Split('-');
+                if (int.TryParse(parts[0], out int lo))
+                {
+                    int hi = lo;
+                    if (parts.Length > 1) int.TryParse(parts[1], out hi);
+                    StartWaveMin = Mathf.Max(1, Mathf.Min(lo, hi)); StartWaveMax = Mathf.Max(lo, hi, 1);
+                    any = true;
+                }
+            }
+            if (int.TryParse(Arg(args, "-afterhourEpisodeWaves"), out int ew) && ew > 0) { EpisodeWaves = ew; any = true; }
+            if (int.TryParse(Arg(args, "-afterhourMaxVampireAgents"), out int mv) && mv > 0) { MaxVampireAgents = mv; any = true; }
+            return any;
+        }
+
+        static string Arg(string[] args, string name)
+        {
+            int i = Array.IndexOf(args, name);
+            return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+        }
+
+        /// <summary>Start wave of a new episode: random in the range, boss waves skipped (bossEvery &lt;= 0: none).</summary>
+        public int PickStartWave(SimRandom rng, int bossEvery)
+        {
+            if (StartWaveMax <= 1) return 1;
+            for (int tries = 0; tries < 8; tries++)
+            {
+                int w = rng.Range(StartWaveMin, StartWaveMax + 1);
+                if (bossEvery <= 0 || w % bossEvery != 0) return w;
+            }
+            return StartWaveMin;
+        }
     }
 }

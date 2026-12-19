@@ -246,6 +246,41 @@ namespace AfterHour.Tests
         }
 
         [Test]
+        public void TrainingAppSwitchesComeFromTheCommandLine()
+        {
+            var go = new GameObject("cfg"); _gos.Add(go);
+            var cfg = go.AddComponent<TrainingConfig>();
+            Assert.IsFalse(cfg.ApplyCommandLine(new[] { "Unity", "-batchmode" }), "no switches: nothing changes");
+            Assert.IsFalse(cfg.UseMl);
+            Assert.IsTrue(cfg.ApplyCommandLine(new[] { "app", "-afterhourTrain", "vampire", "-afterhourStartWaves", "8-30", "-afterhourEpisodeWaves", "4" }));
+            Assert.IsTrue(cfg.UseMl); Assert.IsTrue(cfg.MlVampires);
+            Assert.IsFalse(cfg.MlPartner); Assert.IsFalse(cfg.MlPlayer); Assert.IsFalse(cfg.MlBoss);
+            Assert.AreEqual(8, cfg.StartWaveMin); Assert.AreEqual(30, cfg.StartWaveMax); Assert.AreEqual(4, cfg.EpisodeWaves);
+            var rng = new SimRandom(42);
+            for (int i = 0; i < 200; i++)
+            {
+                int w = cfg.PickStartWave(rng, 10);
+                Assert.That(w, Is.InRange(8, 30)); Assert.AreNotEqual(0, w % 10, "boss waves are skipped");
+            }
+        }
+
+        [Test]
+        public void EpisodesCanStartAtALaterWave()
+        {
+            var go = new GameObject("TrainingArena_late"); _gos.Add(go);
+            var ta = go.AddComponent<TrainingArena>();
+            go.GetComponent<Arena>().AutoTick = false;
+            var cfg = go.AddComponent<TrainingConfig>();
+            cfg.StartWaveMin = cfg.StartWaveMax = 15;
+            ta.Seed = 9; ta.Begin();
+            Assert.AreEqual(15, ta.Arena.Run.Wave, "the first episode starts at wave 15");
+            Assert.AreEqual(RunPhase.Playing, ta.Arena.Phase);
+            Assert.GreaterOrEqual(ta.Arena.Run.Level, 15, "with a build that matches the wave");
+            Run(ta, 50 * 20);
+            Assert.Greater(ta.Arena.Roster.Of(EntityKind.Vampire).Count, 0, "vampires spawn");
+        }
+
+        [Test]
         public void EpisodeEndsAndRunRestarts()
         {
             var ta = MakeArena(77);

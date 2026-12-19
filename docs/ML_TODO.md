@@ -14,13 +14,17 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 - [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
       agents of one arena are one `SimpleMultiAgentGroup` with a shared team reward (player hurt, player died, minus
       cleared waves), see `docs/ML_CONTRACT.md`. Checked with a 200 k-step run (setup only, no real training).
-- [ ] **Training must reach the player.** In waves 1–3 the bot player took 0 damage in 37 of 38 episodes, so the vampire
-      team almost never gets a team reward (the check run showed group reward 0.000). Before training the vampires:
-      start episodes at later waves (a start-wave setting in `TrainingConfig`), more vampires, and/or a weaker bot.
+- [x] **Training must reach the player.** From wave 1 the bot took 0 damage in 37 of 38 episodes (team reward 0). Episodes
+      now start at a random wave (`TrainingConfig.StartWaveMin/Max`, `-afterhourStartWaves`, default vampires 8–30):
+      team reward about +1 to +2 per episode in the check run.
+- [x] **Ready to start:** `tools/ml/setup_env.sh`, `build_training.sh`, `train.sh partner|vampire` (see `ml/README.md`).
+      Python env and training app are built; nothing has been trained yet.
+- [ ] Vampire training with the *trained* partner (today the partner stays scripted while the vampires learn): put the
+      partner model into `MLModels` and build it into the training app.
 - [ ] **Partner (AI teammate) as a neural network**, trained with RL against the scripted vampires first.
 - [ ] **RL from scratch** (no imitation pre-training). Order: partner first (vampires scripted), then the vampire
       team (partner fixed), one side learning at a time.
-- [ ] Late waves: start some training episodes at later waves (today every episode starts at wave 1 and stops after 3 waves); same fix as above.
+- [x] Late waves: episodes start anywhere in the start-wave range (partner 1–30, vampires 8–30).
 
 ## Logs
 

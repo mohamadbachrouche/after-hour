@@ -38,3 +38,6 @@ crashlytics-buildid.txt
 # Claude worktrees / local settings
 /.claude/
 /Screenshots/
+
+# ML training results (tools/ml/train.sh)
+/ml/results/

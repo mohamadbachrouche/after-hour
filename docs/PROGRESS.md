@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-19 (vampires set up for MA-POCA team training: one SimpleMultiAgentGroup per arena, shared team reward, vampire.yaml trainer_type poca; ML still off; EditMode 147/147, PlayMode 28/28)
+**Last heartbeat:** 2026-12-19 (ML ready to start, not started: tools/ml/setup_env.sh, build_training.sh, train.sh; episodes start at later waves; ML still off in the game; EditMode 149/149)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

@@ -86,6 +86,36 @@ namespace AfterHour.Editor
 
         // ------------------------------------------------------------ ML toggles (no ML-Agents types here)
 
+        /// <summary>
+        /// Builds the standalone training app (Training.unity only, Apple Silicon) that mlagents-learn starts with
+        /// --env. Needs the AFTERHOUR_ML define, so run it on a project copy (tools/ml/build_training.sh does that
+        /// and keeps this repo define-free). Output: AH_TRAIN_OUT or Builds/Training/AfterHourTraining.app.
+        /// The app plays scripted until mlagents-learn passes -afterhourTrain (see TrainingConfig.ApplyCommandLine).
+        /// </summary>
+        [MenuItem("Tools/AfterHour/ML/Build Training App")]
+        public static void BuildTrainingApp()
+        {
+            if (!PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Standalone).Contains(MlDefine))
+            {
+                Debug.LogError("[AfterHour] Build Training App needs the " + MlDefine + " define (Tools > AfterHour > ML > Enable ML define).");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
+            BuildAll();
+            UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.ARM64;
+            string outPath = System.Environment.GetEnvironmentVariable("AH_TRAIN_OUT");
+            if (string.IsNullOrEmpty(outPath)) outPath = "Builds/Training/AfterHourTraining.app";
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = outPath,
+                target = BuildTarget.StandaloneOSX,
+                options = BuildOptions.None,
+            });
+            Debug.Log("[AfterHour] Training app " + report.summary.result + ": " + outPath);
+            if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded && Application.isBatchMode) EditorApplication.Exit(1);
+        }
+
         [MenuItem("Tools/AfterHour/ML/Enable ML define")]
         public static void EnableMlDefine() => SetDefine(true);
 

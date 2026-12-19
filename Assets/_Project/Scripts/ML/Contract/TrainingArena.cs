@@ -46,6 +46,7 @@ namespace AfterHour.ML
             Arena = GetComponent<Arena>();
             Config = GetComponent<TrainingConfig>();
             if (Config == null) Config = gameObject.AddComponent<TrainingConfig>();
+            if (Application.isPlaying && !Application.isEditor) Config.ApplyCommandLine(Environment.GetCommandLineArgs());   // training app switches
             var cfg = ConfigAsset != null ? ConfigAsset.Build() : GameConfig.Defaults();
             int seed = Seed != 0 ? Seed : Mathf.Abs(name.GetHashCode()) % 100000 + 1;
             Arena.Initialise(cfg, seed);
@@ -65,6 +66,8 @@ namespace AfterHour.ML
         {
             _wavesThisEpisode = 0; _ended = false;
             _flow.StartNewRun();
+            int wave = Config.PickStartWave(Arena.Rng, Arena.Config.Waves.bossEvery);
+            if (wave > 1) _flow.JumpToWave(wave);   // later waves: the vampires actually reach the heroes
         }
 
         void FixedUpdate()
