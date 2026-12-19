@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-19 22:40 (first end-to-end ML training done: partner PPO 5M, vampire team MA-POCA 8M, models in Assets/_Project/ML/Models; vampires much stronger, partner reward-hacked; results in docs/ML_TRAINING_RUN.md; ML still off in the game)
+**Last heartbeat:** 2026-12-19 23:40 (ML: vampire team trained and clearly stronger; partner v2 with fixed reward better than v1 but still worse than scripted; results in docs/ML_TRAINING_RUN.md; ML still off in the game)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

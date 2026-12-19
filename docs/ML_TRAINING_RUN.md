@@ -52,10 +52,15 @@ processes and logs, does the next open step and updates this file. Times are loc
 
 | # | Step | Status |
 |---|---|---|
-| 6 | Partner v2 (own kills +0.1, own damage +0.003/hp, team kills 0, proximity ±0.0002): `tools/ml/train.sh partner partner_v2`, log `ml/results/partner_v2.out` | running since 22:44 |
-| 7 | `cp ml/results/partner_v2/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150` (~10 min), results below, commit + push | open |
+| 6 | Partner v2 (own kills +0.1, own damage +0.003/hp, team kills 0, proximity ±0.0002): `tools/ml/train.sh partner partner_v2`, log `ml/results/partner_v2.out` | done 23:26 (5 M steps, reward -0.87 → +1.8) |
+| 7 | `cp ml/results/partner_v2/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150` (~10 min), results below, commit + push | done 23:40 |
 
 - 22:44 partner v2 started (~2,100 steps/s → ~23:25).
+- 22:59 check: partner v2 1.80 M / 5 M, mean reward 0.815, running.
+- 23:14 check: partner v2 3.57 M / 5 M, mean reward 1.633, running.
+- 23:26 partner v2 done, model in the app; 23:27 evaluation running (step 7).
+- 23:29 check: evaluation still running.
+- 23:37 evaluation done (`ml/results/eval_20261219_2327`, not in git); results below; committed and pushed.
 
 ## Results
 
@@ -89,3 +94,21 @@ Models: `Assets/_Project/ML/Models/AfterHourPartner.onnx` (PPO, 5 M steps, 43 mi
   retrain (~45 min).
 - The vampires were trained with this weak partner, so they should be retrained against the fixed one too.
 
+
+### Run 2: partner v2 (fixed reward), evaluation `tools/ml/evaluate.sh 150`
+
+Learning curve (mean reward per episode): -0.87 → -0.20 → +0.04 → +0.40 → +0.99 → +1.46 → +1.8, still rising at 5 M.
+
+| Setup | Episodes | Player deaths | Player damage taken / episode | Partner kills / episode |
+|---|---|---|---|---|
+| Scripted (baseline) | 172 | 71 (41 %) | 108.5 | 26.7 |
+| Trained partner v2 | 131 | 86 (66 %) | 125.1 | **6.1** (v1: 3.4) |
+| Trained vampires | 156 | 144 (**92 %**) | 140.7 | 15.4 |
+| Both trained (partner v2) | 136 | 109 (80 %) | 133.1 | 5.5 |
+
+- **Partner v2 is better than v1** (kills 3.4 → 6.1, player deaths 74 % → 66 %) **but still clearly worse than the scripted
+  partner** (26.7 kills, 41 % deaths). The scripted partner stays the one to use.
+- The trained vampires are confirmed: 92 % player deaths (scripted 41 %), episodes twice as short.
+- Next for the partner: its curve was still rising, so (a) start from the scripted partner instead of random weights
+  (record its play, behaviour cloning / GAIL, then RL), which skips the long "learn to shoot at all" phase, and/or
+  (b) train longer (10-20 M). Then retrain the vampires against the better partner.
