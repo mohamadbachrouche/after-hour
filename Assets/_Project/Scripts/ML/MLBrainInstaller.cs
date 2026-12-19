@@ -39,6 +39,9 @@ namespace AfterHour.ML
     /// says so (UseMl). It listens to <c>Events.EntitySpawned</c> and also re-checks the boss and partner
     /// every tick, because their directors assign the scripted brain after the entity was announced.
     /// The replaced scripted brain stays as the agent's fallback and as its heuristic.
+    /// All vampire agents of the arena form one MA-POCA team (<see cref="SimpleMultiAgentGroup"/>): the team
+    /// reward (hero damage, cleared waves, player died) is added once for the group, and the group ends the
+    /// episode for every member together.
     /// </summary>
     public sealed class MLBrainSwapper : IArenaSystem
     {
@@ -47,6 +50,8 @@ namespace AfterHour.ML
         readonly TrainingConfig _cfg;
         readonly MLModels _models;
         readonly List<VampireAgent> _vampires = new List<VampireAgent>();
+        readonly SimpleMultiAgentGroup _vampireTeam;
+        readonly VampireTeamReward _teamReward;
 
         public int Order => 1000;
 
@@ -54,6 +59,12 @@ namespace AfterHour.ML
         {
             _a = arena; _training = training; _cfg = cfg;
             _models = Resources.Load<MLModels>("ML/MLModels");
+            if (cfg.MlVampires)
+            {
+                _vampireTeam = new SimpleMultiAgentGroup();
+                _teamReward = new VampireTeamReward(arena);
+                if (training != null) training.EpisodeEnded += EndTeamEpisode;
+            }
             arena.Events.EntitySpawned += TrySwap;
             foreach (var kind in new[] { EntityKind.Player, EntityKind.Partner, EntityKind.Vampire, EntityKind.Boss })
             {
@@ -64,6 +75,11 @@ namespace AfterHour.ML
 
         public void SimTick(float dt)
         {
+            if (_vampireTeam != null && _a.Phase == RunPhase.Playing)
+            {
+                float r = _teamReward.Collect();
+                if (r != 0f) _vampireTeam.AddGroupReward(r);
+            }
             var boss = _a.Roster.Of(EntityKind.Boss);
             for (int i = 0; i < boss.Count; i++) TrySwap(boss[i]);
             var partner = _a.Roster.Of(EntityKind.Partner);
@@ -91,12 +107,13 @@ namespace AfterHour.ML
                 }
                 case VampireBody v when _cfg.MlVampires && !(v.Brain is VampireAgent):
                 {
-                    _vampires.RemoveAll(x => x == null);
+                    _vampires.RemoveAll(x => x == null || !x.enabled);   // destroyed or left the team (died)
                     if (_vampires.Count >= _cfg.MaxVampireAgents) break;
                     var ag = Attach<VampireAgent>(e, AgentRole.Vampire);
                     ag.Fallback = v.Brain;
                     v.Brain = ag;
                     _vampires.Add(ag);
+                    if (_vampireTeam != null && ag.Group == null) ag.JoinGroup(_vampireTeam);
                     break;
                 }
                 case BossBody b when _cfg.MlBoss && b.Brain != null && !(b.Brain is BossAgent):
@@ -107,6 +124,14 @@ namespace AfterHour.ML
                     break;
                 }
             }
+        }
+
+        /// <summary>Episode over: last team reward + terminal (player died), then end it for the whole team.</summary>
+        void EndTeamEpisode(EpisodeEndReason why)
+        {
+            _vampireTeam.AddGroupReward(_teamReward.Collect() + RewardSpec.Terminal(AgentRole.Vampire, why));
+            foreach (var v in _vampires) if (v != null && v.enabled) v.FlushReward();
+            _vampireTeam.EndGroupEpisode();
         }
 
         T Attach<T>(SimEntity e, AgentRole role) where T : AfterHourAgent

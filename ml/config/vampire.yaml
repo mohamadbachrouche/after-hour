@@ -1,9 +1,12 @@
-# PPO config for the After Hour "Vampire" behaviour (ML-Agents Python 1.1.x / Release 22-23, package 4.0).
+# MA-POCA config for the After Hour "Vampire" behaviour (ML-Agents Python 1.1.x / Release 22-23, package 4.0).
+# The vampires train as a TEAM: all vampire agents of one arena are in one SimpleMultiAgentGroup (MLBrainSwapper)
+# and share the group reward (hero damage, player died, minus cleared waves); MA-POCA's centralised critic gives
+# each vampire credit for what the team achieved, so they learn to surround and block instead of each chasing alone.
 # Behaviour name must equal MLContract.BehaviorName(AgentRole.Vampire).
-# Run: mlagents-learn ml/config/vampire.yaml --run-id=vampire_01   then press Play in Training.unity (see ml/README.md).
+# Run: mlagents-learn ml/config/vampire.yaml --run-id=vampire_team_01   then press Play in Training.unity (see ml/README.md).
 behaviors:
   AfterHourVampire:
-    trainer_type: ppo
+    trainer_type: poca
     hyperparameters:
       batch_size: 512
       buffer_size: 2048

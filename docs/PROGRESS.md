@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-19 (ML wiring fixed: TrainingConfig in its own file, agent added before DecisionRequester; ML still off; speed test in docs/ML_BENCHMARK.md, to-do in docs/ML_TODO.md; EditMode 146/146, PlayMode 28/28)
+**Last heartbeat:** 2026-12-19 (vampires set up for MA-POCA team training: one SimpleMultiAgentGroup per arena, shared team reward, vampire.yaml trainer_type poca; ML still off; EditMode 147/147, PlayMode 28/28)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

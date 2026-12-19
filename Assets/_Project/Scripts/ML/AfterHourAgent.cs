@@ -12,6 +12,8 @@ namespace AfterHour.ML
     /// subclass), adds the rewards of <see cref="RewardTracker"/> and ends its episode when the
     /// <see cref="TrainingArena"/> ends the run. The heuristic is the scripted brain of the same role,
     /// encoded back into actions, so "Heuristic Only" plays like the normal game.
+    /// Vampires train as a team (MA-POCA): they join one <see cref="SimpleMultiAgentGroup"/> per arena, the
+    /// group gets the shared reward and ends the episode for all of them; a vampire that dies leaves the team.
     /// </summary>
     public abstract class AfterHourAgent : Agent
     {
@@ -25,6 +27,8 @@ namespace AfterHour.ML
         protected readonly float[] Cont = new float[8];
         protected readonly int[] Disc = new int[8];
         protected bool HasAction;
+        /// <summary>Team of this agent (vampires only, set by the brain swapper), or null.</summary>
+        public SimpleMultiAgentGroup Group { get; private set; }
         float[] _obsBuf;
 
         /// <summary>Called right after AddComponent (the object is still inactive).</summary>
@@ -36,6 +40,21 @@ namespace AfterHour.ML
             Tracker = new RewardTracker(arena, Role, entity);
             if (training != null) training.EpisodeEnded += OnEpisodeEnded;
             if (arena != null) arena.Events.EntityKilled += OnKilled;
+        }
+
+        /// <summary>Joins a MA-POCA team: team terms then go to the group reward, not to this agent.</summary>
+        public void JoinGroup(SimpleMultiAgentGroup group)
+        {
+            Group = group;
+            if (Tracker != null) Tracker.TeamTermsExternal = true;
+            group.RegisterAgent(this);
+        }
+
+        /// <summary>Adds this agent's own reward that is still pending (the group calls it before ending the episode).</summary>
+        public void FlushReward()
+        {
+            if (Tracker != null) AddReward(Tracker.Collect());
+            HasAction = false;
         }
 
         protected abstract void Apply();
@@ -73,6 +92,7 @@ namespace AfterHour.ML
 
         void OnEpisodeEnded(EpisodeEndReason why)
         {
+            if (Group != null) return;   // the team's EndGroupEpisode ends it (see MLBrainSwapper)
             if (Tracker != null) AddReward(Tracker.Collect() + RewardSpec.Terminal(Role, why));
             EndEpisode();
             HasAction = false;
@@ -82,7 +102,14 @@ namespace AfterHour.ML
         {
             if (victim != Entity || ArenaRef.Phase != RunPhase.Playing) return;
             if (Role == AgentRole.Vampire) AddReward(RewardSpec.VampireOwnDeath);
-            if (Role == AgentRole.Vampire || Role == AgentRole.Boss) { AddReward(Tracker.Collect()); EndEpisode(); }
+            if (Role != AgentRole.Vampire && Role != AgentRole.Boss) return;
+            AddReward(Tracker.Collect());
+            if (Group == null) { EndEpisode(); return; }
+            // team member: do not end its episode (that would cut the team's), just leave. Disabling the agent
+            // sends its last step and unregisters it from the group; the team reward still reaches it (MA-POCA).
+            var dr = GetComponent<DecisionRequester>();
+            if (dr != null) dr.enabled = false;
+            enabled = false;
         }
 
         protected override void OnDisable()

@@ -183,6 +183,23 @@ namespace AfterHour.Tests
         }
 
         [Test]
+        public void VampireTeamRewardIsCountedOnceForTheTeam()
+        {
+            var ta = MakeArena(5);
+            var a = ta.Arena;
+            var team = new VampireTeamReward(a);
+            var member = new RewardTracker(a, AgentRole.Vampire, null) { TeamTermsExternal = true };
+            team.Collect(); member.Collect();
+            a.Run.DamageTaken += 10;
+            Assert.AreEqual(10 * RewardSpec.VampireHeroDamage, team.Collect(), 1e-4f, "hero damage goes to the team");
+            Assert.AreEqual(RewardSpec.VampireStepPenalty, member.Collect(), 1e-6f, "a team member keeps only its own terms");
+            Assert.AreEqual(0f, team.Collect(), 1e-6f, "second call has no new events");
+            a.Events.RaiseWaveCleared(1);
+            Assert.AreEqual(RewardSpec.VampireWaveCleared, team.Collect(), 1e-4f, "the team is punished when the wave is cleared");
+            team.Dispose(); member.Dispose();
+        }
+
+        [Test]
         public void TerminalRewardsHaveTheRightSign()
         {
             Assert.Less(RewardSpec.Terminal(AgentRole.Player, EpisodeEndReason.PlayerDied), 0f);

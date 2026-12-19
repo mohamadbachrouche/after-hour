@@ -108,8 +108,17 @@ proximity to the player +0.001 within 40..180 px else -0.001. Terminal: player d
 Actions: continuous 2 (move x, move y); discrete 1 branch of size 2 (throw a bottle at the nearest hero; only ranged types can). Decision period 10.
 At most `TrainingConfig.MaxVampireAgents` vampires per arena are agents; all share one policy.
 
-Rewards: team credit hero damage +0.01/hp, approaching the nearest hero chase point +0.0005 per px, own death -0.2
-(then the agent's episode ends), wave cleared -0.5, step -0.0001. Terminal: player died +1.
+**Team training (MA-POCA, `trainer_type: poca`).** All vampire agents of one arena are one `SimpleMultiAgentGroup`
+(`MLBrainSwapper`). Rewards are split:
+
+| Kind | Terms | Given by |
+|---|---|---|
+| Group (shared, counted once for the team) | hero damage +0.01/hp, wave cleared -0.5; at episode end player died +1 | `VampireTeamReward` → `AddGroupReward` every tick; `EndGroupEpisode` when the `TrainingArena` episode ends |
+| Individual | approaching the nearest hero chase point +0.0005 per px, own death -0.2, step -0.0001 | the agent (`RewardTracker` with `TeamTermsExternal`) |
+
+A vampire that dies does not end its episode (that would end the team's): it adds its last reward and disables
+its agent, which unregisters it from the group. Without a group (not used today) the old per-agent rewards apply:
+the team terms are added to every vampire and its own death ends its episode.
 
 ## Boss (`AfterHourBoss`, 46 floats)
 

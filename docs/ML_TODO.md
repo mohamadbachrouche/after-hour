@@ -11,13 +11,16 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 
 ## Training
 
-- [ ] **Vampires train as a team: MA-POCA instead of PPO.** Switch `ml/config/vampire.yaml` to `trainer_type: poca`
-      and put all vampire agents of one arena into one `SimpleMultiAgentGroup` with a shared team reward
-      (player hurt / player died). Goal: they surround, block and flank instead of following the player in a circle.
+- [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
+      agents of one arena are one `SimpleMultiAgentGroup` with a shared team reward (player hurt, player died, minus
+      cleared waves), see `docs/ML_CONTRACT.md`. Checked with a 200 k-step run (setup only, no real training).
+- [ ] **Training must reach the player.** In waves 1–3 the bot player took 0 damage in 37 of 38 episodes, so the vampire
+      team almost never gets a team reward (the check run showed group reward 0.000). Before training the vampires:
+      start episodes at later waves (a start-wave setting in `TrainingConfig`), more vampires, and/or a weaker bot.
 - [ ] **Partner (AI teammate) as a neural network**, trained with RL against the scripted vampires first.
 - [ ] **RL from scratch** (no imitation pre-training). Order: partner first (vampires scripted), then the vampire
       team (partner fixed), one side learning at a time.
-- [ ] Late waves: start some training episodes at later waves (today every episode starts at wave 1 and stops after 3 waves).
+- [ ] Late waves: start some training episodes at later waves (today every episode starts at wave 1 and stops after 3 waves); same fix as above.
 
 ## Logs
 

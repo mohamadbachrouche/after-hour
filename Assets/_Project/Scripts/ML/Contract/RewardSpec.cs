@@ -60,6 +60,10 @@ namespace AfterHour.ML
         }
 
         /// <summary>Per-decision shaping: distance closed to the target (px, positive = closer).</summary>
+        /// <summary>Team part of the vampire reward: hero damage (team credit) and cleared waves.</summary>
+        public static float VampireTeam(int heroDamageTaken, int wavesCleared) =>
+            heroDamageTaken * VampireHeroDamage + wavesCleared * VampireWaveCleared;
+
         public static float Approach(float previousDistance, float distance) => (previousDistance - distance) * VampireApproach;
 
         /// <summary>Partner positional shaping relative to the player.</summary>
@@ -94,6 +98,12 @@ namespace AfterHour.ML
         float _dmgDealt, _bossHp = 1f;
         int _waves, _wavesSeen;
         bool _partnerWasDown, _selfDead;
+
+        /// <summary>
+        /// Vampires in a team (MA-POCA group): the team terms (hero damage, wave cleared) go to the group
+        /// reward through <see cref="VampireTeamReward"/>, so the individual tracker keeps only the step penalty.
+        /// </summary>
+        public bool TeamTermsExternal;
 
         public RewardTracker(Arena arena, AgentRole role, SimEntity self)
         {
@@ -146,7 +156,7 @@ namespace AfterHour.ML
                     _partnerWasDown = down;
                     break;
                 case AgentRole.Vampire:
-                    sum += dTaken * RewardSpec.VampireHeroDamage + dWaves * RewardSpec.VampireWaveCleared;
+                    if (!TeamTermsExternal) sum += RewardSpec.VampireTeam(dTaken, dWaves);
                     break;
                 case AgentRole.Boss:
                     sum += dTaken * RewardSpec.BossHeroDamage;
@@ -170,6 +180,41 @@ namespace AfterHour.ML
             if (!dead || _selfDead) return false;
             _selfDead = true;
             return _arena.Phase == RunPhase.Playing;
+        }
+    }
+
+    /// <summary>
+    /// Shared reward of the vampire team (MA-POCA group reward): hero damage and cleared waves of one arena,
+    /// counted once for the whole team instead of once per vampire. Define-free and unit-testable; the
+    /// AFTERHOUR_ML brain swapper adds <see cref="Collect"/> to the group every tick and
+    /// <see cref="RewardSpec.Terminal"/> (player died) when the episode ends. Dispose it to unsubscribe.
+    /// </summary>
+    public sealed class VampireTeamReward : IDisposable
+    {
+        readonly Arena _arena;
+        RunState _run;
+        int _dmgTaken, _waves, _wavesSeen;
+
+        public VampireTeamReward(Arena arena)
+        {
+            _arena = arena;
+            arena.Events.WaveCleared += OnWave;
+            Rebase();
+        }
+
+        public void Dispose() { if (_arena != null && _arena.Events != null) _arena.Events.WaveCleared -= OnWave; }
+
+        void OnWave(int w) { _waves++; }
+
+        void Rebase() { _run = _arena.Run; _dmgTaken = _run.DamageTaken; _wavesSeen = _waves; }
+
+        /// <summary>Team reward since the last call (resets the baseline after a new run started).</summary>
+        public float Collect()
+        {
+            if (!ReferenceEquals(_run, _arena.Run)) { Rebase(); return 0f; }
+            int dTaken = _run.DamageTaken - _dmgTaken, dWaves = _waves - _wavesSeen;
+            _dmgTaken = _run.DamageTaken; _wavesSeen = _waves;
+            return RewardSpec.VampireTeam(dTaken, dWaves);
         }
     }
 }
