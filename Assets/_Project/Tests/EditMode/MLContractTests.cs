@@ -256,6 +256,11 @@ namespace AfterHour.Tests
             Assert.IsTrue(cfg.UseMl); Assert.IsTrue(cfg.MlVampires);
             Assert.IsFalse(cfg.MlPartner); Assert.IsFalse(cfg.MlPlayer); Assert.IsFalse(cfg.MlBoss);
             Assert.AreEqual(8, cfg.StartWaveMin); Assert.AreEqual(30, cfg.StartWaveMax); Assert.AreEqual(4, cfg.EpisodeWaves);
+            Assert.IsFalse(cfg.UseModelFor(AgentRole.Vampire), "the role being trained never uses a model");
+            Assert.IsFalse(cfg.UseModelFor(AgentRole.Partner));
+            cfg.ApplyCommandLine(new[] { "app", "-afterhourTrain", "vampire", "-afterhourInfer", "partner" });
+            Assert.IsTrue(cfg.MlPartner, "the inferred role becomes an ML agent"); Assert.IsTrue(cfg.UseModelFor(AgentRole.Partner));
+            Assert.IsFalse(cfg.UseModelFor(AgentRole.Vampire));
             var rng = new SimRandom(42);
             for (int i = 0; i < 200; i++)
             {

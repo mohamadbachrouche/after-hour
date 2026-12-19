@@ -12,6 +12,8 @@ mkdir -p "$P"
 [ -d "$P/Library" ] || cp -Rc "$ROOT/Library" "$P/"
 rsync -a --delete "$ROOT/Assets" "$ROOT/Packages" "$ROOT/ProjectSettings" "$P/"
 AH_PROJECT="$P" "$ROOT/tools/unity.sh" ml-define -quit -executeMethod AfterHour.Editor.TrainingSceneBuilder.EnableMlDefine
+# trained models in Assets/_Project/ML/Models -> MLModels asset (only in the copy; roles play them with -afterhourInfer)
+AH_PROJECT="$P" "$ROOT/tools/unity.sh" ml-models -quit -executeMethod AfterHour.ML.Editor.MLModelsMenu.AssignModels
 AH_PROJECT="$P" AH_TRAIN_OUT="$ROOT/Builds/Training/AfterHourTraining.app" \
   "$ROOT/tools/unity.sh" ml-build -quit -executeMethod AfterHour.Editor.TrainingSceneBuilder.BuildTrainingApp
 echo "Training app: $ROOT/Builds/Training/AfterHourTraining.app"

@@ -34,6 +34,8 @@ namespace AfterHour.ML
         /// <c>--env-args</c>): <c>-afterhourTrain partner,vampire,player,boss</c> turns ML on for exactly those roles
         /// (the others stay scripted), <c>-afterhourStartWaves 8-30</c> sets the start-wave range,
         /// <c>-afterhourEpisodeWaves n</c> and <c>-afterhourMaxVampireAgents n</c> override the limits.
+        /// <c>-afterhourInfer partner</c> lets a trained model (MLModels asset) play that role while another role
+        /// trains; with <c>-afterhourTrain</c> given, models are only used for the roles named in <c>-afterhourInfer</c>.
         /// Without these arguments nothing changes. Returns true if any switch was found.
         /// </summary>
         public bool ApplyCommandLine(string[] args)
@@ -51,6 +53,18 @@ namespace AfterHour.ML
                 MlBoss = Array.IndexOf(roles, "boss") >= 0;
                 any = true;
             }
+            string infer = Arg(args, "-afterhourInfer");
+            if (infer != null)
+            {
+                _inferRoles = infer.ToLowerInvariant().Split(new[] { ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
+                UseMl = true;
+                if (Has(_inferRoles, AgentRole.Partner)) MlPartner = true;
+                if (Has(_inferRoles, AgentRole.Vampire)) MlVampires = true;
+                if (Has(_inferRoles, AgentRole.Player)) MlPlayer = true;
+                if (Has(_inferRoles, AgentRole.Boss)) MlBoss = true;
+                any = true;
+            }
+            if (train != null && _inferRoles == null) _inferRoles = new string[0];
             string waves = Arg(args, "-afterhourStartWaves");
             if (waves != null)
             {
@@ -66,6 +80,17 @@ namespace AfterHour.ML
             if (int.TryParse(Arg(args, "-afterhourEpisodeWaves"), out int ew) && ew > 0) { EpisodeWaves = ew; any = true; }
             if (int.TryParse(Arg(args, "-afterhourMaxVampireAgents"), out int mv) && mv > 0) { MaxVampireAgents = mv; any = true; }
             return any;
+        }
+
+        string[] _inferRoles;   // null = no command line: every role with a model plays it
+
+        /// <summary>May the trained model of this role play it? (Never for a role that is being trained.)</summary>
+        public bool UseModelFor(AgentRole role) => _inferRoles == null || Has(_inferRoles, role);
+
+        static bool Has(string[] roles, AgentRole r)
+        {
+            string n = r.ToString().ToLowerInvariant();
+            return Array.IndexOf(roles, n) >= 0 || Array.IndexOf(roles, n + "s") >= 0;
         }
 
         static string Arg(string[] args, string name)

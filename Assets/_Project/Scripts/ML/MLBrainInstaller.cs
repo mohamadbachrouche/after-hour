@@ -145,7 +145,7 @@ namespace AfterHour.ML
             bp.BehaviorName = MLContract.BehaviorName(role);
             bp.BrainParameters.VectorObservationSize = MLContract.ObservationSize(role);
             bp.BrainParameters.ActionSpec = new ActionSpec(MLContract.ContinuousSize(role), MLContract.Branches(role));
-            var model = _models != null ? _models.For(role) : null;
+            var model = _models != null && _cfg.UseModelFor(role) ? _models.For(role) : null;
             if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
             else bp.BehaviorType = BehaviorType.Default;
             // The agent must exist BEFORE the DecisionRequester: DecisionRequester has
