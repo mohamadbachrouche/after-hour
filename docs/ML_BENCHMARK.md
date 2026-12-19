@@ -84,3 +84,24 @@ The speed is the same as before, so the time estimate above stands. Exporting th
 
 See `ml/README.md` (Python 3.10, `mlagents==1.1.0`, override `grpcio==1.62.2`, `setuptools<70`, `torch==2.4.1`,
 `protobuf==3.20.3`). The speed numbers above were measured with PyTorch 2.14.1; 2.4.1 is what exports the model.
+
+## Part 3: vampires with MA-POCA (2026-12-19)
+
+Same vampire app and 3 game copies, `ml/config/vampire.yaml` with `trainer_type: poca` (team group), 200 k steps.
+
+| Vampire trainer | Steps per second |
+|---|---|
+| PPO (part 2, after the fixes) | 3,030 |
+| **MA-POCA (team)** | **1,020** (about 3× slower) |
+
+MA-POCA trains an extra team critic that looks at all team members at once, so each step costs more. That is more
+than the 1.3–1.5× guessed above. Updated estimate for one full round (3 game copies):
+
+| Brain | Steps needed (estimate) | Time |
+|---|---|---|
+| Partner (PPO) | 3–5 M | 20–30 min |
+| Vampire team (MA-POCA) | 5–10 M | 1.4–2.7 h |
+| **One full round** | **8–15 M** | **~2–3 h** (+~30 % if the Air throttles: **~2.5–4 h**) |
+
+One night still fits a full round, but only 2–3 rounds instead of 3–4. Later waves (more vampires per team) will
+make each MA-POCA step somewhat slower again; this was measured at waves 1–3 (about 3.5 vampires alive).
