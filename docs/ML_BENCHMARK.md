@@ -33,6 +33,44 @@ Several Unity processes (`--num-envs`) can raise the game side further; the M3 h
 Average vampires alive is only 3.5 because every episode starts at wave 1 and stops after 3 waves: late waves
 (and elites, from wave 11) are not trained yet.
 
-## Part 2: with the ML-Agents trainer
+## Part 2: with the ML-Agents trainer (2026-12-19)
 
-Not run yet: needs a Python 3.10 environment with `mlagents==1.1.0` (and PyTorch).
+Standalone training apps of `Training.unity` (8 arenas each, no graphics) built from the throwaway copy, one for the
+partner (`MlPartner` only) and one for the vampires (`MlVampires` only, up to 12 agents per arena); the player is the
+bot. Trainer: `mlagents-learn` with the repo's PPO configs (`ml/config/partner.yaml`, `vampire.yaml`), only
+`max_steps` lowered for the test. Speed is measured between the first and the last summary line.
+
+| Run | Game copies (`--num-envs`) | Steps | Steps per second |
+|---|---|---|---|
+| Partner | 1 | 200 k | 1,170 |
+| Partner | 3 | 400 k | **2,700** |
+| Vampires | 1 | 200 k | 1,680 |
+| Vampires | 3 | 500 k | **3,580** |
+
+Three game copies run ~2.2× faster than one; that is the setting to use (the M3 has 4 performance + 4 efficiency cores).
+
+### Time estimate (3 game copies)
+
+| Brain | Steps needed (estimate) | Time |
+|---|---|---|
+| Partner (PPO) | 3–5 M | 20–30 min |
+| Vampire team (MA-POCA, ~1.3–1.5× slower than PPO) | 5–10 M | 30–70 min |
+| **One full round** | **8–15 M** | **~1–1.5 h** (+~30 % if the fanless Air throttles: **~1.5–2 h**) |
+
+So one night has room for 3–4 complete rounds (reward fixes, retries, late-wave curriculum). The step counts are
+the uncertain part: if the team behaviour needs 20–30 M steps it is still only ~3–4 h.
+
+### Problems found (not fixed, see `docs/ML_TODO.md`)
+
+1. **`TrainingConfig` is not saved in the prefab.** It is declared inside `TrainingArena.cs`; Unity only serializes a
+   MonoBehaviour from a file with its own name, so the prefab holds a missing script (`m_Script: {fileID: 0}`) and
+   `TrainingArena.Begin` adds a fresh one with `UseMl = false`. In the copy it was moved to `TrainingConfig.cs`.
+2. **The agents get no data.** Every decision logs `Fewer observations (0) made than vector observation size (99)`,
+   the partner never completes an episode and the vampires' mean reward stays exactly 0. The training loop runs
+   (so the speed numbers hold: same network size, same simulation), but nothing would be learned yet.
+
+### Python setup that worked
+
+Python 3.10 venv via `uv`, `mlagents==1.1.0` with an override `grpcio==1.62.2` (the pinned 1.48.2 has no wheel and does
+not build), and `setuptools<70` (mlagents imports `pkg_resources`). PyTorch 2.14.1. Exporting the `.onnx` at the end
+also needs `onnxscript`.

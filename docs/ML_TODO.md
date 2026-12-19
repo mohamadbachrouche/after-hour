@@ -2,6 +2,12 @@
 
 Short list of what comes next for the ML part. Interface details: `docs/ML_CONTRACT.md`, how to run: `ml/README.md`.
 
+## Fix first (found by the speed test, see `docs/ML_BENCHMARK.md`)
+
+- [ ] Move `TrainingConfig` into its own file `TrainingConfig.cs` (today the prefab loses it, so `UseMl` can never be switched on).
+- [ ] Agents send 0 observations, the partner never ends an episode, vampire reward stays 0: find out why before any real training.
+- [ ] `ml/README.md`: Python setup notes (grpcio override, `setuptools<70`, `onnxscript`).
+
 ## Training
 
 - [ ] **Vampires train as a team: MA-POCA instead of PPO.** Switch `ml/config/vampire.yaml` to `trainer_type: poca`
@@ -20,7 +26,7 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 
 ## Speed test
 
-- [ ] **Benchmark how fast training runs on a MacBook Air M3 (16 GB)**, on a separate copy, without touching the game
+- [x] **Benchmark how fast training runs on a MacBook Air M3 (16 GB)**, on a separate copy, without touching the game
       or the training code. Part 1 (simulation speed, no Python needed) and part 2 (ML-Agents trainer speed, needs
       `pip install mlagents`). Results: `docs/ML_BENCHMARK.md`.
 
