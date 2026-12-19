@@ -30,6 +30,10 @@ namespace AfterHour.ML
         public int StartWaveMin = 1, StartWaveMax = 1;
         [Tooltip("Write one log line per episode (evaluation runs).")]
         public bool LogEpisodes;
+        [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
+        public string RecordDemosDir;
+        [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
+        public float QuitAfterSeconds;
 
         /// <summary>
         /// Training app switches (a standalone build of Training.unity, started by mlagents-learn with
@@ -39,6 +43,8 @@ namespace AfterHour.ML
         /// <c>-afterhourInfer partner</c> lets a trained model (MLModels asset) play that role while another role
         /// trains; with <c>-afterhourTrain</c> given, models are only used for the roles named in <c>-afterhourInfer</c>.
         /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
+        /// Demonstrations: <c>-afterhourRecordDemos dir</c> records the scripted brain of the -afterhourTrain roles (run
+        /// without a trainer) for behaviour cloning; <c>-afterhourQuitAfter s</c> quits cleanly so the files are closed.
         /// Without these arguments nothing changes. Returns true if any switch was found.
         /// </summary>
         public bool ApplyCommandLine(string[] args)
@@ -83,6 +89,10 @@ namespace AfterHour.ML
             if (int.TryParse(Arg(args, "-afterhourEpisodeWaves"), out int ew) && ew > 0) { EpisodeWaves = ew; any = true; }
             if (int.TryParse(Arg(args, "-afterhourMaxVampireAgents"), out int mv) && mv > 0) { MaxVampireAgents = mv; any = true; }
             if (Array.IndexOf(args, "-afterhourLogEpisodes") >= 0) { LogEpisodes = true; any = true; }
+            string demos = Arg(args, "-afterhourRecordDemos");
+            if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
+            if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float qa) && qa > 0f) { QuitAfterSeconds = qa; any = true; }
             // evaluation without a trainer: run the simulation faster than real time (the trainer sets this itself)
             if (float.TryParse(Arg(args, "-afterhourTimeScale"), System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float ts) && ts > 0f) { Time.timeScale = ts; any = true; }

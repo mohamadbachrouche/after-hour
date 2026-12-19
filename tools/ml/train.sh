@@ -4,7 +4,8 @@
 #   tools/ml/train.sh vampire [run-id]      vampire team (MA-POCA) learns, partner scripted
 #   add --resume to continue a run, --check for a 20k-step test run in a temp folder (setup check, not training)
 # Env: AH_NUM_ENVS (game copies, default 3), AH_START_WAVES (default partner 1-30, vampire 8-30),
-#      AH_INFER (e.g. partner: a trained model from the MLModels asset plays that role), AH_MAX_STEPS (override).
+#      AH_INFER (e.g. partner: a trained model from the MLModels asset plays that role), AH_MAX_STEPS (override),
+#      AH_CONFIG (another trainer config, e.g. ml/config/partner_bc.yaml).
 # Results: ml/results/<run-id>/ (git-ignored), TensorBoard: tensorboard --logdir ml/results
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -27,7 +28,8 @@ for a in "$@"; do
 done
 [ -x "$LEARN" ] || { echo "Python env missing: run tools/ml/setup_env.sh"; exit 1; }
 [ -d "$APP" ] || { echo "Training app missing: run tools/ml/build_training.sh"; exit 1; }
-CFG="$ROOT/ml/config/$ROLE.yaml"; RESULTS="$ROOT/ml/results"
+cd "$ROOT"   # relative paths in the configs (demo_path) are relative to the repo root
+CFG="${AH_CONFIG:-$ROOT/ml/config/$ROLE.yaml}"; RESULTS="$ROOT/ml/results"
 if [ -n "$AH_MAX_STEPS" ] && [ $CHECK = 0 ]; then
   TMPC="$(mktemp -d)"; sed "s/max_steps: [0-9]*/max_steps: $AH_MAX_STEPS/" "$CFG" > "$TMPC/$ROLE.yaml"; CFG="$TMPC/$ROLE.yaml"
 fi

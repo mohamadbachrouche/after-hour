@@ -77,6 +77,12 @@ namespace AfterHour.ML
             Think();
         }
 
+        void Update()
+        {
+            // demo recording / timed runs: quit cleanly (recorders close their files in OnDestroy)
+            if (Config != null && Config.QuitAfterSeconds > 0f && Time.realtimeSinceStartup >= Config.QuitAfterSeconds) Application.Quit();
+        }
+
         /// <summary>Manual step for tests: simulate one tick, then run the training logic.</summary>
         public void StepOnce(float dt)
         {

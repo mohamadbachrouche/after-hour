@@ -112,3 +112,23 @@ Learning curve (mean reward per episode): -0.87 → -0.20 → +0.04 → +0.40 �
 - Next for the partner: its curve was still rising, so (a) start from the scripted partner instead of random weights
   (record its play, behaviour cloning / GAIL, then RL), which skips the long "learn to shoot at all" phase, and/or
   (b) train longer (10-20 M). Then retrain the vampires against the better partner.
+
+## Run 3 (overnight 2026-12-19/20): partner v3 starts from the scripted partner
+
+Partner v1/v2 learned from scratch and stayed far below the script. v3 first copies the scripted partner
+(behaviour cloning from recorded demos, fading out over 4 M steps) and then improves with RL (reward v2).
+
+| # | Step | Status |
+|---|---|---|
+| 8 | Demo recording (`-afterhourRecordDemos`, `tools/ml/record_demos.sh partner 180`): 8 files, 127 MB in `ml/demos/partner` (git-ignored). Replayed script plays like the real one (27.2 partner kills / episode vs 26.7) | done 23:55 |
+| 9 | Partner v3: `AH_CONFIG=ml/config/partner_bc.yaml nohup tools/ml/train.sh partner partner_v3 > ml/results/partner_v3.out 2>&1 &` (15 M steps, ~900 steps/s) | running since 00:02 |
+| 10 | When 9 is done: `cp ml/results/partner_v3/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150 > ml/results/eval_v3.out`, results below | open |
+| 11 | **Only if v3 beats the scripted partner** (more partner kills and fewer player deaths than `scripted`): vampires v2 against it: `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &` (~2.2 h), then copy `AfterHourVampire.onnx`, build, `evaluate.sh 150`. If v3 does not beat it: skip, write why. | open |
+| 12 | Results + morning summary below, `docs/ML_TODO.md`, commit (models only if better) + push | open |
+
+Note: the first v3 start ran at ~450 steps/s because behaviour cloning used the whole demo buffer on every update
+(`samples_per_update` default 0); now 8192 samples per update, ~900 steps/s.
+
+### Run 3 log
+
+- 00:02 partner v3 started (15 M steps → ~04:45).

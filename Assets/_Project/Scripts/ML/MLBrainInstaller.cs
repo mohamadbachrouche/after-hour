@@ -134,6 +134,14 @@ namespace AfterHour.ML
             var dr = go.AddComponent<DecisionRequester>();
             dr.DecisionPeriod = MLContract.DecisionPeriod(role);
             dr.TakeActionsBetweenDecisions = false;
+            // demonstrations of the scripted brain (heuristic) for behaviour cloning; after the agent (RequireComponent)
+            if (!string.IsNullOrEmpty(_cfg.RecordDemosDir) && model == null)
+            {
+                var rec = go.AddComponent<Unity.MLAgents.Demonstrations.DemonstrationRecorder>();
+                rec.DemonstrationName = role + "_" + (_a.Seed % 100000);
+                rec.DemonstrationDirectory = _cfg.RecordDemosDir;
+                rec.Record = true;
+            }
             go.SetActive(wasActive);
             return agent;
         }
