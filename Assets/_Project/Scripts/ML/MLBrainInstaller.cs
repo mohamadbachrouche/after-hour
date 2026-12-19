@@ -13,28 +13,6 @@ using AfterHour.Player;
 namespace AfterHour.ML
 {
     /// <summary>
-    /// Optional trained models, one per role. Create it with Assets > Create > AfterHour > ML Models and
-    /// save it as <c>Assets/_Project/Resources/ML/MLModels.asset</c>: roles with a model run in
-    /// InferenceOnly mode, the others stay trainable / heuristic. No models are shipped.
-    /// </summary>
-    [CreateAssetMenu(menuName = "AfterHour/ML Models")]
-    public sealed class MLModels : ScriptableObject
-    {
-        public ModelAsset Vampire, Boss, Partner, Player;
-
-        public ModelAsset For(AgentRole r)
-        {
-            switch (r)
-            {
-                case AgentRole.Vampire: return Vampire;
-                case AgentRole.Boss: return Boss;
-                case AgentRole.Partner: return Partner;
-                default: return Player;
-            }
-        }
-    }
-
-    /// <summary>
     /// Swaps the brains of spawned entities for ML agents when the arena's <see cref="TrainingConfig"/>
     /// says so (UseMl). It listens to <c>Events.EntitySpawned</c> and also re-checks the boss and partner
     /// every tick, because their directors assign the scripted brain after the entity was announced.
