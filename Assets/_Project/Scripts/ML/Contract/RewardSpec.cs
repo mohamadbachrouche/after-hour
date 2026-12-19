@@ -23,11 +23,16 @@ namespace AfterHour.ML
         public const float PlayerDeath = -2f, PlayerWin = 5f, PlayerTimeLimit = 0f;
         public const float PlayerStepPenalty = -0.0002f;     // per decision, discourages stalling
         // ---- partner
-        public const float PartnerKill = 0.05f;               // any kill of the team
+        // v2 (2026-12-19): the first partner was paid for ANY team kill (+0.05; the bot player makes ~130 per
+        // episode) and for standing near the player, so it learned to stand there (kills 26 -> 3 per episode).
+        // Now only its own kills and damage pay; team kills give nothing; the proximity bonus is 5x smaller.
+        public const float PartnerKill = 0f;                  // any kill of the team (was 0.05: reward hacking)
+        public const float PartnerOwnKill = 0.1f;             // kill made by the partner itself
+        public const float PartnerDamageDealt = 0.003f;       // per hp the partner itself deals
         public const float PartnerPlayerDamageTaken = -0.01f; // per hp the player loses (protect the player)
         public const float PartnerDown = -0.5f;
         public const float PartnerWaveClear = 0.5f, PartnerPlayerDeath = -2f, PartnerWin = 3f;
-        public const float PartnerNearBonus = 0.001f;         // per decision while 40..180 px from the player, else the negative
+        public const float PartnerNearBonus = 0.0002f;        // per decision while 40..180 px from the player, else the negative
         public const float PartnerNearMin = 40f, PartnerNearMax = 180f;
         // ---- vampire
         public const float VampireHeroDamage = 0.01f;         // per hp the player loses (team credit)
@@ -98,6 +103,7 @@ namespace AfterHour.ML
         float _dmgDealt, _bossHp = 1f;
         int _waves, _wavesSeen;
         bool _partnerWasDown, _selfDead;
+        int _pKills; float _pDmg;   // the partner's own kills / damage (PartnerSpawner)
 
         /// <summary>
         /// Vampires in a team (MA-POCA group): the team terms (hero damage, wave cleared) go to the group
@@ -124,6 +130,8 @@ namespace AfterHour.ML
             _wavesSeen = _waves;
             _bossHp = (_self as BossBody)?.HpFraction ?? 1f;
             _partnerWasDown = (_self as PartnerBody)?.IsDown ?? false;
+            var ps = _arena.Get<PartnerSpawner>();
+            _pKills = ps != null ? ps.Kills : 0; _pDmg = ps != null ? ps.DamageDealt : 0f;
         }
 
         /// <summary>Reward accumulated since the last call (also resets the baseline after a new run started).</summary>
@@ -149,6 +157,14 @@ namespace AfterHour.ML
                     break;
                 case AgentRole.Partner:
                     sum += dKills * RewardSpec.PartnerKill + dTaken * RewardSpec.PartnerPlayerDamageTaken;
+                    var spawner = _arena.Get<PartnerSpawner>();
+                    if (spawner != null)
+                    {
+                        // own kills / damage; never negative when the spawner resets its counters for a new run
+                        sum += Mathf.Max(0, spawner.Kills - _pKills) * RewardSpec.PartnerOwnKill;
+                        sum += Mathf.Max(0f, spawner.DamageDealt - _pDmg) * RewardSpec.PartnerDamageDealt;
+                        _pKills = spawner.Kills; _pDmg = spawner.DamageDealt;
+                    }
                     sum += dWaves * RewardSpec.PartnerWaveClear;
                     var pb = _self as PartnerBody;
                     bool down = pb != null && pb.IsDown;

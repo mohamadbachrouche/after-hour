@@ -48,6 +48,15 @@ processes and logs, does the next open step and updates this file. Times are loc
 - 22:29 check: evaluation running (step 5).
 - 22:35 evaluation done (`ml/results/eval_20261219_2219`, not in git); results below; committed and pushed.
 
+## Run 2: partner with the fixed reward (v2)
+
+| # | Step | Status |
+|---|---|---|
+| 6 | Partner v2 (own kills +0.1, own damage +0.003/hp, team kills 0, proximity ±0.0002): `tools/ml/train.sh partner partner_v2`, log `ml/results/partner_v2.out` | running since 22:44 |
+| 7 | `cp ml/results/partner_v2/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150` (~10 min), results below, commit + push | open |
+
+- 22:44 partner v2 started (~2,100 steps/s → ~23:25).
+
 ## Results
 
 Models: `Assets/_Project/ML/Models/AfterHourPartner.onnx` (PPO, 5 M steps, 43 min) and `AfterHourVampire.onnx`

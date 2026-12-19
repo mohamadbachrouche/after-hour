@@ -183,6 +183,23 @@ namespace AfterHour.Tests
         }
 
         [Test]
+        public void PartnerIsPaidForItsOwnKillsNotTheTeams()
+        {
+            var ta = MakeArena(11);
+            var a = ta.Arena;
+            var t = new RewardTracker(a, AgentRole.Partner, null);
+            t.Collect();
+            a.Run.Kills += 10;   // the player's kills: worth nothing to the partner (the first partner hacked exactly this)
+            Assert.AreEqual(RewardSpec.StepPenalty(AgentRole.Partner), t.Collect(), 1e-6f, "team kills pay nothing");
+            SimEntity victim = a.Roster.Of(EntityKind.Vampire).Count > 0 ? a.Roster.Of(EntityKind.Vampire)[0] : a.Get<IPlayerInfo>().Body;
+            var hit = new DamageInfo { Amount = 20f, Source = DamageSource.Partner };
+            a.Events.RaiseDamage(victim, hit, 20f);
+            float r = t.Collect();
+            Assert.AreEqual(20f * RewardSpec.PartnerDamageDealt + RewardSpec.StepPenalty(AgentRole.Partner), r, 1e-5f, "own damage pays");
+            t.Dispose();
+        }
+
+        [Test]
         public void VampireTeamRewardIsCountedOnceForTheTeam()
         {
             var ta = MakeArena(5);
