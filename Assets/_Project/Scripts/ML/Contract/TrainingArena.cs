@@ -67,6 +67,7 @@ namespace AfterHour.ML
             _wavesThisEpisode = 0; _ended = false;
             _flow.StartNewRun();
             int wave = Config.PickStartWave(Arena.Rng, Arena.Config.Waves.bossEvery);
+            _episodeStartWave = Mathf.Max(1, wave);
             if (wave > 1) _flow.JumpToWave(wave);   // later waves: the vampires actually reach the heroes
         }
 
@@ -103,11 +104,23 @@ namespace AfterHour.ML
             _ended = true;
             LastReason = why;
             Episodes++;
+            if (Config.LogEpisodes) LogEpisode(why);
             EpisodeEnded?.Invoke(why);
             // pass through GameOver so every feature resets like after a real death (partner respawn etc.)
             if (Arena.Phase == RunPhase.Win) Arena.SetPhase(RunPhase.GameOver);
             else if (Arena.Phase != RunPhase.GameOver) _flow.GameOver();
             StartRun();
+        }
+
+        int _episodeStartWave = 1;
+
+        /// <summary>One line per episode for evaluation runs (-afterhourLogEpisodes): grep "[AfterHour] Episode".</summary>
+        void LogEpisode(EpisodeEndReason why)
+        {
+            var r = Arena.Run;
+            var partner = Arena.Get<AfterHour.Partner.PartnerSpawner>();
+            Debug.Log($"[AfterHour] Episode arena={name} reason={why} startWave={_episodeStartWave} wave={r.Wave} " +
+                      $"playerDmgTaken={r.DamageTaken} kills={r.Kills} partnerKills={(partner != null ? partner.Kills : 0)} simTime={Arena.SimTime:F1}");
         }
 
         void OnDrawGizmosSelected() { DrawBounds(); }

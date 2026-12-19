@@ -28,6 +28,8 @@ namespace AfterHour.ML
         public bool BotPlayer = true;
         [Tooltip("Each episode starts at a random wave in StartWaveMin..StartWaveMax (boss waves skipped), with a matching build. 1..1 = from the start.")]
         public int StartWaveMin = 1, StartWaveMax = 1;
+        [Tooltip("Write one log line per episode (evaluation runs).")]
+        public bool LogEpisodes;
 
         /// <summary>
         /// Training app switches (a standalone build of Training.unity, started by mlagents-learn with
@@ -36,6 +38,7 @@ namespace AfterHour.ML
         /// <c>-afterhourEpisodeWaves n</c> and <c>-afterhourMaxVampireAgents n</c> override the limits.
         /// <c>-afterhourInfer partner</c> lets a trained model (MLModels asset) play that role while another role
         /// trains; with <c>-afterhourTrain</c> given, models are only used for the roles named in <c>-afterhourInfer</c>.
+        /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
         /// Without these arguments nothing changes. Returns true if any switch was found.
         /// </summary>
         public bool ApplyCommandLine(string[] args)
@@ -79,6 +82,10 @@ namespace AfterHour.ML
             }
             if (int.TryParse(Arg(args, "-afterhourEpisodeWaves"), out int ew) && ew > 0) { EpisodeWaves = ew; any = true; }
             if (int.TryParse(Arg(args, "-afterhourMaxVampireAgents"), out int mv) && mv > 0) { MaxVampireAgents = mv; any = true; }
+            if (Array.IndexOf(args, "-afterhourLogEpisodes") >= 0) { LogEpisodes = true; any = true; }
+            // evaluation without a trainer: run the simulation faster than real time (the trainer sets this itself)
+            if (float.TryParse(Arg(args, "-afterhourTimeScale"), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float ts) && ts > 0f) { Time.timeScale = ts; any = true; }
             return any;
         }
 

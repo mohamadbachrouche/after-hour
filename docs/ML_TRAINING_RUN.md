@@ -8,10 +8,10 @@ processes and logs, does the next open step and updates this file. Times are loc
 | # | Step | Status |
 |---|---|---|
 | 1 | Partner training (PPO, 5 M steps, start waves 1–30, vampires scripted): `tools/ml/train.sh partner partner_main`, log `ml/results/partner_main.out` | running since 19:17 |
-| 2 | Code: a trained model can play a role that is not being trained (`-afterhourInfer partner`) | open |
-| 3 | Partner model → `Assets/_Project/ML/Models/AfterHourPartner.onnx`, `MLModels` asset, rebuild training app | open |
-| 4 | Vampire team training (MA-POCA, 8 M steps, start waves 8–30, trained partner in inference): `vampire_main`, log `ml/results/vampire_main.out` | open |
-| 5 | Vampire model → `Assets/_Project/ML/Models/`, short evaluation, results below, commit + push | open |
+| 2 | Code: a trained model can play a role that is not being trained (`-afterhourInfer partner`); evaluation script `tools/ml/evaluate.sh` | done 19:25 |
+| 3 | Partner model: `mkdir -p Assets/_Project/ML/Models && cp ml/results/partner_main/AfterHourPartner.onnx Assets/_Project/ML/Models/`, then `tools/ml/build_training.sh` (puts it into the MLModels asset of the app) | open |
+| 4 | Vampire team training (MA-POCA, 8 M steps, start waves 8–30, trained partner in inference): `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_main > ml/results/vampire_main.out 2>&1 &` | open |
+| 5 | `cp ml/results/vampire_main/AfterHourVampire.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 240` (~16 min), results + reward curves below, commit (models + docs) + push | open |
 
 ## How to check (for the loop)
 
@@ -25,7 +25,8 @@ processes and logs, does the next open step and updates this file. Times are loc
 
 ## Log
 
-- 19:17 partner training started (~2,300 steps/s → ~19:55).
+- 19:17 partner training started (~2,000 steps/s → ~20:00).
+- 19:25 step 2 done (inference roles, AssignModels, evaluate.sh tested on a separate build: 35 episodes in 40 s).
 
 ## Results
 
