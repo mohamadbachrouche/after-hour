@@ -10,8 +10,8 @@ processes and logs, does the next open step and updates this file. Times are loc
 | 1 | Partner training (PPO, 5 M steps, start waves 1–30, vampires scripted): `tools/ml/train.sh partner partner_main`, log `ml/results/partner_main.out` | done 20:00 (5 M steps, mean reward ~2.9 → ~5) |
 | 2 | Code: a trained model can play a role that is not being trained (`-afterhourInfer partner`); evaluation script `tools/ml/evaluate.sh` | done 19:25 |
 | 3 | Partner model: `mkdir -p Assets/_Project/ML/Models && cp ml/results/partner_main/AfterHourPartner.onnx Assets/_Project/ML/Models/`, then `tools/ml/build_training.sh` (puts it into the MLModels asset of the app) | done 20:04 |
-| 4 | Vampire team training (MA-POCA, 8 M steps, start waves 8–30, trained partner in inference): `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_main > ml/results/vampire_main.out 2>&1 &` | running since 20:04 |
-| 5 | `cp ml/results/vampire_main/AfterHourVampire.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 240` (~16 min), results + reward curves below, commit (models + docs) + push | open |
+| 4 | Vampire team training (MA-POCA, 8 M steps, start waves 8–30, trained partner in inference): `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_main > ml/results/vampire_main.out 2>&1 &` | done 22:18 (8 M steps) |
+| 5 | `cp ml/results/vampire_main/AfterHourVampire.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 240` (~16 min), results + reward curves below, commit (models + docs) + push | done 22:40 |
 
 ## How to check (for the loop)
 
@@ -35,7 +35,48 @@ processes and logs, does the next open step and updates this file. Times are loc
   `MLBrainInstaller.cs`, so the MLModels asset lost its script and the app had no model. Moved to `MLModels.cs`, rebuilt.
 - 20:04 vampire team training started (MA-POCA, 8 M steps, trained partner in inference), ~1,050 steps/s → ~22:10.
   Group reward +0.3 to +2.2 per team episode in the first minute.
+- 20:13 check: vampires running, 0.55 M / 8 M, group reward ~1.3, ~1,060 steps/s → done ~22:10.
+- 20:28 check: vampires 1.49 M / 8 M, group reward 0.8 (noisy), ~1,050 steps/s → done ~22:12.
+- 20:43 check: vampires 2.4 M / 8 M, group reward 1.9, ~1,010 steps/s → done ~22:15.
+- 20:57 check: vampires 3.29 M / 8 M, group reward 2.150, running.
+- 21:12 check: vampires 4.17 M / 8 M, group reward 1.495, running.
+- 21:27 check: vampires 5.06 M / 8 M, group reward 1.896, running.
+- 21:42 check: vampires 5.94 M / 8 M, group reward 2.426, running.
+- 21:57 check: vampires 6.81 M / 8 M, group reward 1.959, running.
+- 22:12 check: vampires 7.69 M / 8 M, group reward 2.166, running.
+- 22:18 vampires done, model exported; 22:19 both models in the app, evaluation running (~16 min).
+- 22:29 check: evaluation running (step 5).
+- 22:35 evaluation done (`ml/results/eval_20261219_2219`, not in git); results below; committed and pushed.
 
 ## Results
 
-(filled in at the end)
+Models: `Assets/_Project/ML/Models/AfterHourPartner.onnx` (PPO, 5 M steps, 43 min) and `AfterHourVampire.onnx`
+(MA-POCA team, 8 M steps, 2 h 14 min, trained against the trained partner). ML stays off in the game.
+
+### Learning curves (average per fifth of the run)
+
+| Run | 1st fifth | 2nd | 3rd | 4th | last fifth |
+|---|---|---|---|---|---|
+| Partner, mean reward per episode | 3.25 | 4.84 | 5.22 | 6.13 | **6.20** |
+| Vampire team, group reward per team episode | 1.43 | 1.33 | 1.47 | 1.57 | **1.53** |
+
+### Evaluation (`tools/ml/evaluate.sh 240`: 8 arenas, ~4 min wall at 20×, start waves 8–30, bot player)
+
+| Setup | Episodes | Player deaths | Player damage taken / episode | Partner kills / episode | Episode length |
+|---|---|---|---|---|---|
+| Scripted (baseline) | 278 | 119 (43 %) | 109.9 | 26.4 | 133 s |
+| Trained partner | 235 | 173 (74 %) | 128.9 | **3.4** | 102 s |
+| Trained vampires | 261 | 232 (**89 %**) | 133.6 | 13.5 | 75 s |
+| Both trained | 211 | 153 (73 %) | 122.0 | 3.0 | 106 s |
+
+### What it means
+
+- **The vampire team works:** against the scripted partner the player dies in 89 % of the episodes instead of 43 %, and
+  twice as fast (75 s instead of 133 s). Most of this was learned early; the group reward curve stayed flat after ~1.5 M.
+- **The partner learned the wrong thing (reward hacking):** its reward doubled, but it kills 8× less than the scripted
+  partner and the player dies more often (74 % instead of 43 %). Its reward pays for *any* team kill and for staying
+  40–180 px from the player every decision, so standing near the player is enough; nothing pays for its own kills.
+  **Do not use this partner model.** Fix the reward first (own kills / own damage dealt, smaller proximity bonus) and
+  retrain (~45 min).
+- The vampires were trained with this weak partner, so they should be retrained against the fixed one too.
+

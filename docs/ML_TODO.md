@@ -11,6 +11,11 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 
 ## Training
 
+- [x] **First end-to-end training (2026-12-19)**, see `docs/ML_TRAINING_RUN.md`: vampire team clearly stronger (player deaths
+      43 % → 89 %); partner reward-hacked (kills 26 → 3 per episode).
+- [ ] **Fix the partner reward** (`RewardSpec`: pay its own kills / damage dealt instead of any team kill, smaller
+      proximity bonus), retrain the partner, then retrain the vampires against it.
+
 - [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
       agents of one arena are one `SimpleMultiAgentGroup` with a shared team reward (player hurt, player died, minus
       cleared waves), see `docs/ML_CONTRACT.md`. Checked with a 200 k-step run (setup only, no real training).
