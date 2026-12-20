@@ -1847,6 +1847,26 @@ MonoBehaviour:
     m_Key: ui.diff.hint.orig
     m_Metadata:
       m_Items: []
+  - m_Id: 4185271850491904
+    m_Key: set.ai.vampires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046336
+    m_Key: set.ai.partner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046337
+    m_Key: set.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046338
+    m_Key: set.profile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046339
+    m_Key: set.ai.note
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

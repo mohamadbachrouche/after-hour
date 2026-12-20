@@ -52,6 +52,17 @@ AH_INFER=partner AH_MAX_STEPS=8000000 tools/ml/train.sh vampire vampire_main
 - Each episode lasts 3 waves. Start later than wave 1: from wave 1 the bot player was almost never hit, so the
   vampire team got no reward at all.
 
+## AI build of the game and play recordings
+
+`tools/ml/build_game_ai.sh` builds the game with the ML define (`Builds/MacAI/AfterHour AI.app`, see `docs/PLAYING.md` E):
+settings **AI vampires (trained)**, **AI partner (trained)** and **Record my play** with a profile (Philipp / Mohamad /
+Khan). In the game the `MLBrainSwapper` runs in *game mode* (`TrainingConfig.GameMode`): it reads the settings at every
+run start; the player is only observed (`PlayerAgent.ObserveOnly`, the human keeps full control) and a
+`DemonstrationRecorder` writes `demos/<profile>/Play<date>.demo` under `Application.persistentDataPath`
+(`~/Library/Application Support/de.htw.afterhour/` on the Mac). These demos fit behaviour cloning / GAIL for the player
+role (`behavioral_cloning.demo_path`), one profile at a time. `MLGameHooks` switches the trainer link off when no
+trainer started the app.
+
 ## Trained models in the repo
 
 `Assets/_Project/ML/Models/AfterHourPartner.onnx` and `AfterHourVampire.onnx` (see `docs/ML_RESULTS.md` for which

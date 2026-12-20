@@ -32,6 +32,8 @@ namespace AfterHour.ML
         public bool LogEpisodes;
         [Tooltip("Share of the arenas in which the -afterhourInfer roles use their model (the others play those roles scripted). 1 = all.")]
         public float InferShare = 1f;
+        [Tooltip("Set at runtime in the real game (AI build): roles follow the AI settings at every run start, the player is only observed (recorded), never driven.")]
+        public bool GameMode;
         [Tooltip("Balance tests: overrides EnemiesConfig.attackSlots in this arena (-1 = keep the config).")]
         public int AttackSlotsOverride = -1;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]

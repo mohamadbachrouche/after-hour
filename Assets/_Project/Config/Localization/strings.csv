@@ -457,3 +457,8 @@ songs.map.normal,normal,normal
 songs.map.breakdown,Breakdown,Breakdown
 songs.map.buildup,Build-up,Build-up
 songs.map.drop,Drop,Drop
+set.ai.vampires,AI vampires (trained),KI-Vampire (trainiert)
+set.ai.partner,AI partner (trained),KI-Partner (trainiert)
+set.record,Record my play,Mein Spiel aufzeichnen
+set.profile,Player,Spieler
+set.ai.note,AI settings apply from the next run,KI-Einstellungen gelten ab dem nächsten Lauf

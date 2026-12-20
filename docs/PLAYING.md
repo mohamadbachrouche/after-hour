@@ -45,3 +45,18 @@ Not possible from a Mac build. On a Windows PC (or a Mac whose Unity has the mod
 (`BuildTools.BuildWindows`) to get `Builds/Windows/AfterHour.exe`. Without the module it stops with a clear error.
 Zip the whole `Builds/Windows` folder to share it (the .exe needs the files next to it). If Windows SmartScreen warns, choose
 More info > Run anyway. If you just want to play, the browser build (B) is simpler.
+
+## E. AI build (trained vampires / partner, recording your play)
+
+`tools/ml/build_game_ai.sh` builds `Builds/MacAI/AfterHour AI.app`: the normal game plus three settings
+(Settings / pause menu; they apply from the next run):
+
+| Setting | What it does |
+|---|---|
+| AI vampires (trained) | the vampires are played by the trained team model (much harder, see `docs/ML_RESULTS.md`) |
+| AI partner (trained) | the partner is played by the trained partner model |
+| Record my play | records your play for the ML team; choose who is playing: **Philipp / Mohamad / Khan** (one folder per person, never mixed) |
+
+Recording does not change the controls: the game only watches what you do. Files (ML-Agents demonstrations, one
+per session, a new episode per run): `~/Library/Application Support/de.htw.afterhour/demos/<player>/Play<date>.demo`.
+Send that folder to Mohamad. The normal build (A–D) does not have these settings.

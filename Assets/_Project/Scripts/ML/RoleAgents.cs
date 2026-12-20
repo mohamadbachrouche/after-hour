@@ -137,10 +137,16 @@ namespace AfterHour.ML
     {
         public override AgentRole Role => AgentRole.Player;
         public IPlayerBrain Fallback;
-        PlayerCommand _cmd;
+        /// <summary>
+        /// Play recording in the real game: the human (Fallback = HumanInputBrain) keeps full control; the agent only
+        /// remembers what the human did and hands it to the DemonstrationRecorder as its "heuristic" action.
+        /// </summary>
+        public bool ObserveOnly;
+        PlayerCommand _cmd, _seen;
 
         protected override void Apply()
         {
+            if (ObserveOnly) return;
             var h = Entity as HeroBody;
             if (h == null) return;
             var cmd = ActionDecoder.DecodePlayer(Cont, Disc, h.Position, h.Facing);
@@ -150,13 +156,27 @@ namespace AfterHour.ML
 
         protected override void Encode(float[] c, int[] d)
         {
-            if (Fallback == null || Entity == null) return;
+            if (Entity == null) return;
+            if (ObserveOnly)
+            {
+                ActionDecoder.EncodePlayer(_seen, Entity.Position, c, d);
+                _seen.Space = _seen.Q = _seen.SwapWeapon = false;   // one-shots counted once
+                return;
+            }
+            if (Fallback == null) return;
             var cmd = Fallback.Decide((HeroBody)Entity, Time.fixedDeltaTime * MLContract.DecisionPeriod(Role));
             ActionDecoder.EncodePlayer(cmd, Entity.Position, c, d);
         }
 
         public PlayerCommand Decide(HeroBody body, float dt)
         {
+            if (ObserveOnly)
+            {
+                var human = Fallback != null ? Fallback.Decide(body, dt) : new PlayerCommand { AimPoint = body.Position + body.Facing * 50f };
+                _seen.Move = human.Move; _seen.AimPoint = human.AimPoint; _seen.Fire = human.Fire;
+                _seen.Space |= human.Space; _seen.Q |= human.Q; _seen.SwapWeapon |= human.SwapWeapon;
+                return human;
+            }
             if (ArenaRef == null || ArenaRef.Phase != RunPhase.Playing)
                 return new PlayerCommand { AimPoint = body.Position + body.Facing * 50f };
             if (!HasAction) return Fallback != null ? Fallback.Decide(body, dt) : new PlayerCommand { AimPoint = body.Position + body.Facing * 50f };

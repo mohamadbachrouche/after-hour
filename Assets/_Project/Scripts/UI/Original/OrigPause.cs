@@ -30,7 +30,8 @@ namespace AfterHour.UI
         RectTransform _itemList, _statList;
         TextMeshProUGUI _title, _itemsHead, _statsHead, _musicL, _sfxL, _musicOut, _sfxOut, _passL, _passMsg, _muschelMsg, _confirmAsk, _jumpL, _langL;
         OrigRange _music, _sfx;
-        OrigCheck _shake, _lights, _solo;
+        OrigCheck _shake, _lights, _solo, _aiVamp, _aiPartner, _record;
+        GameObject _aiRow, _profileRow; TextMeshProUGUI _profileL, _aiNote; OrigButton[] _profiles;
         SongsPanel _songsPanel;
         OrigButton _test, _resume, _abort, _yes, _no, _passOk, _jump, _testShop, _muschel, _muschelOk, _de, _en;
         TMP_InputField _pass, _wave, _muschelInput;
@@ -50,6 +51,7 @@ namespace AfterHour.UI
             _shake = OK.Check(o, "", Settings.ScreenShake, v => Settings.ScreenShake = v);
             _lights = OK.Check(o, "", Settings.Lights, v => Settings.Lights = v);
             _solo = OK.Check(o, "", Settings.PlaySolo, v => Settings.PlaySolo = v); _soloRow = _solo.gameObject;
+            BuildAi(o);
             var lrow = OK.Row(o, "Lang", 1.2f); _langL = OK.Label(lrow, "", 1.7f, OrigColors.Text);
             _de = Btn(lrow, "Deutsch", () => { Settings.Language = "de"; Refresh(); }, true, 1.3f);
             _en = Btn(lrow, "English", () => { Settings.Language = "en"; Refresh(); }, true, 1.3f);
@@ -74,6 +76,25 @@ namespace AfterHour.UI
             _no = Btn(crow, "", () => { _confirm.SetActive(false); _actions.SetActive(true); }, true);
             _confirm.SetActive(false);
             BuildMuschel(o);
+        }
+
+        /// <summary>Trained AI + play recording rows; only in builds with the ML define (Settings.MLAvailable).</summary>
+        void BuildAi(RectTransform o)
+        {
+            var box = OK.Col(o, "Ai", 0.4f, TextAnchor.UpperCenter, false); _aiRow = box.gameObject;
+            _aiVamp = OK.Check(box, "", Settings.AiVampires, v => Settings.AiVampires = v);
+            _aiPartner = OK.Check(box, "", Settings.AiPartner, v => Settings.AiPartner = v);
+            _record = OK.Check(box, "", Settings.RecordPlay, v => { Settings.RecordPlay = v; Refresh(); });
+            var prow = OK.Row(box, "Profile", 1f); _profileRow = prow.gameObject;
+            _profileL = OK.Label(prow, "", 1.5f, OrigColors.Text);
+            _profiles = new OrigButton[Settings.Profiles.Length];
+            for (int i = 0; i < _profiles.Length; i++)
+            {
+                string id = Settings.Profiles[i];
+                _profiles[i] = Btn(prow, Settings.ProfileNames[i], () => { Settings.PlayProfile = id; Refresh(); }, true, 1.3f);
+            }
+            _aiNote = OK.Label(box, "", 1.3f, OrigColors.Text);
+            OK.SetActive(_aiRow, Settings.MLAvailable);
         }
 
         void BuildItemsPanel(RectTransform parent)
@@ -172,6 +193,17 @@ namespace AfterHour.UI
             OK.SetText(_shake.Label, Loc.T("set.shake")); _shake.Set(Settings.ScreenShake, false);
             OK.SetText(_lights.Label, Loc.T("set.lights")); _lights.Set(Settings.Lights, false);
             OK.SetText(_solo.Label, Loc.T("set.solo")); _solo.Set(Settings.PlaySolo, false);
+            OK.SetActive(_aiRow, Settings.MLAvailable);
+            if (Settings.MLAvailable)
+            {
+                OK.SetText(_aiVamp.Label, Loc.T("set.ai.vampires")); _aiVamp.Set(Settings.AiVampires, false);
+                OK.SetText(_aiPartner.Label, Loc.T("set.ai.partner")); _aiPartner.Set(Settings.AiPartner, false);
+                OK.SetText(_record.Label, Loc.T("set.record")); _record.Set(Settings.RecordPlay, false);
+                OK.SetActive(_profileRow, Settings.RecordPlay);
+                OK.SetText(_profileL, Loc.T("set.profile") + ":");
+                for (int i = 0; i < _profiles.Length; i++) _profiles[i].On = Settings.PlayProfile == Settings.Profiles[i];
+                OK.SetText(_aiNote, Loc.T("set.ai.note"));
+            }
             OK.SetText(_langL, Loc.T("set.language") + ":"); _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";
             OK.SetText(_test.Label, Loc.T(Settings.TestMode ? "set.test.off" : "set.test"));
             OK.SetText(_passL, Loc.T("set.pass"));

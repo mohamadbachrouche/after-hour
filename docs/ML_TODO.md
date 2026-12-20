@@ -24,7 +24,7 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       Results: `docs/ML_RESULTS.md`.
 - [ ] **Partner v5: beat the script** (longer, mixed opponents, keep some imitation with GAIL for the early waves).
 - [ ] **Vampires v2** against the best partner (once it beats the script).
-- [ ] **Optional "AI vampires / AI partner" setting in the game** (load the models; needs the define in the game build).
+- [x] **Optional "AI vampires / AI partner" setting in the game**: AI build (`tools/ml/build_game_ai.sh`, `docs/PLAYING.md` E).
 
 - [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
       agents of one arena are one `SimpleMultiAgentGroup` with a shared team reward (player hurt, player died, minus
@@ -34,26 +34,24 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       team reward about +1 to +2 per episode in the check run.
 - [x] **Ready to start:** `tools/ml/setup_env.sh`, `build_training.sh`, `train.sh partner|vampire` (see `ml/README.md`).
       Python env and training app are built; nothing has been trained yet.
-- [ ] Vampire training with the *trained* partner (today the partner stays scripted while the vampires learn): put the
-      partner model into `MLModels` and build it into the training app.
-- [ ] **Partner (AI teammate) as a neural network**, trained with RL against the scripted vampires first.
-- [ ] **RL from scratch** (no imitation pre-training). Order: partner first (vampires scripted), then the vampire
-      team (partner fixed), one side learning at a time.
+- [x] Vampire training with the *trained* partner (`AH_INFER=partner`, models built into the training app).
+- [x] **Partner (AI teammate) as a neural network** (v1–v5, `docs/ML_RESULTS.md`).
+- [x] **RL from scratch** (partner v1/v2, vampire team), later with imitation for the partner (v3+).
 - [x] Late waves: episodes start anywhere in the start-wave range (partner 1–30, vampires 8–30).
 
 ## Balance (2026-12-20)
 
 - [x] **Attack slots** (4 melee vampires attack at once): bot player deaths 44 % → 28 %, waves 24–30 66 % → 38 %
       (`docs/balance_probe.md`).
-- [ ] **Slots per hero** (e.g. 4 for the player, 3 for the partner): today the partner is almost safe away from the player.
+- [x] **Slots per hero**: player 4, each partner 3 (`partnerAttackSlots`).
 - [ ] **Retrain the vampire team with attack slots on** (the current model was trained without them; in the game the
       slots stop its contact damage, but it does not know it should wait on the ring).
 
 ## Logs
 
-- [ ] **Record play logs per person: 3 profiles (Philipp, Mohamad, Khan).** Every log is tagged with its profile,
-      never mixed. Not used for training for now (later: testing against each style, or imitation per style).
-- [ ] Philipp's web game has no recorder: logs come from the Unity version (or a logger added to the HTML).
+- [x] **Record play logs per person: 3 profiles (Philipp, Mohamad, Khan)**: AI build → "Record my play", one folder per
+      profile (`demos/<profile>/`), the player is only observed. Not used for training yet.
+- [x] Philipp's web game has no recorder: decided, logs come from the Unity AI build (his HTML stays untouched).
 
 ## Speed test
 

@@ -37,18 +37,73 @@ namespace AfterHour.ML
         {
             _a = arena; _training = training; _cfg = cfg;
             _models = Resources.Load<MLModels>("ML/MLModels");
-            if (cfg.MlVampires)
+            if (cfg.MlVampires || cfg.GameMode)
             {
                 _vampireTeam = new SimpleMultiAgentGroup();
                 _teamReward = new VampireTeamReward(arena);
                 if (training != null) training.EpisodeEnded += EndTeamEpisode;
             }
+            if (cfg.GameMode) { ApplyGameSettings(); arena.Events.PhaseChanged += OnGamePhase; }
             arena.Events.EntitySpawned += TrySwap;
             foreach (var kind in new[] { EntityKind.Player, EntityKind.Partner, EntityKind.Vampire, EntityKind.Boss })
             {
                 var list = arena.Roster.Of(kind);
                 for (int i = 0; i < list.Count; i++) TrySwap(list[i]);
             }
+        }
+
+        // ------------------------------------------------------------------ game mode (AI build of the real game)
+
+        /// <summary>Reads the AI settings (Settings.AiVampires / AiPartner / RecordPlay / PlayProfile) into the config.</summary>
+        void ApplyGameSettings()
+        {
+            _cfg.UseMl = true;
+            _cfg.MlVampires = AfterHour.UI.Settings.AiVampires && _models != null && _models.Vampire != null;
+            _cfg.MlPartner = AfterHour.UI.Settings.AiPartner && _models != null && _models.Partner != null;
+            _cfg.MlPlayer = AfterHour.UI.Settings.RecordPlay;
+            _cfg.MlBoss = false;
+            _cfg.RecordDemosDir = _cfg.MlPlayer
+                ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfile)
+                : null;
+            Debug.Log($"[AfterHour] AI settings: vampires={_cfg.MlVampires} partner={_cfg.MlPartner} record={_cfg.MlPlayer}" +
+                      (_cfg.MlPlayer ? " -> " + _cfg.RecordDemosDir : "") + $" (models: {(_models != null)})");
+        }
+
+        /// <summary>New run in the game: apply the settings, release or take over the partner/player brain, cut the recording.</summary>
+        void OnGamePhase(RunPhase from, RunPhase to)
+        {
+            if (to != RunPhase.Playing || (from != RunPhase.Title && from != RunPhase.GameOver && from != RunPhase.Win)) return;
+            ApplyGameSettings();
+            foreach (var e in _a.Roster.Of(EntityKind.Partner))
+                if (e is PartnerBody pb && pb.Brain is PartnerAgent pa && !_cfg.MlPartner) { pb.Brain = pa.Fallback; Detach(pa); }
+            var player = _a.Get<IPlayerInfo>()?.Body as PlayerBody;
+            if (player != null && player.Brain is PlayerAgent obs)
+            {
+                obs.EndEpisode();   // one run = one episode in the recording
+                var rec = obs.GetComponent<Unity.MLAgents.Demonstrations.DemonstrationRecorder>();
+                bool sameProfile = rec != null && rec.DemonstrationDirectory == _cfg.RecordDemosDir;
+                if (!_cfg.MlPlayer || !sameProfile)
+                {
+                    player.Brain = obs.Fallback;
+                    if (rec != null) Object.Destroy(rec);   // closes the .demo file
+                    Detach(obs);
+                }
+            }
+            foreach (var kind in new[] { EntityKind.Player, EntityKind.Partner })
+            {
+                var list = _a.Roster.Of(kind);
+                for (int i = 0; i < list.Count; i++) TrySwap(list[i]);
+            }
+        }
+
+        static void Detach(AfterHourAgent agent)
+        {
+            var go = agent.gameObject;
+            var dr = go.GetComponent<DecisionRequester>();
+            if (dr != null) Object.Destroy(dr);
+            Object.Destroy(agent);
+            var bp = go.GetComponent<BehaviorParameters>();
+            if (bp != null) Object.Destroy(bp);
         }
 
         public void SimTick(float dt)
@@ -71,13 +126,17 @@ namespace AfterHour.ML
             {
                 case PlayerBody p when _cfg.MlPlayer && !(p.Brain is PlayerAgent):
                 {
-                    var ag = Attach<PlayerAgent>(e, AgentRole.Player);
+                    if (_cfg.GameMode && p.GetComponent<PlayerAgent>() != null) break;   // old one still being destroyed
+                    // in the game the player is only observed: the human keeps full control, the agent records it
+                    var ag = Attach<PlayerAgent>(e, AgentRole.Player, _cfg.GameMode);
+                    ag.ObserveOnly = _cfg.GameMode;
                     ag.Fallback = p.Brain ?? new BotPlayerBrain();
                     p.Brain = ag;
                     break;
                 }
                 case PartnerBody pb when _cfg.MlPartner && !(pb.Brain is PartnerAgent):
                 {
+                    if (_cfg.GameMode && pb.GetComponent<PartnerAgent>() != null) break;   // old one still being destroyed
                     var ag = Attach<PartnerAgent>(e, AgentRole.Partner);
                     ag.Fallback = pb.Brain;
                     pb.Brain = ag;
@@ -112,7 +171,7 @@ namespace AfterHour.ML
             _vampireTeam.EndGroupEpisode();
         }
 
-        T Attach<T>(SimEntity e, AgentRole role) where T : AfterHourAgent
+        T Attach<T>(SimEntity e, AgentRole role, bool heuristicOnly = false) where T : AfterHourAgent
         {
             var go = e.gameObject;
             var existing = go.GetComponent<T>();
@@ -124,8 +183,9 @@ namespace AfterHour.ML
             bp.BrainParameters.VectorObservationSize = MLContract.ObservationSize(role);
             bp.BrainParameters.ActionSpec = new ActionSpec(MLContract.ContinuousSize(role), MLContract.Branches(role));
             var model = _models != null && _cfg.UseModelFor(role) ? _models.For(role) : null;
+            if (_cfg.GameMode && role == AgentRole.Player) model = null;   // the human plays; never a model
             if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
-            else bp.BehaviorType = BehaviorType.Default;
+            else bp.BehaviorType = heuristicOnly ? BehaviorType.HeuristicOnly : BehaviorType.Default;
             // The agent must exist BEFORE the DecisionRequester: DecisionRequester has
             // [RequireComponent(typeof(Agent))], so adding it first makes Unity add a plain base Agent that
             // then receives every decision (0 observations, no actions, no episode ends) instead of ours.
@@ -135,10 +195,12 @@ namespace AfterHour.ML
             dr.DecisionPeriod = MLContract.DecisionPeriod(role);
             dr.TakeActionsBetweenDecisions = false;
             // demonstrations of the scripted brain (heuristic) for behaviour cloning; after the agent (RequireComponent)
-            if (!string.IsNullOrEmpty(_cfg.RecordDemosDir) && model == null)
+            if (!string.IsNullOrEmpty(_cfg.RecordDemosDir) && model == null && (!_cfg.GameMode || role == AgentRole.Player))
             {
+                System.IO.Directory.CreateDirectory(_cfg.RecordDemosDir);
                 var rec = go.AddComponent<Unity.MLAgents.Demonstrations.DemonstrationRecorder>();
-                rec.DemonstrationName = role + "_" + (_a.Seed % 100000);
+                // game: one file per session in the profile folder; training app: one per arena
+                rec.DemonstrationName = _cfg.GameMode ? "Play" + System.DateTime.Now.ToString("MMddHHmm") : role + "_" + (_a.Seed % 100000);
                 rec.DemonstrationDirectory = _cfg.RecordDemosDir;
                 rec.Record = true;
             }
@@ -154,6 +216,14 @@ namespace AfterHour.ML
         public static void Install(Arena arena)
         {
             var cfg = arena.GetComponent<TrainingConfig>();
+            if (cfg == null && arena.GetComponent<TrainingArena>() == null)
+            {
+                // the real game, AI build: always install; the AI settings decide per run what plays (or nothing)
+                cfg = arena.gameObject.AddComponent<TrainingConfig>();
+                cfg.GameMode = true; cfg.UseMl = true;
+                arena.Register(new MLBrainSwapper(arena, null, cfg));
+                return;
+            }
             if (cfg == null || !cfg.UseMl) return;
             arena.Register(new MLBrainSwapper(arena, arena.GetComponent<TrainingArena>(), cfg));
         }

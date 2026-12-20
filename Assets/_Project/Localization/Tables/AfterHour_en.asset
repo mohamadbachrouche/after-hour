@@ -1863,6 +1863,26 @@ MonoBehaviour:
       song"
     m_Metadata:
       m_Items: []
+  - m_Id: 4185271850491904
+    m_Localized: AI vampires (trained)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046336
+    m_Localized: AI partner (trained)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046337
+    m_Localized: Record my play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046338
+    m_Localized: Player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4185271884046339
+    m_Localized: AI settings apply from the next run
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
