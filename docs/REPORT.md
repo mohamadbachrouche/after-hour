@@ -274,12 +274,12 @@ Only `partner_pistol` is wired in the code today; the other keys are agreed name
 
 ### 5.1 Test results
 
-Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-10 after the Classic preset was removed from `main`).
+Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-20 after the ML work; EditMode now also covers the training switches, rewards and team reward).
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **145 / 145 passed** (1.7 s) | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
-| PlayMode | **28 / 28 passed** (18.9 s) | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
+| EditMode | **150 / 150 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
+| PlayMode | **28 / 28 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
 | WebGL | starts, no console errors | headless check of the 960×540 canvas build |
@@ -390,6 +390,24 @@ The result is `Builds/Mac/AfterHour.app` inside that checkout. Its own documenta
 ## 8. Credits and licences
 
 Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in `tools/original/`, not by the game. No third-party models, fonts or audio libraries are in `main`.
+
+## 9. Machine learning: first results (December 2026)
+
+The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (the game stays in Unity, a
+Python trainer drives a headless training build). Full write-up with charts: **`docs/ML_RESULTS.md`**; commands:
+`ml/README.md`. **The game still plays with the scripted brains**: the models are only used by the training app.
+
+| | Result |
+|---|---|
+| **Vampire team** (MA-POCA, 8 M steps, 2 h 15) | Works: with trained vampires the bot player dies in **89 %** of the episodes instead of **43 %**, twice as fast. |
+| **AI partner** (best: v4) | As good as the script, not better yet: 27.9 kills per episode (script 25.7), player deaths 47 % (script 43 %, within the noise). Against the trained vampires it protects the player much better (64 % vs 89 % deaths). |
+
+![Player deaths and partner kills per setup](ml/evaluation.png)
+
+What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training
+for the vampires, and letting the partner copy the scripted partner first (behaviour cloning) before RL; paying the
+partner for team kills made it stand still (reward hacking). Next: a partner that beats the script, then retrain the
+vampires against it, then an optional "AI vampires / AI partner" setting in the game.
 
 ## Appendix: reproducing this report
 

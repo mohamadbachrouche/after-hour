@@ -1,5 +1,7 @@
 # ML to-do (to split between Mohamad, Philipp and Khan)
 
+Results so far: `docs/ML_RESULTS.md`.
+
 Short list of what comes next for the ML part. Interface details: `docs/ML_CONTRACT.md`, how to run: `ml/README.md`.
 
 ## Fix first (found by the speed test, see `docs/ML_BENCHMARK.md`)
@@ -17,8 +19,12 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       kills 3.4 → 6.1 per episode, still far below the scripted partner (26.7).
 - [x] **Partner: start from the scripted partner** (demos + behaviour cloning, then RL, 25 M steps): v3 kills as much as
       the script (25-27 per episode) but the player dies more often (58 % vs 43 %). See `docs/ML_TRAINING_RUN.md`, run 3.
-- [ ] **Partner v4: protect the player more** (higher penalty for player damage / death, train against scripted + trained
-      vampires, maybe GAIL). It must beat the scripted partner before it replaces it; then retrain the vampires against it.
+- [x] **Partner v4: protect the player more** (player damage -0.03, death -4, half the arenas with trained vampires, from
+      v3, 10 M): 27.9 kills, 47 % player deaths (script 25.7 / 43 %) – at the script's level, not clearly better.
+      Results: `docs/ML_RESULTS.md`.
+- [ ] **Partner v5: beat the script** (longer, mixed opponents, keep some imitation with GAIL for the early waves).
+- [ ] **Vampires v2** against the best partner (once it beats the script).
+- [ ] **Optional "AI vampires / AI partner" setting in the game** (load the models; needs the define in the game build).
 
 - [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
       agents of one arena are one `SimpleMultiAgentGroup` with a shared team reward (player hurt, player died, minus

@@ -198,11 +198,20 @@ All partner versions (150 s evaluations unless noted):
 
 | # | Step | Status |
 |---|---|---|
-| 13 | Partner v4 = v3 fine-tuned with reward v3 (player damage -0.03/hp, player death -4) against scripted + trained vampires (half the arenas each): `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v4 --init=partner_v3 > ml/results/partner_v4.out 2>&1 &` (10 M) | running since 09:52 |
-| 14 | Evaluate v4: copy `ml/results/partner_v4/AfterHourPartner.onnx` to `Assets/_Project/ML/Models/` (keep v3 as `ml/results/partner_v3/AfterHourPartner.onnx`), `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v4.out` | open |
-| 15 | If v4 beats the script (fewer player deaths, kills at least ~25): vampires v2 against v4 (`AH_INFER=partner AH_MAX_STEPS=8000000 ... train.sh vampire vampire_v2`), evaluate. Otherwise keep the better partner model (v3 or v4) in the repo. | open |
-| 16 | Polish: `tools/ml/plot_results.py` charts, `docs/ML_RESULTS.md`, `ml/README.md`, REPORT section + PDF, ML_TODO; tests; commit + push | open |
+| 13 | Partner v4 = v3 fine-tuned with reward v3 (player damage -0.03/hp, player death -4) against scripted + trained vampires (half the arenas each): `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v4 --init=partner_v3 > ml/results/partner_v4.out 2>&1 &` (10 M) | done ~11:35 (10 M) |
+| 14 | Evaluate v4: copy `ml/results/partner_v4/AfterHourPartner.onnx` to `Assets/_Project/ML/Models/` (keep v3 as `ml/results/partner_v3/AfterHourPartner.onnx`), `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v4.out` | done 12:03 |
+| 15 | skipped 12:03: v4 at the script's level, not clearly better; v4 (better than v3) kept in the repo. If v4 beats the script (fewer player deaths, kills at least ~25): vampires v2 against v4 (`AH_INFER=partner AH_MAX_STEPS=8000000 ... train.sh vampire vampire_v2`), evaluate. Otherwise keep the better partner model (v3 or v4) in the repo. | open |
+| 16 | Polish: `tools/ml/plot_results.py` charts, `docs/ML_RESULTS.md`, `ml/README.md`, REPORT section + PDF, ML_TODO; tests; commit + push | done |
 
 ### Run 4 log
 
 - 09:52 partner v4 started from v3 (~1,750 steps/s → ~11:30).
+- 10:23 check: partner v4 3.16 M / 10 M, mean reward 1.355, running.
+- 10:53 check: partner v4 6.10 M / 10 M, mean reward 0.631, running.
+- 11:23 check: partner v4 8.94 M / 10 M, mean reward 2.617, running.
+- 11:36 partner v4 done, model in the app; long evaluation running (step 14).
+- 11:53 check: long evaluation of v4 running (step 14).
+- 12:03 long evaluation v4 (`ml/results/eval_20261220_1136`): scripted 43 % ±2 player deaths / 25.7 partner kills,
+  v4 47 % ±3 / 27.9 (damage taken 109.7 vs 109.5), trained vampires 89 %, both trained 64 %. v4 is at the script's
+  level, not clearly better → step 15 skipped; v4 kept as the partner model.
+- Polish: `docs/ML_RESULTS.md` (charts `docs/ml/`), `ml/README.md`, REPORT section 9 + PDF, ML_TODO. Committed and pushed.

@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-20 05:30 (overnight ML run 3: partner v3 = behaviour cloning + RL 25M, kills like the script but player dies more often (58% vs 43%); vampire team still the clear success; summary in docs/ML_TRAINING_RUN.md; ML still off in the game)
+**Last heartbeat:** 2026-12-20 12:15 (ML polished: docs/ML_RESULTS.md with charts; vampire team clearly stronger (89% vs 43% player deaths); partner v4 at the script level (47% vs 43%, more kills); REPORT section 9; ML still off in the game)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
