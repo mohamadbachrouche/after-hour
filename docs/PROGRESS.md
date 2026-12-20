@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-20 18:00 (to-do finished: slots per hero, AI build with AI vampires/partner + per-profile recording, partner v5 (worse, v4 kept), vampires v2 with slots (88% vs 33% player deaths); results in docs/ML_RESULTS.md)
+**Last heartbeat:** 2026-12-21 00:45 (partner v6: new inputs + protection reward, best partner vs AI vampires (45% vs 87%), still 50% vs 33% vs scripted vampires; v7 not better; v6 in the repo; ML_RESULTS updated)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

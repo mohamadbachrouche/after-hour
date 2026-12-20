@@ -74,7 +74,7 @@ Rewards (`RewardSpec`, per decision unless noted): kill +0.10, elite kill +0.30,
 damage taken -0.01/hp, wave cleared +1 + 0.1 x wave, level up +0.05, mark +0.002, step -0.0002.
 Terminal: death -2, win +5, wave goal / time limit 0.
 
-## Partner (`AfterHourPartner`, 99 floats)
+## Partner (`AfterHourPartner`, 127 floats; 99 before partner v6)
 
 Indices 0-91 are identical to the player block (self = partner, "other hero" = player, indices 7-10).
 | Index | Meaning |
@@ -82,12 +82,18 @@ Indices 0-91 are identical to the player block (self = partner, "other hero" = p
 | 92-95 | player's partner order one-hot (none, follow, hold, focus) |
 | 96-97 | focus target relative position |
 | 98 | focus target present |
+| 99-118 | **v6:** the 4 hostiles closest to the **player** x 5: rel x, rel y (to the partner), distance to the player, line of sight from the partner, present |
+| 119-124 | **v6:** line of sight from the partner to its 6 hostile slots (same order as indices 11-58) |
+| 125 | **v6:** hostiles within 100 px of the player / 10 |
+| 126 | **v6:** attack-slot holders within 100 px of the player / 4 |
 
 Actions: continuous 4 (move x, move y, aim x, aim y); discrete 1 branch of size 2 (fire). Decision period 5.
 
 Rewards (v2, 2026-12-19): own kill +0.1, own damage dealt +0.003/hp, team kill 0 (v1 paid +0.05 for any team kill and the
 partner learned to just stand near the player), player damage taken -0.03/hp (protect the player; v2: -0.01), partner downed -0.5, wave cleared +0.5,
 proximity to the player +0.0002 within 40..180 px else -0.0002 (v1: ±0.001). Terminal: player died -4 (v2: -2), win +3.
+Protection (v4, partner v6): extra +0.01/hp and +0.2 per kill on hostiles within 100 px of the player. v5 (partner v7,
+current constants): +0.02/hp, +0.4 per kill, partner downed -1.
 
 ## Vampire (`AfterHourVampire`, 45 floats)
 

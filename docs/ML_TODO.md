@@ -23,8 +23,11 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       v3, 10 M): 27.9 kills, 47 % player deaths (script 25.7 / 43 %) – at the script's level, not clearly better.
       Results: `docs/ML_RESULTS.md`.
 - [x] **Partner v5** (v4 + GAIL + 10 M, slots per hero): worse than v4 (13.9 kills, 48 % deaths). Longer training stopped helping.
-- [ ] **A partner that beats the script needs a new setup** (better observations: vampires near the player, the player's HP
-      trend; a reward for standing between the player and the crowd; or self-play with the vampires), not more steps.
+- [x] **New partner setup** (v6: threats to the player + line of sight as inputs, protection reward; v7: stronger reward):
+      best partner against the AI vampires (45 % vs 87 %), still 50 % vs 33 % against scripted vampires.
+- [ ] **Find the ~50 % ceiling** (v4, v6, v7 all stop there): measure partner–player distance (script vs v6); check whether
+      vampires holding a *partner* slot hurt the player (contact damage hits any hero they touch); if so, fix the rule and
+      retrain from v6.
 - [x] **Vampires v2** (3 M, attack slots on, against partner v4): player deaths 88 % (script 33 %).
 - [ ] **AI vampires as a difficulty option:** mix trained and scripted vampires or let them decide less often (not retrain weaker).
 - [x] **Optional "AI vampires / AI partner" setting in the game**: AI build (`tools/ml/build_game_ai.sh`, `docs/PLAYING.md` E).
