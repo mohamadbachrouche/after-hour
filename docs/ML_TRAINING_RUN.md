@@ -215,3 +215,16 @@ All partner versions (150 s evaluations unless noted):
   v4 47 % ±3 / 27.9 (damage taken 109.7 vs 109.5), trained vampires 89 %, both trained 64 %. v4 is at the script's
   level, not clearly better → step 15 skipped; v4 kept as the partner model.
 - Polish: `docs/ML_RESULTS.md` (charts `docs/ml/`), `ml/README.md`, REPORT section 9 + PDF, ML_TODO. Committed and pushed.
+
+## Run 5 (2026-12-20 afternoon): finish the to-do
+
+| # | Step | Status |
+|---|---|---|
+| 17 | Partner v5 = v4 + GAIL (strength 0.05, script demos), mixed opponents, slots per hero: `AH_CONFIG=ml/config/partner_gail.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v5 --init=partner_v4 > ml/results/partner_v5.out 2>&1 &` (10 M) | running since 14:01 |
+| 18 | Evaluate v5: keep `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4) as `ml/results/partner_v4/AfterHourPartner.onnx`; copy v5 in, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v5.out`. Keep whichever of v4/v5 has fewer player deaths. | open |
+| 19 | Vampires v2 (attack slots on, against the best partner): `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &`, then copy `AfterHourVampire.onnx`, build, `evaluate.sh 400 > ml/results/eval_vamp_v2.out` | open |
+| 20 | Charts (`plot_results.py`), ML_RESULTS, REPORT section 9 + PDF, ML_TODO, AI build rebuilt, tests, commit + push | open |
+
+### Run 5 log
+
+- 14:01 partner v5 started from v4 (~1,250 steps/s → ~16:15). Meanwhile: slots per hero, AI build, play recording (committed).
