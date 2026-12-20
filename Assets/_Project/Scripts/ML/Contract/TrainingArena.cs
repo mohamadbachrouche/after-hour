@@ -54,6 +54,7 @@ namespace AfterHour.ML
             var cfg = ConfigAsset != null ? ConfigAsset.Build() : GameConfig.Defaults();
             int seed = Seed != 0 ? Seed : Mathf.Abs(name.GetHashCode()) % 100000 + 1;
             Arena.Initialise(cfg, seed);
+            if (Config.AttackSlotsOverride >= 0) Arena.Config.Enemies.attackSlots = Config.AttackSlotsOverride;   // balance tests
             ArenaBootstrap.InstallAll(Arena);
             _flow = (RunFlow)Arena.Get<IRunFlow>();
             _flow.Store = new MemoryRunStore();

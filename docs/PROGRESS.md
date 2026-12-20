@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-20 12:15 (ML polished: docs/ML_RESULTS.md with charts; vampire team clearly stronger (89% vs 43% player deaths); partner v4 at the script level (47% vs 43%, more kills); REPORT section 9; ML still off in the game)
+**Last heartbeat:** 2026-12-20 13:00 (attack slots: 4 melee vampires attack at once, the rest circle; bot probe player deaths 44% → 28%, waves 24-30 66% → 38%; EditMode 153/153, PlayMode 28/28)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

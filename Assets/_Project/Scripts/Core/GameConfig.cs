@@ -202,6 +202,11 @@ namespace AfterHour.Core
         public float bottleFlight = 0.95f, bottleLead = 0.15f, bottleHitRadius = 13f, bottleArc = 50f;
         [Header("Toxic puddle (glowstick raver death)")]
         public float toxicTime = 4.5f, toxicRx = 15f, toxicRy = 6f, toxicDamage = 4f;
+        [Header("Attack slots (only this many melee vampires attack at once; 0 = off)")]
+        public int attackSlots = 4;
+        public float slotWaitRadius = 70f;      // px from the player: vampires without a slot wait on this ring
+        public float slotWaitBand = 24f;        // ring thickness before they chase again
+        public float slotHysteresis = 12f;      // px a holder may be farther than a rival and keep its slot
         [Header("Spawn")]
         public float spawnFadeIn = 0.3f;
         public float separation = 1f;

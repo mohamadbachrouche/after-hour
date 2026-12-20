@@ -32,6 +32,8 @@ namespace AfterHour.ML
         public bool LogEpisodes;
         [Tooltip("Share of the arenas in which the -afterhourInfer roles use their model (the others play those roles scripted). 1 = all.")]
         public float InferShare = 1f;
+        [Tooltip("Balance tests: overrides EnemiesConfig.attackSlots in this arena (-1 = keep the config).")]
+        public int AttackSlotsOverride = -1;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
         public string RecordDemosDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
@@ -47,6 +49,7 @@ namespace AfterHour.ML
         /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
         /// <c>-afterhourInferShare 0.5</c>: the inferred roles use their model in only that share of the arenas (the rest stay
         /// scripted), e.g. a partner practising against both scripted and trained vampires.
+        /// Balance tests: <c>-afterhourAttackSlots n</c> (0 = off) overrides the attack slots of the config.
         /// Demonstrations: <c>-afterhourRecordDemos dir</c> records the scripted brain of the -afterhourTrain roles (run
         /// without a trainer) for behaviour cloning; <c>-afterhourQuitAfter s</c> quits cleanly so the files are closed.
         /// Without these arguments nothing changes. Returns true if any switch was found.
@@ -96,6 +99,7 @@ namespace AfterHour.ML
             if (Array.IndexOf(args, "-afterhourLogEpisodes") >= 0) { LogEpisodes = true; any = true; }
             if (float.TryParse(Arg(args, "-afterhourInferShare"), System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float share)) { InferShare = Mathf.Clamp01(share); any = true; }
+            if (int.TryParse(Arg(args, "-afterhourAttackSlots"), out int slots) && slots >= 0) { AttackSlotsOverride = slots; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,

@@ -20,6 +20,8 @@ namespace AfterHour.Enemies
         public override EntityKind Kind => EntityKind.Vampire;
         public string TypeId { get; private set; } = "raver";
         public bool Elite { get; private set; }
+        /// <summary>May this vampire hurt the heroes right now (see <see cref="AttackSlots"/>)? Always true when slots are off.</summary>
+        public bool HasAttackSlot = true;
         /// <summary>Trait id or "" (see <see cref="TraitIds"/>).</summary>
         public string Trait { get; private set; } = "";
         public EnemyDef Def { get; private set; }
@@ -244,7 +246,7 @@ namespace AfterHour.Enemies
 
         void Contact()
         {
-            if (Spawning || Dying) return;
+            if (Spawning || Dying || !HasAttackSlot) return;   // no slot: waits on the ring, no contact damage
             var arena = Arena;
             var hero = arena.Get<IPlayerInfo>()?.Body;
             var combat = arena.Get<ICombat>();
