@@ -41,6 +41,14 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       team (partner fixed), one side learning at a time.
 - [x] Late waves: episodes start anywhere in the start-wave range (partner 1–30, vampires 8–30).
 
+## Balance (2026-12-20)
+
+- [x] **Attack slots** (4 melee vampires attack at once): bot player deaths 44 % → 28 %, waves 24–30 66 % → 38 %
+      (`docs/balance_probe.md`).
+- [ ] **Slots per hero** (e.g. 4 for the player, 3 for the partner): today the partner is almost safe away from the player.
+- [ ] **Retrain the vampire team with attack slots on** (the current model was trained without them; in the game the
+      slots stop its contact damage, but it does not know it should wait on the ring).
+
 ## Logs
 
 - [ ] **Record play logs per person: 3 profiles (Philipp, Mohamad, Khan).** Every log is tagged with its profile,

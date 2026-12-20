@@ -33,3 +33,48 @@
 **After wave 30:** level original 41.3 vs new 40.7 (-2%), marks earned original 1885 vs new 1873 (-1%).
 
 Config used: xpMul=1.15, marksMul=1.2, rewardMulEarly=0.85, fullFrom=12.
+
+# Attack slots and crowd size (2026-12-20)
+
+Problem (Mohamad): in the late waves the vampires gather around the player and he dies in seconds.
+Fix: **attack slots** (ASSUMPTIONS A27, `AttackSlots.cs`, `enemies.json` → `attackSlots`).
+
+## Player deaths with the bot (`tools/ml/probe_attack_slots.sh 300`)
+
+Scripted game, start waves 8–30, 8 arenas, ~300–350 episodes per setting (± one standard error).
+
+| Attack slots | Episodes | Player deaths | waves 8-15 | 16-23 | 24-30 | Damage taken / ep. | Kills / ep. | Episode length |
+|---|---|---|---|---|---|---|---|---|
+| off | 347 | 44 % ±3 | 15 % | 58 % | 66 % | 110.5 | 131 | 133 s |
+| 3 | 319 | 32 % ±3 | 10 % | 44 % | 49 % | 100.9 | 141 | 146 s |
+| **4 (default)** | 308 | **28 % ±3** | 8 % | 43 % | **38 %** | 95.0 | 156 | 148 s |
+| 6 | 347 | 44 % ±3 | 15 % | 55 % | 65 % | 108.0 | 132 | 134 s |
+
+The player's 0.6 s hurt invulnerability already allowed only one hit per 0.6 s, so the gain is not fewer hits
+stacking but **not being walled in**: the waiting vampires circle 70–94 px away and leave a way out.
+
+## How many vampires are there? (bot, 8 arenas per wave, attack slots on)
+
+| Wave | Avg. alive | Peak | Avg. within ~100 px of the player | Avg. within ~60 px | Cap (10 + wave) |
+|---|---|---|---|---|---|
+| 1 | 3.2 | 11 | 0.3 | 0.0 | 11 |
+| 3 | 3.1 | 12 | 0.3 | 0.0 | 13 |
+| 5 | 5.6 | 16 | 0.3 | 0.0 | 15 |
+| 8 | 7.7 | 23 | 0.3 | 0.0 | 18 |
+| 12 | 12.5 | 28 | 1.1 | 0.2 | 22 |
+| 15 | 16.0 | 34 | 0.9 | 0.1 | 25 |
+| 18 | 17.6 | 36 | 1.6 | 0.1 | 28 |
+| 22 | 27.6 | 43 | 4.5 | 0.9 | 32 |
+| 25 | 31.3 | 47 | 3.7 | 0.5 | 35 |
+| 28 | 35.1 | 57 | 4.2 | 0.8 | 38 |
+| 35 | 45.5 | 74 | 8.7 | 1.8 | 45 |
+
+Boss waves (10, 20, 30, 40) are left out (no regular vampires in this probe). Peaks can pass the cap (e.g.
+splitters). The attack slots only start to matter from about wave 20, when ~4 vampires are near the player.
+
+## Known limit: the slots are shared
+
+The 4 slots go to the melee vampires **closest to the player**, and a vampire without a slot hurts nobody. So the
+partner can only be hurt by those 4: when it fights away from the player it is almost safe. Planned fix: slots per
+hero (e.g. 4 for the player, 3 for the partner), each vampire taking a slot from the hero it chases
+(`docs/ML_TODO.md`).

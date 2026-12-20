@@ -35,7 +35,8 @@ for closing in and a penalty for dying. They learned the teamwork early (the sha
 | Scripted vampires | 43 % | 109.5 | 134 s |
 | **Trained vampires** | **89 %** | 133.1 | **~75 s** |
 
-The current model was trained against partner v1 (the weak one). Retraining it against a strong partner is the
+The current model was trained against partner v1 (the weak one) and **before the attack slots** existed
+(`docs/balance_probe.md`): with slots on it would have to be retrained. Retraining it against a strong partner is the
 obvious next step once a partner beats the script.
 
 ## The AI partner, version by version
