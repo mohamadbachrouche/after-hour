@@ -121,9 +121,10 @@ Partner v1/v2 learned from scratch and stayed far below the script. v3 first cop
 | # | Step | Status |
 |---|---|---|
 | 8 | Demo recording (`-afterhourRecordDemos`, `tools/ml/record_demos.sh partner 180`): 8 files, 127 MB in `ml/demos/partner` (git-ignored). Replayed script plays like the real one (27.2 partner kills / episode vs 26.7) | done 23:55 |
-| 9 | Partner v3: `AH_CONFIG=ml/config/partner_bc.yaml nohup tools/ml/train.sh partner partner_v3 > ml/results/partner_v3.out 2>&1 &` (15 M steps, ~900 steps/s) | running since 00:02 |
-| 10 | When 9 is done: `cp ml/results/partner_v3/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150 > ml/results/eval_v3.out`, results below | open |
-| 11 | **Only if v3 beats the scripted partner** (more partner kills and fewer player deaths than `scripted`): vampires v2 against it: `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &` (~2.2 h), then copy `AfterHourVampire.onnx`, build, `evaluate.sh 150`. If v3 does not beat it: skip, write why. | open |
+| 9 | Partner v3: `AH_CONFIG=ml/config/partner_bc.yaml nohup tools/ml/train.sh partner partner_v3 > ml/results/partner_v3.out 2>&1 &` (15 M steps, ~900 steps/s) | done 03:02 (15 M steps, reward → ~7) |
+| 10 | When 9 is done: `cp ml/results/partner_v3/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150 > ml/results/eval_v3.out`, results below | done 03:13: v3 does **not** beat the script (21.3 vs 26.3 kills, 61 % vs 40 % deaths) |
+| 10b | v3 still rising (+7 at 15 M): continue it to 25 M: `AH_CONFIG=ml/config/partner_bc.yaml AH_MAX_STEPS=25000000 nohup tools/ml/train.sh partner partner_v3 --resume > ml/results/partner_v3b.out 2>&1 &`, then step 10 again (copy, build, `evaluate.sh 150 > ml/results/eval_v3b.out`) | running since 03:16 |
+| 11 | **Only if v3 (after 10b) beats the scripted partner** (more partner kills and fewer player deaths than `scripted`): vampires v2 against it: `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &` (~2.2 h), then copy `AfterHourVampire.onnx`, build, `evaluate.sh 150`. If v3 does not beat it: skip, write why. | open |
 | 12 | Results + morning summary below, `docs/ML_TODO.md`, commit (models only if better) + push | open |
 
 Note: the first v3 start ran at ~450 steps/s because behaviour cloning used the whole demo buffer on every update
@@ -132,3 +133,13 @@ Note: the first v3 start ran at ~450 steps/s because behaviour cloning used the 
 ### Run 3 log
 
 - 00:02 partner v3 started (15 M steps → ~04:45).
+- 00:28 check: partner v3 1.33 M / 15 M, mean reward 0.658, running.
+- 00:58 check: partner v3 2.87 M / 15 M, mean reward 2.054, running.
+- 01:28 check: partner v3 4.86 M / 15 M, mean reward 4.421, running.
+- 01:58 check: partner v3 8.14 M / 15 M, mean reward 5.776, running.
+- 02:28 check: partner v3 11.44 M / 15 M, mean reward 5.903, running.
+- 02:58 check: partner v3 14.67 M / 15 M, mean reward 6.980, running.
+- 03:02 partner v3 done, model in the app; evaluation running (step 10).
+- 03:13 evaluation v3: scripted 40 % deaths / 26.3 partner kills; v3 61 % / 21.3 (v2: 66 % / 6.1); trained vampires +
+  scripted partner 91 %, + v3 partner 61 % (v3 protects better than the script against the trained vampires).
+  v3 does not beat the script → step 11 skipped for now; continuing v3 to 25 M (step 10b).
