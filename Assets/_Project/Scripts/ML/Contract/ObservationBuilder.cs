@@ -164,7 +164,49 @@ namespace AfterHour.ML
                 var focus = pi?.FocusTarget;
                 if (focus != null) { Put(Rel(focus.Position - me.Position)); Put(1f); }
                 else { Put(0f); Put(0f); Put(0f); }
+                PutPartnerThreats(a, me, PlayerBody(a));
             }
+        }
+
+        /// <summary>
+        /// Partner v6 block: what the scripted partner knows and the network did not. (1) the hostiles closest to the
+        /// player: position relative to the partner, distance to the player, line of sight from the partner, present;
+        /// (2) line of sight from the partner to its own nearest hostiles (same order as the hostile slots);
+        /// (3) crowding around the player: hostiles within ThreatRadius / 10 and attack-slot holders / 4.
+        /// </summary>
+        void PutPartnerThreats(Arena a, HeroBody me, HeroBody player)
+        {
+            var geo = a.Geometry;
+            bool hasPlayer = player != null && player.IsAlive;
+            int n = hasPlayer ? NearestHostiles(a, player.Position, MLContract.ThreatSlots) : 0;
+            for (int s = 0; s < MLContract.ThreatSlots; s++)
+            {
+                if (s >= n) { _i += MLContract.ThreatFeatures; continue; }
+                var h = _near[s];
+                Put(Rel(h.Position - me.Position));
+                Put(Mathf.Clamp01(_nearD[s] / MLContract.RelScale));
+                Put(geo != null && geo.HasLineOfSight(me.Position, h.Position) ? 1f : 0f);
+                Put(1f);
+            }
+            int m = NearestHostiles(a, me.Position, MLContract.HostileSlots);
+            for (int s = 0; s < MLContract.HostileSlots; s++)
+                Put(s < m && geo != null && geo.HasLineOfSight(me.Position, _near[s].Position) ? 1f : 0f);
+            int close = 0, holders = 0;
+            if (hasPlayer)
+            {
+                float r2 = MLContract.ThreatRadius * MLContract.ThreatRadius;
+                var vs = a.Roster.Of(EntityKind.Vampire);
+                for (int i = 0; i < vs.Count; i++)
+                {
+                    if (!(vs[i] is HostileBody h) || !h.IsAlive) continue;
+                    if ((h.Position - player.Position).sqrMagnitude <= r2)
+                    {
+                        close++;
+                        if (h is VampireBody vb && vb.HasAttackSlot && vb.Def != null && !vb.Def.ranged) holders++;
+                    }
+                }
+            }
+            Put(Mathf.Clamp01(close / 10f)); Put(Mathf.Clamp01(holders / 4f));
         }
 
         // ============================================================ blocks

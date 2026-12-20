@@ -32,7 +32,12 @@ namespace AfterHour.ML
                                     + ProjectileSlots * ProjectileFeatures + RayCount + WaveFeatures;
 
         public const int PlayerExtras = 4;
-        public const int PartnerExtras = 7;
+        // partner v6 (2026-12-20): the scripted partner sees which vampires threaten the PLAYER and checks walls; the
+        // network did not, so it could not protect the player. Extras: orders/focus (7) + threats to the player
+        // (ThreatSlots x ThreatFeatures) + line of sight to its own hostile slots (HostileSlots) + crowding around the player (2).
+        public const int ThreatSlots = 4, ThreatFeatures = 5;
+        public const float ThreatRadius = 100f;         // px around the player: "a vampire that threatens the player"
+        public const int PartnerExtras = 7 + ThreatSlots * ThreatFeatures + HostileSlots + 2;
         public const int VampireSelf = 10, VampireHeroSlots = 2, VampireHeroFeatures = 6, VampireAllySlots = 4, VampireAllyFeatures = 3, VampireWave = 3;
         public const int BossSelf = 13, BossHeroSlots = 2, BossHeroFeatures = 6, BossAddSlots = 3, BossAddFeatures = 3, BossWave = 3;
 

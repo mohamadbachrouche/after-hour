@@ -49,7 +49,8 @@ namespace AfterHour.Tests
         public void SizesAreConsistent()
         {
             Assert.AreEqual(MLContract.HeroCommon + 4, MLContract.PlayerObs);
-            Assert.AreEqual(MLContract.HeroCommon + 7, MLContract.PartnerObs);
+            Assert.AreEqual(MLContract.HeroCommon + MLContract.PartnerExtras, MLContract.PartnerObs);
+            Assert.AreEqual(7 + MLContract.ThreatSlots * MLContract.ThreatFeatures + MLContract.HostileSlots + 2, MLContract.PartnerExtras);
             foreach (AgentRole r in System.Enum.GetValues(typeof(AgentRole)))
             {
                 Assert.Greater(MLContract.ObservationSize(r), 10);
@@ -197,6 +198,46 @@ namespace AfterHour.Tests
             float r = t.Collect();
             Assert.AreEqual(20f * RewardSpec.PartnerDamageDealt + RewardSpec.StepPenalty(AgentRole.Partner), r, 1e-5f, "own damage pays");
             t.Dispose();
+        }
+
+        [Test]
+        public void PartnerGetsExtraCreditForThreatsToThePlayer()
+        {
+            var ta = MakeArena(13);
+            var a = ta.Arena;
+            var p = a.Get<IPlayerInfo>().Body;
+            var f = a.Get<IVampireFactory>();
+            var near = f.SpawnVampire("raver_tank", p.Position + new Vector2(30f, 0f), VampireSpawnOptions.Default);
+            var far = f.SpawnVampire("raver_tank", p.Position + new Vector2(300f, 0f), VampireSpawnOptions.Default);
+            var t = new RewardTracker(a, AgentRole.Partner, null);
+            t.Collect();
+            var hit = new DamageInfo { Amount = 10f, Source = DamageSource.Partner };
+            a.Events.RaiseDamage(far, hit, 10f);
+            float rFar = t.Collect();
+            a.Events.RaiseDamage(near, hit, 10f);
+            float rNear = t.Collect();
+            Assert.AreEqual(rFar + 10f * RewardSpec.PartnerThreatDamage, rNear, 1e-5f, "hitting a vampire next to the player pays extra");
+            t.Dispose();
+        }
+
+        [Test]
+        public void PartnerSeesTheThreatsToThePlayer()
+        {
+            var ta = MakeArena(17);
+            var a = ta.Arena;
+            var p = a.Get<IPlayerInfo>().Body;
+            var partner = a.Roster.Of(EntityKind.Partner)[0];
+            var v = a.Get<IVampireFactory>().SpawnVampire("raver_tank", p.Position + new Vector2(-20f, 0f), VampireSpawnOptions.Default);
+            Run(ta, 25);   // past the spawn fade-in
+            v.Position = p.Position + new Vector2(-20f, 0f);
+            partner.Position = p.Position + new Vector2(200f, 0f);
+            var b = new ObservationBuilder(AgentRole.Partner);
+            var obs = b.Build(a, partner);
+            Assert.AreEqual(b.Size, b.Written);
+            int threat0 = MLContract.HeroCommon + 7;   // first threat slot: rel x, rel y, dist to player, LoS, present
+            Assert.AreEqual(1f, obs[threat0 + 4], "a vampire next to the player is reported");
+            Assert.Less(obs[threat0], 0f, "it is to the partner's left (x < 0)");
+            Assert.Less(obs[threat0 + 2], 0.1f, "and close to the player");
         }
 
         [Test]

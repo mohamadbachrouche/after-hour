@@ -29,6 +29,9 @@ namespace AfterHour.ML
         public const float PartnerKill = 0f;                  // any kill of the team (was 0.05: reward hacking)
         public const float PartnerOwnKill = 0.1f;             // kill made by the partner itself
         public const float PartnerDamageDealt = 0.003f;       // per hp the partner itself deals
+        // v4 (partner v6): extra credit for hurting / killing a vampire that is within MLContract.ThreatRadius of the player
+        public const float PartnerThreatDamage = 0.01f;       // per hp on a threat to the player (on top of PartnerDamageDealt)
+        public const float PartnerThreatKill = 0.2f;          // per threat killed (on top of PartnerOwnKill)
         // v3 (2026-12-20): partner v3 killed as much as the script but the player died more often (58 % vs 43 %),
         // so protecting the player weighs 3x / 2x more.
         public const float PartnerPlayerDamageTaken = -0.03f; // per hp the player loses (protect the player; v2: -0.01)
@@ -106,6 +109,7 @@ namespace AfterHour.ML
         int _waves, _wavesSeen;
         bool _partnerWasDown, _selfDead;
         int _pKills; float _pDmg;   // the partner's own kills / damage (PartnerSpawner)
+        float _threatDmg; int _threatKills;   // partner hits / kills on vampires near the player (events)
 
         /// <summary>
         /// Vampires in a team (MA-POCA group): the team terms (hero damage, wave cleared) go to the group
@@ -117,16 +121,32 @@ namespace AfterHour.ML
         {
             _arena = arena; _role = role; _self = self;
             arena.Events.WaveCleared += OnWave;
+            if (role == AgentRole.Partner) { arena.Events.DamageDealt += OnDamage; arena.Events.EntityKilled += OnKilled; }
             Rebase();
         }
 
-        public void Dispose() { if (_arena != null && _arena.Events != null) _arena.Events.WaveCleared -= OnWave; }
+        public void Dispose()
+        {
+            if (_arena == null || _arena.Events == null) return;
+            _arena.Events.WaveCleared -= OnWave;
+            _arena.Events.DamageDealt -= OnDamage; _arena.Events.EntityKilled -= OnKilled;
+        }
+
+        bool NearPlayer(SimEntity victim)
+        {
+            var p = _arena.Get<IPlayerInfo>()?.Body;
+            return p != null && victim is HostileBody && (victim.Position - p.Position).sqrMagnitude <= MLContract.ThreatRadius * MLContract.ThreatRadius;
+        }
+
+        void OnDamage(SimEntity victim, DamageInfo hit, float applied) { if (hit.Source == DamageSource.Partner && NearPlayer(victim)) _threatDmg += applied; }
+        void OnKilled(SimEntity victim, DamageInfo hit) { if (hit.Source == DamageSource.Partner && NearPlayer(victim)) _threatKills++; }
 
         void OnWave(int w) { _waves++; }
 
         void Rebase()
         {
             _run = _arena.Run;
+            _threatDmg = 0f; _threatKills = 0;
             _kills = _run.Kills; _elite = _run.EliteKills; _boss = _run.BossKills; _dmgTaken = _run.DamageTaken;
             _marks = _run.MarksEarned; _level = _run.Level; _dmgDealt = _run.DamageDealt;
             _wavesSeen = _waves;
@@ -167,6 +187,8 @@ namespace AfterHour.ML
                         sum += Mathf.Max(0f, spawner.DamageDealt - _pDmg) * RewardSpec.PartnerDamageDealt;
                         _pKills = spawner.Kills; _pDmg = spawner.DamageDealt;
                     }
+                    sum += _threatDmg * RewardSpec.PartnerThreatDamage + _threatKills * RewardSpec.PartnerThreatKill;
+                    _threatDmg = 0f; _threatKills = 0;
                     sum += dWaves * RewardSpec.PartnerWaveClear;
                     var pb = _self as PartnerBody;
                     bool down = pb != null && pb.IsDown;
