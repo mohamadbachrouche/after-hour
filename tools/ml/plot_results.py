@@ -12,7 +12,7 @@ RES = ROOT / "ml/results"
 OUT = ROOT / "docs/ml"
 OUT.mkdir(parents=True, exist_ok=True)
 INK, MUTED, GRID = "#1d1b24", "#6b6780", "#e7e3f0"
-COLORS = {"v1": "#b9b4c9", "v2": "#8f86b3", "v3": "#4b2fa0", "v4": "#e6359b", "v5": "#f2a541", "vamp": "#c0392b", "vamp2": "#7a1f1f"}
+COLORS = {"v1": "#b9b4c9", "v2": "#8f86b3", "v3": "#4b2fa0", "v4": "#e6359b", "v5": "#f2a541", "v6": "#1aa179", "v7": "#0b6e4f", "vamp": "#c0392b", "vamp2": "#7a1f1f"}
 
 
 def curve(files, key):
@@ -55,7 +55,9 @@ runs = [("v1", ["partner_main.out"], "v1: from scratch, paid any team kill"),
         ("v2", ["partner_v2.out"], "v2: from scratch, own kills (reward v2)"),
         ("v3", ["partner_v3.out", "partner_v3b.out"], "v3: copies the script first, then RL"),
         ("v4", ["partner_v4.out"], "v4: v3 + protect the player more (reward v3)"),
-        ("v5", ["partner_v5.out"], "v5: v4 + GAIL + slots per hero (worse than v4)")]
+        ("v5", ["partner_v5.out"], "v5: v4 + GAIL + slots per hero (worse than v4)"),
+        ("v6", ["partner_v6.out"], "v6: new inputs (threats to the player) + protection reward"),
+        ("v7", ["partner_v7.out"], "v7: v6 + stronger protection reward")]
 for key, files, label in runs:
     x, y = curve(files, "Mean Reward")
     if x:

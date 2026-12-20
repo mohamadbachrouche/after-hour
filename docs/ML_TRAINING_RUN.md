@@ -247,3 +247,22 @@ All partner versions (150 s evaluations unless noted):
   26.7 partner kills; AI partner v4 50 % ±3 / 25.1; AI vampires v2 88 % ±2; both AI 60 % ±3. Vampires v2 kept
   (trained under the current rules). Charts, ML_RESULTS, REPORT section 9 + PDF, ML_TODO updated; AI build rebuilt
   with partner v4 + vampires v2; committed and pushed.
+
+## Run 6 (night 2026-12-20/21): a partner that beats the script
+
+Why the partner failed so far: the scripted partner sees all vampires, knows which one threatens the player and checks
+walls; the network only saw the 6 vampires nearest to itself. v6 gets those inputs (+28: threats to the player, line of
+sight, crowding) and a protection reward (+0.01/hp, +0.2 per kill on vampires within 100 px of the player).
+**Goal: fewer player deaths than the script in the same build** (final evaluation: script 33 % ±2).
+
+| # | Step | Status |
+|---|---|---|
+| 21 | Demos of the script with the new inputs: `ml/demos/partner_v6` (8 files, 160 MB) | done 18:08 |
+| 22 | Partner v6: `AH_CONFIG=ml/config/partner_v6.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v6 > ml/results/partner_v6.out 2>&1 &` (BC 4 M, 20 M total) | running since 18:08 |
+| 23 | Evaluate v6: keep v4 (`ml/results/partner_v4/AfterHourPartner.onnx`); copy `ml/results/partner_v6/AfterHourPartner.onnx` into `Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v6.out` | open |
+| 24 | **Only if v6 does not beat the script:** round 2 = reward v5 in `RewardSpec` (PartnerThreatDamage 0.02, PartnerThreatKill 0.4, PartnerDown -1.0), tests, `tools/ml/build_training.sh`, `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v7 --init=partner_v6 > ml/results/partner_v7.out 2>&1 &`, then evaluate like 23 (`eval_v7.out`). | open |
+| 25 | Keep the best partner (v4 / v6 / v7) in `Assets/_Project/ML/Models/` (back to v4 if none is better), charts (`plot_results.py <eval>` with v6/v7 curves), ML_RESULTS, ML_CONTRACT (partner inputs), REPORT 9 + PDF, ML_TODO, AI build, tests, commit + push | open |
+
+### Run 6 log
+
+- 18:08 partner v6 started (~700 steps/s during behaviour cloning, faster after 4 M → ~22:40).
