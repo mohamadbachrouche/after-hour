@@ -108,6 +108,7 @@
     "toxicRy": 6.0,
     "toxicDamage": 4.0,
     "attackSlots": 4,
+    "partnerAttackSlots": 3,
     "slotWaitRadius": 70.0,
     "slotWaitBand": 24.0,
     "slotHysteresis": 12.0,

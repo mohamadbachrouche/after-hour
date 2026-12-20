@@ -48,12 +48,32 @@ namespace AfterHour.Tests
         public void OnlyTheSlotCountMayAttack()
         {
             var ta = Make(4);
+            var p = ta.Arena.Get<IPlayerInfo>().Body.Position;
+            foreach (var e in ta.Arena.Roster.Of(EntityKind.Partner)) e.Position = p + new Vector2(250f, 0f);   // partner elsewhere
             var crowd = Crowd(ta.Arena, "raver", 10);
             Run(ta, 30);   // past the spawn fade-in
             int holders = 0;
             foreach (var v in crowd) if (v.IsAlive && v.HasAttackSlot) holders++;
             Assert.LessOrEqual(holders, 4, "at most 4 melee vampires hold a slot");
             Assert.AreEqual(Mathf.Min(4, ta.Arena.Get<AttackSlots>().Holders), holders);
+        }
+
+        [Test]
+        public void ThePartnerHasItsOwnSlots()
+        {
+            var ta = Make(4);
+            var a = ta.Arena;
+            var partner = a.Roster.Of(EntityKind.Partner)[0];
+            var player = a.Get<IPlayerInfo>().Body;
+            partner.Position = player.Position + new Vector2(220f, 0f);   // fighting on its own, away from the player
+            var f = a.Get<IVampireFactory>();
+            var crowd = new List<VampireBody>();
+            for (int i = 0; i < 6; i++)
+                crowd.Add((VampireBody)f.SpawnVampire("raver_tank", partner.Position + new Vector2(Mathf.Cos(i), Mathf.Sin(i)) * 12f, VampireSpawnOptions.Default));
+            Run(ta, 20);
+            int holders = 0;
+            foreach (var v in crowd) if (v.IsAlive && v.HasAttackSlot) holders++;
+            Assert.AreEqual(a.Config.Enemies.partnerAttackSlots, holders, "vampires at the partner use the partner's slots, not the player's");
         }
 
         [Test]

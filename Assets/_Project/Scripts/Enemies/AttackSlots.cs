@@ -5,8 +5,9 @@ using AfterHour.Core;
 namespace AfterHour.Enemies
 {
     /// <summary>
-    /// Attack slots: only the <c>attackSlots</c> melee vampires closest to the player may attack at the same time;
-    /// the others wait on a ring around the player (<see cref="ScriptedVampireBrain"/>) and deal no contact damage
+    /// Attack slots, per hero: every melee vampire belongs to the hero it is closest to; around the player only the
+    /// <c>attackSlots</c> closest may attack at the same time, around each partner <c>partnerAttackSlots</c>. The others
+    /// wait (around the player on a ring, <see cref="ScriptedVampireBrain"/>) and deal no contact damage
     /// (<see cref="VampireBody"/>). Fixes "surrounded by eight vampires = dead in a second" in the late waves
     /// without making the waves emptier. Throwers (ranged) are not limited. A vampire that holds a slot keeps it
     /// while it stays within <c>slotHysteresis</c> px of a closer rival, so slots do not flicker.
@@ -25,32 +26,50 @@ namespace AfterHour.Enemies
         /// <summary>How many vampires hold a slot right now (tests, debugging).</summary>
         public int Holders { get; private set; }
 
+        readonly List<HeroBody> _heroes = new List<HeroBody>();
+        readonly List<int> _owner = new List<int>();
+
         public void SimTick(float dt)
         {
             var c = _a.Config.Enemies;
             var list = _a.Roster.Of(EntityKind.Vampire);
-            var hero = _a.Get<IPlayerInfo>()?.Body;
-            _melee.Clear(); _key.Clear();
+            _heroes.Clear();
+            var player = _a.Get<IPlayerInfo>()?.Body;
+            if (player != null) _heroes.Add(player);
+            var partners = _a.Roster.Of(EntityKind.Partner);
+            for (int i = 0; i < partners.Count; i++) if (partners[i] is HeroBody h && h.IsAlive) _heroes.Add(h);
+            _melee.Clear(); _key.Clear(); _owner.Clear();
             for (int i = 0; i < list.Count; i++)
             {
                 if (!(list[i] is VampireBody v)) continue;
-                bool limited = c.attackSlots > 0 && hero != null && v.Def != null && !v.Def.ranged && v.IsAlive && !v.Spawning;
+                bool limited = c.attackSlots > 0 && _heroes.Count > 0 && v.Def != null && !v.Def.ranged && v.IsAlive && !v.Spawning;
                 if (!limited) { v.HasAttackSlot = true; continue; }
-                float d = Vector2.Distance(v.Position, hero.ChasePoint);
-                if (v.HasAttackSlot) d -= c.slotHysteresis;   // holders keep their slot unless clearly overtaken
-                _melee.Add(v); _key.Add(d);
+                int owner = 0; float best = float.MaxValue;
+                for (int h = 0; h < _heroes.Count; h++)
+                {
+                    float dh = Vector2.Distance(v.Position, h == 0 && player != null ? player.ChasePoint : _heroes[h].Position);
+                    if (dh < best) { best = dh; owner = h; }
+                }
+                if (v.HasAttackSlot) best -= c.slotHysteresis;   // holders keep their slot unless clearly overtaken
+                _melee.Add(v); _key.Add(best); _owner.Add(owner);
             }
-            // pick the attackSlots smallest keys (stable: the earlier roster entry wins a tie)
-            int n = _melee.Count, slots = Mathf.Min(c.attackSlots, n);
+            int n = _melee.Count;
             for (int i = 0; i < n; i++) _melee[i].HasAttackSlot = false;
-            for (int s = 0; s < slots; s++)
+            int holders = 0;
+            for (int h = 0; h < _heroes.Count; h++)
             {
-                int best = -1;
-                for (int i = 0; i < n; i++)
-                    if (!_melee[i].HasAttackSlot && (best < 0 || _key[i] < _key[best])) best = i;
-                _melee[best].HasAttackSlot = true;
+                int slots = h == 0 && player != null ? c.attackSlots : c.partnerAttackSlots;
+                // pick this hero's `slots` smallest keys (stable: the earlier roster entry wins a tie)
+                for (int s2 = 0; s2 < slots; s2++)
+                {
+                    int bestI = -1;
+                    for (int i = 0; i < n; i++)
+                        if (_owner[i] == h && !_melee[i].HasAttackSlot && (bestI < 0 || _key[i] < _key[bestI])) bestI = i;
+                    if (bestI < 0) break;
+                    _melee[bestI].HasAttackSlot = true; holders++;
+                }
             }
-            Holders = slots;
+            Holders = holders;
         }
 
         [ArenaInstaller(21)]
