@@ -222,9 +222,13 @@ All partner versions (150 s evaluations unless noted):
 |---|---|---|
 | 17 | Partner v5 = v4 + GAIL (strength 0.05, script demos), mixed opponents, slots per hero: `AH_CONFIG=ml/config/partner_gail.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v5 --init=partner_v4 > ml/results/partner_v5.out 2>&1 &` (10 M) | running since 14:01 |
 | 18 | Evaluate v5: keep `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4) as `ml/results/partner_v4/AfterHourPartner.onnx`; copy v5 in, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v5.out`. Keep whichever of v4/v5 has fewer player deaths. | open |
-| 19 | Vampires v2 (attack slots on, against the best partner): `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &`, then copy `AfterHourVampire.onnx`, build, `evaluate.sh 400 > ml/results/eval_vamp_v2.out` | open |
+| 19 | Vampires v2 (attack slots on, against the best partner; **3 M steps**: the first team plateaued after ~1.5 M): `AH_INFER=partner AH_MAX_STEPS=3000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &`, then copy `AfterHourVampire.onnx`, build, `evaluate.sh 400 > ml/results/eval_vamp_v2.out` | open |
 | 20 | Charts (`plot_results.py`), ML_RESULTS, REPORT section 9 + PDF, ML_TODO, AI build rebuilt, tests, commit + push | open |
 
 ### Run 5 log
 
 - 14:01 partner v5 started from v4 (~1,250 steps/s → ~16:15). Meanwhile: slots per hero, AI build, play recording (committed).
+- 14:23 check: partner v5 1.82 M / 10 M, mean reward 1.315, running.
+- 14:53 check: partner v5 4.25 M / 10 M, mean reward 0.846, running.
+- 15:23 check: partner v5 6.89 M / 10 M, mean reward -0.239, running.
+- 15:30 plan change (Mohamad: the later rounds only oscillate): no more 'train longer' rounds; v5 finishes and is evaluated once, vampires v2 with 3 M steps instead of 8 M (they plateaued after ~1.5 M). Further gains need changes to observations / rewards / self-play.
