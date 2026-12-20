@@ -193,3 +193,16 @@ All partner versions (150 s evaluations unless noted):
 1. Weigh protecting the player higher: player damage -0.01 → -0.03 per HP, player death -2 → -4; continue v3 from 25 M.
 2. Train the partner against a mix of scripted and trained vampires (it already does better against trained ones).
 3. Keep some imitation during RL (GAIL with the demos) so it does not drift away from the script's positioning.
+
+## Run 4 (2026-12-20 day): partner v4 + polished results
+
+| # | Step | Status |
+|---|---|---|
+| 13 | Partner v4 = v3 fine-tuned with reward v3 (player damage -0.03/hp, player death -4) against scripted + trained vampires (half the arenas each): `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v4 --init=partner_v3 > ml/results/partner_v4.out 2>&1 &` (10 M) | running since 09:52 |
+| 14 | Evaluate v4: copy `ml/results/partner_v4/AfterHourPartner.onnx` to `Assets/_Project/ML/Models/` (keep v3 as `ml/results/partner_v3/AfterHourPartner.onnx`), `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v4.out` | open |
+| 15 | If v4 beats the script (fewer player deaths, kills at least ~25): vampires v2 against v4 (`AH_INFER=partner AH_MAX_STEPS=8000000 ... train.sh vampire vampire_v2`), evaluate. Otherwise keep the better partner model (v3 or v4) in the repo. | open |
+| 16 | Polish: `tools/ml/plot_results.py` charts, `docs/ML_RESULTS.md`, `ml/README.md`, REPORT section + PDF, ML_TODO; tests; commit + push | open |
+
+### Run 4 log
+
+- 09:52 partner v4 started from v3 (~1,750 steps/s → ~11:30).
