@@ -258,11 +258,24 @@ sight, crowding) and a protection reward (+0.01/hp, +0.2 per kill on vampires wi
 | # | Step | Status |
 |---|---|---|
 | 21 | Demos of the script with the new inputs: `ml/demos/partner_v6` (8 files, 160 MB) | done 18:08 |
-| 22 | Partner v6: `AH_CONFIG=ml/config/partner_v6.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v6 > ml/results/partner_v6.out 2>&1 &` (BC 4 M, 20 M total) | running since 18:08 |
-| 23 | Evaluate v6: keep v4 (`ml/results/partner_v4/AfterHourPartner.onnx`); copy `ml/results/partner_v6/AfterHourPartner.onnx` into `Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v6.out` | open |
-| 24 | **Only if v6 does not beat the script:** round 2 = reward v5 in `RewardSpec` (PartnerThreatDamage 0.02, PartnerThreatKill 0.4, PartnerDown -1.0), tests, `tools/ml/build_training.sh`, `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v7 --init=partner_v6 > ml/results/partner_v7.out 2>&1 &`, then evaluate like 23 (`eval_v7.out`). | open |
+| 22 | Partner v6: `AH_CONFIG=ml/config/partner_v6.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v6 > ml/results/partner_v6.out 2>&1 &` (BC 4 M, 20 M total) | done 22:25 (20 M) |
+| 23 | Evaluate v6: keep v4 (`ml/results/partner_v4/AfterHourPartner.onnx`); copy `ml/results/partner_v6/AfterHourPartner.onnx` into `Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v6.out` | done 22:53: v6 does **not** beat the script vs scripted vampires (50 % vs 33 %), but vs trained vampires 45 % (script 87 %, v4 60 %) |
+| 24 | running since 23:00, **changed:** against scripted vampires only (no AH_INFER), because that is the game where the partner must beat the script and v6 already handles the trained ones. **Only if v6 does not beat the script:** round 2 = reward v5 in `RewardSpec` (PartnerThreatDamage 0.02, PartnerThreatKill 0.4, PartnerDown -1.0), tests, `tools/ml/build_training.sh`, `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v7 --init=partner_v6 > ml/results/partner_v7.out 2>&1 &`, then evaluate like 23 (`eval_v7.out`). | open |
 | 25 | Keep the best partner (v4 / v6 / v7) in `Assets/_Project/ML/Models/` (back to v4 if none is better), charts (`plot_results.py <eval>` with v6/v7 curves), ML_RESULTS, ML_CONTRACT (partner inputs), REPORT 9 + PDF, ML_TODO, AI build, tests, commit + push | open |
 
 ### Run 6 log
 
 - 18:08 partner v6 started (~700 steps/s during behaviour cloning, faster after 4 M → ~22:40).
+- 18:24 check: partner v6 0.70 M / 20 M, mean reward -3.065, running.
+- 18:54 check: partner v6 2.11 M / 20 M, mean reward -3.003, running.
+- 19:24 check: partner v6 3.51 M / 20 M, mean reward 1.708, running.
+- 19:54 check: partner v6 5.89 M / 20 M, mean reward 0.538, running.
+- 20:24 check: partner v6 8.74 M / 20 M, mean reward 2.416, running.
+- 20:54 check: partner v6 11.55 M / 20 M, mean reward 5.380, running.
+- 21:24 check: partner v6 14.33 M / 20 M, mean reward 7.039, running.
+- 21:54 check: partner v6 17.15 M / 20 M, mean reward 5.937, running.
+- 22:24 check: partner v6 19.95 M / 20 M (2 M averages rising in every block: -2.9 → +5.3), finishing.
+- 22:26 partner v6 done; model in the app; evaluation running (step 23).
+- 22:53 evaluation v6 (`eval_20261220_2226`): scripted 33 % ±2 / 26.7 kills; v6 50 % ±3 / 20.8; trained vampires +
+  scripted partner 87 %; trained vampires + v6 **45 %** (v4: 60 %). Not better than the script in the default game →
+  round 2 (v7): reward v5 (threat damage 0.02, threat kill 0.4, partner down -1), from v6, 8 M, scripted vampires only.

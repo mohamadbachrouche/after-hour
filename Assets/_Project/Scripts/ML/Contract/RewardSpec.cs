@@ -29,13 +29,14 @@ namespace AfterHour.ML
         public const float PartnerKill = 0f;                  // any kill of the team (was 0.05: reward hacking)
         public const float PartnerOwnKill = 0.1f;             // kill made by the partner itself
         public const float PartnerDamageDealt = 0.003f;       // per hp the partner itself deals
-        // v4 (partner v6): extra credit for hurting / killing a vampire that is within MLContract.ThreatRadius of the player
-        public const float PartnerThreatDamage = 0.01f;       // per hp on a threat to the player (on top of PartnerDamageDealt)
-        public const float PartnerThreatKill = 0.2f;          // per threat killed (on top of PartnerOwnKill)
+        // v4 (partner v6): extra credit for hurting / killing a vampire that is within MLContract.ThreatRadius of the player;
+        // v5 (partner v7): doubled, and going down costs twice as much (v6 still let the player die more than the script)
+        public const float PartnerThreatDamage = 0.02f;       // per hp on a threat to the player (on top of PartnerDamageDealt; v4: 0.01)
+        public const float PartnerThreatKill = 0.4f;          // per threat killed (on top of PartnerOwnKill; v4: 0.2)
         // v3 (2026-12-20): partner v3 killed as much as the script but the player died more often (58 % vs 43 %),
         // so protecting the player weighs 3x / 2x more.
         public const float PartnerPlayerDamageTaken = -0.03f; // per hp the player loses (protect the player; v2: -0.01)
-        public const float PartnerDown = -0.5f;
+        public const float PartnerDown = -1f;                 // v4: -0.5
         public const float PartnerWaveClear = 0.5f, PartnerPlayerDeath = -4f, PartnerWin = 3f;   // player death v2: -2
         public const float PartnerNearBonus = 0.0002f;        // per decision while 40..180 px from the player, else the negative
         public const float PartnerNearMin = 40f, PartnerNearMax = 180f;
