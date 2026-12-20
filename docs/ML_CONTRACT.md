@@ -86,8 +86,8 @@ Indices 0-91 are identical to the player block (self = partner, "other hero" = p
 Actions: continuous 4 (move x, move y, aim x, aim y); discrete 1 branch of size 2 (fire). Decision period 5.
 
 Rewards (v2, 2026-12-19): own kill +0.1, own damage dealt +0.003/hp, team kill 0 (v1 paid +0.05 for any team kill and the
-partner learned to just stand near the player), player damage taken -0.01/hp (protect the player), partner downed -0.5, wave cleared +0.5,
-proximity to the player +0.0002 within 40..180 px else -0.0002 (v1: ±0.001). Terminal: player died -2, win +3.
+partner learned to just stand near the player), player damage taken -0.03/hp (protect the player; v2: -0.01), partner downed -0.5, wave cleared +0.5,
+proximity to the player +0.0002 within 40..180 px else -0.0002 (v1: ±0.001). Terminal: player died -4 (v2: -2), win +3.
 
 ## Vampire (`AfterHourVampire`, 45 floats)
 

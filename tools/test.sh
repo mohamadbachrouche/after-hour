@@ -2,6 +2,7 @@
 # Runs tests. Usage: tools/test.sh EditMode|PlayMode [filter]
 ROOT="${AH_PROJECT:-$(cd "$(dirname "$0")/.." && pwd)}"
 P=${1:-EditMode}; mkdir -p "$ROOT/TestResults"
+rm -f "$ROOT/TestResults/$P.xml"   # never report a stale result when the compile fails
 ARGS=(-runTests -testPlatform $P -testResults "$ROOT/TestResults/$P.xml")
 [ -n "$2" ] && ARGS+=(-testFilter "$2")
 "$ROOT/tools/unity.sh" test-$P "${ARGS[@]}"

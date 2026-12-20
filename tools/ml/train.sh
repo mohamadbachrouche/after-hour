@@ -5,7 +5,8 @@
 #   add --resume to continue a run, --check for a 20k-step test run in a temp folder (setup check, not training)
 # Env: AH_NUM_ENVS (game copies, default 3), AH_START_WAVES (default partner 1-30, vampire 8-30),
 #      AH_INFER (e.g. partner: a trained model from the MLModels asset plays that role), AH_MAX_STEPS (override),
-#      AH_CONFIG (another trainer config, e.g. ml/config/partner_bc.yaml).
+#      AH_CONFIG (another trainer config, e.g. ml/config/partner_bc.yaml), AH_INFER_SHARE (e.g. 0.5: inferred roles use
+#      their model in half of the arenas). Option --init=<run-id> starts from that run's weights.
 # Results: ml/results/<run-id>/ (git-ignored), TensorBoard: tensorboard --logdir ml/results
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -22,6 +23,7 @@ RUN="${ROLE}_$(date +%Y%m%d_%H%M)"; EXTRA=(); CHECK=0
 for a in "$@"; do
   case "$a" in
     --resume) EXTRA+=(--resume) ;;
+    --init=*) EXTRA+=(--initialize-from="${a#--init=}") ;;   # start from another run's weights
     --check) CHECK=1 ;;
     *) RUN="$a" ;;
   esac
@@ -35,6 +37,7 @@ if [ -n "$AH_MAX_STEPS" ] && [ $CHECK = 0 ]; then
 fi
 ENVARGS=(-afterhourTrain "$ROLE" -afterhourStartWaves "$WAVES")
 [ -n "$AH_INFER" ] && ENVARGS+=(-afterhourInfer "$AH_INFER")
+[ -n "$AH_INFER_SHARE" ] && ENVARGS+=(-afterhourInferShare "$AH_INFER_SHARE")
 if [ $CHECK = 1 ]; then
   TMP="$(mktemp -d)"; sed 's/max_steps: [0-9]*/max_steps: 20000/' "$CFG" > "$TMP/$ROLE.yaml"
   CFG="$TMP/$ROLE.yaml"; RESULTS="$TMP/results"; RUN="check_$ROLE"; EXTRA+=(--force)

@@ -46,7 +46,11 @@ namespace AfterHour.ML
             Arena = GetComponent<Arena>();
             Config = GetComponent<TrainingConfig>();
             if (Config == null) Config = gameObject.AddComponent<TrainingConfig>();
-            if (Application.isPlaying && !Application.isEditor) Config.ApplyCommandLine(Environment.GetCommandLineArgs());   // training app switches
+            if (Application.isPlaying && !Application.isEditor && Config.ApplyCommandLine(Environment.GetCommandLineArgs()))   // training app switches
+            {
+                var all = FindArenaIndex(out int count);
+                Config.ApplyInferShare(all, count);
+            }
             var cfg = ConfigAsset != null ? ConfigAsset.Build() : GameConfig.Defaults();
             int seed = Seed != 0 ? Seed : Mathf.Abs(name.GetHashCode()) % 100000 + 1;
             Arena.Initialise(cfg, seed);
@@ -61,6 +65,22 @@ namespace AfterHour.ML
         }
 
         void OnWaveCleared(int w) { _wavesThisEpisode++; }
+
+        /// <summary>This arena's position among its sibling training arenas (scene order), for InferShare.</summary>
+        int FindArenaIndex(out int count)
+        {
+            var parent = transform.parent;
+            if (parent == null) { count = 1; return 0; }
+            int idx = 0; count = 0;
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                var c = parent.GetChild(i);
+                if (c.GetComponent<TrainingArena>() == null) continue;
+                if (c == transform) idx = count;
+                count++;
+            }
+            return idx;
+        }
 
         void StartRun()
         {

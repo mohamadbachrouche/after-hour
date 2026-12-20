@@ -29,9 +29,11 @@ namespace AfterHour.ML
         public const float PartnerKill = 0f;                  // any kill of the team (was 0.05: reward hacking)
         public const float PartnerOwnKill = 0.1f;             // kill made by the partner itself
         public const float PartnerDamageDealt = 0.003f;       // per hp the partner itself deals
-        public const float PartnerPlayerDamageTaken = -0.01f; // per hp the player loses (protect the player)
+        // v3 (2026-12-20): partner v3 killed as much as the script but the player died more often (58 % vs 43 %),
+        // so protecting the player weighs 3x / 2x more.
+        public const float PartnerPlayerDamageTaken = -0.03f; // per hp the player loses (protect the player; v2: -0.01)
         public const float PartnerDown = -0.5f;
-        public const float PartnerWaveClear = 0.5f, PartnerPlayerDeath = -2f, PartnerWin = 3f;
+        public const float PartnerWaveClear = 0.5f, PartnerPlayerDeath = -4f, PartnerWin = 3f;   // player death v2: -2
         public const float PartnerNearBonus = 0.0002f;        // per decision while 40..180 px from the player, else the negative
         public const float PartnerNearMin = 40f, PartnerNearMax = 180f;
         // ---- vampire

@@ -278,6 +278,12 @@ namespace AfterHour.Tests
             cfg.ApplyCommandLine(new[] { "app", "-afterhourTrain", "vampire", "-afterhourInfer", "partner" });
             Assert.IsTrue(cfg.MlPartner, "the inferred role becomes an ML agent"); Assert.IsTrue(cfg.UseModelFor(AgentRole.Partner));
             Assert.IsFalse(cfg.UseModelFor(AgentRole.Vampire));
+            cfg.ApplyCommandLine(new[] { "app", "-afterhourTrain", "partner", "-afterhourInfer", "vampire", "-afterhourInferShare", "0.5" });
+            cfg.ApplyInferShare(1, 8);
+            Assert.IsTrue(cfg.MlVampires, "arenas in the share keep the trained vampires");
+            cfg.ApplyInferShare(6, 8);
+            Assert.IsFalse(cfg.MlVampires, "the rest play the vampires scripted");
+            Assert.IsTrue(cfg.MlPartner, "the trained role is never switched off");
             var rng = new SimRandom(42);
             for (int i = 0; i < 200; i++)
             {

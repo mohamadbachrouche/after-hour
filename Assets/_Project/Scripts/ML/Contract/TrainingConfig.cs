@@ -30,6 +30,8 @@ namespace AfterHour.ML
         public int StartWaveMin = 1, StartWaveMax = 1;
         [Tooltip("Write one log line per episode (evaluation runs).")]
         public bool LogEpisodes;
+        [Tooltip("Share of the arenas in which the -afterhourInfer roles use their model (the others play those roles scripted). 1 = all.")]
+        public float InferShare = 1f;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
         public string RecordDemosDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
@@ -43,6 +45,8 @@ namespace AfterHour.ML
         /// <c>-afterhourInfer partner</c> lets a trained model (MLModels asset) play that role while another role
         /// trains; with <c>-afterhourTrain</c> given, models are only used for the roles named in <c>-afterhourInfer</c>.
         /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
+        /// <c>-afterhourInferShare 0.5</c>: the inferred roles use their model in only that share of the arenas (the rest stay
+        /// scripted), e.g. a partner practising against both scripted and trained vampires.
         /// Demonstrations: <c>-afterhourRecordDemos dir</c> records the scripted brain of the -afterhourTrain roles (run
         /// without a trainer) for behaviour cloning; <c>-afterhourQuitAfter s</c> quits cleanly so the files are closed.
         /// Without these arguments nothing changes. Returns true if any switch was found.
@@ -55,6 +59,7 @@ namespace AfterHour.ML
             if (train != null)
             {
                 var roles = train.ToLowerInvariant().Split(new[] { ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
+                _trainRoles = roles;
                 UseMl = true;
                 MlPartner = Array.IndexOf(roles, "partner") >= 0;
                 MlVampires = Array.IndexOf(roles, "vampire") >= 0 || Array.IndexOf(roles, "vampires") >= 0;
@@ -89,6 +94,8 @@ namespace AfterHour.ML
             if (int.TryParse(Arg(args, "-afterhourEpisodeWaves"), out int ew) && ew > 0) { EpisodeWaves = ew; any = true; }
             if (int.TryParse(Arg(args, "-afterhourMaxVampireAgents"), out int mv) && mv > 0) { MaxVampireAgents = mv; any = true; }
             if (Array.IndexOf(args, "-afterhourLogEpisodes") >= 0) { LogEpisodes = true; any = true; }
+            if (float.TryParse(Arg(args, "-afterhourInferShare"), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float share)) { InferShare = Mathf.Clamp01(share); any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,
@@ -100,6 +107,22 @@ namespace AfterHour.ML
         }
 
         string[] _inferRoles;   // null = no command line: every role with a model plays it
+
+        /// <summary>
+        /// Applies <see cref="InferShare"/> for arena number <paramref name="index"/> of <paramref name="count"/>: arenas past the
+        /// share play the inferred (not trained) roles scripted. Call after <see cref="ApplyCommandLine"/>, before install.
+        /// </summary>
+        public void ApplyInferShare(int index, int count)
+        {
+            if (_inferRoles == null || _inferRoles.Length == 0 || InferShare >= 1f || count <= 0) return;
+            if (index < Mathf.RoundToInt(InferShare * count)) return;
+            if (Has(_inferRoles, AgentRole.Partner) && !Has(_trainRoles, AgentRole.Partner)) MlPartner = false;
+            if (Has(_inferRoles, AgentRole.Vampire) && !Has(_trainRoles, AgentRole.Vampire)) MlVampires = false;
+            if (Has(_inferRoles, AgentRole.Player) && !Has(_trainRoles, AgentRole.Player)) MlPlayer = false;
+            if (Has(_inferRoles, AgentRole.Boss) && !Has(_trainRoles, AgentRole.Boss)) MlBoss = false;
+        }
+
+        string[] _trainRoles = new string[0];
 
         /// <summary>May the trained model of this role play it? (Never for a role that is being trained.)</summary>
         public bool UseModelFor(AgentRole role) => _inferRoles == null || Has(_inferRoles, role);
