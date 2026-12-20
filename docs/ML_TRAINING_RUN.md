@@ -123,9 +123,9 @@ Partner v1/v2 learned from scratch and stayed far below the script. v3 first cop
 | 8 | Demo recording (`-afterhourRecordDemos`, `tools/ml/record_demos.sh partner 180`): 8 files, 127 MB in `ml/demos/partner` (git-ignored). Replayed script plays like the real one (27.2 partner kills / episode vs 26.7) | done 23:55 |
 | 9 | Partner v3: `AH_CONFIG=ml/config/partner_bc.yaml nohup tools/ml/train.sh partner partner_v3 > ml/results/partner_v3.out 2>&1 &` (15 M steps, ~900 steps/s) | done 03:02 (15 M steps, reward → ~7) |
 | 10 | When 9 is done: `cp ml/results/partner_v3/AfterHourPartner.onnx Assets/_Project/ML/Models/`, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 150 > ml/results/eval_v3.out`, results below | done 03:13: v3 does **not** beat the script (21.3 vs 26.3 kills, 61 % vs 40 % deaths) |
-| 10b | v3 still rising (+7 at 15 M): continue it to 25 M: `AH_CONFIG=ml/config/partner_bc.yaml AH_MAX_STEPS=25000000 nohup tools/ml/train.sh partner partner_v3 --resume > ml/results/partner_v3b.out 2>&1 &`, then step 10 again (copy, build, `evaluate.sh 150 > ml/results/eval_v3b.out`) | running since 03:16 |
-| 11 | **Only if v3 (after 10b) beats the scripted partner** (more partner kills and fewer player deaths than `scripted`): vampires v2 against it: `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &` (~2.2 h), then copy `AfterHourVampire.onnx`, build, `evaluate.sh 150`. If v3 does not beat it: skip, write why. | open |
-| 12 | Results + morning summary below, `docs/ML_TODO.md`, commit (models only if better) + push | open |
+| 10b | v3 still rising (+7 at 15 M): continue it to 25 M: `AH_CONFIG=ml/config/partner_bc.yaml AH_MAX_STEPS=25000000 nohup tools/ml/train.sh partner partner_v3 --resume > ml/results/partner_v3b.out 2>&1 &`, then step 10 again (copy, build, `evaluate.sh 150 > ml/results/eval_v3b.out`) | done ~04:40 (25 M steps) |
+| 11 | skipped 05:26: v3 does not beat the script (see below). **Only if v3 (after 10b) beats the scripted partner** (more partner kills and fewer player deaths than `scripted`): vampires v2 against it: `AH_INFER=partner AH_MAX_STEPS=8000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &` (~2.2 h), then copy `AfterHourVampire.onnx`, build, `evaluate.sh 150`. If v3 does not beat it: skip, write why. | open |
+| 12 | Results + morning summary below, `docs/ML_TODO.md`, commit (models only if better) + push | done 05:30 |
 
 Note: the first v3 start ran at ~450 steps/s because behaviour cloning used the whole demo buffer on every update
 (`samples_per_update` default 0); now 8192 samples per update, ~900 steps/s.
@@ -143,3 +143,53 @@ Note: the first v3 start ran at ~450 steps/s because behaviour cloning used the 
 - 03:13 evaluation v3: scripted 40 % deaths / 26.3 partner kills; v3 61 % / 21.3 (v2: 66 % / 6.1); trained vampires +
   scripted partner 91 %, + v3 partner 61 % (v3 protects better than the script against the trained vampires).
   v3 does not beat the script → step 11 skipped for now; continuing v3 to 25 M (step 10b).
+- 03:28 check: partner v3 (10b) 16.56 M / 25 M, mean reward 5.723, running.
+- 03:58 check: partner v3 (10b) 19.81 M / 25 M, mean reward 8.231, running.
+- 04:28 check: partner v3 (10b) running.
+- 04:40 partner v3 at 25 M done, model in the app; evaluation running (step 10 again).
+- 04:58 check: evaluation of v3 (25 M) running.
+- 04:59 evaluation v3 at 25 M (150 s per setup): scripted 41 % deaths / 108.5 damage / 26.7 partner kills;
+  v3 47 % / 109.3 / **27.2** (team kills 162 vs 130). About level with the script, not clearly better (the 6 points
+  of deaths are within the noise of ~110 episodes). Longer evaluation (400 s per setup) to decide step 11.
+- 05:26 long evaluation (400 s per setup, ~300-460 episodes each): v3 does not beat the script → step 11 skipped.
+- 05:30 results + summary written, committed and pushed; check loop stopped.
+
+### Run 3 results: partner v3 (behaviour cloning from the script, then RL, 25 M steps)
+
+Long evaluation `tools/ml/evaluate.sh 400` (start waves 8-30, bot player, ± = one standard error):
+
+| Setup | Episodes | Player deaths | Damage taken / episode | Partner kills / episode |
+|---|---|---|---|---|
+| Scripted (baseline) | 464 | 43 % ±2 | 109.5 | 25.7 |
+| Partner v3 (25 M) | 322 | 58 % ±3 | 121.7 | 25.0 |
+| Trained vampires | 409 | 89 % ±2 | 134.8 | 14.8 |
+| Both trained | 296 | 66 % ±3 | 122.7 | 16.4 |
+
+Player deaths by start wave (scripted vs v3 partner): waves 8-15 14 % vs 24 %, 16-23 55 % vs 65 %, 24-30 65 % vs 83 %.
+
+All partner versions (150 s evaluations unless noted):
+
+| Partner | How | Partner kills / episode | Player deaths |
+|---|---|---|---|
+| Scripted | - | 26.7 | 41 % |
+| v1 | RL from scratch, reward paid any team kill | 3.4 | 74 % |
+| v2 | RL from scratch, own kills / damage (5 M) | 6.1 | 66 % |
+| v3 at 15 M | copy the script, then RL | 21.3 | 61 % |
+| v3 at 25 M | same, 10 M more | 27.2 (long eval: 25.0) | 47 % (long eval: 58 %) |
+
+## Morning summary (2026-12-20)
+
+- **Vampire team (MA-POCA): works.** With trained vampires the bot player dies in ~89 % of episodes instead of ~43 %,
+  in about half the time. Model: `Assets/_Project/ML/Models/AfterHourVampire.onnx` (trained against partner v1).
+- **Partner: much better, not yet better than the script.** Copying the script first (behaviour cloning) was the
+  big step: kills 6 → 25-27 per episode. But the player still dies more often with it (58 % vs 43 %): it kills as
+  much as the script but protects the player less. Model in the repo: v3 at 25 M (the best so far).
+- **Against the trained vampires, v3 helps more than the script** (66 % vs 89 % player deaths), so it is not useless:
+  it handles smarter vampires better.
+- Not done (on purpose): retraining the vampires against v3, because v3 is not better than the script.
+- ML is still off in the game; the game plays with the scripted brains.
+
+### Ideas for the next partner round
+1. Weigh protecting the player higher: player damage -0.01 → -0.03 per HP, player death -2 → -4; continue v3 from 25 M.
+2. Train the partner against a mix of scripted and trained vampires (it already does better against trained ones).
+3. Keep some imitation during RL (GAIL with the demos) so it does not drift away from the script's positioning.
