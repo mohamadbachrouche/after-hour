@@ -1,104 +1,116 @@
 # After Hour – ML results (December 2026)
 
-The vampires and the AI partner were trained with reinforcement learning (Unity ML-Agents) on a MacBook Air M3.
-This page sums up what was trained, how well it plays, and what comes next. Commands and setup: `ml/README.md`.
-Every run in detail: `docs/ML_TRAINING_RUN.md`. **The game itself still plays with the scripted brains**; the
-trained models live in `Assets/_Project/ML/Models/` and are only used by the training app.
+The vampires and the AI partner were trained with reinforcement learning (Unity ML-Agents) on a MacBook Air M3,
+about 68 M steps in total (66 M in the main runs). This page sums up what was trained, how well it plays and what we learned. Commands and
+setup: `ml/README.md`. Every run in detail: `docs/ML_TRAINING_RUN.md`.
+
+**The normal game still plays with the scripted brains.** The trained models are in `Assets/_Project/ML/Models/` and
+can be switched on in the **AI build** of the game (`tools/ml/build_game_ai.sh`, `docs/PLAYING.md` E): settings
+"AI vampires (trained)", "AI partner (trained)" and "Record my play".
 
 ## In one minute
 
-| | Result |
+| | Result (final evaluation, current rules with attack slots per hero) |
 |---|---|
-| **Vampire team** (MA-POCA, 8 M steps, 2 h 15) | **Works.** With trained vampires the player dies in **89 %** of the episodes instead of **43 %**, in about half the time. |
-| **AI partner** (best: v4, 35 M steps in total) | **As good as the script, not better yet.** Kills a bit more (27.9 vs 25.7 per episode), player deaths 47 % vs 43 % (within the measuring noise). Against the trained vampires it protects the player **much better** than the script (64 % vs 89 % player deaths). |
-| Training time on the laptop | Partner ~45 min per 5 M steps, vampire team ~2 h 15 per 8 M steps. |
+| **AI vampires** (team v2, MA-POCA) | **Much stronger than the script:** the player dies in **88 %** of the episodes instead of **33 %**. Too strong for normal play; good as a "hard" option. |
+| **AI partner** (v4) | **Close to the script, not better:** about as many kills (25.1 vs 26.7 per episode), but the player dies more often (**50 %** vs **33 %**). The scripted partner stays the default. |
+| What made the difference | Changing **how** we train (reward, copying the script first, team training, starting at later waves) – not training longer. From v4 on, more steps only made the curves oscillate. |
 
 ![Player deaths and partner kills per setup](ml/evaluation.png)
 
 ## How it is measured
 
-`tools/ml/evaluate.sh 400` runs the training app without a trainer in four setups (scripted, trained partner,
-trained vampires, both trained). Each setup plays 8 arenas for ~7 minutes at 20x speed, about 300–460 episodes;
-every episode starts at a random wave from 8 to 30 with a matching build and lasts up to 3 waves. The player is
-the bot (`BotPlayerBrain`). Measured per episode: did the player die, damage the player took, partner kills.
-With ~300–460 episodes a player-death share is accurate to about ±2–3 points (one standard error).
+`tools/ml/evaluate.sh 400` runs the training app without a trainer in four setups (scripted, AI partner, AI vampires,
+both AI). Each setup plays 8 arenas for ~7 minutes at 20x speed (300–400 episodes); every episode starts at a random
+wave from 8 to 30 with a matching build and lasts up to 3 waves. The player is the bot (`BotPlayerBrain`). Measured
+per episode: did the player die, damage the player took, partner kills. With 300–400 episodes a death share is
+accurate to about ±2–3 points (one standard error).
+
+Final evaluation (`ml/results/eval_20261220_1720`, partner v4, vampires v2, attack slots per hero on):
+
+| Setup | Episodes | Player dies | waves 8-15 | 16-23 | 24-30 | Damage taken / ep. | Partner kills / ep. |
+|---|---|---|---|---|---|---|---|
+| Scripted (today's game) | 412 | **33 % ±2** | 6 % | 41 % | 48 % | 103.6 | 26.7 |
+| AI partner (v4) | 316 | 50 % ±3 | 21 % | 61 % | 74 % | 111.5 | 25.1 |
+| AI vampires (v2) | 402 | **88 % ±2** | 85 % | 91 % | 87 % | 134.1 | 16.7 |
+| Both AI | 300 | 60 % ±3 | 49 % | 62 % | 70 % | 122.5 | 19.8 |
 
 ## The vampire team
 
-All vampires of an arena form one team (`SimpleMultiAgentGroup`) and train with MA-POCA: they share a team
-reward (player hurt +, player killed +1, wave survived by the player −), each vampire also gets a small reward
-for closing in and a penalty for dying. They learned the teamwork early (the shared reward rose in the first
-~1 M steps and then stayed flat), and it shows in the game:
+All vampires of an arena form one team (`SimpleMultiAgentGroup`) and train with MA-POCA: a shared team reward
+(player hurt +, player killed +1, a wave the player survives −) plus small personal terms (closing in +, dying −).
 
-| | Player dies | Damage taken / episode | Episode length |
-|---|---|---|---|
-| Scripted vampires | 43 % | 109.5 | 134 s |
-| **Trained vampires** | **89 %** | 133.1 | **~75 s** |
+| Team | Trained | Player dies (scripted partner) |
+|---|---|---|
+| Scripted vampires | – | 33–44 % (depending on the attack-slot rules) |
+| Team v1 | 8 M steps, no attack slots, against partner v1 | 89 % |
+| **Team v2** | 3 M steps, **attack slots on**, against partner v4 | **88 %** |
 
-The current model was trained against partner v1 (the weak one) and **before the attack slots** existed
-(`docs/balance_probe.md`): with slots on it would have to be retrained. Retraining it against a strong partner is the
-obvious next step once a partner beats the script.
+Both teams learned their teamwork in the first ~1.5 M steps; after that the team reward stayed flat (see the chart
+below). Even with attack slots (only 4 vampires may hit the player at once) the trained team kills the player in
+almost 9 of 10 episodes, in ~90 s instead of ~145 s. In the game this is a "hard mode", not a default.
 
 ## The AI partner, version by version
 
 ![Learning curves](ml/learning_curves.png)
 
-| Version | How it was trained | Partner kills / episode | Player dies |
+| Version | How it was trained | Partner kills / ep. | Player dies |
 |---|---|---|---|
-| Script (today's game) | — | 25.7 | **43 %** |
+| Script | – | 25.7–26.7 | 33–43 %\* |
 | v1 | RL from scratch (5 M), paid for **any** kill of the team | 3.4 | 74 % |
 | v2 | RL from scratch (5 M), paid for its **own** kills and damage | 6.1 | 66 % |
 | v3 | **copies the script first** (behaviour cloning on recorded demos), then RL (25 M) | 25.0 | 58 % |
-| **v4** | v3 + 10 M more, **protecting the player weighs 3x more**, half the time against trained vampires | **27.9** | **47 %** |
+| **v4** | v3 + 10 M, **protecting the player weighs 3x more**, half the time against trained vampires | **27.9** | **47 %** |
+| v5 | v4 + 10 M with a small imitation reward (GAIL) and attack slots per hero | 13.9 | 48 % |
+
+\* The script's own result depends on the rules: 43 % without attack slots, 33–36 % with slots per hero. Versions
+v1–v4 were measured without slots, v5 and the final table with slots per hero. In the same build v4 scored 41–50 %
+against the script's 33–36 %.
 
 What each step taught us:
 
-- **v1 – reward hacking.** It was paid for every team kill (the player makes ~130 per episode) and for standing
-  near the player, so it learned to stand next to the player and do nothing. Lesson: pay what the agent itself does.
-- **v2 – from scratch is too slow.** With the fixed reward it learned to fight, but far too slowly to catch up
-  with the script in 5 M steps.
-- **v3 – copying first is the big step.** Starting from the recorded script (behaviour cloning) jumped the kills
-  from 6 to the script's level. But it protected the player less than the script.
-- **v4 – protecting the player.** Higher penalties for player damage and death, and practice against trained
-  vampires too: player deaths dropped from 58 % to 47 %, close to the script, with slightly more kills.
+- **v1 – reward hacking.** Paid for every team kill and for standing near the player, it learned to stand next to
+  the player and do nothing. Pay what the agent itself does.
+- **v2 – from scratch is too slow.** It learned to fight, but far too slowly to catch up with the script.
+- **v3 – copying first is the big step.** Behaviour cloning on recorded script play lifted kills from 6 to 25.
+- **v4 – reward shaping matters more than steps.** Weighting the player's damage and death higher cut player
+  deaths from 58 % to 47 %.
+- **v5 – more steps stopped helping.** Another 10 M steps with GAIL made it worse; the curves only oscillated.
 
-Player deaths by start wave (long evaluations):
+## Game rules changed on the way: attack slots
 
-| Start wave | Script | v3 | v4 |
-|---|---|---|---|
-| 8–15 | 14 % | 24 % | 22 % |
-| 16–23 | 55 % | 65 % | 55 % |
-| 24–30 | 65 % | 83 % | 69 % |
-
-v4 is as good as the script from wave 16 on; it still loses a few more players in the early waves.
+In the late waves the player was walled in by vampires and died within seconds. Now at most 4 melee vampires may
+attack the player at once (3 per partner); the rest circle on a ring and wait. With the bot, player deaths fell from
+44 % to 28–36 %, late waves from 66 % to 38–48 % (`docs/balance_probe.md`, ASSUMPTIONS A27).
 
 ## What made training work (and what broke it)
 
-- **Start episodes at later waves.** From wave 1 the bot player was almost never hit, so the vampires got no
-  reward at all. Episodes now start at a random wave (vampires 8–30, partner 1–30).
-- **Team training (MA-POCA) for the vampires**, a shared team reward counted once per team.
-- **Behaviour cloning from the script** for the partner (recorded with `tools/ml/record_demos.sh`).
-- Bugs found on the way: two classes in files with other names (Unity saved them as missing scripts), the
-  `DecisionRequester` added before the agent (an empty agent took every decision), behaviour cloning reading the
-  whole demo buffer on every update (5x slower). All fixed; see `ml/README.md` → Pitfalls.
+- **Start episodes at later waves.** From wave 1 the bot was almost never hit, so the vampires got no reward at all.
+- **Team training (MA-POCA)** with a shared team reward counted once per team.
+- **Behaviour cloning from the script** for the partner (`tools/ml/record_demos.sh`).
+- **Change the method, not the length:** every real improvement came from a change of reward or method; longer
+  runs of the same setup oscillated.
+- Bugs found on the way (all fixed, `ml/README.md` → Pitfalls): classes in files with other names (saved as missing
+  scripts), the `DecisionRequester` added before the agent, behaviour cloning reading the whole demo buffer on every
+  update, a test script that could report a stale pass.
 
-## Next steps
+## Next steps (`docs/ML_TODO.md`)
 
-1. **Partner v5:** v4 is at the script's level; to beat it, train longer against a mix of opponents and keep
-   some imitation (GAIL) so it does not lose the script's good positioning in the early waves.
-2. **Vampires v2:** retrain the team against the best partner (v4 already protects better than the script against
-   trained vampires, so the vampires have to get smarter).
-3. **In the game:** an optional "AI vampires" / "AI partner" setting that loads the models, once they are
-   clearly better (needs the `AFTERHOUR_ML` define in the game build).
-4. **Per-player logs** (Philipp, Mohamad, Khan) for testing the models against real play styles (`docs/ML_TODO.md`).
+1. **A partner that beats the script** needs a different setup, not more steps: give it better information (e.g. how
+   close the nearest vampires are to the player, the player's HP trend), a reward for staying between the player and
+   the crowd, or train it together with the vampires (self-play).
+2. **Tune the AI vampires as a difficulty option** instead of retraining weaker: mix trained and scripted vampires
+   (`-afterhourInferShare` exists for training), or let them decide less often.
+3. **Use the recordings:** collect "Record my play" files from Philipp, Mohamad and Khan (one folder each) and test
+   the models against each real play style.
 
 ## Files
 
 | What | Where |
 |---|---|
-| Trained models | `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4), `AfterHourVampire.onnx` |
-| Trainer configs | `ml/config/vampire.yaml` (MA-POCA), `partner.yaml`, `partner_bc.yaml` (v3), `partner_finetune.yaml` (v4) |
-| Scripts | `tools/ml/` (setup, build, train, record demos, evaluate, plot) |
+| Models (current) | `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4), `AfterHourVampire.onnx` (team v2) |
+| Trainer configs | `ml/config/vampire.yaml` (MA-POCA), `partner.yaml`, `partner_bc.yaml` (v3), `partner_finetune.yaml` (v4), `partner_gail.yaml` (v5) |
+| Scripts | `tools/ml/` (setup, build, train, record demos, evaluate, plot, attack-slot probe, AI game build) |
 | Rewards / observations | `docs/ML_CONTRACT.md`, `Assets/_Project/Scripts/ML/Contract/RewardSpec.cs` |
-| Speed | `docs/ML_BENCHMARK.md` |
+| Speed / balance | `docs/ML_BENCHMARK.md`, `docs/balance_probe.md` |
 | Run log | `docs/ML_TRAINING_RUN.md` |

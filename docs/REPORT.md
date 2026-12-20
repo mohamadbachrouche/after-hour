@@ -278,7 +278,7 @@ Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (r
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **150 / 150 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
+| EditMode | **154 / 154 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
 | PlayMode | **28 / 28 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
@@ -391,23 +391,29 @@ The result is `Builds/Mac/AfterHour.app` inside that checkout. Its own documenta
 
 Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in `tools/original/`, not by the game. No third-party models, fonts or audio libraries are in `main`.
 
-## 9. Machine learning: first results (December 2026)
+## 9. Machine learning (December 2026)
 
-The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (the game stays in Unity, a
-Python trainer drives a headless training build). Full write-up with charts: **`docs/ML_RESULTS.md`**; commands:
-`ml/README.md`. **The game still plays with the scripted brains**: the models are only used by the training app.
+The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~68 M steps; the game stays in
+Unity, a Python trainer drives a headless training build). Full write-up with charts: **`docs/ML_RESULTS.md`**;
+commands: `ml/README.md`. **The normal game still plays with the scripted brains**; the **AI build**
+(`tools/ml/build_game_ai.sh`) adds the settings "AI vampires (trained)", "AI partner (trained)" and "Record my play"
+(profiles Philipp / Mohamad / Khan).
 
-| | Result |
+| | Result (final evaluation with attack slots per hero, bot player, start waves 8–30) |
 |---|---|
-| **Vampire team** (MA-POCA, 8 M steps, 2 h 15) | Works: with trained vampires the bot player dies in **89 %** of the episodes instead of **43 %**, twice as fast. |
-| **AI partner** (best: v4) | As good as the script, not better yet: 27.9 kills per episode (script 25.7), player deaths 47 % (script 43 %, within the noise). Against the trained vampires it protects the player much better (64 % vs 89 % deaths). |
+| **AI vampires** (team v2, MA-POCA) | Player dies in **88 %** of the episodes instead of **33 %** with scripted vampires: too strong for normal play, a "hard" option. |
+| **AI partner** (v4) | About as many kills as the script (25.1 vs 26.7 per episode), but the player dies more often (50 % vs 33 %): the scripted partner stays. |
 
 ![Player deaths and partner kills per setup](ml/evaluation.png)
 
-What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training
-for the vampires, and letting the partner copy the scripted partner first (behaviour cloning) before RL; paying the
-partner for team kills made it stand still (reward hacking). Next: a partner that beats the script, then retrain the
-vampires against it, then an optional "AI vampires / AI partner" setting in the game.
+What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training for
+the vampires, letting the partner copy the scripted partner first (behaviour cloning), and rewarding what an agent
+itself does (paying the partner for team kills made it stand still). From partner v4 on, longer training only made
+the curves oscillate: further gains need a different setup, not more steps.
+
+**Attack slots** (new rule, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner),
+the rest circle and wait. Bot player deaths fell from 44 % to 28–36 %, in waves 24–30 from 66 % to 38–48 %
+(`docs/balance_probe.md`).
 
 ## Appendix: reproducing this report
 

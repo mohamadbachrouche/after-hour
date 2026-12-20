@@ -220,10 +220,10 @@ All partner versions (150 s evaluations unless noted):
 
 | # | Step | Status |
 |---|---|---|
-| 17 | Partner v5 = v4 + GAIL (strength 0.05, script demos), mixed opponents, slots per hero: `AH_CONFIG=ml/config/partner_gail.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v5 --init=partner_v4 > ml/results/partner_v5.out 2>&1 &` (10 M) | running since 14:01 |
-| 18 | Evaluate v5: keep `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4) as `ml/results/partner_v4/AfterHourPartner.onnx`; copy v5 in, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v5.out`. Keep whichever of v4/v5 has fewer player deaths. | open |
-| 19 | Vampires v2 (attack slots on, against the best partner; **3 M steps**: the first team plateaued after ~1.5 M): `AH_INFER=partner AH_MAX_STEPS=3000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &`, then copy `AfterHourVampire.onnx`, build, `evaluate.sh 400 > ml/results/eval_vamp_v2.out` | open |
-| 20 | Charts (`plot_results.py`), ML_RESULTS, REPORT section 9 + PDF, ML_TODO, AI build rebuilt, tests, commit + push | open |
+| 17 | Partner v5 = v4 + GAIL (strength 0.05, script demos), mixed opponents, slots per hero: `AH_CONFIG=ml/config/partner_gail.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 nohup tools/ml/train.sh partner partner_v5 --init=partner_v4 > ml/results/partner_v5.out 2>&1 &` (10 M) | done ~16:00 (10 M) |
+| 18 | Evaluate v5: keep `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v4) as `ml/results/partner_v4/AfterHourPartner.onnx`; copy v5 in, `tools/ml/build_training.sh`, `tools/ml/evaluate.sh 400 > ml/results/eval_v5.out`. Keep whichever of v4/v5 has fewer player deaths. | done 16:30: **v4 kept** (v5 worse) |
+| 19 | Vampires v2 (attack slots on, against the best partner; **3 M steps**: the first team plateaued after ~1.5 M): `AH_INFER=partner AH_MAX_STEPS=3000000 nohup tools/ml/train.sh vampire vampire_v2 > ml/results/vampire_v2.out 2>&1 &`, then copy `AfterHourVampire.onnx`, build, `evaluate.sh 400 > ml/results/eval_vamp_v2.out` | done 17:47 |
+| 20 | Charts (`plot_results.py`), ML_RESULTS, REPORT section 9 + PDF, ML_TODO, AI build rebuilt, tests, commit + push | done |
 
 ### Run 5 log
 
@@ -232,3 +232,18 @@ All partner versions (150 s evaluations unless noted):
 - 14:53 check: partner v5 4.25 M / 10 M, mean reward 0.846, running.
 - 15:23 check: partner v5 6.89 M / 10 M, mean reward -0.239, running.
 - 15:30 plan change (Mohamad: the later rounds only oscillate): no more 'train longer' rounds; v5 finishes and is evaluated once, vampires v2 with 3 M steps instead of 8 M (they plateaued after ~1.5 M). Further gains need changes to observations / rewards / self-play.
+- 15:53 check: partner v5 9.59 M / 10 M, mean reward -0.830, running.
+- 16:00 partner v5 done; evaluation of v5 (evaluate.sh 300) and v4 in the same build (attack slots per hero on) running.
+- 16:23 check: evaluation of v5 / v4 running (step 18).
+- 16:30 evaluation in the same build (attack slots per hero on; `eval_20261220_1600`, v4: `eval_v4_slots`):
+  scripted 36 % ±3 player deaths / 26.2 partner kills; **v4 41 % ±3 / 28.3** (damage 101.3 vs 106.1);
+  **v5 48 % / 13.9** (worse: GAIL + more steps did not help); trained vampires 89 %, both trained (v5) 68 %.
+  v4 stays the partner model. Note: with per-hero slots the scripted baseline is 36 % (shared slots: 28 %, no slots: 44 %).
+- 16:31 vampires v2 started (3 M, attack slots on, partner v4 in inference).
+- 16:53 check: vampires v2 1.46 M / 3 M, group reward 0.278, running.
+- 17:17 vampires v2 done; final evaluation (evaluate.sh 400, partner v4 + vampires v2) running.
+- 17:23 check: final evaluation running (step 19).
+- 17:47 final evaluation (`eval_20261220_1720`, partner v4 + vampires v2, slots per hero): scripted 33 % ±2 player deaths /
+  26.7 partner kills; AI partner v4 50 % ±3 / 25.1; AI vampires v2 88 % ±2; both AI 60 % ±3. Vampires v2 kept
+  (trained under the current rules). Charts, ML_RESULTS, REPORT section 9 + PDF, ML_TODO updated; AI build rebuilt
+  with partner v4 + vampires v2; committed and pushed.

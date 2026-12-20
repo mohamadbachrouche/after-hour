@@ -708,7 +708,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tbody>
 <tr>
 <td>EditMode</td>
-<td><strong>150 / 150 passed</strong></td>
+<td><strong>154 / 154 passed</strong></td>
 <td>economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules</td>
 </tr>
 <tr>
@@ -936,33 +936,38 @@ git checkout 3d-brawl-stars
 <p>The result is <code>Builds/Mac/AfterHour.app</code> inside that checkout. Its own documentation, including the old report, is in that branch's <code>docs/</code>.</p>
 <h2>8. Credits and licences</h2>
 <p>Details in <code>CREDITS.md</code>. All art, music and sound effects are <strong>Philipp's</strong> (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in <code>tools/original/</code>, not by the game. No third-party models, fonts or audio libraries are in <code>main</code>.</p>
-<h2>9. Machine learning: first results (December 2026)</h2>
-<p>The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (the game stays in Unity, a
-Python trainer drives a headless training build). Full write-up with charts: <strong><code>docs/ML_RESULTS.md</code></strong>; commands:
-<code>ml/README.md</code>. <strong>The game still plays with the scripted brains</strong>: the models are only used by the training app.</p>
+<h2>9. Machine learning (December 2026)</h2>
+<p>The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~68 M steps; the game stays in
+Unity, a Python trainer drives a headless training build). Full write-up with charts: <strong><code>docs/ML_RESULTS.md</code></strong>;
+commands: <code>ml/README.md</code>. <strong>The normal game still plays with the scripted brains</strong>; the <strong>AI build</strong>
+(<code>tools/ml/build_game_ai.sh</code>) adds the settings "AI vampires (trained)", "AI partner (trained)" and "Record my play"
+(profiles Philipp / Mohamad / Khan).</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Result</th>
+<th>Result (final evaluation with attack slots per hero, bot player, start waves 8–30)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Vampire team</strong> (MA-POCA, 8 M steps, 2 h 15)</td>
-<td>Works: with trained vampires the bot player dies in <strong>89 %</strong> of the episodes instead of <strong>43 %</strong>, twice as fast.</td>
+<td><strong>AI vampires</strong> (team v2, MA-POCA)</td>
+<td>Player dies in <strong>88 %</strong> of the episodes instead of <strong>33 %</strong> with scripted vampires: too strong for normal play, a "hard" option.</td>
 </tr>
 <tr>
-<td><strong>AI partner</strong> (best: v4)</td>
-<td>As good as the script, not better yet: 27.9 kills per episode (script 25.7), player deaths 47 % (script 43 %, within the noise). Against the trained vampires it protects the player much better (64 % vs 89 % deaths).</td>
+<td><strong>AI partner</strong> (v4)</td>
+<td>About as many kills as the script (25.1 vs 26.7 per episode), but the player dies more often (50 % vs 33 %): the scripted partner stays.</td>
 </tr>
 </tbody>
 </table>
 <p><img alt="Player deaths and partner kills per setup" src="ml/evaluation.png" /></p>
-<p>What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training
-for the vampires, and letting the partner copy the scripted partner first (behaviour cloning) before RL; paying the
-partner for team kills made it stand still (reward hacking). Next: a partner that beats the script, then retrain the
-vampires against it, then an optional "AI vampires / AI partner" setting in the game.</p>
+<p>What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training for
+the vampires, letting the partner copy the scripted partner first (behaviour cloning), and rewarding what an agent
+itself does (paying the partner for team kills made it stand still). From partner v4 on, longer training only made
+the curves oscillate: further gains need a different setup, not more steps.</p>
+<p><strong>Attack slots</strong> (new rule, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner),
+the rest circle and wait. Bot player deaths fell from 44 % to 28–36 %, in waves 24–30 from 66 % to 38–48 %
+(<code>docs/balance_probe.md</code>).</p>
 <h2>Appendix: reproducing this report</h2>
 <pre><code class="language-bash">AH_PROJECT=&lt;checkout that has Builds/Mac&gt; tools/report/capture_report_shots.sh
 uv run --with pillow python tools/report/make_pairs.py

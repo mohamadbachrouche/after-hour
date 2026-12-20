@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-20 13:00 (attack slots: 4 melee vampires attack at once, the rest circle; bot probe player deaths 44% → 28%, waves 24-30 66% → 38%; EditMode 153/153, PlayMode 28/28)
+**Last heartbeat:** 2026-12-20 18:00 (to-do finished: slots per hero, AI build with AI vampires/partner + per-profile recording, partner v5 (worse, v4 kept), vampires v2 with slots (88% vs 33% player deaths); results in docs/ML_RESULTS.md)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

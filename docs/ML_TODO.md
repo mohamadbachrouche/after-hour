@@ -22,8 +22,11 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 - [x] **Partner v4: protect the player more** (player damage -0.03, death -4, half the arenas with trained vampires, from
       v3, 10 M): 27.9 kills, 47 % player deaths (script 25.7 / 43 %) – at the script's level, not clearly better.
       Results: `docs/ML_RESULTS.md`.
-- [ ] **Partner v5: beat the script** (longer, mixed opponents, keep some imitation with GAIL for the early waves).
-- [ ] **Vampires v2** against the best partner (once it beats the script).
+- [x] **Partner v5** (v4 + GAIL + 10 M, slots per hero): worse than v4 (13.9 kills, 48 % deaths). Longer training stopped helping.
+- [ ] **A partner that beats the script needs a new setup** (better observations: vampires near the player, the player's HP
+      trend; a reward for standing between the player and the crowd; or self-play with the vampires), not more steps.
+- [x] **Vampires v2** (3 M, attack slots on, against partner v4): player deaths 88 % (script 33 %).
+- [ ] **AI vampires as a difficulty option:** mix trained and scripted vampires or let them decide less often (not retrain weaker).
 - [x] **Optional "AI vampires / AI partner" setting in the game**: AI build (`tools/ml/build_game_ai.sh`, `docs/PLAYING.md` E).
 
 - [x] **Vampires train as a team: MA-POCA instead of PPO.** `ml/config/vampire.yaml` uses `trainer_type: poca`; all vampire
@@ -44,10 +47,11 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
 - [x] **Attack slots** (4 melee vampires attack at once): bot player deaths 44 % → 28 %, waves 24–30 66 % → 38 %
       (`docs/balance_probe.md`).
 - [x] **Slots per hero**: player 4, each partner 3 (`partnerAttackSlots`).
-- [ ] **Retrain the vampire team with attack slots on** (the current model was trained without them; in the game the
-      slots stop its contact damage, but it does not know it should wait on the ring).
+- [x] **Retrain the vampire team with attack slots on**: team v2 (see above).
 
 ## Logs
+
+- [ ] **Collect recordings** from Philipp, Mohamad and Khan (AI build, "Record my play") and test the models against each style.
 
 - [x] **Record play logs per person: 3 profiles (Philipp, Mohamad, Khan)**: AI build → "Record my play", one folder per
       profile (`demos/<profile>/`), the player is only observed. Not used for training yet.
