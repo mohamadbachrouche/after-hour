@@ -36,6 +36,8 @@ namespace AfterHour.ML
         public bool GameMode;
         [Tooltip("Balance tests: overrides EnemiesConfig.attackSlots in this arena (-1 = keep the config).")]
         public int AttackSlotsOverride = -1;
+        [Tooltip("Balance tests: overrides EnemiesConfig.slotOwnerOnly (-1 = keep, 0 = off, 1 = on).")]
+        public int SlotOwnerOnlyOverride = -1;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
         public string RecordDemosDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
@@ -102,6 +104,7 @@ namespace AfterHour.ML
             if (float.TryParse(Arg(args, "-afterhourInferShare"), System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float share)) { InferShare = Mathf.Clamp01(share); any = true; }
             if (int.TryParse(Arg(args, "-afterhourAttackSlots"), out int slots) && slots >= 0) { AttackSlotsOverride = slots; any = true; }
+            if (int.TryParse(Arg(args, "-afterhourSlotOwnerOnly"), out int own) && own >= 0) { SlotOwnerOnlyOverride = own; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,

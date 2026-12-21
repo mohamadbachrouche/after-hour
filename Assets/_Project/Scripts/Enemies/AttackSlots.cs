@@ -25,6 +25,8 @@ namespace AfterHour.Enemies
 
         /// <summary>How many vampires hold a slot right now (tests, debugging).</summary>
         public int Holders { get; private set; }
+        /// <summary>Contact hits on the player, and how many of them came from vampires holding a partner's slot (balance probes).</summary>
+        public int PlayerHits, PlayerHitsFromPartnerSlots;
 
         readonly List<HeroBody> _heroes = new List<HeroBody>();
         readonly List<int> _owner = new List<int>();
@@ -43,7 +45,7 @@ namespace AfterHour.Enemies
             {
                 if (!(list[i] is VampireBody v)) continue;
                 bool limited = c.attackSlots > 0 && _heroes.Count > 0 && v.Def != null && !v.Def.ranged && v.IsAlive && !v.Spawning;
-                if (!limited) { v.HasAttackSlot = true; continue; }
+                if (!limited) { v.HasAttackSlot = true; v.SlotOwner = -1; continue; }
                 int owner = 0; float best = float.MaxValue;
                 for (int h = 0; h < _heroes.Count; h++)
                 {
@@ -54,7 +56,7 @@ namespace AfterHour.Enemies
                 _melee.Add(v); _key.Add(best); _owner.Add(owner);
             }
             int n = _melee.Count;
-            for (int i = 0; i < n; i++) _melee[i].HasAttackSlot = false;
+            for (int i = 0; i < n; i++) { _melee[i].HasAttackSlot = false; _melee[i].SlotOwner = -1; }
             int holders = 0;
             for (int h = 0; h < _heroes.Count; h++)
             {
@@ -66,7 +68,7 @@ namespace AfterHour.Enemies
                     for (int i = 0; i < n; i++)
                         if (_owner[i] == h && !_melee[i].HasAttackSlot && (bestI < 0 || _key[i] < _key[bestI])) bestI = i;
                     if (bestI < 0) break;
-                    _melee[bestI].HasAttackSlot = true; holders++;
+                    _melee[bestI].HasAttackSlot = true; _melee[bestI].SlotOwner = h; holders++;
                 }
             }
             Holders = holders;

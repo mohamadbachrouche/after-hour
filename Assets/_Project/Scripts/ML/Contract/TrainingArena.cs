@@ -55,6 +55,7 @@ namespace AfterHour.ML
             int seed = Seed != 0 ? Seed : Mathf.Abs(name.GetHashCode()) % 100000 + 1;
             Arena.Initialise(cfg, seed);
             if (Config.AttackSlotsOverride >= 0) Arena.Config.Enemies.attackSlots = Config.AttackSlotsOverride;   // balance tests
+            if (Config.SlotOwnerOnlyOverride >= 0) Arena.Config.Enemies.slotOwnerOnly = Config.SlotOwnerOnlyOverride == 1;
             ArenaBootstrap.InstallAll(Arena);
             _flow = (RunFlow)Arena.Get<IRunFlow>();
             _flow.Store = new MemoryRunStore();
@@ -116,6 +117,7 @@ namespace AfterHour.ML
         {
             if (!Started || _ended) return;
             if (Arena.Phase != RunPhase.Playing) Decider.Decide(Arena);
+            else if (Config.LogEpisodes) SamplePartnerDistance();
             EpisodeEndReason why;
             if (Arena.Phase == RunPhase.GameOver) why = EpisodeEndReason.PlayerDied;
             else if (Arena.Phase == RunPhase.Win) why = EpisodeEndReason.Won;
@@ -140,14 +142,28 @@ namespace AfterHour.ML
         }
 
         int _episodeStartWave = 1;
+        double _distSum; int _distN, _hits0, _partnerHits0;
+
+        void SamplePartnerDistance()
+        {
+            var p = Arena.Get<IPlayerInfo>()?.Body;
+            var ps = Arena.Roster.Of(EntityKind.Partner);
+            if (p == null || ps.Count == 0 || !(ps[0] is HeroBody h) || !h.IsAlive) return;
+            _distSum += Vector2.Distance(p.Position, h.Position); _distN++;
+        }
 
         /// <summary>One line per episode for evaluation runs (-afterhourLogEpisodes): grep "[AfterHour] Episode".</summary>
         void LogEpisode(EpisodeEndReason why)
         {
             var r = Arena.Run;
             var partner = Arena.Get<AfterHour.Partner.PartnerSpawner>();
+            var slots = Arena.Get<AfterHour.Enemies.AttackSlots>();
+            int hits = slots != null ? slots.PlayerHits - _hits0 : 0, fromPartner = slots != null ? slots.PlayerHitsFromPartnerSlots - _partnerHits0 : 0;
             Debug.Log($"[AfterHour] Episode arena={name} reason={why} startWave={_episodeStartWave} wave={r.Wave} " +
-                      $"playerDmgTaken={r.DamageTaken} kills={r.Kills} partnerKills={(partner != null ? partner.Kills : 0)} simTime={Arena.SimTime:F1}");
+                      $"playerDmgTaken={r.DamageTaken} kills={r.Kills} partnerKills={(partner != null ? partner.Kills : 0)} simTime={Arena.SimTime:F1} " +
+                      $"partnerDist={(_distN > 0 ? _distSum / _distN : 0):F0} playerHits={hits} hitsFromPartnerSlots={fromPartner}");
+            if (slots != null) { _hits0 = slots.PlayerHits; _partnerHits0 = slots.PlayerHitsFromPartnerSlots; }
+            _distSum = 0; _distN = 0;
         }
 
         void OnDrawGizmosSelected() { DrawBounds(); }

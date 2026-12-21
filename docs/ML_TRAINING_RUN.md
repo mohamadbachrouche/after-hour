@@ -288,3 +288,23 @@ sight, crowding) and a protection reward (+0.01/hp, +0.2 per kill on vampires wi
   No partner beats the script in the normal game; **v6 kept** (same 50 % there, best against the AI vampires: 45 %).
   All trained partners stop at ~50 %: next is to find that ceiling (ML_RESULTS → partner, ML_TODO). Docs, charts,
   AI build updated; committed and pushed.
+
+## Run 7 (night 2026-12-21): the ~50 % ceiling
+
+Suspicion: a vampire holding a *partner* attack slot also hurts the player when it touches him, so a partner that stays
+close to the player brings extra attackers. New: `slotOwnerOnly` (enemies.json; `-afterhourSlotOwnerOnly`), per-episode
+partner–player distance and hits from partner-slot vampires (`tools/ml/probe_partner.sh`).
+
+| # | Step | Status |
+|---|---|---|
+| 26 | Probe: script vs v6, rule off/on (`tools/ml/probe_partner.sh 300 > ml/results/probe_partner.out`) | done 01:22: **suspicion wrong** (hits from partner slots 1–6 %, rule changes nothing); real gap: distance (script 49 px, v6 109 px) |
+| 27 | skipped (not confirmed; `slotOwnerOnly` stays false). If hits from partner slots are a real share: set `"slotOwnerOnly": true` in `Assets/_Project/Config/enemies.json` (+ GameConfig default), tests, `tools/ml/build_training.sh`. If v6 then beats the script (fewer player deaths): skip 28. | open |
+| 28 | **changed:** reward v6 = proximity band 30–80 px at ±0.002 (was 40–180 px at ±0.0002), retrain from v6 (current rules) — running since 01:26. Original plan: retrain from v6 under the new rule: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v8 --init=partner_v6 > ml/results/partner_v8.out 2>&1 &`, copy model, build, `evaluate.sh 400 > ml/results/eval_v8.out`; keep the best partner (v6 back if v8 is not better) | open |
+| 29 | Results in ML_RESULTS / balance_probe / ASSUMPTIONS A27 / ML_TODO / REPORT 9 + PDF, AI build, tests, commit + push | open |
+
+### Run 7 log
+
+- 01:10 probe started (script vs v6 x rule off/on, 5 min each).
+- 01:22 probe (`probe_partner_20261221_0102`): script 35 % / 49 px from the player / 6 % of hits from partner-slot vampires;
+  v6 53 % / 109 px / 1 %; owner-only rule: script 41 %, v6 52 % (no effect) → suspicion wrong, rule not adopted.
+  The real gap is distance: v6 fights twice as far from the player. Reward v6: proximity band 30–80 px, ±0.002.

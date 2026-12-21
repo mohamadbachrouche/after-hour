@@ -112,6 +112,7 @@
     "slotWaitRadius": 70.0,
     "slotWaitBand": 24.0,
     "slotHysteresis": 12.0,
+    "slotOwnerOnly": false,
     "spawnFadeIn": 0.30000001192092898,
     "separation": 1.0,
     "danceSpeed": 60.0

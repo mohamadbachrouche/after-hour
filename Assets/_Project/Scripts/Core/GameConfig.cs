@@ -208,6 +208,7 @@ namespace AfterHour.Core
         public float slotWaitRadius = 70f;      // px from the player: vampires without a slot wait on this ring
         public float slotWaitBand = 24f;        // ring thickness before they chase again
         public float slotHysteresis = 12f;      // px a holder may be farther than a rival and keep its slot
+        public bool slotOwnerOnly = false;      // a slot holder only hurts the hero whose slot it holds (not any hero it touches)
         [Header("Spawn")]
         public float spawnFadeIn = 0.3f;
         public float separation = 1f;

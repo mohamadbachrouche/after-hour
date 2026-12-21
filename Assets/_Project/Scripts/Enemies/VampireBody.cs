@@ -22,6 +22,8 @@ namespace AfterHour.Enemies
         public bool Elite { get; private set; }
         /// <summary>May this vampire hurt the heroes right now (see <see cref="AttackSlots"/>)? Always true when slots are off.</summary>
         public bool HasAttackSlot = true;
+        /// <summary>Whose slot it holds: 0 = player, 1.. = partners, -1 = not limited (slots off, thrower).</summary>
+        public int SlotOwner = -1;
         /// <summary>Trait id or "" (see <see cref="TraitIds"/>).</summary>
         public string Trait { get; private set; } = "";
         public EnemyDef Def { get; private set; }
@@ -252,11 +254,16 @@ namespace AfterHour.Enemies
             var combat = arena.Get<ICombat>();
             if (combat == null) return;
             float dmg = combat.EnemyDamage(Def.damage * DmgMul);
-            if (hero != null && Touches(hero))
-                combat.HurtPlayer(dmg, Def.knock, Position);
+            bool ownerOnly = arena.Config.Enemies.slotOwnerOnly && SlotOwner >= 0;
+            if (hero != null && Touches(hero) && (!ownerOnly || SlotOwner == 0))
+            {
+                bool hurt = combat.HurtPlayer(dmg, Def.knock, Position);
+                var slots = arena.Get<AttackSlots>();
+                if (hurt && slots != null) { slots.PlayerHits++; if (SlotOwner > 0) slots.PlayerHitsFromPartnerSlots++; }
+            }
             var partners = arena.Roster.Of(EntityKind.Partner);
             for (int i = 0; i < partners.Count; i++)
-                if (partners[i] is HeroBody p && Touches(p)) p.Hurt(dmg, Position, Def.knock);
+                if (partners[i] is HeroBody p && Touches(p) && (!ownerOnly || SlotOwner == i + 1)) p.Hurt(dmg, Position, Def.knock);
         }
 
         bool Touches(HeroBody h)
