@@ -67,7 +67,7 @@ almost 9 of 10 episodes, in ~90 s instead of ~145 s. In the game this is a "hard
 | **v8** | v6 + 8 M, **reward for staying 30–80 px from the player** (10x stronger than before) | **23.6** | **42 %** (96 px from the player; vs AI vampires 55 %) |
 | v9 | v8 + 8 M, pulled even closer (2.5x) | 19.3 | 47 % (68 px: closer, but fought less) |
 | **v10** | v8 + 8 M, **rewarded for standing where the script stands** (`PartnerLogic.FollowPoint`) | **24.3** | **37 %** (88 px; damage 101 vs the script's 104) |
-| v11 | v10 + 8 M, same reward | 20.9 | 55 % (training reward rose to +13…+18, the game got worse) |
+| v11 | v10 + 8 M, same reward | 20.9 | 55 % (training reward about the same as v10's, the game got worse) |
 
 \* The script's own result depends on the rules: 43 % without attack slots, 33–36 % with slots per hero. Versions
 v1–v4 were measured without slots, v5 and the final table with slots per hero. In the same build v4 scored 41–50 %
@@ -95,9 +95,9 @@ What each step taught us:
   edge is not only *how near* it stands but *where*: behind the player, facing the nearest threat.
 - **v10 – stand where the script stands:** rewarded for its distance to the script's own follow point instead of a
   distance band: **37 %**, level with the script within the noise, with slightly less damage taken.
-- **v11 – more steps, worse again:** another 8 M steps with the same reward pushed the training reward up (+13…+18)
-  but the player died in 55 %: it learned to collect the shaping reward, not to protect. Stop when the evaluation, not
-  the training curve, is best.
+- **v11 – more steps, worse again:** another 8 M steps with the same reward kept the training reward at about the same
+  level as v10 (averages 5.3 → 7.2 vs 5.2 → 7.4; single summaries of +13…+18 were noise), but the player died in 55 %.
+  The training curve did not show it; only the evaluation in the game did. Keep the version the evaluation likes best.
 
 ## Game rules changed on the way: attack slots
 

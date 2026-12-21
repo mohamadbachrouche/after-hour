@@ -345,5 +345,5 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
 - 08:16 partner v11 done (8 M); model in the app; evaluation running.
 - 08:38 check: evaluation of v11 running.
 - 08:45 evaluation v11 (`eval_20261221_0818`): v11 55 % ±3 / 20.9 kills / 81 px – much worse than v10 although its
-  training reward rose (+13…+18): it optimised the shaping, not the game. **v10 stays the partner.** Final docs,
+  training reward stayed at v10's level (averages 5.3 → 7.2; single summaries of +13…+18 were noise) – correction 09:10. **v10 stays the partner.** Final docs,
   charts, REPORT + PDF, AI build, tests; committed and pushed; night loop stopped.
