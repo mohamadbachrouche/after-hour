@@ -323,3 +323,10 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
 - 04:38 check: evaluation of v9 running.
 - 05:03 evaluation v9 (`eval_20261221_0435`): v9 47 % ±3 / 68 px / 19.3 kills – closer but fighting less. **v8 kept**
   (42 %); reward constants back to v6 (proximity ±0.002). Results written, AI build rebuilt, committed and pushed.
+
+### Run 7b: partner v10 (reward the script's position)
+
+| # | Step | Status |
+|---|---|---|
+| 30 | Partner v10: shaping = `RewardSpec.PartnerPosition` (distance to `PartnerLogic.FollowPoint`, ±0.003, range 60 px) instead of the distance band; from v8, 8 M: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v10 --init=partner_v8 > ml/results/partner_v10.out 2>&1 &` | running since ~05:30 |
+| 31 | Copy v10 in, build, `evaluate.sh 400 > ml/results/eval_v10.out`; keep v10 only if fewer player deaths than v8 (42 %), else v8 back (and the v8 shaping back in `PartnerAgent.Shaping`); docs, AI build, tests, commit + push | open |

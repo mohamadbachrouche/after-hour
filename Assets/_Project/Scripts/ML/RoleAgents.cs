@@ -109,10 +109,25 @@ namespace AfterHour.ML
             _cmd = ActionDecoder.DecodePartner(Cont, Disc, h.Position, h.Facing);
         }
 
+        /// <summary>
+        /// Partner v10: rewarded for standing where the scripted partner would (PartnerLogic.FollowPoint: ~50 px behind the
+        /// player, away from the vampire closest to him). v8 used a plain distance band (PartnerProximity).
+        /// </summary>
         protected override float Shaping()
         {
             var h = Entity as HeroBody; var p = ArenaRef.Get<IPlayerInfo>()?.Body;
-            return h != null && p != null && p.IsAlive ? RewardSpec.PartnerProximity(Vector2.Distance(h.Position, p.Position)) : 0f;
+            if (h == null || p == null || !p.IsAlive) return 0f;
+            bool hasThreat = false; Vector2 threat = Vector2.zero; float best = float.MaxValue;
+            var vs = ArenaRef.Roster.Of(EntityKind.Vampire);
+            for (int i = 0; i < vs.Count; i++)
+            {
+                if (!(vs[i] is HostileBody v) || !v.IsAlive) continue;
+                float sq = (v.Position - p.Position).sqrMagnitude;
+                if (sq < best) { best = sq; threat = v.Position; hasThreat = true; }
+            }
+            var cfg = ArenaRef.Config.Partner;
+            var goal = AfterHour.Partner.PartnerLogic.FollowPoint(p.Position, h.Position, hasThreat, threat, cfg.followMin, cfg.followMax);
+            return RewardSpec.PartnerPosition(Vector2.Distance(h.Position, goal));
         }
 
         protected override void Encode(float[] c, int[] d)

@@ -82,6 +82,12 @@ namespace AfterHour.ML
         public static float Approach(float previousDistance, float distance) => (previousDistance - distance) * VampireApproach;
 
         /// <summary>Partner positional shaping relative to the player.</summary>
+        // position reward (partner v10): the scripted partner stands ~50 px behind the player, on the side away from the
+        // nearest threat (PartnerLogic.FollowPoint). +bonus on that spot, falling to -bonus at 2x PartnerPositionRange.
+        public const float PartnerPositionBonus = 0.003f, PartnerPositionRange = 60f;
+        public static float PartnerPosition(float distanceToFollowPoint) =>
+            PartnerPositionBonus * Mathf.Clamp(1f - distanceToFollowPoint / PartnerPositionRange, -1f, 1f);
+
         public static float PartnerProximity(float distanceToPlayer)
             => distanceToPlayer >= PartnerNearMin && distanceToPlayer <= PartnerNearMax ? PartnerNearBonus : -PartnerNearBonus;
 

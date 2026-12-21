@@ -266,6 +266,8 @@ namespace AfterHour.Tests
             Assert.Less(RewardSpec.Terminal(AgentRole.Partner, EpisodeEndReason.PlayerDied), 0f);
             Assert.Greater(RewardSpec.PartnerProximity(50f), 0f, "close to the player pays");
             Assert.Less(RewardSpec.PartnerProximity(110f), 0f, "where partner v6 stood costs");
+            Assert.AreEqual(RewardSpec.PartnerPositionBonus, RewardSpec.PartnerPosition(0f), 1e-6f, "on the script's spot: full bonus");
+            Assert.Less(RewardSpec.PartnerPosition(2.5f * RewardSpec.PartnerPositionRange), 0f, "far from it: a cost");
             Assert.Less(RewardSpec.PartnerProximity(400f), 0f);
         }
 
