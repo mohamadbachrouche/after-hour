@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-21 00:45 (partner v6: new inputs + protection reward, best partner vs AI vampires (45% vs 87%), still 50% vs 33% vs scripted vampires; v7 not better; v6 in the repo; ML_RESULTS updated)
+**Last heartbeat:** 2026-12-21 05:15 (partner ceiling found: distance, not partner-slot hits; partner v8 with a proximity reward 42% vs script 33% (best so far), v9 too close (47%); v8 in the repo; docs updated)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

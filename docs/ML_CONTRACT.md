@@ -93,7 +93,8 @@ Rewards (v2, 2026-12-19): own kill +0.1, own damage dealt +0.003/hp, team kill 0
 partner learned to just stand near the player), player damage taken -0.03/hp (protect the player; v2: -0.01), partner downed -0.5, wave cleared +0.5,
 proximity to the player +0.0002 within 40..180 px else -0.0002 (v1: ±0.001). Terminal: player died -4 (v2: -2), win +3.
 Protection (v4, partner v6): extra +0.01/hp and +0.2 per kill on hostiles within 100 px of the player. v5 (partner v7,
-current constants): +0.02/hp, +0.4 per kill, partner downed -1.
+current constants): +0.02/hp, +0.4 per kill, partner downed -1. Proximity v6 (partner v8, current): ±0.002 per decision
+within / outside 30..80 px of the player (v7 for v9 tried ±0.005: worse).
 
 ## Vampire (`AfterHourVampire`, 45 floats)
 

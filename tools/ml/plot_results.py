@@ -12,7 +12,7 @@ RES = ROOT / "ml/results"
 OUT = ROOT / "docs/ml"
 OUT.mkdir(parents=True, exist_ok=True)
 INK, MUTED, GRID = "#1d1b24", "#6b6780", "#e7e3f0"
-COLORS = {"v1": "#b9b4c9", "v2": "#8f86b3", "v3": "#4b2fa0", "v4": "#e6359b", "v5": "#f2a541", "v6": "#1aa179", "v7": "#0b6e4f", "vamp": "#c0392b", "vamp2": "#7a1f1f"}
+COLORS = {"v1": "#b9b4c9", "v2": "#8f86b3", "v3": "#4b2fa0", "v4": "#e6359b", "v5": "#f2a541", "v6": "#1aa179", "v7": "#0b6e4f", "v8": "#2f80ed", "v9": "#9bbcf2", "vamp": "#c0392b", "vamp2": "#7a1f1f"}
 
 
 def curve(files, key):
@@ -50,20 +50,22 @@ def style(ax, title, xlabel, ylabel):
 
 
 # ---- learning curves
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=150)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.6), dpi=150)
 runs = [("v1", ["partner_main.out"], "v1: from scratch, paid any team kill"),
         ("v2", ["partner_v2.out"], "v2: from scratch, own kills (reward v2)"),
         ("v3", ["partner_v3.out", "partner_v3b.out"], "v3: copies the script first, then RL"),
         ("v4", ["partner_v4.out"], "v4: v3 + protect the player more (reward v3)"),
         ("v5", ["partner_v5.out"], "v5: v4 + GAIL + slots per hero (worse than v4)"),
         ("v6", ["partner_v6.out"], "v6: new inputs (threats to the player) + protection reward"),
-        ("v7", ["partner_v7.out"], "v7: v6 + stronger protection reward")]
+        ("v7", ["partner_v7.out"], "v7: v6 + stronger protection reward"),
+        ("v8", ["partner_v8.out"], "v8: v6 + stay close to the player (best)"),
+        ("v9", ["partner_v9.out"], "v9: v8 + pulled even closer")]
 for key, files, label in runs:
     x, y = curve(files, "Mean Reward")
     if x:
         a1.plot(x, smooth(y), color=COLORS[key], linewidth=2, label=label)
 style(a1, "Partner: mean reward per episode", "training steps (millions)", "reward (smoothed)")
-a1.legend(frameon=False, fontsize=8, labelcolor=INK)
+a1.legend(frameon=False, fontsize=7.5, labelcolor=INK, loc="upper left", bbox_to_anchor=(0, -0.2), ncol=2)
 a1.set_xlabel("training steps (millions)\nrewards are not comparable across versions: each version changed the reward", color=MUTED, fontsize=8)
 x, y = curve(["vampire_main.out"], "Group Reward")
 x, y = x[5:], y[5:]   # the first summaries cover only a handful of team episodes
@@ -72,7 +74,7 @@ x2, y2 = curve(["vampire_v2.out"], "Group Reward")
 if x2:
     a2.plot(x2[5:], smooth(y2[5:], 25), color=COLORS["vamp2"], linewidth=2, label="team v2 (attack slots, vs partner v4)")
 style(a2, "Vampire team: shared reward per team episode", "training steps (millions)", "group reward (smoothed)")
-a2.legend(frameon=False, fontsize=8, labelcolor=INK)
+a2.legend(frameon=False, fontsize=7.5, labelcolor=INK, loc="upper left", bbox_to_anchor=(0, -0.2))
 fig.tight_layout()
 fig.savefig(OUT / "learning_curves.png")
 print("wrote", OUT / "learning_curves.png")

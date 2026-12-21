@@ -78,3 +78,20 @@ The 4 slots go to the melee vampires **closest to the player**, and a vampire wi
 partner can only be hurt by those 4: when it fights away from the player it is almost safe. Planned fix: slots per
 hero (e.g. 4 for the player, 3 for the partner), each vampire taking a slot from the hero it chases
 (`docs/ML_TODO.md`).
+
+## Partner probe: why trained partners let the player die more (2026-12-21)
+
+`tools/ml/probe_partner.sh 300` (scripted vampires, start waves 8–30, 8 arenas). `slotOwnerOnly`: a vampire holding an
+attack slot only hurts the hero whose slot it holds.
+
+| Partner | Owner-only rule | Episodes | Player dies | Damage taken / ep. | Partner kills / ep. | Partner–player distance | Hits on player from partner-slot vampires |
+|---|---|---|---|---|---|---|---|
+| script | off | 324 | 35 % ±3 | 105.2 | 26.0 | 49 px | 6 % |
+| v6 | off | 243 | 53 % ±3 | 113.0 | 20.8 | 109 px | 1 % |
+| script | on | 335 | 41 % ±3 | 107.2 | 26.4 | 50 px | 0 % |
+| v6 | on | 247 | 52 % ±3 | 114.2 | 20.1 | 111 px | 0 % |
+
+Partner-slot vampires cause only 1–6 % of the hits, and the owner-only rule does not help: **`slotOwnerOnly` stays off**
+(the switch remains for tests). The real difference is distance: the script fights next to the player, v6 twice as far
+away. With a proximity reward partner v8 came to 96 px and 42 % player deaths (`docs/ML_RESULTS.md`).
+
