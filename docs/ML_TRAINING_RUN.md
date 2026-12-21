@@ -328,5 +328,14 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
 
 | # | Step | Status |
 |---|---|---|
-| 30 | Partner v10: shaping = `RewardSpec.PartnerPosition` (distance to `PartnerLogic.FollowPoint`, ±0.003, range 60 px) instead of the distance band; from v8, 8 M: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v10 --init=partner_v8 > ml/results/partner_v10.out 2>&1 &` | running since ~05:30 |
-| 31 | Copy v10 in, build, `evaluate.sh 400 > ml/results/eval_v10.out`; keep v10 only if fewer player deaths than v8 (42 %), else v8 back (and the v8 shaping back in `PartnerAgent.Shaping`); docs, AI build, tests, commit + push | open |
+| 30 | Partner v10: shaping = `RewardSpec.PartnerPosition` (distance to `PartnerLogic.FollowPoint`, ±0.003, range 60 px) instead of the distance band; from v8, 8 M: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v10 --init=partner_v8 > ml/results/partner_v10.out 2>&1 &` | done ~06:30 (8 M) |
+| 31 | Copy v10 in, build, `evaluate.sh 400 > ml/results/eval_v10.out`; keep v10 only if fewer player deaths than v8 (42 %), else v8 back (and the v8 shaping back in `PartnerAgent.Shaping`); docs, AI build, tests, commit + push | done 06:56: **v10 37 % ±3** (script 33 % ±2) → kept |
+- 05:08 check: partner v10 0.18 M / 8 M, mean reward 4.397, running (step 30; the loop stays until step 31 is pushed).
+- 05:38 check: partner v10 3.17 M / 8 M, mean reward 9.247, running.
+- 06:08 check: partner v10 6.09 M / 8 M, mean reward 1.601, running.
+- 06:31 partner v10 done; model in the app; evaluation running (step 31).
+- 06:38 check: evaluation of v10 running.
+- 06:56 evaluation v10 (`eval_20261221_0629`): scripted 33 % ±2 / 103.6 damage / 26.7 kills / 48 px; **v10 37 % ±3 / 101.2 /
+  24.3 / 88 px** – level with the script within the noise, best partner so far; trained vampires 87 %; both 54 %.
+  v10 kept. Its curve was still rising (+4.8 → +8.7 per 1 M) → v11 = v10 + 8 M, same reward; keep the better one.
+- 06:58 partner v11 started (`AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 tools/ml/train.sh partner partner_v11 --init=partner_v10`); then copy, build, `evaluate.sh 400 > ml/results/eval_v11.out`, keep the partner with fewer player deaths (v10 if equal), docs, AI build, tests, push.
