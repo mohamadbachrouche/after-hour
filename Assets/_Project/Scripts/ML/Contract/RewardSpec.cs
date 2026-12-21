@@ -40,7 +40,8 @@ namespace AfterHour.ML
         public const float PartnerWaveClear = 0.5f, PartnerPlayerDeath = -4f, PartnerWin = 3f;   // player death v2: -2
         // v6 (partner v8): the script fights ~50 px from the player, v6 ~110 px (probe_partner, 2026-12-21): a clear band
         // 30..80 px, 10x stronger (v2-v5: ±0.0002 within 40..180 px)
-        public const float PartnerNearBonus = 0.002f;        // per decision while 40..180 px from the player, else the negative
+        // v7 (partner v9): v8 came closer (96 px) and the player died less (42 %); pull harder
+        public const float PartnerNearBonus = 0.005f;         // v6: 0.002        // per decision while 40..180 px from the player, else the negative
         public const float PartnerNearMin = 30f, PartnerNearMax = 80f;
         // ---- vampire
         public const float VampireHeroDamage = 0.01f;         // per hp the player loses (team credit)

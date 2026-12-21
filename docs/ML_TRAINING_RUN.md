@@ -299,7 +299,8 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
 |---|---|---|
 | 26 | Probe: script vs v6, rule off/on (`tools/ml/probe_partner.sh 300 > ml/results/probe_partner.out`) | done 01:22: **suspicion wrong** (hits from partner slots 1–6 %, rule changes nothing); real gap: distance (script 49 px, v6 109 px) |
 | 27 | skipped (not confirmed; `slotOwnerOnly` stays false). If hits from partner slots are a real share: set `"slotOwnerOnly": true` in `Assets/_Project/Config/enemies.json` (+ GameConfig default), tests, `tools/ml/build_training.sh`. If v6 then beats the script (fewer player deaths): skip 28. | open |
-| 28 | **changed:** reward v6 = proximity band 30–80 px at ±0.002 (was 40–180 px at ±0.0002), retrain from v6 (current rules) — running since 01:26. Original plan: retrain from v6 under the new rule: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v8 --init=partner_v6 > ml/results/partner_v8.out 2>&1 &`, copy model, build, `evaluate.sh 400 > ml/results/eval_v8.out`; keep the best partner (v6 back if v8 is not better) | open |
+| 28 | **changed:** reward v6 = proximity band 30–80 px at ±0.002 (was 40–180 px at ±0.0002), retrain from v6 (current rules) — done 03:13: **v8 42 %** (v6 50 %, script 33 %), 96 px from the player. Original plan: retrain from v6 under the new rule: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v8 --init=partner_v6 > ml/results/partner_v8.out 2>&1 &`, copy model, build, `evaluate.sh 400 > ml/results/eval_v8.out`; keep the best partner (v6 back if v8 is not better) | open |
+| 28b | v9: proximity ±0.005 (reward v7), from v8, 8 M: `AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 nohup tools/ml/train.sh partner partner_v9 --init=partner_v8 > ml/results/partner_v9.out 2>&1 &`, copy, build, `evaluate.sh 400 > ml/results/eval_v9.out`; keep the partner with the fewest player deaths against scripted vampires (v8 if v9 is not better) | running since 03:16 |
 | 29 | Results in ML_RESULTS / balance_probe / ASSUMPTIONS A27 / ML_TODO / REPORT 9 + PDF, AI build, tests, commit + push | open |
 
 ### Run 7 log
@@ -308,3 +309,11 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
 - 01:22 probe (`probe_partner_20261221_0102`): script 35 % / 49 px from the player / 6 % of hits from partner-slot vampires;
   v6 53 % / 109 px / 1 %; owner-only rule: script 41 %, v6 52 % (no effect) → suspicion wrong, rule not adopted.
   The real gap is distance: v6 fights twice as far from the player. Reward v6: proximity band 30–80 px, ±0.002.
+- 01:38 check: partner v8 1.53 M / 8 M, mean reward 4.363, running.
+- 02:08 check: partner v8 4.47 M / 8 M, mean reward 6.744, running.
+- 02:38 check: partner v8 7.38 M / 8 M, mean reward 9.931, running.
+- 02:46 partner v8 done (8 M, reward +1.6 → ~+10); model in the app; evaluation running.
+- 03:08 check: evaluation of v8 running.
+- 03:13 evaluation v8 (`eval_20261221_0246`): scripted 33 % ±2 / 48 px; **v8 42 % ±3 / 96 px**, damage 106.0 (script
+  103.6), kills 23.6; trained vampires 89 %; both 55 % (v6: 45 %). Best partner in the normal game so far; still
+  twice as far from the player as the script → v9 with a stronger pull (±0.005).
