@@ -393,7 +393,7 @@ Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (ext
 
 ## 9. Machine learning (December 2026)
 
-The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~112 M steps; the game stays in
+The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~128 M steps; the game stays in
 Unity, a Python trainer drives a headless training build). Full write-up with charts: **`docs/ML_RESULTS.md`**;
 commands: `ml/README.md`. **The normal game still plays with the scripted brains**; the **AI build**
 (`tools/ml/build_game_ai.sh`) adds the settings "AI vampires (trained)", "AI partner (trained)" and "Record my play"
@@ -402,7 +402,7 @@ commands: `ml/README.md`. **The normal game still plays with the scripted brains
 | | Result (final evaluation with attack slots per hero, bot player, start waves 8–30) |
 |---|---|
 | **AI vampires** (team v2, MA-POCA) | Player dies in **88 %** of the episodes instead of **33 %** with scripted vampires: too strong for normal play, a "hard" option. |
-| **AI partner** (best: v8) | Player deaths 42 % vs the script's 33 % (earlier versions ~50 %), damage taken almost equal; the key was making it stay close to the player like the script (96 px instead of 110). Not better than the script yet, so the scripted partner stays. |
+| **AI partner** (best: v10) | **Level with the script:** player deaths 37 % ±3 vs 33 % ±2 (within the noise), slightly less damage taken (101 vs 104). The key was rewarding it for standing where the script stands (behind the player, away from the nearest threat); earlier versions ended at 42–50 %. The scripted partner stays the default until humans have play-tested v10. |
 
 ![Player deaths and partner kills per setup](ml/evaluation.png)
 
@@ -410,7 +410,7 @@ What mattered: starting episodes at later waves (from wave 1 the vampires never 
 the vampires, letting the partner copy the scripted partner first (behaviour cloning), and rewarding what an agent
 itself does (paying the partner for team kills made it stand still). From partner v4 on, longer training only made
 the curves oscillate; v6 got the inputs the script has (which vampires threaten the player, line of sight) and learned
-steadily, and the gap turned out to be position: rewarding it for staying close to the player (v8) cut player deaths from 50 % to 42 %.
+steadily, and the gap turned out to be position: rewarding it for standing where the script stands (v10) brought it level with the script (37 % vs 33 %).
 
 **Attack slots** (new rule, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner),
 the rest circle and wait. Bot player deaths fell from 44 % to 28–36 %, in waves 24–30 from 66 % to 38–48 %

@@ -1,7 +1,7 @@
 # After Hour – ML results (December 2026)
 
 The vampires and the AI partner were trained with reinforcement learning (Unity ML-Agents) on a MacBook Air M3,
-about 112 M steps in total (110 M in the main runs). This page sums up what was trained, how well it plays and what we learned. Commands and
+about 128 M steps in total (126 M in the main runs). This page sums up what was trained, how well it plays and what we learned. Commands and
 setup: `ml/README.md`. Every run in detail: `docs/ML_TRAINING_RUN.md`.
 
 **The normal game still plays with the scripted brains.** The trained models are in `Assets/_Project/ML/Models/` and
@@ -13,7 +13,7 @@ can be switched on in the **AI build** of the game (`tools/ml/build_game_ai.sh`,
 | | Result (final evaluation, current rules with attack slots per hero) |
 |---|---|
 | **AI vampires** (team v2, MA-POCA) | **Much stronger than the script:** the player dies in **88 %** of the episodes instead of **33 %**. Too strong for normal play; good as a "hard" option. |
-| **AI partner** (best: v8) | **Closer to the script, not better yet:** the player dies in **42 %** vs **33 %** (v4/v6/v7: ~50 %), damage taken almost equal (106 vs 104). The key was **where it stands**: v6 fought ~110 px from the player, the script ~50 px; a reward for staying close brought v8 to 96 px. The scripted partner stays the default. |
+| **AI partner** (best: v10) | **Level with the script:** the player dies in **37 % ±3** vs **33 % ±2** (within the noise), and takes slightly *less* damage (101 vs 104 per episode). The key was **where it stands**: v10 is rewarded for standing where the script stands (behind the player, away from the nearest threat). Earlier versions ended at 42–50 %. |
 | What made the difference | Changing **how** we train (reward, copying the script first, team training, starting at later waves) – not training longer. From v4 on, more steps only made the curves oscillate. |
 
 ![Player deaths and partner kills per setup](ml/evaluation.png)
@@ -26,14 +26,14 @@ wave from 8 to 30 with a matching build and lasts up to 3 waves. The player is t
 per episode: did the player die, damage the player took, partner kills. With 300–400 episodes a death share is
 accurate to about ±2–3 points (one standard error).
 
-Final evaluation (`ml/results/eval_20261221_0246`, partner v8, vampires v2, attack slots per hero on):
+Final evaluation (`ml/results/eval_20261221_0629`, partner v10, vampires v2, attack slots per hero on):
 
 | Setup | Episodes | Player dies | waves 8-15 | 16-23 | 24-30 | Damage taken / ep. | Partner kills / ep. | Partner–player distance |
 |---|---|---|---|---|---|---|---|---|
 | Scripted (today's game) | 412 | **33 % ±2** | 6 % | 41 % | 48 % | 103.6 | 26.7 | 48 px |
-| AI partner (v8) | 285 | 42 % ±3 | 13 % | 53 % | 60 % | 106.0 | 23.6 | 96 px |
-| AI vampires (v2) | 409 | **89 % ±2** | 80 % | 95 % | 89 % | 137.8 | 16.9 | 50 px |
-| Both AI | 293 | 55 % ±3 | 34 % | 65 % | 63 % | 117.8 | 16.4 | 99 px |
+| AI partner (v10) | 283 | **37 % ±3** | 11 % | 48 % | 55 % | **101.2** | 24.3 | 88 px |
+| AI vampires (v2) | 389 | **87 % ±2** | 87 % | 86 % | 87 % | 135.1 | 16.7 | 50 px |
+| Both AI | 280 | 54 % ±3 | 46 % | 56 % | 60 % | 119.8 | 17.6 | 94 px |
 
 ## The vampire team
 
@@ -66,6 +66,8 @@ almost 9 of 10 episodes, in ~90 s instead of ~145 s. In the game this is a "hard
 | v7 | v6 + 8 M with a doubled protection reward, scripted vampires only | 21.9 | 50 % (vs AI vampires 57 %) |
 | **v8** | v6 + 8 M, **reward for staying 30–80 px from the player** (10x stronger than before) | **23.6** | **42 %** (96 px from the player; vs AI vampires 55 %) |
 | v9 | v8 + 8 M, pulled even closer (2.5x) | 19.3 | 47 % (68 px: closer, but fought less) |
+| **v10** | v8 + 8 M, **rewarded for standing where the script stands** (`PartnerLogic.FollowPoint`) | **24.3** | **37 %** (88 px; damage 101 vs the script's 104) |
+| v11 | v10 + 8 M, same reward | 20.9 | 55 % (training reward rose to +13…+18, the game got worse) |
 
 \* The script's own result depends on the rules: 43 % without attack slots, 33–36 % with slots per hero. Versions
 v1–v4 were measured without slots, v5 and the final table with slots per hero. In the same build v4 scored 41–50 %
@@ -91,6 +93,11 @@ What each step taught us:
 - **v8 – stay close:** a clear reward for 30–80 px brought it to 96 px and the player deaths from 50 % to **42 %**.
 - **v9 – too close:** pulling harder got it to 68 px, but it fought less and the player died more (47 %). The script's
   edge is not only *how near* it stands but *where*: behind the player, facing the nearest threat.
+- **v10 – stand where the script stands:** rewarded for its distance to the script's own follow point instead of a
+  distance band: **37 %**, level with the script within the noise, with slightly less damage taken.
+- **v11 – more steps, worse again:** another 8 M steps with the same reward pushed the training reward up (+13…+18)
+  but the player died in 55 %: it learned to collect the shaping reward, not to protect. Stop when the evaluation, not
+  the training curve, is best.
 
 ## Game rules changed on the way: attack slots
 
@@ -111,9 +118,8 @@ attack the player at once (3 per partner); the rest circle on a ring and wait. W
 
 ## Next steps (`docs/ML_TODO.md`)
 
-1. **A partner that beats the script:** v8 is 9 points behind (42 % vs 33 %). The script stands *behind the player,
-   facing the nearest threat* (`PartnerLogic.FollowPoint`); reward that position (distance to the script's follow
-   point) instead of a plain distance band, then retrain from v8 (~1.5 h).
+1. **A partner that clearly beats the script:** v10 is level (37 % ±3 vs 33 % ±2). Next: a longer evaluation to
+   separate them, play-tests with humans (the bot is not a human player), and recordings from Philipp, Mohamad and Khan.
 2. **Tune the AI vampires as a difficulty option** instead of retraining weaker: mix trained and scripted vampires
    (`-afterhourInferShare` exists for training), or let them decide less often.
 3. **Use the recordings:** collect "Record my play" files from Philipp, Mohamad and Khan (one folder each) and test
@@ -123,8 +129,8 @@ attack the player at once (3 per partner); the rest circle on a ring and wait. W
 
 | What | Where |
 |---|---|
-| Models (current) | `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v8), `AfterHourVampire.onnx` (team v2) |
-| Trainer configs | `ml/config/vampire.yaml` (MA-POCA), `partner.yaml`, `partner_bc.yaml` (v3), `partner_finetune.yaml` (v4, v7, v8, v9), `partner_gail.yaml` (v5), `partner_v6.yaml` (v6) |
+| Models (current) | `Assets/_Project/ML/Models/AfterHourPartner.onnx` (v10), `AfterHourVampire.onnx` (team v2) |
+| Trainer configs | `ml/config/vampire.yaml` (MA-POCA), `partner.yaml`, `partner_bc.yaml` (v3), `partner_finetune.yaml` (v4, v7–v11), `partner_gail.yaml` (v5), `partner_v6.yaml` (v6) |
 | Scripts | `tools/ml/` (setup, build, train, record demos, evaluate, plot, attack-slot probe, AI game build) |
 | Rewards / observations | `docs/ML_CONTRACT.md`, `Assets/_Project/Scripts/ML/Contract/RewardSpec.cs` |
 | Speed / balance | `docs/ML_BENCHMARK.md`, `docs/balance_probe.md` |

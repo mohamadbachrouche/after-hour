@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-21 05:15 (partner ceiling found: distance, not partner-slot hits; partner v8 with a proximity reward 42% vs script 33% (best so far), v9 too close (47%); v8 in the repo; docs updated)
+**Last heartbeat:** 2026-12-21 09:00 (partner v10 level with the script: 37% ±3 vs 33% ±2 player deaths, less damage taken; ceiling was position, not partner-slot hits; v11 more training = worse; v10 in the repo and AI build)
 
 # >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

@@ -937,7 +937,7 @@ git checkout 3d-brawl-stars
 <h2>8. Credits and licences</h2>
 <p>Details in <code>CREDITS.md</code>. All art, music and sound effects are <strong>Philipp's</strong> (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in <code>tools/original/</code>, not by the game. No third-party models, fonts or audio libraries are in <code>main</code>.</p>
 <h2>9. Machine learning (December 2026)</h2>
-<p>The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~112 M steps; the game stays in
+<p>The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~128 M steps; the game stays in
 Unity, a Python trainer drives a headless training build). Full write-up with charts: <strong><code>docs/ML_RESULTS.md</code></strong>;
 commands: <code>ml/README.md</code>. <strong>The normal game still plays with the scripted brains</strong>; the <strong>AI build</strong>
 (<code>tools/ml/build_game_ai.sh</code>) adds the settings "AI vampires (trained)", "AI partner (trained)" and "Record my play"
@@ -955,8 +955,8 @@ commands: <code>ml/README.md</code>. <strong>The normal game still plays with th
 <td>Player dies in <strong>88 %</strong> of the episodes instead of <strong>33 %</strong> with scripted vampires: too strong for normal play, a "hard" option.</td>
 </tr>
 <tr>
-<td><strong>AI partner</strong> (best: v8)</td>
-<td>Player deaths 42 % vs the script's 33 % (earlier versions ~50 %), damage taken almost equal; the key was making it stay close to the player like the script (96 px instead of 110). Not better than the script yet, so the scripted partner stays.</td>
+<td><strong>AI partner</strong> (best: v10)</td>
+<td><strong>Level with the script:</strong> player deaths 37 % ±3 vs 33 % ±2 (within the noise), slightly less damage taken (101 vs 104). The key was rewarding it for standing where the script stands (behind the player, away from the nearest threat); earlier versions ended at 42–50 %. The scripted partner stays the default until humans have play-tested v10.</td>
 </tr>
 </tbody>
 </table>
@@ -965,7 +965,7 @@ commands: <code>ml/README.md</code>. <strong>The normal game still plays with th
 the vampires, letting the partner copy the scripted partner first (behaviour cloning), and rewarding what an agent
 itself does (paying the partner for team kills made it stand still). From partner v4 on, longer training only made
 the curves oscillate; v6 got the inputs the script has (which vampires threaten the player, line of sight) and learned
-steadily, and the gap turned out to be position: rewarding it for staying close to the player (v8) cut player deaths from 50 % to 42 %.</p>
+steadily, and the gap turned out to be position: rewarding it for standing where the script stands (v10) brought it level with the script (37 % vs 33 %).</p>
 <p><strong>Attack slots</strong> (new rule, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner),
 the rest circle and wait. Bot player deaths fell from 44 % to 28–36 %, in waves 24–30 from 66 % to 38–48 %
 (<code>docs/balance_probe.md</code>).</p>

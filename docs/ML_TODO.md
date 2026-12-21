@@ -27,8 +27,10 @@ Short list of what comes next for the ML part. Interface details: `docs/ML_CONTR
       best partner against the AI vampires (45 % vs 87 %), still 50 % vs 33 % against scripted vampires.
 - [x] **Find the ~50 % ceiling:** not partner-slot hits (1–6 %), but distance (script 49 px, v6 109 px). Partner v8 with a
       proximity reward: **42 %** (script 33 %); v9 pulled closer was worse (47 %).
-- [ ] **Partner v10: reward the script's position** (behind the player, facing the nearest threat:
-      `PartnerLogic.FollowPoint`) instead of a plain distance band; retrain from v8 (~1.5 h).
+- [x] **Partner v10: reward the script's position** (`PartnerLogic.FollowPoint`): **37 % ±3 vs the script's 33 % ±2** –
+      level within the noise, slightly less damage taken.
+- [ ] **Confirm with humans:** play-test v10 in the AI build ("AI partner") and a longer evaluation; only then consider it
+      as the default partner.
 - [x] **Vampires v2** (3 M, attack slots on, against partner v4): player deaths 88 % (script 33 %).
 - [ ] **AI vampires as a difficulty option:** mix trained and scripted vampires or let them decide less often (not retrain weaker).
 - [x] **Optional "AI vampires / AI partner" setting in the game**: AI build (`tools/ml/build_game_ai.sh`, `docs/PLAYING.md` E).

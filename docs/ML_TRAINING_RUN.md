@@ -339,3 +339,11 @@ partner–player distance and hits from partner-slot vampires (`tools/ml/probe_p
   24.3 / 88 px** – level with the script within the noise, best partner so far; trained vampires 87 %; both 54 %.
   v10 kept. Its curve was still rising (+4.8 → +8.7 per 1 M) → v11 = v10 + 8 M, same reward; keep the better one.
 - 06:58 partner v11 started (`AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 AH_MAX_STEPS=8000000 tools/ml/train.sh partner partner_v11 --init=partner_v10`); then copy, build, `evaluate.sh 400 > ml/results/eval_v11.out`, keep the partner with fewer player deaths (v10 if equal), docs, AI build, tests, push.
+- 07:08 check: partner v11 1.25 M / 8 M, mean reward 7.550, running.
+- 07:38 check: partner v11 4.25 M / 8 M, mean reward 18.724, running.
+- 08:08 check: partner v11 7.18 M / 8 M, mean reward 13.443, running.
+- 08:16 partner v11 done (8 M); model in the app; evaluation running.
+- 08:38 check: evaluation of v11 running.
+- 08:45 evaluation v11 (`eval_20261221_0818`): v11 55 % ±3 / 20.9 kills / 81 px – much worse than v10 although its
+  training reward rose (+13…+18): it optimised the shaping, not the game. **v10 stays the partner.** Final docs,
+  charts, REPORT + PDF, AI build, tests; committed and pushed; night loop stopped.
