@@ -12,7 +12,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 ML_HOME="${AH_ML_HOME:-$HOME/.afterhour-ml}"
 LEARN="$ML_HOME/venv/bin/mlagents-learn"
-APP="$ROOT/Builds/Training/AfterHourTraining.app"
+APP="${AH_APP:-$ROOT/Builds/Training/AfterHourTraining.app}"
 ROLE="$1"; shift || true
 case "$ROLE" in
   partner) WAVES="${AH_START_WAVES:-1-30}" ;;
@@ -38,6 +38,7 @@ fi
 ENVARGS=(-afterhourTrain "$ROLE" -afterhourStartWaves "$WAVES")
 [ -n "$AH_INFER" ] && ENVARGS+=(-afterhourInfer "$AH_INFER")
 [ -n "$AH_INFER_SHARE" ] && ENVARGS+=(-afterhourInferShare "$AH_INFER_SHARE")
+[ "$ROLE" = vampire ] && ENVARGS+=(-afterhourMaxVampireAgents "${AH_MAX_VAMPIRES:-60}")
 [ "$AH_ORDERS" = 1 ] && ENVARGS+=(-afterhourOrders)
 if [ $CHECK = 1 ]; then
   TMP="$(mktemp -d)"; sed 's/max_steps: [0-9]*/max_steps: 20000/' "$CFG" > "$TMP/$ROLE.yaml"

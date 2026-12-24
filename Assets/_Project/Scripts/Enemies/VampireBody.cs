@@ -76,6 +76,9 @@ namespace AfterHour.Enemies
             }
         }
 
+        /// <summary>Damage this vampire itself landed on the heroes (contact and its bottles, before armour); reward of the neural vampires.</summary>
+        public float HeroDamage { get; internal set; }
+
         /// <summary>Bottles thrown so far (tests, evaluation).</summary>
         public int Throws { get; private set; }
 
@@ -250,7 +253,7 @@ namespace AfterHour.Enemies
             var b = go.AddComponent<BottleProjectile>();
             b.Init(Arena, Position + new Vector2(0f, -12f));
             Arena.Roster.Add(b);
-            b.Launch(Position + new Vector2(0f, -12f), target, Def.damage * DmgMul);
+            b.Launch(Position + new Vector2(0f, -12f), target, Def.damage * DmgMul, this);
         }
 
         void Move(VampireCommand cmd, float dt, float now)
@@ -313,12 +316,13 @@ namespace AfterHour.Enemies
             if (hero != null && Touches(hero) && (!ownerOnly || SlotOwner == 0))
             {
                 bool hurt = combat.HurtPlayer(dmg, Def.knock, Position);
+                if (hurt) HeroDamage += dmg;
                 var slots = arena.Get<AttackSlots>();
                 if (hurt && slots != null) { slots.PlayerHits++; if (SlotOwner > 0) slots.PlayerHitsFromPartnerSlots++; }
             }
             var partners = arena.Roster.Of(EntityKind.Partner);
             for (int i = 0; i < partners.Count; i++)
-                if (partners[i] is HeroBody p && Touches(p) && (!ownerOnly || SlotOwner == i + 1)) p.Hurt(dmg, Position, Def.knock);
+                if (partners[i] is HeroBody p && Touches(p) && (!ownerOnly || SlotOwner == i + 1) && p.Hurt(dmg, Position, Def.knock)) HeroDamage += dmg;
         }
 
         bool Touches(HeroBody h)

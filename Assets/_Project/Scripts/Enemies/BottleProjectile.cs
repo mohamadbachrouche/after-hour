@@ -18,10 +18,12 @@ namespace AfterHour.Enemies
 
         Vector2 _start, _target;
         float _t, _flight, _damage;
+        VampireBody _thrower;
 
         /// <summary>Marks the landing point for the player and starts the flight.</summary>
-        public void Launch(Vector2 start, Vector2 target, float damage)
+        public void Launch(Vector2 start, Vector2 target, float damage, VampireBody thrower = null)
         {
+            _thrower = thrower;
             var c = Arena.Config.Enemies;
             _start = start; _target = target; _damage = damage; _flight = Mathf.Max(0.05f, c.bottleFlight);
             Radius = 3f;
@@ -51,7 +53,9 @@ namespace AfterHour.Enemies
             if (new Vector2(d.x, d.y * 1.5f).magnitude < Arena.Config.Enemies.bottleHitRadius)
             {
                 var combat = Arena.Get<ICombat>();
-                combat?.HurtPlayer(combat.EnemyDamage(_damage), false, _target);
+                if (combat == null) return;
+                float dmg = combat.EnemyDamage(_damage);
+                if (combat.HurtPlayer(dmg, false, _target) && _thrower != null) _thrower.HeroDamage += dmg;   // also after its death
             }
         }
     }

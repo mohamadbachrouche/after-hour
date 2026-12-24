@@ -46,6 +46,8 @@ namespace AfterHour.ML
         public const float PartnerNearMin = 30f, PartnerNearMax = 80f;
         // ---- vampire
         public const float VampireHeroDamage = 0.01f;         // per hp the player loses (team credit)
+        // v4 (2026-12-25): own hits pay the vampire that landed them; with the team reward alone the vampires of v3 leaned on others
+        public const float VampireOwnHit = 0.02f;             // per hp this vampire itself landed (contact or bottle)
         public const float VampireHeroDeath = 1f;
         // v3 (2026-12-24): dying costs less and time costs more; with -0.2 / -0.0001 the team hung back in the early waves
         public const float VampireOwnDeath = -0.05f;
@@ -128,6 +130,7 @@ namespace AfterHour.ML
         int _waves, _wavesSeen;
         bool _partnerWasDown, _selfDead;
         int _pKills; float _pDmg;   // the partner's own kills / damage (PartnerSpawner)
+        float _ownHit;   // damage the observed vampire landed itself
         float _threatDmg, _focusDmg; int _threatKills;   // partner hits / kills on vampires near the player (events)
 
         /// <summary>
@@ -177,6 +180,7 @@ namespace AfterHour.ML
             _wavesSeen = _waves;
             _bossHp = (_self as BossBody)?.HpFraction ?? 1f;
             _partnerWasDown = (_self as PartnerBody)?.IsDown ?? false;
+            _ownHit = (_self as AfterHour.Enemies.VampireBody)?.HeroDamage ?? 0f;
             var ps = _arena.Get<PartnerSpawner>();
             _pKills = ps != null ? ps.Kills : 0; _pDmg = ps != null ? ps.DamageDealt : 0f;
         }
@@ -223,6 +227,7 @@ namespace AfterHour.ML
                     break;
                 case AgentRole.Vampire:
                     if (!TeamTermsExternal) sum += RewardSpec.VampireTeam(dTaken, dWaves);
+                    if (_self is AfterHour.Enemies.VampireBody vb) { sum += (vb.HeroDamage - _ownHit) * RewardSpec.VampireOwnHit; _ownHit = vb.HeroDamage; }
                     break;
                 case AgentRole.Boss:
                     sum += dTaken * RewardSpec.BossHeroDamage;

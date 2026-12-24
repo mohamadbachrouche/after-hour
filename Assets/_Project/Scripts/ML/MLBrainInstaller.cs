@@ -184,6 +184,7 @@ namespace AfterHour.ML
             bp.BrainParameters.ActionSpec = new ActionSpec(MLContract.ContinuousSize(role), MLContract.Branches(role));
             var model = _models != null && _cfg.UseModelFor(role) ? _models.For(role) : null;
             if (_cfg.GameMode && role == AgentRole.Player) model = null;   // the human plays; never a model
+            bp.DeterministicInference = _cfg.Deterministic;
             if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
             else bp.BehaviorType = heuristicOnly ? BehaviorType.HeuristicOnly : BehaviorType.Default;
             // The agent must exist BEFORE the DecisionRequester: DecisionRequester has
