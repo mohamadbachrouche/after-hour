@@ -34,6 +34,10 @@ namespace AfterHour.ML
         public float InferShare = 1f;
         [Tooltip("Set at runtime in the real game (AI build): roles follow the AI settings at every run start, the player is only observed (recorded), never driven.")]
         public bool GameMode;
+        [Tooltip("The bot player gives the partner random orders (follow / hold / focus), so a neural partner learns them.")]
+        public bool BotOrders;
+        [Tooltip("Added to every arena seed: other random episodes for evaluation (0 = the scene's seeds).")]
+        public int SeedOffset;
         [Tooltip("Balance tests: overrides EnemiesConfig.attackSlots in this arena (-1 = keep the config).")]
         public int AttackSlotsOverride = -1;
         [Tooltip("Balance tests: overrides EnemiesConfig.slotOwnerOnly (-1 = keep, 0 = off, 1 = on).")]
@@ -53,6 +57,7 @@ namespace AfterHour.ML
         /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
         /// <c>-afterhourInferShare 0.5</c>: the inferred roles use their model in only that share of the arenas (the rest stay
         /// scripted), e.g. a partner practising against both scripted and trained vampires.
+        /// <c>-afterhourOrders</c>: the bot player gives the partner random orders; <c>-afterhourSeed n</c>: other random episodes.
         /// Balance tests: <c>-afterhourAttackSlots n</c> (0 = off) overrides the attack slots of the config.
         /// Demonstrations: <c>-afterhourRecordDemos dir</c> records the scripted brain of the -afterhourTrain roles (run
         /// without a trainer) for behaviour cloning; <c>-afterhourQuitAfter s</c> quits cleanly so the files are closed.
@@ -79,6 +84,9 @@ namespace AfterHour.ML
             {
                 _inferRoles = infer.ToLowerInvariant().Split(new[] { ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
                 UseMl = true;
+                // evaluation (no -afterhourTrain): only the named roles become agents. Before 2026-12-24 every other role,
+                // the bot player included, was wrapped in an ML agent too, which alone raised the player deaths.
+                if (train == null) MlPartner = MlVampires = MlPlayer = MlBoss = false;
                 if (Has(_inferRoles, AgentRole.Partner)) MlPartner = true;
                 if (Has(_inferRoles, AgentRole.Vampire)) MlVampires = true;
                 if (Has(_inferRoles, AgentRole.Player)) MlPlayer = true;
@@ -105,6 +113,8 @@ namespace AfterHour.ML
                     System.Globalization.CultureInfo.InvariantCulture, out float share)) { InferShare = Mathf.Clamp01(share); any = true; }
             if (int.TryParse(Arg(args, "-afterhourAttackSlots"), out int slots) && slots >= 0) { AttackSlotsOverride = slots; any = true; }
             if (int.TryParse(Arg(args, "-afterhourSlotOwnerOnly"), out int own) && own >= 0) { SlotOwnerOnlyOverride = own; any = true; }
+            if (Array.IndexOf(args, "-afterhourOrders") >= 0) { BotOrders = true; any = true; }
+            if (int.TryParse(Arg(args, "-afterhourSeed"), out int so)) { SeedOffset = so; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,

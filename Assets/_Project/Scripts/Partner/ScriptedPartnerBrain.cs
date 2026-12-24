@@ -11,7 +11,7 @@ namespace AfterHour.Partner
     /// PartnerCommand. It never moves or shoots itself: PartnerBody executes the command, so a trained
     /// ML brain can replace this class later.
     /// </summary>
-    public sealed class ScriptedPartnerBrain : IPartnerBrain, IDisposable
+    public sealed class ScriptedPartnerBrain : IPartnerBrain, IRunResettable, IDisposable
     {
         readonly Arena _arena;
         readonly List<Vector2> _enemyPos = new List<Vector2>();
@@ -34,6 +34,12 @@ namespace AfterHour.Partner
         public void Dispose() { if (_arena != null && _arena.Events != null) _arena.Events.PartnerOrderGiven -= OnOrder; }
 
         void OnOrder(PartnerOrder o) { if (o == PartnerOrder.Hold) _holdPending = true; }
+
+        /// <summary>New run: forget target, hold point and the switch timer (SimTime restarts at 0).</summary>
+        public void ResetForRun()
+        {
+            _target = null; _nextSwitch = 0f; _hasHold = _holdPending = false; _lastOrder = PartnerOrder.Follow;
+        }
 
         /// <summary>Current target (for debugging / UI).</summary>
         public HostileBody Target => _target;

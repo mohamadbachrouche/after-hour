@@ -3,10 +3,10 @@
 #   tools/ml/train.sh partner [run-id]      partner learns, vampires scripted (do this first)
 #   tools/ml/train.sh vampire [run-id]      vampire team (MA-POCA) learns, partner scripted
 #   add --resume to continue a run, --check for a 20k-step test run in a temp folder (setup check, not training)
-# Env: AH_NUM_ENVS (game copies, default 3), AH_START_WAVES (default partner 1-30, vampire 8-30),
+# Env: AH_NUM_ENVS (game copies, default 3), AH_START_WAVES (default 1-30, every real run starts at wave 1),
 #      AH_INFER (e.g. partner: a trained model from the MLModels asset plays that role), AH_MAX_STEPS (override),
 #      AH_CONFIG (another trainer config, e.g. ml/config/partner_bc.yaml), AH_INFER_SHARE (e.g. 0.5: inferred roles use
-#      their model in half of the arenas). Option --init=<run-id> starts from that run's weights.
+#      their model in half of the arenas), AH_ORDERS=1 (the bot player gives the partner random F/G/H orders). Option --init=<run-id> starts from that run's weights.
 # Results: ml/results/<run-id>/ (git-ignored), TensorBoard: tensorboard --logdir ml/results
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -16,7 +16,7 @@ APP="$ROOT/Builds/Training/AfterHourTraining.app"
 ROLE="$1"; shift || true
 case "$ROLE" in
   partner) WAVES="${AH_START_WAVES:-1-30}" ;;
-  vampire) WAVES="${AH_START_WAVES:-8-30}" ;;
+  vampire) WAVES="${AH_START_WAVES:-1-30}" ;;
   *) echo "usage: tools/ml/train.sh partner|vampire [run-id] [--resume|--check]"; exit 1 ;;
 esac
 RUN="${ROLE}_$(date +%Y%m%d_%H%M)"; EXTRA=(); CHECK=0
@@ -38,6 +38,7 @@ fi
 ENVARGS=(-afterhourTrain "$ROLE" -afterhourStartWaves "$WAVES")
 [ -n "$AH_INFER" ] && ENVARGS+=(-afterhourInfer "$AH_INFER")
 [ -n "$AH_INFER_SHARE" ] && ENVARGS+=(-afterhourInferShare "$AH_INFER_SHARE")
+[ "$AH_ORDERS" = 1 ] && ENVARGS+=(-afterhourOrders)
 if [ $CHECK = 1 ]; then
   TMP="$(mktemp -d)"; sed 's/max_steps: [0-9]*/max_steps: 20000/' "$CFG" > "$TMP/$ROLE.yaml"
   CFG="$TMP/$ROLE.yaml"; RESULTS="$TMP/results"; RUN="check_$ROLE"; EXTRA+=(--force)

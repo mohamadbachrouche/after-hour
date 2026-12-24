@@ -15,7 +15,7 @@ namespace AfterHour.ML
     /// Vampires train as a team (MA-POCA): they join one <see cref="SimpleMultiAgentGroup"/> per arena, the
     /// group gets the shared reward and ends the episode for all of them; a vampire that dies leaves the team.
     /// </summary>
-    public abstract class AfterHourAgent : Agent
+    public abstract class AfterHourAgent : Agent, IRunResettable
     {
         public abstract AgentRole Role { get; }
 
@@ -56,6 +56,11 @@ namespace AfterHour.ML
             if (Tracker != null) AddReward(Tracker.Collect());
             HasAction = false;
         }
+
+        /// <summary>The scripted brain behind this agent (fallback until the first decision, heuristic).</summary>
+        protected virtual object FallbackBrain => null;
+        /// <summary>New run: drop the last action and reset the scripted brain behind the agent.</summary>
+        public void ResetForRun() { HasAction = false; (FallbackBrain as IRunResettable)?.ResetForRun(); }
 
         protected abstract void Apply();
         protected abstract void Encode(float[] c, int[] d);

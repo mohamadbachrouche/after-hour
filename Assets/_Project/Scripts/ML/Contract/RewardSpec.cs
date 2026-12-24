@@ -47,10 +47,11 @@ namespace AfterHour.ML
         // ---- vampire
         public const float VampireHeroDamage = 0.01f;         // per hp the player loses (team credit)
         public const float VampireHeroDeath = 1f;
-        public const float VampireOwnDeath = -0.2f;
+        // v3 (2026-12-24): dying costs less and time costs more; with -0.2 / -0.0001 the team hung back in the early waves
+        public const float VampireOwnDeath = -0.05f;
         public const float VampireWaveCleared = -0.5f;
         public const float VampireApproach = 0.0005f;         // per px closer to the hero chase point
-        public const float VampireStepPenalty = -0.0001f;
+        public const float VampireStepPenalty = -0.001f;
         // ---- boss
         public const float BossHeroDamage = 0.02f;
         public const float BossHeroDeath = 2f;
@@ -88,6 +89,13 @@ namespace AfterHour.ML
         public static float PartnerPosition(float distanceToFollowPoint) =>
             PartnerPositionBonus * Mathf.Clamp(1f - distanceToFollowPoint / PartnerPositionRange, -1f, 1f);
 
+        // orders (2026-12-24): hold pays for standing on the ordered spot (stronger than the follow position), focus pays
+        // extra for hurting the focused enemy
+        public const float PartnerHoldBonus = 0.01f, PartnerHoldRange = 40f;
+        public const float PartnerFocusDamage = 0.02f;        // per hp on the focused enemy (on top of the other terms)
+        public static float PartnerHold(float distanceToHoldPoint) =>
+            PartnerHoldBonus * Mathf.Clamp(1f - distanceToHoldPoint / PartnerHoldRange, -1f, 1f);
+
         public static float PartnerProximity(float distanceToPlayer)
             => distanceToPlayer >= PartnerNearMin && distanceToPlayer <= PartnerNearMax ? PartnerNearBonus : -PartnerNearBonus;
 
@@ -120,7 +128,7 @@ namespace AfterHour.ML
         int _waves, _wavesSeen;
         bool _partnerWasDown, _selfDead;
         int _pKills; float _pDmg;   // the partner's own kills / damage (PartnerSpawner)
-        float _threatDmg; int _threatKills;   // partner hits / kills on vampires near the player (events)
+        float _threatDmg, _focusDmg; int _threatKills;   // partner hits / kills on vampires near the player (events)
 
         /// <summary>
         /// Vampires in a team (MA-POCA group): the team terms (hero damage, wave cleared) go to the group
@@ -149,7 +157,13 @@ namespace AfterHour.ML
             return p != null && victim is HostileBody && (victim.Position - p.Position).sqrMagnitude <= MLContract.ThreatRadius * MLContract.ThreatRadius;
         }
 
-        void OnDamage(SimEntity victim, DamageInfo hit, float applied) { if (hit.Source == DamageSource.Partner && NearPlayer(victim)) _threatDmg += applied; }
+        void OnDamage(SimEntity victim, DamageInfo hit, float applied)
+        {
+            if (hit.Source != DamageSource.Partner) return;
+            if (NearPlayer(victim)) _threatDmg += applied;
+            var info = _arena.Get<IPlayerInfo>();
+            if (info != null && info.PartnerOrder == PartnerOrder.Focus && victim == info.FocusTarget) _focusDmg += applied;
+        }
         void OnKilled(SimEntity victim, DamageInfo hit) { if (hit.Source == DamageSource.Partner && NearPlayer(victim)) _threatKills++; }
 
         void OnWave(int w) { _waves++; }
@@ -157,7 +171,7 @@ namespace AfterHour.ML
         void Rebase()
         {
             _run = _arena.Run;
-            _threatDmg = 0f; _threatKills = 0;
+            _threatDmg = _focusDmg = 0f; _threatKills = 0;
             _kills = _run.Kills; _elite = _run.EliteKills; _boss = _run.BossKills; _dmgTaken = _run.DamageTaken;
             _marks = _run.MarksEarned; _level = _run.Level; _dmgDealt = _run.DamageDealt;
             _wavesSeen = _waves;
@@ -199,7 +213,8 @@ namespace AfterHour.ML
                         _pKills = spawner.Kills; _pDmg = spawner.DamageDealt;
                     }
                     sum += _threatDmg * RewardSpec.PartnerThreatDamage + _threatKills * RewardSpec.PartnerThreatKill;
-                    _threatDmg = 0f; _threatKills = 0;
+                    sum += _focusDmg * RewardSpec.PartnerFocusDamage;
+                    _threatDmg = _focusDmg = 0f; _threatKills = 0;
                     sum += dWaves * RewardSpec.PartnerWaveClear;
                     var pb = _self as PartnerBody;
                     bool down = pb != null && pb.IsDown;

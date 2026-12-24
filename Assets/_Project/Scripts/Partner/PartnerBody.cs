@@ -35,12 +35,13 @@ namespace AfterHour.Partner
             base.Init(arena, pos);
             Radius = arena.Config.Partner.radius;
             Arena.Events.WaveStarted += OnWaveStarted;
+            Arena.Events.PartnerOrderGiven += OnOrder;
             ResetForRun(pos);
         }
 
         void OnDestroy()
         {
-            if (Arena != null && Arena.Events != null) Arena.Events.WaveStarted -= OnWaveStarted;
+            if (Arena != null && Arena.Events != null) { Arena.Events.WaveStarted -= OnWaveStarted; Arena.Events.PartnerOrderGiven -= OnOrder; }
             (Brain as IDisposable)?.Dispose();
         }
 
@@ -49,9 +50,15 @@ namespace AfterHour.Partner
         {
             _wave = 1; _down = false; _knock = Vector2.zero; Velocity = Vector2.zero;
             _invulnUntil = 0f; _nextShot = 0f;
-            Position = pos;
+            Position = pos; HoldPoint = pos;
+            (Brain as IRunResettable)?.ResetForRun();
             ApplyWaveStats();
         }
+
+        /// <summary>Where the partner stood when the player last ordered "hold" (observations, rewards, evaluation).</summary>
+        public Vector2 HoldPoint { get; private set; }
+
+        void OnOrder(PartnerOrder o) { if (o == PartnerOrder.Hold) HoldPoint = Position; }
 
         void ApplyWaveStats()
         {

@@ -57,11 +57,12 @@ namespace AfterHour.Player
         public void ResetRunState()
         {
             UsingKatana = false; _nextShot = _nextWaveShot = _nextSwitch = 0f; _leftHand = true; _swingCount = 0; _volley = 0;
-            _dashReady[0] = _dashReady[1] = 0f; _dashUntil = 0f; _wasDashing = false;
+            System.Array.Clear(_dashReady, 0, _dashReady.Length); _strobeSlowUntil = 0f; _dashUntil = 0f; _wasDashing = false;
             _spaceReady = _qReady = 0f; _batsUntil = _ultUntil = _shadowUntil = _speedBuffUntil = 0f;
             _hurtUntil = _knockUntil = 0f; _surfActive = false; VisualHeight = 0f;
             _order = PartnerOrder.Follow; _focus = null;
             _kingRed = true;
+            (Brain as IRunResettable)?.ResetForRun();
             ResetForWave();
         }
 

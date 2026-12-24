@@ -1,6 +1,7 @@
 using UnityEngine;
 using AfterHour.Core;
 using AfterHour.Boss;
+using AfterHour.Partner;
 
 namespace AfterHour.ML
 {
@@ -20,11 +21,19 @@ namespace AfterHour.ML
         {
             var body = Entity as HostileBody;
             if (body == null) return;
-            var target = NearestHeroPoint(body.Position);
-            bool canThrow = body is AfterHour.Enemies.VampireBody vb && vb.Def != null && vb.Def.ranged;
+            // bottles only hurt the player: aim at him with the same small lead as the scripted thrower
+            var hero = ArenaRef.Get<IPlayerInfo>()?.Body;
+            var target = hero != null ? hero.Position + hero.Velocity * ArenaRef.Config.Enemies.bottleLead : body.Position;
+            bool canThrow = body is AfterHour.Enemies.VampireBody vb && vb.CanThrow;
             var cmd = ActionDecoder.DecodeVampire(Cont, Disc, target, canThrow);
             _cmd.MoveDir = cmd.MoveDir; _cmd.SpeedMul = cmd.SpeedMul; _cmd.ThrowTarget = cmd.ThrowTarget;
             _cmd.Throw |= cmd.Throw;     // one-shot, consumed by Decide
+        }
+
+        /// <summary>"Throw" is only on offer while the body would really do it, so the network learns when, not how often.</summary>
+        public override void WriteDiscreteActionMask(Unity.MLAgents.Actuators.IDiscreteActionMask mask)
+        {
+            if (!(Entity is AfterHour.Enemies.VampireBody vb) || !vb.CanThrow) mask.SetActionEnabled(0, 1, false);
         }
 
         protected override float Shaping()
@@ -100,6 +109,7 @@ namespace AfterHour.ML
     {
         public override AgentRole Role => AgentRole.Partner;
         public IPartnerBrain Fallback;
+        protected override object FallbackBrain => Fallback;
         PartnerCommand _cmd;
 
         protected override void Apply()
@@ -115,8 +125,12 @@ namespace AfterHour.ML
         /// </summary>
         protected override float Shaping()
         {
-            var h = Entity as HeroBody; var p = ArenaRef.Get<IPlayerInfo>()?.Body;
-            if (h == null || p == null || !p.IsAlive) return 0f;
+            var h = Entity as HeroBody; var info = ArenaRef.Get<IPlayerInfo>(); var p = info?.Body;
+            if (h == null || p == null || !p.IsAlive || (h is PartnerBody down && down.IsDown)) return 0f;
+            // orders (2026-12-24): hold = stay on the spot, focus = the damage bonus of RewardTracker pays, no position reward
+            if (info.PartnerOrder == PartnerOrder.Hold && h is PartnerBody pb)
+                return RewardSpec.PartnerHold(Vector2.Distance(h.Position, pb.HoldPoint));
+            if (info.PartnerOrder == PartnerOrder.Focus && info.FocusTarget != null) return 0f;
             bool hasThreat = false; Vector2 threat = Vector2.zero; float best = float.MaxValue;
             var vs = ArenaRef.Roster.Of(EntityKind.Vampire);
             for (int i = 0; i < vs.Count; i++)
@@ -152,6 +166,7 @@ namespace AfterHour.ML
     {
         public override AgentRole Role => AgentRole.Player;
         public IPlayerBrain Fallback;
+        protected override object FallbackBrain => Fallback;
         /// <summary>
         /// Play recording in the real game: the human (Fallback = HumanInputBrain) keeps full control; the agent only
         /// remembers what the human did and hands it to the DemonstrationRecorder as its "heuristic" action.

@@ -63,6 +63,19 @@ namespace AfterHour.Enemies
             }
         }
 
+        /// <summary>Walking speed right now in px/s (type, band, traits, slows, tempo).</summary>
+        public float MoveSpeed
+        {
+            get
+            {
+                if (Def == null) return 0f;
+                var player = Arena.Get<IPlayerInfo>();
+                float f = (player != null ? player.EnemySpeedMul : 1f) * (FogUntil > Arena.SimTime ? 0.5f : 1f) * Arena.Tempo;
+                float speed = Def.speed * f * _bandSpeed * _speedMul;
+                return Trait == TraitIds.Fast ? speed * _trait.value : speed;
+            }
+        }
+
         /// <summary>Bottles thrown so far (tests, evaluation).</summary>
         public int Throws { get; private set; }
 
@@ -255,11 +268,7 @@ namespace AfterHour.Enemies
                 if (_blockedY) { dir.y *= 0.2f; dir.x = Mathf.Sign(Mathf.Approximately(cmd.MoveDir.x, 0f) ? 1f : cmd.MoveDir.x); }
                 len = dir.magnitude;
                 if (len > 1e-4f) dir /= len;
-                var player = arena.Get<IPlayerInfo>();
-                float f = (player != null ? player.EnemySpeedMul : 1f) * (FogUntil > now ? 0.5f : 1f) * arena.Tempo;
-                float speed = Def.speed * f * _bandSpeed * _speedMul * (cmd.SpeedMul > 0f ? cmd.SpeedMul : 1f);
-                if (Trait == TraitIds.Fast) speed *= _trait.value;
-                vel = dir * speed;
+                vel = dir * (MoveSpeed * (cmd.SpeedMul > 0f ? cmd.SpeedMul : 1f));
             }
             Velocity = vel;
             if (vel.sqrMagnitude > 1e-4f) Facing = vel.normalized;
