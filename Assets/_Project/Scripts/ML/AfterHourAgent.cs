@@ -30,6 +30,10 @@ namespace AfterHour.ML
         /// <summary>Team of this agent (vampires only, set by the brain swapper), or null.</summary>
         public SimpleMultiAgentGroup Group { get; private set; }
         float[] _obsBuf;
+        /// <summary>Imitation samples of the scripted brain (training app with -afterhourTeacherLog), or null.</summary>
+        public TeacherLog Teacher;
+        readonly float[] _teachC = new float[8];
+        readonly int[] _teachD = new int[8];
 
         /// <summary>Called right after AddComponent (the object is still inactive).</summary>
         public void Setup(Arena arena, TrainingArena training, SimEntity entity)
@@ -71,6 +75,12 @@ namespace AfterHour.ML
         {
             if (ArenaRef == null) { for (int i = 0; i < _obsBuf.Length; i++) _obsBuf[i] = 0f; }
             else Obs.Build(ArenaRef, Entity, _obsBuf);
+            if (Teacher != null && ArenaRef != null && ArenaRef.Phase == RunPhase.Playing)
+            {
+                System.Array.Clear(_teachC, 0, _teachC.Length); System.Array.Clear(_teachD, 0, _teachD.Length);
+                Encode(_teachC, _teachD);
+                Teacher.Write(_obsBuf, _obsBuf.Length, _teachC, MLContract.ContinuousSize(Role), _teachD, MLContract.Branches(Role).Length);
+            }
             sensor.AddObservation(_obsBuf);
         }
 

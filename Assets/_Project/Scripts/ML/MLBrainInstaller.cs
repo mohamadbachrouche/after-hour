@@ -31,6 +31,8 @@ namespace AfterHour.ML
         readonly SimpleMultiAgentGroup _vampireTeam;
         readonly VampireTeamReward _teamReward;
 
+        readonly Dictionary<AgentRole, TeacherLog> _teachers = new Dictionary<AgentRole, TeacherLog>();
+
         public int Order => 1000;
 
         public MLBrainSwapper(Arena arena, TrainingArena training, TrainingConfig cfg)
@@ -192,6 +194,11 @@ namespace AfterHour.ML
             // then receives every decision (0 observations, no actions, no episode ends) instead of ours.
             var agent = go.AddComponent<T>();
             agent.Setup(_a, _training, e);
+            if (!string.IsNullOrEmpty(_cfg.TeacherLogDir))
+            {
+                if (!_teachers.TryGetValue(role, out var log)) _teachers[role] = log = new TeacherLog(_cfg.TeacherLogDir, role, _a.Seed);
+                agent.Teacher = log;
+            }
             var dr = go.AddComponent<DecisionRequester>();
             dr.DecisionPeriod = MLContract.DecisionPeriod(role);
             dr.TakeActionsBetweenDecisions = false;

@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP="${AH_APP:-$ROOT/Builds/Training/AfterHourTraining.app}/Contents/MacOS"
 BIN="$(ls "$APP"/* | head -1)"; [ -x "$BIN" ] || { echo "Training app missing: run tools/ml/build_training.sh"; exit 1; }
 SECS="${1:-240}"; OUT="${AH_OUT:-$ROOT/ml/results/eval_$(date +%Y%m%d_%H%M)}"; mkdir -p "$OUT"
-COMMON=(-batchmode -nographics -afterhourLogEpisodes -afterhourTimeScale 20 -afterhourMaxVampireAgents 200
+COMMON=(-batchmode -nographics -afterhourLogEpisodes -afterhourTimeScale 20 -afterhourMaxVampireAgents 200 -afterhourDeterministic
         -afterhourStartWaves "${AH_START_WAVES:-1-30}" -afterhourQuitAfter "$SECS")
 args_of() { case "$1" in
   scripted) ;; partner) echo "-afterhourInfer partner" ;; vampires) echo "-afterhourInfer vampire" ;;

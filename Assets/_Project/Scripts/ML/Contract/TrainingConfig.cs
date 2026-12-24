@@ -46,6 +46,8 @@ namespace AfterHour.ML
         public int SlotOwnerOnlyOverride = -1;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
         public string RecordDemosDir;
+        [Tooltip("Log observation + scripted action of every decision into this folder, also while a model drives (imitation, tools/ml/clone.py).")]
+        public string TeacherLogDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
         public float QuitAfterSeconds;
 
@@ -121,6 +123,8 @@ namespace AfterHour.ML
             if (int.TryParse(Arg(args, "-afterhourSeed"), out int so)) { SeedOffset = so; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
+            string teach = Arg(args, "-afterhourTeacherLog");
+            if (!string.IsNullOrEmpty(teach)) { TeacherLogDir = teach; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float qa) && qa > 0f) { QuitAfterSeconds = qa; any = true; }
             // evaluation without a trainer: run the simulation faster than real time (the trainer sets this itself)
