@@ -12,4 +12,6 @@ EXTRA=(); [ "$AH_ORDERS" = 1 ] && EXTRA+=(-afterhourOrders)
 echo "Recording scripted $ROLE for $SECS s into $OUT ..."
 timeout $((SECS + 120)) "$BIN" -batchmode -nographics -logFile "$OUT/record.log" -afterhourTrain "$ROLE" \
   -afterhourRecordDemos "$OUT" -afterhourQuitAfter "$SECS" -afterhourLogEpisodes -afterhourTimeScale 20 -afterhourStartWaves "${AH_START_WAVES:-1-30}" "${EXTRA[@]}"
+# agents that never took a decision leave a header-only file, which the trainer cannot read
+find "$OUT" -name '*.demo' -size -100c -delete
 find "$OUT" -name '*.demo' -exec ls -la {} + | awk '{s+=$5} END {print NR " demo files, " int(s/1048576) " MB"}'

@@ -1,8 +1,20 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-21 09:00 (partner v10 level with the script: 37% ±3 vs 33% ±2 player deaths, less damage taken; ceiling was position, not partner-slot hits; v11 more training = worse; v10 in the repo and AI build)
+**Last heartbeat:** 2026-12-24 23:00 (branch `neural-by-default`, see the section below)
 
-# >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
+# >>> CURRENT RUN: neural nets by default (branch `neural-by-default`, started 2026-12-24) <<<
+| # | Step | Status |
+|---|---|---|
+| 1 | Throw cooldown/range/visibility and the slot ring moved from the scripted brain into `VampireBody` + tests | done (scripted play identical, 81/81 episodes) |
+| 2 | Evaluation fixed: only the tested role is swapped, fresh seeds, equal episodes per arena, timers reset per run | done |
+| 3 | Vampire team v3 from wave 1 (`ml/config/vampire_v3.yaml`, 4 M): `ml/results/vampire_v3` | training |
+| 4 | Partner v12 with F/G/H orders (`ml/config/partner_orders.yaml`, 8 M, port 5105): `ml/results/partner_v12` | training |
+| 5 | Neural nets on by default in the normal game: settings + installer done; open: define on in ProjectSettings, `Resources/ML/MLModels.asset` + new models in the repo, builds, play test | code prepared |
+| 6 | Correct REPORT.md / ML_RESULTS.md (the 88 % vampire result was the missing cooldown; v10 was not level with the script) | open |
+
+While a training runs, do not overwrite `Builds/Training/AfterHourTraining.app` (it is the running app). Old models (partner v10, vampires v2) do not fit the new inputs.
+
+# (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
 | # | Milestone | Status |
 |---|---|---|

@@ -73,11 +73,12 @@ namespace AfterHour.UI
         public static int LanguageIndex => System.Math.Max(0, System.Array.IndexOf(LanguageCodes, _lang));
         public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
-        // ---- trained AI and play recording: only in builds with the AFTERHOUR_ML define (the ML assembly sets
-        // MLAvailable at start); in the normal build these rows are hidden and nothing reads them. Read at run start.
+        // ---- neural vampires / partner and play recording. On by default since 2026-12-24: the game is played with neural nets,
+        // the scripted brains stay as an option. Needs the AFTERHOUR_ML define (on in this project; the ML assembly sets
+        // MLAvailable at start); without it the rows are hidden and everything is scripted. Read at run start.
         public static bool MLAvailable;
-        public static bool AiVampires { get => PlayerPrefs.GetInt(P + "ai.vampires", 0) == 1; set { PlayerPrefs.SetInt(P + "ai.vampires", value ? 1 : 0); Changed?.Invoke(); } }
-        public static bool AiPartner { get => PlayerPrefs.GetInt(P + "ai.partner", 0) == 1; set { PlayerPrefs.SetInt(P + "ai.partner", value ? 1 : 0); Changed?.Invoke(); } }
+        public static bool AiVampires { get => PlayerPrefs.GetInt(P + "ai.vampires", 1) == 1; set { PlayerPrefs.SetInt(P + "ai.vampires", value ? 1 : 0); Changed?.Invoke(); } }
+        public static bool AiPartner { get => PlayerPrefs.GetInt(P + "ai.partner", 1) == 1; set { PlayerPrefs.SetInt(P + "ai.partner", value ? 1 : 0); Changed?.Invoke(); } }
         public static bool RecordPlay { get => PlayerPrefs.GetInt(P + "record", 0) == 1; set { PlayerPrefs.SetInt(P + "record", value ? 1 : 0); Changed?.Invoke(); } }
         /// <summary>Whose play is recorded (one folder per person, never mixed).</summary>
         public static string PlayProfile { get => PlayerPrefs.GetString(P + "profile", Profiles[1]); set { PlayerPrefs.SetString(P + "profile", value); Changed?.Invoke(); } }

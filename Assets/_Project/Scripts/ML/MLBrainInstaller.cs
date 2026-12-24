@@ -218,9 +218,11 @@ namespace AfterHour.ML
             var cfg = arena.GetComponent<TrainingConfig>();
             if (cfg == null && arena.GetComponent<TrainingArena>() == null)
             {
-                // the real game, AI build: always install; the AI settings decide per run what plays (or nothing)
+                // the real game (an arena under GameRoot): the AI settings decide per run what plays. Bare arenas (tests) stay scripted.
+                if (arena.GetComponentInParent<AfterHour.UI.GameRoot>() == null) return;
                 cfg = arena.gameObject.AddComponent<TrainingConfig>();
                 cfg.GameMode = true; cfg.UseMl = true;
+                cfg.MaxVampireAgents = int.MaxValue;   // every vampire is neural in the game (the cap only limits training cost)
                 arena.Register(new MLBrainSwapper(arena, null, cfg));
                 return;
             }

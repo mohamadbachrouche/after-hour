@@ -45,7 +45,7 @@ if [ $CHECK = 1 ]; then
 fi
 echo "Training $ROLE: run $RUN, start waves $WAVES, infer ${AH_INFER:-none}, ${AH_NUM_ENVS:-3} game copies, results in $RESULTS"
 PYTHONUNBUFFERED=1 caffeinate -i "$LEARN" "$CFG" --env="$APP" --no-graphics --num-envs="${AH_NUM_ENVS:-3}" \
-  --run-id="$RUN" --results-dir="$RESULTS" "${EXTRA[@]}" \
+  --run-id="$RUN" --results-dir="$RESULTS" --base-port="${AH_BASE_PORT:-5005}" "${EXTRA[@]}" \
   --env-args "${ENVARGS[@]}"
 [ $CHECK = 1 ] && { grep -h "Step:" "$RESULTS/$RUN/run_logs/"*.log 2>/dev/null | tail -1; echo "Check done (results in $TMP, not kept)."; }
 exit 0
