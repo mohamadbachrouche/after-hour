@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-25 03:10 (neural nets are the default; waiting for play tests and the merge into main)
+**Last heartbeat:** 2026-12-25 (neural nets are the default, merged into main; next: play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
@@ -13,7 +13,7 @@
 | 6 | `ML_RESULTS.md`, REPORT section 9 + PDF corrected | done |
 
 **Final evaluation** (`ml/results/eval_final`): scripted 39 % ±2, neural partner 43 % ±2, neural vampires 37 % ±4, both 44 % ±4 player deaths.
-**Next:** play tests by the three of us (`docs/ML_TODO.md`), then merge into `main`.
+**Next:** play tests by the three of us (`docs/ML_TODO.md`).
 
 # (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
