@@ -89,6 +89,9 @@ namespace AfterHour.ML
             _vampiresOn = _vampire != null && _wanted(AgentRole.Vampire);
             _partnerOn = _partner != null && _wanted(AgentRole.Partner);
             SyncPartner();
+            // builds say who is playing (a silent fallback to the scripts must not go unnoticed); tests fail on unexpected logs
+            if (!Application.isEditor && _a.GetComponent<TrainingArena>() == null)
+                Debug.Log($"[AfterHour] Brains: vampires={(_vampiresOn ? "neural" : "scripted")} partner={(_partnerOn ? "neural" : "scripted")}");
         }
 
         void OnPhase(RunPhase from, RunPhase to)
