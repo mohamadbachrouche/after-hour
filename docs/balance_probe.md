@@ -36,6 +36,9 @@ Config used: xpMul=1.15, marksMul=1.2, rewardMulEarly=0.85, fullFrom=12.
 
 # Attack slots and crowd size (2026-12-20)
 
+> Measured before 24 December with the old test (one fixed seed, bot timers that drifted, see `docs/ML_RESULTS.md`): read the differences as
+> rough, not exact. The attack slots have not been measured again since.
+
 Problem (Mohamad): in the late waves the vampires gather around the player and he dies in seconds.
 Fix: **attack slots** (ASSUMPTIONS A27, `AttackSlots.cs`, `enemies.json` → `attackSlots`).
 

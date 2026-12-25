@@ -78,7 +78,7 @@ Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mi
 
 ## Documentation
 
-- [docs/ML_RESULTS.md](docs/ML_RESULTS.md) – the neural nets: method, results, mistakes · [ml/README.md](ml/README.md) – how to train them
+- [docs/ML_RESULTS.md](docs/ML_RESULTS.md) – the neural nets: method, results, mistakes · [docs/ML_HISTORY.md](docs/ML_HISTORY.md) – all 22 training runs · [ml/README.md](ml/README.md) – how to train them
 - [docs/REPORT.pdf](docs/REPORT.pdf) – final report (what changed, web game vs Unity side by side, tests, benchmark, how to play)
 - [docs/PLAYING.md](docs/PLAYING.md) – all ways to play or build
 - [docs/ART_TODO_PHILIPP.md](docs/ART_TODO_PHILIPP.md) – the sprites Philipp still needs to draw (partner, elites, traits)

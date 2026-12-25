@@ -1,7 +1,7 @@
 # After Hour – the neural nets (December 2026)
 
 In After Hour every vampire and the AI partner are played by **neural networks** that we trained on a MacBook Air M3. This page
-explains how, how well they play, and what went wrong on the way. Commands: `ml/README.md`. Inputs, outputs, rewards:
+explains how, how well they play, and what went wrong on the way. All 22 training runs: `docs/ML_HISTORY.md`. Commands: `ml/README.md`. Inputs, outputs, rewards:
 `docs/ML_CONTRACT.md`.
 
 > **Correction (25 December 2026).** An earlier version of this page reported vampires that kill the player in 88 % of the games
@@ -94,4 +94,4 @@ What we take from it:
 | Imitation | `Scripts/ML/TeacherLog.cs`, `tools/ml/record_teacher.sh`, `tools/ml/clone.py` |
 | Reinforcement learning | `tools/ml/train.sh`, `ml/config/partner_rl.yaml`, `vampire_rl.yaml`, `Scripts/ML/Contract/RewardSpec.cs` |
 | Evaluation, charts | `tools/ml/evaluate.sh`, `eval_summary.py`, `plot_results.py` |
-| Old run log | `docs/ML_TRAINING_RUN.md` |
+| All runs / detailed log of the first 13 | `docs/ML_HISTORY.md` / `docs/ML_TRAINING_RUN.md` |

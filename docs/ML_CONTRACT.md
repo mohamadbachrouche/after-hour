@@ -99,7 +99,7 @@ partner learned to just stand near the player), player damage taken -0.03/hp (pr
 proximity to the player +0.0002 within 40..180 px else -0.0002 (v1: ±0.001). Terminal: player died -4 (v2: -2), win +3.
 Protection (v4, partner v6): extra +0.01/hp and +0.2 per kill on hostiles within 100 px of the player. v5 (partner v7,
 current constants): +0.02/hp, +0.4 per kill, partner downed -1. Proximity v6 (partner v8, current): ±0.002 per decision
-within / outside 30..80 px of the player (v7 for v9 tried ±0.005: worse). **Position (partner v10, current shaping):**
+within / outside 30..80 px of the player (v7 for v9 tried ±0.005: worse). **Position (since partner v10, current shaping for "follow"):**
 +0.003 on the scripted partner's follow point (`PartnerLogic.FollowPoint`: ~50 px behind the player, away from the
 nearest vampire), falling linearly to -0.003 at 120 px from it (`RewardSpec.PartnerPosition`, `PartnerAgent.Shaping`).
 **Orders (2026-12-24):** hold replaces the position reward by +0.01 on the ordered spot, falling to -0.01 at 80 px; focus pays

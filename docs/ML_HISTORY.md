@@ -1,0 +1,63 @@
+# All training runs (December 2026)
+
+22 runs: 13 before the review of 24 December, 9 after it. Two of them are in the game: `partner_c1` and `vampire_c1`. Result and
+method: `docs/ML_RESULTS.md`. Detailed log of the first 13: `docs/ML_TRAINING_RUN.md`.
+
+**How to read the numbers.** "Player dies" = share of test games with a bot player. Compare a run only with the script in the *same* test
+(in brackets): the tests changed. ± is one standard error.
+
+## 1. Before the review (19-21 December, ~128 M steps)
+
+Old test: start waves 8-30, always the same seed, the bot player was changed too and its timers drifted. **The numbers are rough**, and the
+imitation in v3-v11 trained at a third of the right speed (ML-Agents divides outputs by 3).
+
+| Run | Approach | Steps | Player dies (script) | Partner kills / game | Verdict |
+|---|---|---|---|---|---|
+| Partner v1 | trial and error from zero, paid for any kill of the team | 5 M | 74 % (43 %) | 3.4 | stood next to the player and did nothing |
+| Partner v2 | paid for its own kills and damage | 5 M | 66 % (41 %) | 6.1 | a little better |
+| Partner v3 | copies the script first (ML-Agents imitation), then trial and error | 25 M | 58 % (43 %) | 25.0 | big step |
+| Partner v4 | v3, protecting the player weighs more | 10 M | 47 % (43 %) | 27.9 | better |
+| Partner v5 | v4, extra imitation reward (GAIL) | 10 M | 48 % (36 %) | 13.9 | worse |
+| Partner v6 | new inputs: who threatens the player, line of sight | 20 M | 50 % (33 %) | 20.8 | better only against neural vampires |
+| Partner v7 | v6, stronger protection reward | 8 M | 50 % (33 %) | 21.9 | no change |
+| Partner v8 | v6, paid for staying close to the player | 8 M | 42 % (33 %) | 23.6 | better |
+| Partner v9 | v8, pulled closer still | 8 M | 47 % (33 %) | 19.3 | worse |
+| Partner v10 | v8, paid for standing where the script stands | 8 M | 37 % (33 %) | 24.3 | looked level; **fair test: 57 % ±3 (42 % ±3)** |
+| Partner v11 | v10, more steps | 8 M | 55 % (33 %) | 20.9 | worse |
+| Vampires v1 | team training (MA-POCA) | 8 M | 89 % (43 %) | – | exploited the missing bottle cooldown |
+| Vampires v2 | the same with attack slots | 3 M | 88 % (33 %) | – | same bug; **with the cooldown: 21 % ±3 (42 % ±3)** |
+
+The fair test of v10 and v2: three fresh seeds, only the tested role swapped, 144-288 games per row.
+
+## 2. After the review (24-25 December)
+
+New test (`tools/ml/evaluate.sh`): start waves 1-30, fresh seeds, only the tested role swapped, timers fixed, rules enforced in the bodies.
+
+| Run (`ml/results/`) | Approach | Size | Player dies (script) | Verdict |
+|---|---|---|---|---|
+| `vampire_v3` | ML-Agents imitation + team training, rules enforced, from wave 1, 12 neural vampires per game | 4 M steps, 1 h 50 | 3 % ±2 (46 % ±3) | useless when every vampire is neural |
+| `vampire_v4` | every vampire neural, own hits paid | stopped at 0.2 M | – | stopped when the factor-3 error was found |
+| `partner_v12` | ML-Agents imitation + trial and error, with follow / hold / focus orders | stopped at 4.6 M | at 4 M: 57 % ±4 (49 % ±4) | obeyed "hold" (22 px) but only 6 kills (script 31), 173 px from the player |
+| `partner_c0` | **own imitation with the correct scale** (`clone.py`) | 3 min | 40 % ±4 (44 % ±4) | **breakthrough** |
+| `vampire_c0` | the same | 2.5 min | 38 % ±6 (44 % ±4) | **breakthrough** |
+| **`partner_c1`** | c0 + samples from its own games (DAgger), 0.54 M samples | 5 min | 42 % ±3 (44 % ±3) | **in the game** |
+| **`vampire_c1`** | the same, 1.03 M samples | 4 min | 42 % ±6 (44 % ±3) | **in the game** |
+| `partner_r1` | trial and error (PPO) on top of c1 | 3 M steps, 1 h 20 | 49 % ±4 (c1 in the same test: 49 % ±4) | no difference, not used |
+| `vampire_r1` | team training (MA-POCA) on top of c1 | stopped at 1.35 M | at 1.25 M: 41 % ±5 (c1: 35 % ±5) | no difference, not used |
+
+**Final test of the two networks in the game** (four other seeds, 3,376 games in all setups): partner 43 % ±2, vampires 37 % ±4, both 44 % ±4, all
+scripted 39 % ±2.
+
+## 3. What the 22 runs say
+
+- Trial and error never beat the script, neither from zero nor on top of a good copy.
+- Copying the script was the right idea from v3 on; it only worked once the scale was right.
+- More steps of the same setup rarely helped. The gains came from a new method or a fixed bug.
+- The networks in the game are the first that match the script in a fair test. None is better than the script.
+
+## Where the material is
+
+- Trainer settings of the removed runs: git history, `git show 2a138eb:ml/config/vampire_v3.yaml`, `2a138eb:ml/config/partner_orders.yaml` (v12),
+  `bd4ed02:ml/config/vampire_v4.yaml`, `33101a2:ml/config/` (v3-v11).
+- Checkpoints, training logs and raw test logs: `ml/results/` on Mohamad's Mac only (git-ignored, ~500 MB). In git: the two networks of the
+  game and the tables here.

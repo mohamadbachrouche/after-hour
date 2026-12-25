@@ -10,7 +10,7 @@ The vampires and the AI partner of the game are neural nets. Training happens in
 A network goes into the game only if `evaluate.sh` says it plays better, never because its training reward went up.
 
 - Results, method and mistakes: **`docs/ML_RESULTS.md`**. Interface (observations, actions, rewards): `docs/ML_CONTRACT.md`.
-- Log of the December runs v1-v11: `docs/ML_TRAINING_RUN.md`. Speed: `docs/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
+- All 22 training runs and what each one brought: `docs/ML_HISTORY.md` (detailed log of v1-v11: `docs/ML_TRAINING_RUN.md`). Speed: `docs/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
 
 ## Commands (from the repo root)
 
