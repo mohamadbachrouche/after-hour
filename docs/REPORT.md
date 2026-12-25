@@ -17,7 +17,7 @@ This report covers the second run of the project. In the first run the web game 
 | Menus and HUD | Every overlay recreated 1:1 as uGUI in his HTML/CSS layout (1 cqw = 1 % of the game width), font **Cascadia Mono**. |
 | Audio | His four music tracks (130 / 140 / 150 / 160 BPM) and 42 sound effects, rendered from his Web-Audio code unchanged; light show synchronised to the music clock. |
 | Own songs | Port of his "choose own songs" feature (tempo and section detection). |
-| New (not in the web game) | Language switch English / German, AI partner, elite vampires and traits, wave events, wave-modifier chips (the **After Hour** rules). |
+| New (not in the web game) | Language switch English / German, **neural nets as vampires and AI partner** (section 9), elite vampires and traits, wave events, wave-modifier chips (the **After Hour** rules). |
 | Classic rules | The **Classic** rules preset (original rules) is no longer on `main`; it lives on branch `classic-rules`, tag `classic-final` (section 3.9). |
 | Removed | All 3D models, shaders, the Neon/Bunker themes, the generated music and its tools. A test (`OriginalOnlyTests`) fails if any of it comes back. |
 
@@ -274,21 +274,21 @@ Only `partner_pistol` is wired in the code today; the other keys are agreed name
 
 ### 5.1 Test results
 
-Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-20 after the ML work; EditMode now also covers the training switches, rewards and team reward).
+Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-25 with the neural nets as default).
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **154 / 154 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
-| PlayMode | **28 / 28 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test |
+| EditMode | **163 / 163 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · vampire rules hold for every brain · our network runner = the trained model · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
+| PlayMode | **30 / 30 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
-| WebGL | starts, no console errors | headless check of the 960×540 canvas build |
+| WebGL | runs at 60 fps with the neural nets, no errors | bot plays wave 1 in headless Chrome |
 
 The six Classic tests (5 in `ClassicPresetTests`, 1 armchair check) moved to branch `classic-rules`; all other tests are unchanged.
 
 ### 5.2 Benchmark
 
-Built Mac app, 1920×1080, MacBook with M3 chip, wave 29 (`-afterhourBenchmark`):
+Built Mac app, 1920×1080, MacBook with M3 chip, wave 29, measured before the neural nets (`-afterhourBenchmark`):
 
 | Mode | Average fps | 1 % low |
 |---|---|---|
@@ -311,7 +311,8 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Partner, elites and traits look like **placeholders** | See section 4.3. |
 | Traits have no text labels | Only tint and effects. |
 | Windows build **untested** | This Mac's Unity has no Windows module. The universal Mac app contains x86_64 and arm64. |
-| WebGL frame rate in a visible browser window **not measured** | Headless start only. |
+| WebGL frame rate in late waves **not measured** | 60 fps in wave 1 (headless Chrome). |
+| Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 
 ## 6. How to play
@@ -344,7 +345,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 ### 6.3 Settings
 
 - **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); hovering a button shows what it does to the vampires' speed; **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch `classic-rules`).
-- **Settings (pause menu, gear icon in the HUD):** music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), language, test mode (his cheat shop).
+- **Settings (pause menu, gear icon in the HUD):** music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), AI vampires / AI partner (neural nets, on by default; off = scripted), language, test mode (his cheat shop).
 - **Own songs:** "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder `AfterHour Songs` in your Music folder.
 - Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.
 
@@ -391,30 +392,53 @@ The result is `Builds/Mac/AfterHour.app` inside that checkout. Its own documenta
 
 Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in `tools/original/`, not by the game. No third-party models, fonts or audio libraries are in `main`.
 
-## 9. Machine learning (December 2026)
+## 9. Neural nets as enemies and teammates (December 2026)
 
-The vampires and the AI partner were trained with Unity ML-Agents on the MacBook Air M3 (~128 M steps; the game stays in
-Unity, a Python trainer drives a headless training build). Full write-up with charts: **`docs/ML_RESULTS.md`**;
-commands: `ml/README.md`. **The normal game still plays with the scripted brains**; the **AI build**
-(`tools/ml/build_game_ai.sh`) adds the settings "AI vampires (trained)", "AI partner (trained)" and "Record my play"
-(profiles Philipp / Mohamad / Khan).
+**Every vampire and the AI partner in the game are played by neural networks** that we trained ourselves on a MacBook Air M3 (the boss is
+scripted). Full story with method and mistakes: **`docs/ML_RESULTS.md`**; commands: `ml/README.md`. In Settings either role can be
+switched back to the scripted version.
 
-| | Result (final evaluation with attack slots per hero, bot player, start waves 8–30) |
-|---|---|
-| **AI vampires** (team v2, MA-POCA) | Player dies in **88 %** of the episodes instead of **33 %** with scripted vampires: too strong for normal play, a "hard" option. |
-| **AI partner** (best: v10) | **Level with the script:** player deaths 37 % ±3 vs 33 % ±2 (within the noise), slightly less damage taken (101 vs 104). The key was rewarding it for standing where the script stands (behind the player, away from the nearest threat); earlier versions ended at 42–50 %. The scripted partner stays the default until humans have play-tested v10. |
+**Method.** Two small networks (two hidden layers of 256 neurons) first learn by **imitation** from our hand-written AI (DAgger: the
+network plays, the teacher says what it would have done), then **reinforcement learning** (Unity ML-Agents: MA-POCA for the
+vampire team, PPO for the partner) tries to improve them. A network only goes into the game if it plays better in test games.
+The game runs the networks with our own C# code, so it needs no ML package and works in the browser.
 
-![Player deaths and partner kills per setup](ml/evaluation.png)
+**Result.** The neural vampires are as dangerous as the scripted ones (the player dies in 37 % ±4 of the test games, all scripted: 39 % ±2). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 45 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px).
 
-What mattered: starting episodes at later waves (from wave 1 the vampires never reached the player), team training for
-the vampires, letting the partner copy the scripted partner first (behaviour cloning), and rewarding what an agent
-itself does (paying the partner for team kills made it stand still). From partner v4 on, longer training only made
-the curves oscillate; v6 got the inputs the script has (which vampires threaten the player, line of sight) and learned
-steadily, and the gap turned out to be position: rewarding it for standing where the script stands (v10) brought it level with the script (37 % vs 33 %).
+![How often the player dies](ml/evaluation.png)
 
-**Attack slots** (new rule, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner),
-the rest circle and wait. Bot player deaths fell from 44 % to 28–36 %, in waves 24–30 from 66 % to 38–48 %
-(`docs/balance_probe.md`).
+| Setup | Games | Player dies | z | Waves 1-7 | 8-15 | 16-23 | 24-30 | Partner kills / game |
+|---|---|---|---|---|---|---|---|---|
+| All scripted | 832 | 39 % ±2 | – | 0 % | 11 % | 72 % | 88 % | 31.2 |
+| Neural partner | 696 | 43 % ±2 | +1.5 | 0 % | 19 % | 74 % | 88 % | 25.5 |
+| Neural vampires | 168 | 37 % ±4 | -0.5 | 0 % | 7 % | 72 % | 74 % | 32.5 |
+| **Both neural (the game)** | 160 | **44 % ±4** | +1.1 | 0 % | 15 % | 74 % | 94 % | 25.2 |
+
+| With random orders | Games | Player dies | z | Hold: distance to the spot | Focus: damage on the target |
+|---|---|---|---|---|---|
+| Scripted partner | 832 | 45 % ±2 | – | 10 px | 65 % |
+| Neural partner | 688 | 44 % ±2 | -0.3 | 12 px | 54 % |
+
+A bot plays the hero; start waves 1-30, four fresh random seeds; ± one standard error; |z| > 2 is a real difference to the scripted game.
+Reinforcement learning on top of the imitation made no measurable difference, so the networks are as good as their teacher, not better.
+
+**What went wrong first.** An earlier version of this report claimed vampires that kill the player in 88 % of the games "through teamwork" and a
+partner level with the script. Checking those results showed that
+
+- the vampires **exploited a missing rule**: the bottle cooldown existed only in the scripted brain, so the network threw 4-5 times too often;
+  with the rule enforced they were weaker than the script (21 % player deaths instead of 42 %);
+- the **evaluation was unfair and drifted** (it changed the bot player too, always used the same seed, and timers were not reset between runs);
+  measured fairly, that partner was clearly worse than the script (57 %);
+- the **imitation was broken**: ML-Agents divides movement outputs by 3, its own imitation ignores that, so copied agents learned to
+  move at a third of the speed.
+
+![The December networks, measured fairly](ml/correction.png)
+
+All three are fixed and covered by tests. The lesson we would pass on: an agent optimises what you measure, not what you mean, and a
+surprisingly good result is a reason to look for a bug.
+
+**Attack slots** (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
+have to stay back, whichever brain they have.
 
 ## Appendix: reproducing this report
 
