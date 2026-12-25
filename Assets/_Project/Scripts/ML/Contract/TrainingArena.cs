@@ -32,6 +32,7 @@ namespace AfterHour.ML
         public event Action<EpisodeEndReason> EpisodeEnded;
 
         public IRunDecider Decider = new BotRunDecider { ContinueEndlessAfterWin = false };
+        const int SeedStride = 104729;   // a prime, so shifted seeds never meet the seeds of the other arenas
         RunFlow _flow;
         int _wavesThisEpisode;
         bool _ended;
@@ -53,16 +54,17 @@ namespace AfterHour.ML
             }
             var cfg = ConfigAsset != null ? ConfigAsset.Build() : GameConfig.Defaults();
             int seed = Seed != 0 ? Seed : Mathf.Abs(name.GetHashCode()) % 100000 + 1;
-            Arena.Initialise(cfg, seed);
+            Arena.Initialise(cfg, seed + Config.SeedOffset * SeedStride);
             if (Config.AttackSlotsOverride >= 0) Arena.Config.Enemies.attackSlots = Config.AttackSlotsOverride;   // balance tests
             if (Config.SlotOwnerOnlyOverride >= 0) Arena.Config.Enemies.slotOwnerOnly = Config.SlotOwnerOnlyOverride == 1;
             ArenaBootstrap.InstallAll(Arena);
             _flow = (RunFlow)Arena.Get<IRunFlow>();
             _flow.Store = new MemoryRunStore();
             Arena.Events.WaveCleared += OnWaveCleared;
+            if (Config.LogEpisodes) Arena.Events.DamageDealt += OnDamage;
             bool mlPlayer = Config.UseMl && Config.MlPlayer;
             var pb = Arena.Get<IPlayerInfo>() as PlayerBody;
-            if (pb != null && Config.BotPlayer && !mlPlayer && pb.Brain == null) pb.Brain = new BotPlayerBrain();
+            if (pb != null && Config.BotPlayer && !mlPlayer && pb.Brain == null) pb.Brain = new BotPlayerBrain { GiveOrders = Config.BotOrders };
             StartRun();
         }
 
@@ -142,7 +144,9 @@ namespace AfterHour.ML
         }
 
         int _episodeStartWave = 1;
-        double _distSum; int _distN, _hits0, _partnerHits0;
+        double _distSum, _holdSum; int _distN, _holdN, _hits0, _partnerHits0;
+        float _focusDmg, _focusOther, _holdSince = -1f;
+        const float HoldGrace = 1f;   // seconds to walk back before the hold distance counts
 
         void SamplePartnerDistance()
         {
@@ -150,6 +154,21 @@ namespace AfterHour.ML
             var ps = Arena.Roster.Of(EntityKind.Partner);
             if (p == null || ps.Count == 0 || !(ps[0] is HeroBody h) || !h.IsAlive) return;
             _distSum += Vector2.Distance(p.Position, h.Position); _distN++;
+            // does the partner obey "hold"? distance to the ordered spot (after a short grace time, not while down)
+            bool hold = Arena.Get<IPlayerInfo>().PartnerOrder == PartnerOrder.Hold && h is AfterHour.Partner.PartnerBody pb && !pb.IsDown;
+            if (!hold) { _holdSince = -1f; return; }
+            if (_holdSince < 0f) _holdSince = Arena.SimTime;
+            if (Arena.SimTime - _holdSince < HoldGrace) return;
+            _holdSum += Vector2.Distance(((AfterHour.Partner.PartnerBody)h).HoldPoint, h.Position); _holdN++;
+        }
+
+        /// <summary>Does the partner obey "focus"? Its damage on the focused enemy vs. on others while a focus target lives.</summary>
+        void OnDamage(SimEntity victim, DamageInfo hit, float applied)
+        {
+            if (hit.Source != DamageSource.Partner) return;
+            var info = Arena.Get<IPlayerInfo>();
+            if (info == null || info.PartnerOrder != PartnerOrder.Focus || info.FocusTarget == null) return;
+            if (victim == info.FocusTarget) _focusDmg += applied; else _focusOther += applied;
         }
 
         /// <summary>One line per episode for evaluation runs (-afterhourLogEpisodes): grep "[AfterHour] Episode".</summary>
@@ -161,9 +180,10 @@ namespace AfterHour.ML
             int hits = slots != null ? slots.PlayerHits - _hits0 : 0, fromPartner = slots != null ? slots.PlayerHitsFromPartnerSlots - _partnerHits0 : 0;
             Debug.Log($"[AfterHour] Episode arena={name} reason={why} startWave={_episodeStartWave} wave={r.Wave} " +
                       $"playerDmgTaken={r.DamageTaken} kills={r.Kills} partnerKills={(partner != null ? partner.Kills : 0)} simTime={Arena.SimTime:F1} " +
-                      $"partnerDist={(_distN > 0 ? _distSum / _distN : 0):F0} playerHits={hits} hitsFromPartnerSlots={fromPartner}");
+                      $"partnerDist={(_distN > 0 ? _distSum / _distN : 0):F0} playerHits={hits} hitsFromPartnerSlots={fromPartner} " +
+                      $"holdDist={(_holdN > 0 ? _holdSum / _holdN : -1):F0} focusShare={(_focusDmg + _focusOther > 0f ? _focusDmg / (_focusDmg + _focusOther) : -1f):F2}");
             if (slots != null) { _hits0 = slots.PlayerHits; _partnerHits0 = slots.PlayerHitsFromPartnerSlots; }
-            _distSum = 0; _distN = 0;
+            _distSum = _holdSum = 0; _distN = _holdN = 0; _focusDmg = _focusOther = 0f; _holdSince = -1f;
         }
 
         void OnDrawGizmosSelected() { DrawBounds(); }
@@ -194,7 +214,7 @@ namespace AfterHour.ML
 
         void OnDestroy()
         {
-            if (Arena != null && Arena.Events != null) Arena.Events.WaveCleared -= OnWaveCleared;
+            if (Arena != null && Arena.Events != null) { Arena.Events.WaveCleared -= OnWaveCleared; Arena.Events.DamageDealt -= OnDamage; }
         }
     }
 }

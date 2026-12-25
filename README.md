@@ -3,7 +3,10 @@
 A top-down vampire survival game set in a club, built in **Unity 6** from Philipp's web game (`reference/After_Hour.html`, Phaser).
 HTW Berlin · Unternehmenssoftware group project.
 
-**The game now looks, sounds and feels like Philipp's original**: his pixel art (640×360 canvas, scaled up without smoothing), his
+**The vampires and the AI partner are neural nets**, trained by us on a MacBook (how, and how well they play:
+[docs/ML_RESULTS.md](docs/ML_RESULTS.md)). In Settings you can switch either of them back to the scripted version.
+
+**The game looks, sounds and feels like Philipp's original**: his pixel art (640×360 canvas, scaled up without smoothing), his
 HTML-style menus and HUD (Cascadia Mono), his music (four tracks, one per tempo) and his sound effects. On top of that it has the
 new features: AI partner, elite vampires with traits, wave events, a 40-wave run with a boss ("Count 909") every 10 waves, English and German,
 and your own songs as music. The **Classic** rules preset (plays like the original) lives on branch `classic-rules` (tag `classic-final`).
@@ -75,6 +78,7 @@ Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mi
 
 ## Documentation
 
+- [docs/ML_RESULTS.md](docs/ML_RESULTS.md) – the neural nets: method, results, mistakes · [ml/README.md](ml/README.md) – how to train them
 - [docs/REPORT.pdf](docs/REPORT.pdf) – final report (what changed, web game vs Unity side by side, tests, benchmark, how to play)
 - [docs/PLAYING.md](docs/PLAYING.md) – all ways to play or build
 - [docs/ART_TODO_PHILIPP.md](docs/ART_TODO_PHILIPP.md) – the sprites Philipp still needs to draw (partner, elites, traits)

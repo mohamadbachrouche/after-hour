@@ -9,7 +9,7 @@ namespace AfterHour.Player
     /// pistols, dashes away from danger and fires the Q ability when crowded. Uses only the arena RNG,
     /// so a seed replays the same run. Stays idle in the intermission (the run flow decides there).
     /// </summary>
-    public sealed class BotPlayerBrain : IPlayerBrain
+    public sealed class BotPlayerBrain : IPlayerBrain, IRunResettable
     {
         /// <summary>Kite band around the closest hostile (px). Larger Aggression = closer.</summary>
         public float KiteMin = 90f, KiteMax = 120f;
@@ -18,7 +18,17 @@ namespace AfterHour.Player
         public float DashDistance = 25f, CrowdRadius = 120f;
         public int UltCrowd = 4;
 
-        float _strafeSign = 1f, _nextFlip;
+        /// <summary>
+        /// Training/evaluation: also gives the partner random orders (half follow, a quarter hold, a quarter focus), so a
+        /// neural partner learns them. Off by default (no extra random numbers are drawn).
+        /// </summary>
+        public bool GiveOrders;
+        public float OrderMin = 6f, OrderMax = 14f;
+
+        float _strafeSign = 1f, _nextFlip, _nextOrder;
+
+        /// <summary>New run: SimTime restarts at 0, so the timers must too (the bot stopped changing its strafe direction).</summary>
+        public void ResetForRun() { _strafeSign = 1f; _nextFlip = 0f; _nextOrder = 0f; }
 
         public PlayerCommand Decide(HeroBody body, float dt)
         {
@@ -40,6 +50,13 @@ namespace AfterHour.Player
                     if (d <= CrowdRadius) crowd++;
                     if (d < 100f && d > 0.01f) desired += (pos - h.Position) / d * ((100f - d) / 100f);   // repel from every close hostile
                 }
+            }
+
+            if (GiveOrders && arena.SimTime >= _nextOrder)
+            {
+                float r = arena.Rng.Value;
+                cmd.Order = r < 0.5f ? PartnerOrder.Follow : r < 0.75f ? PartnerOrder.Hold : PartnerOrder.Focus;
+                _nextOrder = arena.SimTime + arena.Rng.Range(OrderMin, OrderMax);
             }
 
             var stats = arena.Run.Stats;

@@ -1,8 +1,21 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-21 09:00 (partner v10 level with the script: 37% ±3 vs 33% ±2 player deaths, less damage taken; ceiling was position, not partner-slot hits; v11 more training = worse; v10 in the repo and AI build)
+**Last heartbeat:** 2026-12-25 (neural nets are the default, merged into main; next: play tests)
 
-# >>> CURRENT RUN: Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
+# >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
+| # | Step | Status |
+|---|---|---|
+| 1 | Throw cooldown/range/visibility and the slot ring moved from the scripted brain into `VampireBody` + tests | done |
+| 2 | Evaluation fixed: only the tested role is swapped, fresh seeds, equal episodes per arena, timers reset per run | done |
+| 3 | Vampires: imitation with the correct action scale (`vampire_c1`), RL on top not better | done, in the game |
+| 4 | Partner with F/G/H orders: imitation (`partner_c1`), RL on top not better | done, in the game |
+| 5 | Neural nets on by default (own runner `PolicyNet`, also in the browser) | done |
+| 6 | `ML_RESULTS.md`, REPORT section 9 + PDF corrected | done |
+
+**Final evaluation** (`ml/results/eval_final`): scripted 39 % ±2, neural partner 43 % ±2, neural vampires 37 % ±4, both 44 % ±4 player deaths.
+**Next:** play tests by the three of us (`docs/ML_TODO.md`).
+
+# (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
 | # | Milestone | Status |
 |---|---|---|

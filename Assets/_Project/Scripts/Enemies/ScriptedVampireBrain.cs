@@ -15,14 +15,11 @@ namespace AfterHour.Enemies
         readonly Arena _a;
         readonly EnemyDef _def;
         readonly float _phase;
-        float _nextThrow;
 
         public ScriptedVampireBrain(Arena arena, EnemyDef def)
         {
             _a = arena; _def = def;
-            var c = arena.Config.Enemies;
             _phase = arena.Rng.Range(0f, Mathf.PI * 2f);
-            _nextThrow = arena.SimTime + (c.firstThrowMin + arena.Rng.Value * c.firstThrowRand) / Mathf.Max(0.1f, arena.Tempo);
         }
 
         public VampireCommand Decide(HostileBody body, float dt)
@@ -31,7 +28,6 @@ namespace AfterHour.Enemies
             var hero = _a.Get<IPlayerInfo>()?.Body;
             if (hero == null) return cmd;
             var c = _a.Config.Enemies;
-            bool hidden = hero.Hidden;
             Vector2 d = hero.ChasePoint - body.Position;
             float dist = d.magnitude;
             if (dist < 1e-3f) dist = 1e-3f;
@@ -52,9 +48,8 @@ namespace AfterHour.Enemies
             {
                 if (dist < c.fleeDist) dir = -dir;
                 else if (dist < c.strafeDist) dir = new Vector2(-dir.y, dir.x) * c.strafeMul;
-                if (_a.SimTime > _nextThrow && dist < c.throwRange && !hidden)
+                if (body is VampireBody thrower && thrower.CanThrow)   // cooldown, range and visibility are the body's rules
                 {
-                    _nextThrow = _a.SimTime + (c.throwMin + _a.Rng.Value * c.throwRand) / Mathf.Max(0.1f, _a.Tempo);
                     cmd.Throw = true;
                     cmd.ThrowTarget = hero.Position + hero.Velocity * c.bottleLead;
                 }

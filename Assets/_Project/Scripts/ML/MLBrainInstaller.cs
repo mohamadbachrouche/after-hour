@@ -31,6 +31,8 @@ namespace AfterHour.ML
         readonly SimpleMultiAgentGroup _vampireTeam;
         readonly VampireTeamReward _teamReward;
 
+        readonly Dictionary<AgentRole, TeacherLog> _teachers = new Dictionary<AgentRole, TeacherLog>();
+
         public int Order => 1000;
 
         public MLBrainSwapper(Arena arena, TrainingArena training, TrainingConfig cfg)
@@ -58,15 +60,12 @@ namespace AfterHour.ML
         void ApplyGameSettings()
         {
             _cfg.UseMl = true;
-            _cfg.MlVampires = AfterHour.UI.Settings.AiVampires && _models != null && _models.Vampire != null;
-            _cfg.MlPartner = AfterHour.UI.Settings.AiPartner && _models != null && _models.Partner != null;
+            _cfg.MlVampires = _cfg.MlPartner = false;   // the networks are played by NeuralBrainSystem; here only the recording
             _cfg.MlPlayer = AfterHour.UI.Settings.RecordPlay;
             _cfg.MlBoss = false;
             _cfg.RecordDemosDir = _cfg.MlPlayer
                 ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfile)
                 : null;
-            Debug.Log($"[AfterHour] AI settings: vampires={_cfg.MlVampires} partner={_cfg.MlPartner} record={_cfg.MlPlayer}" +
-                      (_cfg.MlPlayer ? " -> " + _cfg.RecordDemosDir : "") + $" (models: {(_models != null)})");
         }
 
         /// <summary>New run in the game: apply the settings, release or take over the partner/player brain, cut the recording.</summary>
@@ -134,7 +133,7 @@ namespace AfterHour.ML
                     p.Brain = ag;
                     break;
                 }
-                case PartnerBody pb when _cfg.MlPartner && !(pb.Brain is PartnerAgent):
+                case PartnerBody pb when _cfg.MlPartner && !_cfg.PlaysNatively(AgentRole.Partner) && !(pb.Brain is PartnerAgent):
                 {
                     if (_cfg.GameMode && pb.GetComponent<PartnerAgent>() != null) break;   // old one still being destroyed
                     var ag = Attach<PartnerAgent>(e, AgentRole.Partner);
@@ -142,7 +141,7 @@ namespace AfterHour.ML
                     pb.Brain = ag;
                     break;
                 }
-                case VampireBody v when _cfg.MlVampires && !(v.Brain is VampireAgent):
+                case VampireBody v when _cfg.MlVampires && !_cfg.PlaysNatively(AgentRole.Vampire) && !(v.Brain is VampireAgent):
                 {
                     _vampires.RemoveAll(x => x == null || !x.enabled);   // destroyed or left the team (died)
                     if (_vampires.Count >= _cfg.MaxVampireAgents) break;
@@ -184,6 +183,7 @@ namespace AfterHour.ML
             bp.BrainParameters.ActionSpec = new ActionSpec(MLContract.ContinuousSize(role), MLContract.Branches(role));
             var model = _models != null && _cfg.UseModelFor(role) ? _models.For(role) : null;
             if (_cfg.GameMode && role == AgentRole.Player) model = null;   // the human plays; never a model
+            bp.DeterministicInference = _cfg.Deterministic;
             if (model != null) { bp.Model = model; bp.BehaviorType = BehaviorType.InferenceOnly; }
             else bp.BehaviorType = heuristicOnly ? BehaviorType.HeuristicOnly : BehaviorType.Default;
             // The agent must exist BEFORE the DecisionRequester: DecisionRequester has
@@ -191,6 +191,11 @@ namespace AfterHour.ML
             // then receives every decision (0 observations, no actions, no episode ends) instead of ours.
             var agent = go.AddComponent<T>();
             agent.Setup(_a, _training, e);
+            if (!string.IsNullOrEmpty(_cfg.TeacherLogDir))
+            {
+                if (!_teachers.TryGetValue(role, out var log)) _teachers[role] = log = new TeacherLog(_cfg.TeacherLogDir, role, _a.Seed);
+                agent.Teacher = log;
+            }
             var dr = go.AddComponent<DecisionRequester>();
             dr.DecisionPeriod = MLContract.DecisionPeriod(role);
             dr.TakeActionsBetweenDecisions = false;
@@ -218,9 +223,12 @@ namespace AfterHour.ML
             var cfg = arena.GetComponent<TrainingConfig>();
             if (cfg == null && arena.GetComponent<TrainingArena>() == null)
             {
-                // the real game, AI build: always install; the AI settings decide per run what plays (or nothing)
+                // the real game (an arena under GameRoot): the AI settings decide per run what plays. Bare arenas (tests) stay scripted.
+                if (arena.GetComponentInParent<AfterHour.UI.GameRoot>() == null) return;
                 cfg = arena.gameObject.AddComponent<TrainingConfig>();
                 cfg.GameMode = true; cfg.UseMl = true;
+                cfg.Deterministic = true;               // play as evaluated: best action, no sampling noise
+                cfg.MaxVampireAgents = int.MaxValue;   // every vampire is neural in the game (the cap only limits training cost)
                 arena.Register(new MLBrainSwapper(arena, null, cfg));
                 return;
             }

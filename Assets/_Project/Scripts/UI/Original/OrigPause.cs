@@ -78,7 +78,7 @@ namespace AfterHour.UI
             BuildMuschel(o);
         }
 
-        /// <summary>Trained AI + play recording rows; only in builds with the ML define (Settings.MLAvailable).</summary>
+        /// <summary>Neural vampires / partner switches; play recording only in builds with the ML define (Settings.MLAvailable).</summary>
         void BuildAi(RectTransform o)
         {
             var box = OK.Col(o, "Ai", 0.4f, TextAnchor.UpperCenter, false); _aiRow = box.gameObject;
@@ -94,7 +94,6 @@ namespace AfterHour.UI
                 _profiles[i] = Btn(prow, Settings.ProfileNames[i], () => { Settings.PlayProfile = id; Refresh(); }, true, 1.3f);
             }
             _aiNote = OK.Label(box, "", 1.3f, OrigColors.Text);
-            OK.SetActive(_aiRow, Settings.MLAvailable);
         }
 
         void BuildItemsPanel(RectTransform parent)
@@ -193,17 +192,14 @@ namespace AfterHour.UI
             OK.SetText(_shake.Label, Loc.T("set.shake")); _shake.Set(Settings.ScreenShake, false);
             OK.SetText(_lights.Label, Loc.T("set.lights")); _lights.Set(Settings.Lights, false);
             OK.SetText(_solo.Label, Loc.T("set.solo")); _solo.Set(Settings.PlaySolo, false);
-            OK.SetActive(_aiRow, Settings.MLAvailable);
-            if (Settings.MLAvailable)
-            {
-                OK.SetText(_aiVamp.Label, Loc.T("set.ai.vampires")); _aiVamp.Set(Settings.AiVampires, false);
-                OK.SetText(_aiPartner.Label, Loc.T("set.ai.partner")); _aiPartner.Set(Settings.AiPartner, false);
-                OK.SetText(_record.Label, Loc.T("set.record")); _record.Set(Settings.RecordPlay, false);
-                OK.SetActive(_profileRow, Settings.RecordPlay);
-                OK.SetText(_profileL, Loc.T("set.profile") + ":");
-                for (int i = 0; i < _profiles.Length; i++) _profiles[i].On = Settings.PlayProfile == Settings.Profiles[i];
-                OK.SetText(_aiNote, Loc.T("set.ai.note"));
-            }
+            OK.SetText(_aiVamp.Label, Loc.T("set.ai.vampires")); _aiVamp.Set(Settings.AiVampires, false);
+            OK.SetText(_aiPartner.Label, Loc.T("set.ai.partner")); _aiPartner.Set(Settings.AiPartner, false);
+            OK.SetText(_record.Label, Loc.T("set.record")); _record.Set(Settings.RecordPlay, false);
+            OK.SetActive(_record.gameObject, Settings.MLAvailable);
+            OK.SetActive(_profileRow, Settings.MLAvailable && Settings.RecordPlay);
+            OK.SetText(_profileL, Loc.T("set.profile") + ":");
+            for (int i = 0; i < _profiles.Length; i++) _profiles[i].On = Settings.PlayProfile == Settings.Profiles[i];
+            OK.SetText(_aiNote, Loc.T("set.ai.note"));
             OK.SetText(_langL, Loc.T("set.language") + ":"); _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";
             OK.SetText(_test.Label, Loc.T(Settings.TestMode ? "set.test.off" : "set.test"));
             OK.SetText(_passL, Loc.T("set.pass"));

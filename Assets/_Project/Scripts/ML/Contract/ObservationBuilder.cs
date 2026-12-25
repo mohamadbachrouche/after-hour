@@ -80,6 +80,15 @@ namespace AfterHour.ML
             }
             PutRays(a, v.Position, v.Radius);
             PutTempoWave(a, 3);
+            // what the rules allow right now, and where the player is going / looking
+            Put(vb == null || vb.HasAttackSlot ? 1f : 0f);
+            Put(vb != null && vb.CanThrow ? 1f : 0f);
+            Put(vb != null && vb.Elite ? 1f : 0f);
+            Put(vb != null ? Mathf.Clamp01(vb.MoveSpeed / MLContract.VelScale) : 0f);
+            var pl = PlayerBody(a);
+            bool seen = pl != null && pl.IsAlive && !pl.Hidden;
+            Put(seen ? Vel(pl.Velocity) : Vector2.zero);
+            Put(seen ? pl.Facing.normalized : Vector2.zero);
         }
 
         void BuildBoss(Arena a, BossBody b)
@@ -165,6 +174,8 @@ namespace AfterHour.ML
                 if (focus != null) { Put(Rel(focus.Position - me.Position)); Put(1f); }
                 else { Put(0f); Put(0f); Put(0f); }
                 PutPartnerThreats(a, me, PlayerBody(a));
+                if (order == PartnerOrder.Hold && me is PartnerBody self) { Put(Rel(self.HoldPoint - me.Position)); Put(1f); }
+                else { Put(0f); Put(0f); Put(0f); }
             }
         }
 

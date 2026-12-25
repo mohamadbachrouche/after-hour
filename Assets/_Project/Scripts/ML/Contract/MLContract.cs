@@ -37,11 +37,15 @@ namespace AfterHour.ML
         // (ThreatSlots x ThreatFeatures) + line of sight to its own hostile slots (HostileSlots) + crowding around the player (2).
         public const int ThreatSlots = 4, ThreatFeatures = 5;
         public const float ThreatRadius = 100f;         // px around the player: "a vampire that threatens the player"
-        public const int PartnerExtras = 7 + ThreatSlots * ThreatFeatures + HostileSlots + 2;
+        // + hold point (rel x, rel y, order is "hold"), 2026-12-24: without it the network could not follow the hold order
+        public const int PartnerHold = 3;
+        public const int PartnerExtras = 7 + ThreatSlots * ThreatFeatures + HostileSlots + 2 + PartnerHold;
         public const int VampireSelf = 10, VampireHeroSlots = 2, VampireHeroFeatures = 6, VampireAllySlots = 4, VampireAllyFeatures = 3, VampireWave = 3;
+        // v3 (2026-12-24): what the rules allow right now (attack slot, may throw), elite, own speed, player velocity + facing
+        public const int VampireRules = 8;
         public const int BossSelf = 13, BossHeroSlots = 2, BossHeroFeatures = 6, BossAddSlots = 3, BossAddFeatures = 3, BossWave = 3;
 
-        public const int VampireObs = VampireSelf + VampireHeroSlots * VampireHeroFeatures + VampireAllySlots * VampireAllyFeatures + RayCount + VampireWave;
+        public const int VampireObs = VampireSelf + VampireHeroSlots * VampireHeroFeatures + VampireAllySlots * VampireAllyFeatures + RayCount + VampireWave + VampireRules;
         public const int BossObs = BossSelf + BossHeroSlots * BossHeroFeatures + 1 + BossAddSlots * BossAddFeatures + RayCount + BossWave;
         public const int PartnerObs = HeroCommon + PartnerExtras;
         public const int PlayerObs = HeroCommon + PlayerExtras;

@@ -29,7 +29,7 @@ GameRoot (scene)                         Presentation (listens only)
 - **No statics in simulation**, no `FindObjectOfType`. Several arenas may run at once (`Arena.AutoTick`, separate RNG/Events/Roster).
 
 ## Folders
-`Assets/_Project/Scripts/<Namespace>/` – Core (orchestrator only), Player, Enemies, Waves, Boss, Partner, Items, UI, Audio, Art, ML (`AFTERHOUR_ML` only), Editor.
+`Assets/_Project/Scripts/<Namespace>/` – Core (orchestrator only), Player, Enemies, Waves, Boss, Partner, Items, UI, Audio, Art, ML (`AFTERHOUR_ML` only, on by default), Editor.
 `Assets/_Project/Config/` – JSON. `Assets/_Project/Tests/{EditMode,PlayMode}/` – tests.
 
 ## Key files (Core)

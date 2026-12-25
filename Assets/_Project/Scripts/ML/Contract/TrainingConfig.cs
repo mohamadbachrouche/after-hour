@@ -34,12 +34,22 @@ namespace AfterHour.ML
         public float InferShare = 1f;
         [Tooltip("Set at runtime in the real game (AI build): roles follow the AI settings at every run start, the player is only observed (recorded), never driven.")]
         public bool GameMode;
+        [Tooltip("The bot player gives the partner random orders (follow / hold / focus), so a neural partner learns them.")]
+        public bool BotOrders;
+        [Tooltip("Trained models play their best action instead of sampling around it (the game always does).")]
+        public bool Deterministic;
+        [Tooltip("Added to every arena seed: other random episodes for evaluation (0 = the scene's seeds).")]
+        public int SeedOffset;
         [Tooltip("Balance tests: overrides EnemiesConfig.attackSlots in this arena (-1 = keep the config).")]
         public int AttackSlotsOverride = -1;
         [Tooltip("Balance tests: overrides EnemiesConfig.slotOwnerOnly (-1 = keep, 0 = off, 1 = on).")]
         public int SlotOwnerOnlyOverride = -1;
         [Tooltip("Record ML-Agents demonstrations (.demo) of the scripted brains of the -afterhourTrain roles into this folder.")]
         public string RecordDemosDir;
+        [Tooltip("Log observation + scripted action of every decision into this folder, also while a model drives (imitation, tools/ml/clone.py).")]
+        public string TeacherLogDir;
+        [Tooltip("Networks (.bytes) in this folder replace the built-in ones (evaluating checkpoints, tools/ml/evaluate.sh).")]
+        public string PolicyDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
         public float QuitAfterSeconds;
 
@@ -53,6 +63,8 @@ namespace AfterHour.ML
         /// Evaluation: <c>-afterhourLogEpisodes</c> (one log line per episode) and <c>-afterhourTimeScale 20</c>.
         /// <c>-afterhourInferShare 0.5</c>: the inferred roles use their model in only that share of the arenas (the rest stay
         /// scripted), e.g. a partner practising against both scripted and trained vampires.
+        /// <c>-afterhourOrders</c>: the bot player gives the partner random orders; <c>-afterhourSeed n</c>: other random episodes;
+        /// <c>-afterhourDeterministic</c>: models play their best action instead of sampling.
         /// Balance tests: <c>-afterhourAttackSlots n</c> (0 = off) overrides the attack slots of the config.
         /// Demonstrations: <c>-afterhourRecordDemos dir</c> records the scripted brain of the -afterhourTrain roles (run
         /// without a trainer) for behaviour cloning; <c>-afterhourQuitAfter s</c> quits cleanly so the files are closed.
@@ -79,6 +91,9 @@ namespace AfterHour.ML
             {
                 _inferRoles = infer.ToLowerInvariant().Split(new[] { ',', '+' }, StringSplitOptions.RemoveEmptyEntries);
                 UseMl = true;
+                // evaluation (no -afterhourTrain): only the named roles become agents. Before 2026-12-24 every other role,
+                // the bot player included, was wrapped in an ML agent too, which alone raised the player deaths.
+                if (train == null) MlPartner = MlVampires = MlPlayer = MlBoss = false;
                 if (Has(_inferRoles, AgentRole.Partner)) MlPartner = true;
                 if (Has(_inferRoles, AgentRole.Vampire)) MlVampires = true;
                 if (Has(_inferRoles, AgentRole.Player)) MlPlayer = true;
@@ -105,8 +120,15 @@ namespace AfterHour.ML
                     System.Globalization.CultureInfo.InvariantCulture, out float share)) { InferShare = Mathf.Clamp01(share); any = true; }
             if (int.TryParse(Arg(args, "-afterhourAttackSlots"), out int slots) && slots >= 0) { AttackSlotsOverride = slots; any = true; }
             if (int.TryParse(Arg(args, "-afterhourSlotOwnerOnly"), out int own) && own >= 0) { SlotOwnerOnlyOverride = own; any = true; }
+            if (Array.IndexOf(args, "-afterhourOrders") >= 0) { BotOrders = true; any = true; }
+            if (Array.IndexOf(args, "-afterhourDeterministic") >= 0) { Deterministic = true; any = true; }
+            if (int.TryParse(Arg(args, "-afterhourSeed"), out int so)) { SeedOffset = so; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
+            string pol = Arg(args, "-afterhourPolicyDir");
+            if (!string.IsNullOrEmpty(pol)) { PolicyDir = pol; any = true; }
+            string teach = Arg(args, "-afterhourTeacherLog");
+            if (!string.IsNullOrEmpty(teach)) { TeacherLogDir = teach; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,
                     System.Globalization.CultureInfo.InvariantCulture, out float qa) && qa > 0f) { QuitAfterSeconds = qa; any = true; }
             // evaluation without a trainer: run the simulation faster than real time (the trainer sets this itself)
@@ -135,6 +157,14 @@ namespace AfterHour.ML
 
         /// <summary>May the trained model of this role play it? (Never for a role that is being trained.)</summary>
         public bool UseModelFor(AgentRole role) => _inferRoles == null || Has(_inferRoles, role);
+
+        /// <summary>
+        /// Is this role played by its network through <see cref="NeuralBrainSystem"/>, exactly as in the game? Every inferred role
+        /// is, except while teacher samples are logged (that needs the ML-Agents agent with the scripted brain behind it).
+        /// </summary>
+        public bool PlaysNatively(AgentRole role) =>
+            _inferRoles != null && Has(_inferRoles, role) && !Has(_trainRoles, role) && string.IsNullOrEmpty(TeacherLogDir)
+            && (role == AgentRole.Vampire ? MlVampires : role == AgentRole.Partner && MlPartner);
 
         static bool Has(string[] roles, AgentRole r)
         {

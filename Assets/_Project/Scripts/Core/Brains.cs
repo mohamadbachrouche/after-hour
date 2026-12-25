@@ -73,6 +73,15 @@ namespace AfterHour.Core
     }
 
     /// <summary>
+    /// A brain that remembers simulation times. SimTime restarts at 0 with every run while hero brains live on, so the
+    /// body calls this at a new run; without it a stored "not before" time blocks the brain for most of the next run.
+    /// </summary>
+    public interface IRunResettable
+    {
+        void ResetForRun();
+    }
+
+    /// <summary>
     /// Makes the menu decisions of a run (level-up card, shop purchases, chest, continue).
     /// The human uses the UI; bots (tests, autoplay, ML player) implement this.
     /// </summary>

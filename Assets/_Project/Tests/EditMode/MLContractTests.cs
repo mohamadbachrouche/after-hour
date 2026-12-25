@@ -50,7 +50,7 @@ namespace AfterHour.Tests
         {
             Assert.AreEqual(MLContract.HeroCommon + 4, MLContract.PlayerObs);
             Assert.AreEqual(MLContract.HeroCommon + MLContract.PartnerExtras, MLContract.PartnerObs);
-            Assert.AreEqual(7 + MLContract.ThreatSlots * MLContract.ThreatFeatures + MLContract.HostileSlots + 2, MLContract.PartnerExtras);
+            Assert.AreEqual(7 + MLContract.ThreatSlots * MLContract.ThreatFeatures + MLContract.HostileSlots + 2 + MLContract.PartnerHold, MLContract.PartnerExtras);
             foreach (AgentRole r in System.Enum.GetValues(typeof(AgentRole)))
             {
                 Assert.Greater(MLContract.ObservationSize(r), 10);
@@ -328,6 +328,12 @@ namespace AfterHour.Tests
             cfg.ApplyInferShare(6, 8);
             Assert.IsFalse(cfg.MlVampires, "the rest play the vampires scripted");
             Assert.IsTrue(cfg.MlPartner, "the trained role is never switched off");
+            // evaluation without a trainer: only the named role is swapped, the bot player stays untouched
+            var ev = new GameObject("ev").AddComponent<TrainingConfig>(); _gos.Add(ev.gameObject);
+            ev.ApplyCommandLine(new[] { "app", "-afterhourInfer", "partner", "-afterhourOrders", "-afterhourSeed", "3" });
+            Assert.IsTrue(ev.UseMl); Assert.IsTrue(ev.MlPartner); Assert.IsTrue(ev.UseModelFor(AgentRole.Partner));
+            Assert.IsFalse(ev.MlPlayer); Assert.IsFalse(ev.MlVampires); Assert.IsFalse(ev.MlBoss);
+            Assert.IsTrue(ev.BotOrders); Assert.AreEqual(3, ev.SeedOffset);
             var rng = new SimRandom(42);
             for (int i = 0; i < 200; i++)
             {
@@ -350,6 +356,56 @@ namespace AfterHour.Tests
             Assert.GreaterOrEqual(ta.Arena.Run.Level, 15, "with a build that matches the wave");
             Run(ta, 50 * 20);
             Assert.Greater(ta.Arena.Roster.Of(EntityKind.Vampire).Count, 0, "vampires spawn");
+        }
+
+        [Test]
+        public void TheBotKeepsChangingDirectionInLaterRuns()
+        {
+            // SimTime restarts at 0 with every run; the bot's strafe timer did not, so after a long run it circled in one
+            // direction for the whole next run (and the evaluation got easier the longer it ran)
+            var ta = MakeArena(41);
+            var bot = new AfterHour.Player.BotPlayerBrain { GiveOrders = true, OrderMin = 1f, OrderMax = 2f };
+            ((AfterHour.Player.PlayerBody)ta.Arena.Get<IPlayerInfo>()).Brain = bot;
+            int orders = 0;
+            ta.Arena.Events.PartnerOrderGiven += o => orders++;
+            Run(ta, 60 * 20);
+            Assert.Greater(orders, 3, "orders in the first run");
+            ta.EndEpisode(EpisodeEndReason.TimeLimit);
+            orders = 0;
+            Run(ta, 60 * 6);
+            Assert.Greater(orders, 0, "the timers start again with the new run");
+        }
+
+        [Test]
+        public void PartnerSeesTheHoldOrderAndIsPaidForStaying()
+        {
+            var ta = MakeArena(19);
+            var a = ta.Arena;
+            var partner = (AfterHour.Partner.PartnerBody)a.Roster.Of(EntityKind.Partner)[0];
+            var player = (AfterHour.Player.PlayerBody)a.Get<IPlayerInfo>();
+            var b = new ObservationBuilder(AgentRole.Partner);
+            var obs = b.Build(a, partner);
+            int hold0 = MLContract.PartnerObs - MLContract.PartnerHold;
+            Assert.AreEqual(0f, obs[hold0 + 2], "no hold order yet");
+            var at = partner.Position;
+            player.Brain = new HoldOnce();
+            a.Step(1f / 50f);
+            Assert.AreEqual(PartnerOrder.Hold, player.PartnerOrder);
+            Assert.Less(Vector2.Distance(at, partner.HoldPoint), 5f, "the spot where the order was given");
+            partner.Position = partner.HoldPoint + new Vector2(-80f, 0f);
+            obs = b.Build(a, partner);
+            Assert.AreEqual(1f, obs[hold0 + 2]); Assert.Greater(obs[hold0], 0f, "the spot is to its right");
+            Assert.Greater(RewardSpec.PartnerHold(5f), 0f); Assert.Less(RewardSpec.PartnerHold(100f), 0f);
+        }
+
+        sealed class HoldOnce : IPlayerBrain
+        {
+            bool _done;
+            public PlayerCommand Decide(HeroBody body, float dt)
+            {
+                var c = new PlayerCommand { AimPoint = body.Position + Vector2.right * 50f, Order = _done ? PartnerOrder.None : PartnerOrder.Hold };
+                _done = true; return c;
+            }
         }
 
         [Test]
