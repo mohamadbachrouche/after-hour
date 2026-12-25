@@ -1,6 +1,6 @@
-# ML contract (milestone 9, prepared, disabled)
+# ML contract
 
-No model is trained or shipped. Everything ML-Agents specific compiles only with the scripting define
+The vampires and the partner of the game are neural nets built on this contract (results: `docs/ML_RESULTS.md`). Everything ML-Agents specific compiles only with the scripting define
 `AFTERHOUR_ML`; the observation/action/reward contract and the training arena are define-free so they are
 unit-tested (`Tests/EditMode/MLContractTests.cs`).
 
@@ -16,7 +16,8 @@ unit-tested (`Tests/EditMode/MLContractTests.cs`).
 ## How it plugs in
 
 Every body has a `Brain` (IPlayerBrain, IVampireBrain, IBossBrain, IPartnerBrain). `MLBrainInstaller`
-(`[ArenaInstaller(90)]`) registers an `MLBrainSwapper` in arenas whose `TrainingConfig.UseMl` is true. The swapper
+(`[ArenaInstaller(90)]`) registers an `MLBrainSwapper` in the real game (arenas under `GameRoot`, roles from the settings "AI vampires" / "AI partner", on by default) and in
+training arenas whose `TrainingConfig.UseMl` is true; bare test arenas stay scripted. The swapper
 listens to `Events.EntitySpawned` (and re-checks boss/partner every tick) and attaches a `BehaviorParameters`,
 a `DecisionRequester` (`TakeActionsBetweenDecisions = false`) and the matching agent to the entity's GameObject;
 the agent becomes the entity's `Brain`. The scripted brain it replaced stays as `Fallback`: it is used until the
@@ -28,8 +29,8 @@ consumed by the next tick. Aim is a direction scaled to 100 px in front of the b
 
 ## Enabling
 
-`Tools/AfterHour/ML/Enable ML define` (or Project Settings > Player > Scripting Define Symbols: `AFTERHOUR_ML`).
-Then set `TrainingConfig.UseMl` (menu `Tools/AfterHour/ML/Toggle UseMl in training prefab`). Disable with
+The define is on in this project (Standalone and WebGL). `Tools/AfterHour/ML/Enable ML define` (or Project Settings > Player > Scripting Define Symbols: `AFTERHOUR_ML`).
+For a training scene in the editor also set `TrainingConfig.UseMl` (menu `Tools/AfterHour/ML/Toggle UseMl in training prefab`). Disable with
 `Tools/AfterHour/ML/Disable ML define`. Training instructions: `ml/README.md`.
 
 ## Normalisation
@@ -74,7 +75,7 @@ Rewards (`RewardSpec`, per decision unless noted): kill +0.10, elite kill +0.30,
 damage taken -0.01/hp, wave cleared +1 + 0.1 x wave, level up +0.05, mark +0.002, step -0.0002.
 Terminal: death -2, win +5, wave goal / time limit 0.
 
-## Partner (`AfterHourPartner`, 127 floats; 99 before partner v6)
+## Partner (`AfterHourPartner`, 130 floats; 127 before the orders, 99 before partner v6)
 
 Indices 0-91 are identical to the player block (self = partner, "other hero" = player, indices 7-10).
 | Index | Meaning |
@@ -86,6 +87,8 @@ Indices 0-91 are identical to the player block (self = partner, "other hero" = p
 | 119-124 | **v6:** line of sight from the partner to its 6 hostile slots (same order as indices 11-58) |
 | 125 | **v6:** hostiles within 100 px of the player / 10 |
 | 126 | **v6:** attack-slot holders within 100 px of the player / 4 |
+| 127-128 | hold point relative position (order "hold", else 0) |
+| 129 | order is "hold" |
 
 Actions: continuous 4 (move x, move y, aim x, aim y); discrete 1 branch of size 2 (fire). Decision period 5.
 
@@ -97,8 +100,10 @@ current constants): +0.02/hp, +0.4 per kill, partner downed -1. Proximity v6 (pa
 within / outside 30..80 px of the player (v7 for v9 tried ±0.005: worse). **Position (partner v10, current shaping):**
 +0.003 on the scripted partner's follow point (`PartnerLogic.FollowPoint`: ~50 px behind the player, away from the
 nearest vampire), falling linearly to -0.003 at 120 px from it (`RewardSpec.PartnerPosition`, `PartnerAgent.Shaping`).
+**Orders (2026-12-24):** hold replaces the position reward by +0.01 on the ordered spot, falling to -0.01 at 80 px; focus pays
++0.02/hp on the focused enemy and no position reward. `-afterhourOrders` lets the bot player give random orders.
 
-## Vampire (`AfterHourVampire`, 45 floats)
+## Vampire (`AfterHourVampire`, 53 floats; 45 before v3)
 
 | Index | Meaning |
 |---|---|
@@ -114,9 +119,17 @@ nearest vampire), falling linearly to -0.003 at 120 px from it (`RewardSpec.Part
 | 42 | tempo |
 | 43 | wave / 40 |
 | 44 | boss wave flag |
+| 45 | has an attack slot (may hurt, may come close) |
+| 46 | may throw now (`VampireBody.CanThrow`) |
+| 47 | elite |
+| 48 | own walking speed / 150 |
+| 49-50 | player velocity |
+| 51-52 | player facing |
 
-Actions: continuous 2 (move x, move y); discrete 1 branch of size 2 (throw a bottle at the nearest hero; only ranged types can). Decision period 10.
-At most `TrainingConfig.MaxVampireAgents` vampires per arena are agents; all share one policy.
+Actions: continuous 2 (move x, move y); discrete 1 branch of size 2 (throw a bottle at the player, with the scripted lead). Decision period 10.
+The **body** decides whether a throw happens (thrower type, cooldown 3.8-5 s, range 210 px, player visible) and the network is
+only offered "throw" while it is allowed (action mask). A melee vampire without an attack slot has to back off inside 70 px.
+In the game every vampire is an agent; training uses `-afterhourMaxVampireAgents` (`train.sh`: 60 = all). All share one policy.
 
 **Team training (MA-POCA, `trainer_type: poca`).** All vampire agents of one arena are one `SimpleMultiAgentGroup`
 (`MLBrainSwapper`). Rewards are split:
@@ -124,7 +137,7 @@ At most `TrainingConfig.MaxVampireAgents` vampires per arena are agents; all sha
 | Kind | Terms | Given by |
 |---|---|---|
 | Group (shared, counted once for the team) | hero damage +0.01/hp, wave cleared -0.5; at episode end player died +1 | `VampireTeamReward` → `AddGroupReward` every tick; `EndGroupEpisode` when the `TrainingArena` episode ends |
-| Individual | approaching the nearest hero chase point +0.0005 per px, own death -0.2, step -0.0001 | the agent (`RewardTracker` with `TeamTermsExternal`) |
+| Individual | own hits +0.02/hp, approaching the nearest hero chase point +0.0005 per px, own death -0.05, step -0.001 | the agent (`RewardTracker` with `TeamTermsExternal`) |
 
 A vampire that dies does not end its episode (that would end the team's): it adds its last reward and disables
 its agent, which unregisters it from the group. Without a group (not used today) the old per-agent rewards apply:
@@ -178,7 +191,14 @@ units apart), seeds `1000 + i * 7919`, a top-down camera, no UI, no audio, no vi
 view). Each arena has its own RNG, events and roster, so they run side by side; the same seed reproduces the same run.
 Player = `BotPlayerBrain`, menus = `BotRunDecider`, runs loop forever.
 
-## Plugging a trained model back in
+## Imitation (`tools/ml/clone.py`)
 
-Create `Assets/_Project/Resources/ML/MLModels.asset` (`Tools/AfterHour/ML/Create or select ML Models asset`) and assign the
-`.onnx` files per role. Roles with a model run `InferenceOnly`; see `ml/README.md`.
+`-afterhourTeacherLog <dir>` writes every decision as float32: observations, then the scripted brain's continuous and
+discrete actions (`TeacherLog.cs`), also while a trained model is driving. `clone.py` trains the same network on it and saves
+an ML-Agents checkpoint + `.onnx`. ML-Agents divides continuous outputs by 3 before they reach the game, so the targets are
+3 x the action; its own `behavioral_cloning` does not do this.
+
+## Plugging a trained model in
+
+Copy the `.onnx` to `Assets/_Project/ML/Models/AfterHour<Role>.onnx` (same name, the asset reference stays) and check it with
+`tools/ml/evaluate.sh`. New role: `Tools/AfterHour/ML/Assign trained models`.
