@@ -5,7 +5,7 @@
 #   add --resume to continue a run, --check for a 20k-step test run in a temp folder (setup check, not training)
 # Env: AH_NUM_ENVS (game copies, default 3), AH_START_WAVES (default 1-30, every real run starts at wave 1),
 #      AH_INFER (e.g. partner: a trained model from the MLModels asset plays that role), AH_MAX_STEPS (override),
-#      AH_CONFIG (another trainer config, e.g. ml/config/partner_bc.yaml), AH_INFER_SHARE (e.g. 0.5: inferred roles use
+#      AH_CONFIG (another trainer config, e.g. ml/config/partner_rl.yaml), AH_INFER_SHARE (e.g. 0.5: inferred roles use
 #      their model in half of the arenas), AH_ORDERS=1 (the bot player gives the partner random F/G/H orders). Option --init=<run-id> starts from that run's weights.
 # Results: ml/results/<run-id>/ (git-ignored), TensorBoard: tensorboard --logdir ml/results
 set -e

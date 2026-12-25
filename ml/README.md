@@ -1,76 +1,81 @@
 # After Hour ML training
 
-Trains the vampires (as a team) and the AI partner with Unity ML-Agents. The game itself stays in Unity; a
-Python trainer (`mlagents-learn`) connects to a headless training build and trains the networks. The ML code
-compiles only with the scripting define `AFTERHOUR_ML`, which is switched on **only in a copy of the project**
-(`~/.afterhour-ml/project`), so this repo and the normal game stay define-free and play with the scripted brains.
+The vampires and the AI partner of the game are neural nets. Training happens in two stages:
 
-- Results so far: **`docs/ML_RESULTS.md`** (charts, numbers, what worked and what did not).
-- Interface (observations, actions, rewards): `docs/ML_CONTRACT.md`. Speed on a MacBook Air M3: `docs/ML_BENCHMARK.md`.
-- Log of every training run: `docs/ML_TRAINING_RUN.md`. Open work: `docs/ML_TODO.md`.
+1. **Imitation** (minutes): the scripted brain is the teacher. We record what it would do in every situation, also in situations
+   the network itself gets into, and train the network on that (`clone.py`, supervised learning / DAgger).
+2. **Reinforcement learning** (hours): Unity ML-Agents continues from the imitated network and improves it by trial and error with
+   the rewards of `RewardSpec.cs` (vampires as a team with MA-POCA, partner with PPO).
+
+A network goes into the game only if `evaluate.sh` says it plays better, never because its training reward went up.
+
+- Results, method and mistakes: **`docs/ML_RESULTS.md`**. Interface (observations, actions, rewards): `docs/ML_CONTRACT.md`.
+- Log of the December runs v1-v11: `docs/ML_TRAINING_RUN.md`. Speed: `docs/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
 
 ## Commands (from the repo root)
 
 ```
+PY=~/.afterhour-ml/venv/bin/python
 tools/ml/setup_env.sh                          # once: Python env in ~/.afterhour-ml/venv
-tools/ml/build_training.sh                     # after every code/config/model change: Builds/Training/AfterHourTraining.app
-tools/ml/train.sh partner --check              # optional ~1 min setup check (temp folder, nothing kept)
-tools/ml/train.sh partner [run-id]             # partner learns (PPO), vampires scripted, start waves 1-30
-tools/ml/train.sh vampire [run-id]             # vampire team learns (MA-POCA), partner scripted, start waves 8-30
-tools/ml/record_demos.sh partner 180           # record the scripted partner (behaviour cloning demos, ml/demos/)
-tools/ml/evaluate.sh 400                       # scripted vs trained, 4 setups, table in ml/results/eval_*/summary.md
-uv run --with matplotlib python tools/ml/plot_results.py <eval folder> [<eval folder 2>]   # charts in docs/ml/
+tools/ml/build_training.sh                     # after every code/config change: Builds/Training/AfterHourTraining.app
+
+# 1. imitation, partner (with random F/G/H orders)
+tools/ml/record_teacher.sh partner logs/p0 90               # the script plays and is recorded
+$PY tools/ml/clone.py partner partner_c0 logs/p0 --obs 130 --minutes 3
+$PY tools/ml/export_policy.py partner partner_c0            # into the game; then build_training.sh
+tools/ml/record_teacher.sh partner logs/p1 90 --network     # the network plays, the script says what it would have done
+$PY tools/ml/clone.py partner partner_c1 logs/p0 logs/p1 --obs 130 --minutes 5 --init partner_c0
+#    the same for the vampires: role vampire, --obs 53
+
+# 2. reinforcement learning from there
+AH_ORDERS=1 AH_CONFIG=ml/config/partner_rl.yaml tools/ml/train.sh partner partner_r1 --init=partner_c1
+AH_CONFIG=ml/config/vampire_rl.yaml tools/ml/train.sh vampire vampire_r1 --init=vampire_c1
+
+# 3. does it really play better? (no new build needed)
+$PY tools/ml/export_policy.py partner partner_r1 --out /tmp/new
+AH_POLICY_DIR=/tmp/new tools/ml/evaluate.sh 240             # compare with the same command without AH_POLICY_DIR
+$PY tools/ml/export_policy.py partner partner_r1            # yes: into the game
 ```
 
-How the best models were made:
+## How the game plays a network
 
-```
-# partner v3: copy the scripted partner first (behaviour cloning), then RL
-tools/ml/record_demos.sh partner 180
-AH_CONFIG=ml/config/partner_bc.yaml tools/ml/train.sh partner partner_v3          # 15 M (+10 M with --resume, AH_MAX_STEPS=25000000)
-# partner v4: fine-tune v3, protect the player more, half the arenas with the trained vampires
-AH_CONFIG=ml/config/partner_finetune.yaml AH_INFER=vampire AH_INFER_SHARE=0.5 tools/ml/train.sh partner partner_v4 --init=partner_v3
-# vampire team against a trained partner
-AH_INFER=partner AH_MAX_STEPS=8000000 tools/ml/train.sh vampire vampire_main
-```
+`PolicyNet.cs` runs the exported weights (`Assets/_Project/Resources/ML/AfterHour<Role>.bytes`) with plain C#: no ML package at play
+time, works in the browser. `NeuralBrains.cs` plugs it into the bodies (settings "AI vampires" / "AI partner", on by default).
+`PolicyNetTests` checks that it gives the same answers as the ML-Agents `.onnx`. The define `AFTERHOUR_ML` (on for desktop
+builds) is only needed for training and for "Record my play".
 
 ## Options
 
 | Where | Option | Meaning |
 |---|---|---|
-| `train.sh` | 2nd argument | run id (default `<role>_<date>_<time>`); `--resume` continues it, `--init=<run>` starts from another run's weights |
-| `train.sh` | `AH_NUM_ENVS` | game copies (default 3, the sweet spot on the M3 Air) |
-| `train.sh` | `AH_START_WAVES` | e.g. `12-35`: episodes start at a random wave in that range (boss waves skipped), with a matching build |
-| `train.sh` | `AH_INFER` | roles a trained model plays while another role trains (e.g. `partner`); models come from `Assets/_Project/ML/Models` |
-| `train.sh` | `AH_INFER_SHARE` | e.g. `0.5`: the `AH_INFER` roles use their model in only half the arenas, scripted in the rest |
-| `train.sh` | `AH_CONFIG`, `AH_MAX_STEPS` | another trainer config / step limit |
-| training app | `-afterhourTrain`, `-afterhourInfer`, `-afterhourInferShare`, `-afterhourStartWaves`, `-afterhourEpisodeWaves`, `-afterhourMaxVampireAgents`, `-afterhourRecordDemos`, `-afterhourQuitAfter`, `-afterhourLogEpisodes`, `-afterhourTimeScale` | what the scripts pass; see `TrainingConfig.ApplyCommandLine` |
+| `train.sh` | 2nd argument | run id; `--resume` continues it, `--init=<run>` starts from another run's weights, `--check` = 20k-step setup test |
+| `train.sh` | `AH_CONFIG`, `AH_MAX_STEPS` | trainer config / step limit |
+| `train.sh` | `AH_NUM_ENVS`, `AH_BASE_PORT`, `AH_APP` | game copies (default 3); port and app for a second training at the same time |
+| `train.sh` | `AH_START_WAVES` | default 1-30: episodes start at a random wave with a matching build, boss waves skipped |
+| `train.sh` | `AH_INFER`, `AH_INFER_SHARE` | roles played by their network while another trains, in that share of the arenas (the rest scripted) |
+| `train.sh` | `AH_ORDERS=1`, `AH_MAX_VAMPIRES` | random partner orders; neural vampires per arena (default 60 = all) |
+| `evaluate.sh` | `AH_SEEDS`, `AH_SETUPS`, `AH_JOBS`, `AH_POLICY_DIR` | seeds, setups, runs at a time, other networks |
+| training app | `-afterhour...` | see `TrainingConfig.ApplyCommandLine` |
 
-- Results and models: `ml/results/<run-id>/` (git-ignored). TensorBoard: `~/.afterhour-ml/venv/bin/tensorboard --logdir ml/results`.
-- The Mac stays awake while it trains (`caffeinate`). Times on the M3 Air: partner ~1,800-2,000 steps/s
-  (~45 min per 5 M), with behaviour cloning ~900; vampire team ~1,050 (~2 h 15 per 8 M).
-- Each episode lasts 3 waves. Start later than wave 1: from wave 1 the bot player was almost never hit, so the
-  vampire team got no reward at all.
+Results: `ml/results/<run-id>/` (git-ignored). TensorBoard: `~/.afterhour-ml/venv/bin/tensorboard --logdir ml/results`.
 
-## AI build of the game and play recordings
+## Lessons (each one cost us a night)
 
-`tools/ml/build_game_ai.sh` builds the game with the ML define (`Builds/MacAI/AfterHour AI.app`, see `docs/PLAYING.md` E):
-settings **AI vampires (trained)**, **AI partner (trained)** and **Record my play** with a profile (Philipp / Mohamad /
-Khan). In the game the `MLBrainSwapper` runs in *game mode* (`TrainingConfig.GameMode`): it reads the settings at every
-run start; the player is only observed (`PlayerAgent.ObserveOnly`, the human keeps full control) and a
-`DemonstrationRecorder` writes `demos/<profile>/Play<date>.demo` under `Application.persistentDataPath`
-(`~/Library/Application Support/de.htw.afterhour/` on the Mac). These demos fit behaviour cloning / GAIL for the player
-role (`behavioral_cloning.demo_path`), one profile at a time. `MLGameHooks` switches the trainer link off when no
-trainer started the app.
+- **ML-Agents divides continuous outputs by 3** before they reach the game, but its `behavioral_cloning` compares the undivided output
+  with the recorded action. Agents imitated that way move at a third of the speed with noise as loud as the signal. `clone.py`
+  trains on 3 x the action.
+- **Rules belong in the body.** A cooldown that only the scripted brain respected let the first vampire networks throw 4-5 times
+  too many bottles; it looked like brilliant teamwork.
+- **Evaluate only what you changed.** The old evaluation also wrapped the bot player in an ML agent, which alone raised the deaths.
+- **Time restarts at 0 with every run.** Timers in long-living brains must be reset (`IRunResettable`); the bot slowly stopped
+  dodging and the evaluation drifted.
+- **Train the situation you play.** Vampires trained as 12 networks among scripted ones were useless when all were networks.
+- **Training reward is not the goal.** Look at `evaluate.sh`, with several seeds.
 
-## Trained models in the repo
+## Recording human play
 
-`Assets/_Project/ML/Models/AfterHourPartner.onnx` and `AfterHourVampire.onnx` (see `docs/ML_RESULTS.md` for which
-version). `build_training.sh` puts them into the `MLModels` asset of the training app (`MLModelsMenu.AssignModels`).
-A role only uses its model when it is not the role being trained (`TrainingConfig.UseModelFor`).
-
-The models are **not used in the game**. To try them there, the game scene would need a `TrainingConfig`
-(UseMl on, the roles) next to its `Arena` and a build with the `AFTERHOUR_ML` define.
+Settings > "Record my play" with a profile (Philipp / Mohamad / Khan): the human keeps full control and a `DemonstrationRecorder`
+writes `demos/<profile>/Play<date>.demo` under `Application.persistentDataPath` (`~/Library/Application Support/de.htw.afterhour/`).
 
 ## One-time setup by hand (what setup_env.sh does)
 

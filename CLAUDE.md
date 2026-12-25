@@ -20,6 +20,6 @@
 - All numbers in `Assets/_Project/Config/` (JSON, loaded through `GameConfig`). No magic numbers in gameplay code.
 - Everything reproducible from editor builder menus (`Tools > AfterHour > …`), runnable in batch mode.
 - Namespaces `AfterHour.Core / Player / Enemies / Boss / Partner / Items / Waves / UI / Audio / Art / ML / Editor`. Every class gets a short header comment: what it does and why.
-- ML code only behind the scripting define `AFTERHOUR_ML`. It is **on** since 2026-12-25: the game plays with neural vampires and a neural partner by default (Settings switch back to the scripts). Everything must still compile and run with the define off.
+- ML code only behind the scripting define `AFTERHOUR_ML`. It is on for desktop builds (training, "Record my play") and off for WebGL; everything must compile and run without it. The game plays with neural vampires and a neural partner by default through `PolicyNet`/`NeuralBrains` (define-free; Settings switch back to the scripts).
 - **Game rules live in the bodies, never in a brain** (cooldowns, ranges, attack slots), so a neural net cannot skip them. Judge a model only by `tools/ml/evaluate.sh`, never by its training reward.
 - Zero compiler errors and zero warnings from our code.

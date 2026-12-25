@@ -15,9 +15,11 @@ unit-tested (`Tests/EditMode/MLContractTests.cs`).
 
 ## How it plugs in
 
-Every body has a `Brain` (IPlayerBrain, IVampireBrain, IBossBrain, IPartnerBrain). `MLBrainInstaller`
-(`[ArenaInstaller(90)]`) registers an `MLBrainSwapper` in the real game (arenas under `GameRoot`, roles from the settings "AI vampires" / "AI partner", on by default) and in
-training arenas whose `TrainingConfig.UseMl` is true; bare test arenas stay scripted. The swapper
+Every body has a `Brain` (IPlayerBrain, IVampireBrain, IBossBrain, IPartnerBrain). **Playing** a trained network: `NeuralBrainSystem` (`NeuralBrains.cs`, no define needed) gives vampires and partner a
+`NeuralVampireBrain` / `NeuralPartnerBrain` with the weights from `Resources/ML` (`PolicyNet.cs`), in the real game by the settings
+"AI vampires" / "AI partner" (on by default), in evaluation arenas by `-afterhourInfer`; bare test arenas stay scripted.
+
+**Training** and recording: `MLBrainInstaller` (`[ArenaInstaller(90)]`) registers an `MLBrainSwapper`. It
 listens to `Events.EntitySpawned` (and re-checks boss/partner every tick) and attaches a `BehaviorParameters`,
 a `DecisionRequester` (`TakeActionsBetweenDecisions = false`) and the matching agent to the entity's GameObject;
 the agent becomes the entity's `Brain`. The scripted brain it replaced stays as `Fallback`: it is used until the
@@ -29,7 +31,7 @@ consumed by the next tick. Aim is a direction scaled to 100 px in front of the b
 
 ## Enabling
 
-The define is on in this project (Standalone and WebGL). `Tools/AfterHour/ML/Enable ML define` (or Project Settings > Player > Scripting Define Symbols: `AFTERHOUR_ML`).
+The define is on in this project for desktop builds; it is needed for training and "Record my play", not for playing. `Tools/AfterHour/ML/Enable ML define` (or Project Settings > Player > Scripting Define Symbols: `AFTERHOUR_ML`).
 For a training scene in the editor also set `TrainingConfig.UseMl` (menu `Tools/AfterHour/ML/Toggle UseMl in training prefab`). Disable with
 `Tools/AfterHour/ML/Disable ML define`. Training instructions: `ml/README.md`.
 
