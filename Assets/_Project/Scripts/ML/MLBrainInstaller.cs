@@ -67,6 +67,7 @@ namespace AfterHour.ML
             _cfg.RecordDemosDir = _cfg.MlPlayer
                 ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfile)
                 : null;
+            if (!Application.isEditor)   // builds only: tests treat unexpected logs as failures
             Debug.Log($"[AfterHour] AI settings: vampires={_cfg.MlVampires} partner={_cfg.MlPartner} record={_cfg.MlPlayer}" +
                       (_cfg.MlPlayer ? " -> " + _cfg.RecordDemosDir : "") + $" (models: {(_models != null)})");
         }
@@ -230,6 +231,7 @@ namespace AfterHour.ML
                 if (arena.GetComponentInParent<AfterHour.UI.GameRoot>() == null) return;
                 cfg = arena.gameObject.AddComponent<TrainingConfig>();
                 cfg.GameMode = true; cfg.UseMl = true;
+                cfg.Deterministic = true;               // play as evaluated: best action, no sampling noise
                 cfg.MaxVampireAgents = int.MaxValue;   // every vampire is neural in the game (the cap only limits training cost)
                 arena.Register(new MLBrainSwapper(arena, null, cfg));
                 return;
