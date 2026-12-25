@@ -74,8 +74,8 @@ namespace AfterHour.UI
         public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
         // ---- neural vampires / partner and play recording. On by default since 2026-12-24: the game is played with neural nets,
-        // the scripted brains stay as an option. Needs the AFTERHOUR_ML define (on in this project; the ML assembly sets
-        // MLAvailable at start); without it the rows are hidden and everything is scripted. Read at run start.
+        // the scripted brains stay as an option (NeuralBrainSystem reads them at run start). Only the recording needs the
+        // AFTERHOUR_ML define (the ML assembly sets MLAvailable at start; its rows are hidden without it).
         public static bool MLAvailable;
         public static bool AiVampires { get => PlayerPrefs.GetInt(P + "ai.vampires", 1) == 1; set { PlayerPrefs.SetInt(P + "ai.vampires", value ? 1 : 0); Changed?.Invoke(); } }
         public static bool AiPartner { get => PlayerPrefs.GetInt(P + "ai.partner", 1) == 1; set { PlayerPrefs.SetInt(P + "ai.partner", value ? 1 : 0); Changed?.Invoke(); } }

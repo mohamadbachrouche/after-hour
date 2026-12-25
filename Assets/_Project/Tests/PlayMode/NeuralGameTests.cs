@@ -11,8 +11,8 @@ namespace AfterHour.Tests.PlayMode
 {
     /// <summary>
     /// The normal game is played with neural nets: a run of the real shell must drive every vampire and the partner with a
-    /// trained network by default, and with the scripted brains when the settings are off. The ML assembly is
-    /// only compiled with its define, so the agents are recognised by type name.
+    /// trained network by default, and with the scripted brains when the settings are off. Brains are recognised by type
+    /// name, so this assembly needs no ML reference.
     /// </summary>
     public class NeuralGameTests
     {
@@ -42,7 +42,7 @@ namespace AfterHour.Tests.PlayMode
             float until = Time.realtimeSinceStartup + 15f;
             while (a.Roster.Count(EntityKind.Vampire) < 2 && Time.realtimeSinceStartup < until) yield return null;
             Assert.GreaterOrEqual(a.Roster.Count(EntityKind.Vampire), 2, "vampires spawned");
-            string vampire = neural ? "VampireAgent" : "ScriptedVampireBrain", partner = neural ? "PartnerAgent" : "ScriptedPartnerBrain";
+            string vampire = neural ? "NeuralVampireBrain" : "ScriptedVampireBrain", partner = neural ? "NeuralPartnerBrain" : "ScriptedPartnerBrain";
             foreach (var e in a.Roster.Of(EntityKind.Vampire)) Assert.AreEqual(vampire, ((VampireBody)e).Brain.GetType().Name);
             Assert.AreEqual(partner, ((PartnerBody)a.Roster.Of(EntityKind.Partner)[0]).Brain.GetType().Name);
             int kills = a.Run.Kills;
@@ -52,7 +52,6 @@ namespace AfterHour.Tests.PlayMode
 
         [UnityTest] public IEnumerator TheGameUsesTheTrainedNetworks()
         {
-            if (!Settings.MLAvailable) Assert.Ignore("built without AFTERHOUR_ML");
             yield return Play(true);
         }
 

@@ -48,6 +48,8 @@ namespace AfterHour.ML
         public string RecordDemosDir;
         [Tooltip("Log observation + scripted action of every decision into this folder, also while a model drives (imitation, tools/ml/clone.py).")]
         public string TeacherLogDir;
+        [Tooltip("Networks (.bytes) in this folder replace the built-in ones (evaluating checkpoints, tools/ml/evaluate.sh).")]
+        public string PolicyDir;
         [Tooltip("Quit the app after this many real seconds (0 = never); used by demo recording so the files are closed.")]
         public float QuitAfterSeconds;
 
@@ -123,6 +125,8 @@ namespace AfterHour.ML
             if (int.TryParse(Arg(args, "-afterhourSeed"), out int so)) { SeedOffset = so; any = true; }
             string demos = Arg(args, "-afterhourRecordDemos");
             if (!string.IsNullOrEmpty(demos)) { RecordDemosDir = demos; any = true; }
+            string pol = Arg(args, "-afterhourPolicyDir");
+            if (!string.IsNullOrEmpty(pol)) { PolicyDir = pol; any = true; }
             string teach = Arg(args, "-afterhourTeacherLog");
             if (!string.IsNullOrEmpty(teach)) { TeacherLogDir = teach; any = true; }
             if (float.TryParse(Arg(args, "-afterhourQuitAfter"), System.Globalization.NumberStyles.Float,
@@ -153,6 +157,14 @@ namespace AfterHour.ML
 
         /// <summary>May the trained model of this role play it? (Never for a role that is being trained.)</summary>
         public bool UseModelFor(AgentRole role) => _inferRoles == null || Has(_inferRoles, role);
+
+        /// <summary>
+        /// Is this role played by its network through <see cref="NeuralBrainSystem"/>, exactly as in the game? Every inferred role
+        /// is, except while teacher samples are logged (that needs the ML-Agents agent with the scripted brain behind it).
+        /// </summary>
+        public bool PlaysNatively(AgentRole role) =>
+            _inferRoles != null && Has(_inferRoles, role) && !Has(_trainRoles, role) && string.IsNullOrEmpty(TeacherLogDir)
+            && (role == AgentRole.Vampire ? MlVampires : role == AgentRole.Partner && MlPartner);
 
         static bool Has(string[] roles, AgentRole r)
         {

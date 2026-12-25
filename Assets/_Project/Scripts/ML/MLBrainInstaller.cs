@@ -60,16 +60,12 @@ namespace AfterHour.ML
         void ApplyGameSettings()
         {
             _cfg.UseMl = true;
-            _cfg.MlVampires = AfterHour.UI.Settings.AiVampires && _models != null && _models.Vampire != null;
-            _cfg.MlPartner = AfterHour.UI.Settings.AiPartner && _models != null && _models.Partner != null;
+            _cfg.MlVampires = _cfg.MlPartner = false;   // the networks are played by NeuralBrainSystem; here only the recording
             _cfg.MlPlayer = AfterHour.UI.Settings.RecordPlay;
             _cfg.MlBoss = false;
             _cfg.RecordDemosDir = _cfg.MlPlayer
                 ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfile)
                 : null;
-            if (!Application.isEditor)   // builds only: tests treat unexpected logs as failures
-            Debug.Log($"[AfterHour] AI settings: vampires={_cfg.MlVampires} partner={_cfg.MlPartner} record={_cfg.MlPlayer}" +
-                      (_cfg.MlPlayer ? " -> " + _cfg.RecordDemosDir : "") + $" (models: {(_models != null)})");
         }
 
         /// <summary>New run in the game: apply the settings, release or take over the partner/player brain, cut the recording.</summary>
@@ -137,7 +133,7 @@ namespace AfterHour.ML
                     p.Brain = ag;
                     break;
                 }
-                case PartnerBody pb when _cfg.MlPartner && !(pb.Brain is PartnerAgent):
+                case PartnerBody pb when _cfg.MlPartner && !_cfg.PlaysNatively(AgentRole.Partner) && !(pb.Brain is PartnerAgent):
                 {
                     if (_cfg.GameMode && pb.GetComponent<PartnerAgent>() != null) break;   // old one still being destroyed
                     var ag = Attach<PartnerAgent>(e, AgentRole.Partner);
@@ -145,7 +141,7 @@ namespace AfterHour.ML
                     pb.Brain = ag;
                     break;
                 }
-                case VampireBody v when _cfg.MlVampires && !(v.Brain is VampireAgent):
+                case VampireBody v when _cfg.MlVampires && !_cfg.PlaysNatively(AgentRole.Vampire) && !(v.Brain is VampireAgent):
                 {
                     _vampires.RemoveAll(x => x == null || !x.enabled);   // destroyed or left the team (died)
                     if (_vampires.Count >= _cfg.MaxVampireAgents) break;
