@@ -26,7 +26,7 @@ The full report with side-by-side comparisons against the web game is in **[docs
 
 ## Just want to play?
 
-You don't need Unity or a clone of this repo. Download a ready-made build from the **[latest release](https://github.com/mohamadbachrouche/after-hour/releases/latest)** (under *Assets*). The repo is private, so you must be logged in to GitHub with access to it; otherwise ask the team for the zip.
+You don't need Unity or a clone of this repo. Download a ready-made build from the **[latest release](https://github.com/mohamadbachrouche/after-hour/releases/latest)** (under *Assets*). No GitHub account needed.
 
 - **Mac:** `AfterHour-mac-universal.zip` (54 MB). Unzip it, then right-click the app, choose **Open** and confirm **Open** (first start only; the app is unsigned).
 - **Windows / any browser:** `AfterHour-webgl.zip` (32 MB). Unzip it, open a terminal in the unzipped `WebGL` folder (the one with `index.html`; Python must be installed), run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), open <http://localhost:8000> and click once so the music starts. (Own songs are not available in the browser build.)
@@ -35,9 +35,9 @@ Details and other options (itch.io hosting, Windows .exe): **[docs/PLAYING.md](d
 
 ## Set up the project (teammates)
 
-The repo is **private**: the owner has to invite you as a collaborator first.
+The repo is **public**: anyone can clone it. To push, the owner has to invite you as a collaborator.
 
-1. **Get access.** Accept the collaborator invite for `mohamadbachrouche/after-hour`.
+1. **Get push access** (only if you want to push). Accept the collaborator invite for `mohamadbachrouche/after-hour`.
 2. **Install Git LFS, before cloning.** Images, audio and fonts are stored with Git LFS.
    ```bash
    brew install git-lfs   # Mac; on Windows Git LFS comes with Git for Windows

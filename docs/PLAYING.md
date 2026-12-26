@@ -23,14 +23,14 @@ and open <http://localhost:8000>. (Double-clicking `index.html` does not work: b
 On Windows use `py -m http.server 8000`.
 
 **Hosted:** upload the folder's contents to any static host. Easiest: **itch.io** (new project, kind "HTML", upload the zip,
-tick "This file will be played in the browser"). GitHub Pages for this repo no longer applies (the repo is private again and Pages on private repos needs a paid plan): use itch.io, or a separate public repo that only contains the WebGL files.
+tick "This file will be played in the browser"). The repo is public, so GitHub Pages is possible too (not set up yet).
 
 Handy URL option: `?autoplay=1` (the bot plays by itself, good for demos).
 Your settings and best score are stored in the browser. Own songs are not available in the browser build.
 
 ## C. Build it yourself
 
-1. Get access to the **private** GitHub repo: it has no public access, so the owner must invite you as a collaborator first.
+1. The GitHub repo is **public**: no invite needed to clone it (only to push).
 2. Install Git LFS once: `brew install git-lfs` (Mac) / `git lfs install`. Then `git clone <repo-url>` (the images, audio and fonts are LFS files, so clone with LFS installed).
 3. Install **Unity Hub** and Unity **6000.0.66f1** (modules: Mac / Windows / WebGL Build Support as needed).
 4. Unity Hub > Add > open the cloned folder (first import takes a while).
