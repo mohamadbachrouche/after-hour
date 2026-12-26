@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-26 (repo is public; WebGL and Mac builds on GitHub release `playtest-1`; next: play tests)
+**Last heartbeat:** 2026-12-26 (repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |

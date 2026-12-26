@@ -23,7 +23,7 @@ and open <http://localhost:8000>. (Double-clicking `index.html` does not work: b
 On Windows use `py -m http.server 8000`.
 
 **Hosted:** upload the folder's contents to any static host. Easiest: **itch.io** (new project, kind "HTML", upload the zip,
-tick "This file will be played in the browser"). The repo is public, so GitHub Pages is possible too (not set up yet).
+tick "This file will be played in the browser"). This repo's own copy runs on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`, which holds only the contents of `Builds/WebGL`; to update it, replace those files, without the `._*` files, and push).
 
 Handy URL option: `?autoplay=1` (the bot plays by itself, good for demos).
 Your settings and best score are stored in the browser. Own songs are not available in the browser build.
