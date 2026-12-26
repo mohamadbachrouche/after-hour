@@ -26,10 +26,10 @@ The full report with side-by-side comparisons against the web game is in **[docs
 
 ## Just want to play?
 
-You don't need Unity or this repo. Ask the team for a ready-made build:
+You don't need Unity or a clone of this repo. Download a ready-made build from the **[latest release](https://github.com/mohamadbachrouche/after-hour/releases/latest)** (under *Assets*). The repo is private, so you must be logged in to GitHub with access to it; otherwise ask the team for the zip.
 
-- **Mac:** `AfterHour-mac-universal.zip` (53 MB). Unzip it, then right-click the app, choose **Open** and confirm **Open** (first start only; the app is unsigned).
-- **Windows / any browser:** `AfterHour-webgl.zip` (29 MB). Unzip it, open a terminal in that folder, run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), open <http://localhost:8000> and click once so the music starts. (Own songs are not available in the browser build.)
+- **Mac:** `AfterHour-mac-universal.zip` (54 MB). Unzip it, then right-click the app, choose **Open** and confirm **Open** (first start only; the app is unsigned).
+- **Windows / any browser:** `AfterHour-webgl.zip` (32 MB). Unzip it, open a terminal in the unzipped `WebGL` folder (the one with `index.html`; Python must be installed), run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), open <http://localhost:8000> and click once so the music starts. (Own songs are not available in the browser build.)
 
 Details and other options (itch.io hosting, Windows .exe): **[docs/PLAYING.md](docs/PLAYING.md)**.
 

@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-25 (neural nets are the default, merged into main; next: play tests)
+**Last heartbeat:** 2026-12-26 (WebGL and Mac builds on GitHub release `playtest-1`, linked from the README; next: play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
