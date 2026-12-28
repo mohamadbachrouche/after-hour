@@ -118,7 +118,7 @@ namespace AfterHour.Art.Original
                 float t = now - _deathT0;
                 float k = Mathf.Clamp01(t / Mathf.Max(0.01f, A.Config.Enemies.dustTime)), ke = Ease.QuadIn(k);
                 tint = Px.Rgb(0x9a9088); scaleY = 1f - ke; yOff = 12f * ke; alpha = 1f - ke;
-                shadowAlpha = 1f - Mathf.Clamp01(t / 0.4f);
+                shadowAlpha = 1f - Mathf.Clamp01(t / Mathf.Max(0.01f, A.Config.Enemies.dustShadowTime));
             }
             else if (now < _hitUntil) tint = Px.Rgb(0xff5a68);
             else tint = TraitTint();

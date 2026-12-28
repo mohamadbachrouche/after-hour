@@ -117,6 +117,9 @@ namespace AfterHour.Core
     [Serializable]
     public class TuningConfig
     {
+        [Header("Test mode / Frau Muschel (settings of the original)")]
+        public float testDamageMul = 10f;       // test mode: factor on all hero damage
+        public float autoAimKatanaMargin = 6f;  // px added to the katana radius when the auto-aim looks for a target
         [Header("Player")]
         public float playerSpeed = 105f;
         public float playerRadius = 6f;
@@ -215,6 +218,7 @@ namespace AfterHour.Core
         [Header("Hypnosis / death")]
         public float danceSpeed = 60f;
         public float dustTime = 0.38f;          // turnToDust: seconds a dead vampire takes to crumble
+        public float dustShadowTime = 0.4f;     // turnToDust: seconds its shadow takes to fade
 
         public EnemyDef Get(string id) { foreach (var t in types) if (t.id == id) return t; return types[0]; }
         public int IndexOf(string id) { for (int i = 0; i < types.Length; i++) if (types[i].id == id) return i; return 0; }

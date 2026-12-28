@@ -173,7 +173,10 @@ namespace AfterHour.Audio
         void OnLevelUp(int l) => PlayCentred(_slotSecond);   // gainXp plays 'second' on every level-up
 
         // ---- playback --------------------------------------------------------------------------------
-        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning Unity-only sounds); centred without one. For UI / shell use.</summary>
+        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning Unity-only sounds). For UI / shell use.</summary>
+        public void PlayId(string id, float simX) => PlayId(id, (float?)simX);
+
+        /// <summary>Same with an optional position: null (or none) plays centred.</summary>
         public void PlayId(string id, float? simX = null)
         {
             int slot = SfxMap.SlotOf(id);
@@ -184,9 +187,13 @@ namespace AfterHour.Audio
         void Play(int slot, float simX) => PlayPanned(slot, PanOf(simX));
         void PlayCentred(int slot) => PlayPanned(slot, 0f);
 
-        /// <summary>Stereo position of a sim x across the arena width; centred while no arena is bound.</summary>
-        float PanOf(float simX)
-            => _arena == null ? 0f : Mathf.Clamp((simX / _arena.Config.Arena.width - 0.5f) * 2f, -1f, 1f) * PanAmount;
+        /// <summary>Stereo position of a sim x across the arena width (the default arena width while no arena is bound).</summary>
+        float PanOf(float simX) => Pan(simX, _arena != null ? _arena.Config.Arena.width : DefaultWidth);
+
+        static readonly float DefaultWidth = new ArenaConfig().width;
+
+        /// <summary>Stereo position (-PanAmount..PanAmount) of a sim x in an arena of this width; the middle is 0.</summary>
+        public static float Pan(float simX, float width) => Mathf.Clamp((simX / width - 0.5f) * 2f, -1f, 1f) * PanAmount;
 
         void PlayPanned(int slot, float pan)
         {

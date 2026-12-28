@@ -1,4 +1,6 @@
 {
+    "testDamageMul": 10.0,
+    "autoAimKatanaMargin": 6.0,
     "playerSpeed": 105.0,
     "playerRadius": 6.0,
     "baseMaxHp": 100.0,
