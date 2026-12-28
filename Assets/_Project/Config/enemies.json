@@ -115,5 +115,6 @@
     "slotOwnerOnly": false,
     "spawnFadeIn": 0.30000001192092898,
     "separation": 1.0,
-    "danceSpeed": 60.0
+    "danceSpeed": 60.0,
+    "dustTime": 0.3799999952316284
 }

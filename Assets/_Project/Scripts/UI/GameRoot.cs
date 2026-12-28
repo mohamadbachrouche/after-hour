@@ -27,12 +27,6 @@ namespace AfterHour.UI
         [Tooltip("Create the Arena automatically in Start(). Tests may disable this and call Boot() themselves.")]
         public bool BootOnStart = true;
 
-        /// <summary>
-        /// Creates the human brain for the player body (the Player worker's HumanInputBrain); null until the
-        /// orchestrator plugs it in (see docs/CORE_REQUESTS.md). The brain is assigned to the player body's
-        /// "Brain" member (property or field of type IPlayerBrain) whenever a new player body appears.
-        /// </summary>
-
         public Arena Arena { get; private set; }
         public ArtDirector Art { get; private set; }
         public AfterHour.Audio.AudioDirector Audio { get; private set; }
