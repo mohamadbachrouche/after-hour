@@ -103,7 +103,7 @@ namespace AfterHour.Items
             int cost = RerollCost(run);
             if (run.Marks < cost) return PurchaseResult.Poor;
             if (cost > 0) run.TrySpend(cost);
-            if (cost == 0) FreeUsed = true; else Rerolls++;
+            if (!TestMode) { if (cost == 0) FreeUsed = true; else Rerolls++; }   // test mode never spends the Stammgast reroll
             Roll(run);
             return PurchaseResult.Ok;
         }

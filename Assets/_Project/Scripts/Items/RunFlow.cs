@@ -72,7 +72,8 @@ namespace AfterHour.Items
             StartWave(1);
         }
 
-        /// <summary>Tempo choice stored in the saved run, so the shell can start the music in it. False if there is no usable save.</summary>
+        /// <summary>Tempo choice stored in the saved run, so the shell can start the music in it. With Original Tempo the BPM is only
+        /// the one of the last track: the shell picks a new track and passes its tempo in <see cref="Bpm"/>. False if there is no usable save.</summary>
         public bool PeekSavedTempo(out int bpm, out bool originalTempo)
         {
             bpm = 0; originalTempo = false;

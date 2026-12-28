@@ -149,6 +149,18 @@ namespace AfterHour.Tests
             Assert.IsTrue(flow.ShopOffers.All(o => o.Price > 0));
         }
 
+        [Test] public void TestMode_RerollKeepsTheStammgastFreeReroll()
+        {
+            var a = NewArena(); var flow = a.Get<RunFlow>(); flow.StartNewRun(); flow.WaveCleared();
+            a.Run.Stats.freeReroll = true;
+            flow.OpenShop(); flow.SetTestMode(true);
+            Assert.IsTrue(flow.RerollShop());
+            flow.SetTestMode(false);
+            Assert.AreEqual(0, flow.ShopRerollCost, "the free reroll of this visit is still there");
+            Assert.IsTrue(flow.RerollShop());
+            Assert.AreEqual(a.Config.Economy.rerollBase, flow.ShopRerollCost);
+        }
+
         [Test] public void EditBuild_HealsByTheGainAndCapsHp()
         {
             var a = NewArena(); var flow = a.Get<RunFlow>(); flow.StartNewRun();
