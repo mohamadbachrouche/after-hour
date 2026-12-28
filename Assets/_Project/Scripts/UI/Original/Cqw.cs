@@ -224,6 +224,7 @@ namespace AfterHour.UI
         {
             if (id == "i_speedult") return "g09";
             if (id == "i_weste") return "n10";
+            if (id == "i_ausw") return "u_dodge";
             return OriginalSprites.Has("r_" + id) ? "r_" + id : id;
         }
 

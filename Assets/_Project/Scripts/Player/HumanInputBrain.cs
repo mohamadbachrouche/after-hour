@@ -19,6 +19,9 @@ namespace AfterHour.Player
         /// <summary>Is "Frau Muschel" on? Aims and fires at the closest vampire in weapon range until the mouse button is held.</summary>
         public System.Func<bool> AutoAim;
 
+        /// <summary>Does a menu or text field own the keyboard and mouse? The hero then stands still (between waves the arena keeps running under the menu).</summary>
+        public System.Func<bool> InputBlocked;
+
         bool _swap, _space, _q, _alt;
         PartnerOrder _order;
         Vector2 _aim;
@@ -39,12 +42,15 @@ namespace AfterHour.Player
         /// <summary>May presses of this frame become actions? Only if the wave runs and already ran a frame ago.</summary>
         public static bool AcceptsPresses(RunPhase lastFrame, RunPhase now) => lastFrame == RunPhase.Playing && now == RunPhase.Playing;
 
+        /// <summary>Does auto-aim replace the mouse this tick? Not while the player fires, and not for the Focus order: that one marks the enemy under the mouse.</summary>
+        public static bool AutoAims(bool enabled, bool firing, PartnerOrder order) => enabled && !firing && order != PartnerOrder.Focus;
+
         void DropPresses() { _alt = _swap = _space = _q = false; _order = PartnerOrder.None; }
 
         void Update()
         {
             var phase = _owner != null && _owner.Arena != null ? _owner.Arena.Phase : RunPhase.Playing;
-            bool accept = AcceptsPresses(_lastPhase, phase);
+            bool accept = AcceptsPresses(_lastPhase, phase) && !(InputBlocked?.Invoke() ?? false);
             _lastPhase = phase;
             if (!accept) { DropPresses(); return; }
             var kb = Keyboard.current; var ms = Mouse.current;
@@ -68,16 +74,17 @@ namespace AfterHour.Player
         {
             var kb = Keyboard.current; var ms = Mouse.current;
             var cmd = new PlayerCommand();
-            if (kb != null)
+            bool blocked = InputBlocked?.Invoke() ?? false;
+            if (kb != null && !blocked)
             {
                 cmd.Move = new Vector2((kb.dKey.isPressed ? 1f : 0f) - (kb.aKey.isPressed ? 1f : 0f),
                                        (kb.sKey.isPressed ? 1f : 0f) - (kb.wKey.isPressed ? 1f : 0f));
             }
-            if (ms != null) cmd.Fire = ms.leftButton.isPressed;
+            if (ms != null && !blocked) cmd.Fire = ms.leftButton.isPressed;
             var arena = body.Arena;
             if (arena != null && ms != null && TryMouseToSim(arena, ms.position.ReadValue(), out var p)) { _aim = p; _hasAim = true; }
             cmd.AimPoint = _hasAim ? _aim : body.Position + body.Facing * 50f;
-            if (!cmd.Fire && AutoAim != null && AutoAim() && AutoTarget(body) is SimEntity target) { cmd.AimPoint = target.Position; cmd.Fire = true; }
+            if (AutoAims(AutoAim?.Invoke() ?? false, cmd.Fire, _order) && AutoTarget(body) is SimEntity target) { cmd.AimPoint = target.Position; cmd.Fire = true; }
             cmd.AltFire = _alt; cmd.SwapWeapon = _swap; cmd.Space = _space; cmd.Q = _q; cmd.Order = _order;
             DropPresses();
             return cmd;

@@ -52,6 +52,8 @@ namespace AfterHour.UI
             Arena.Initialise(cfg, Seed);
             ApplyStartSettings();
             ArenaBootstrap.InstallAll(Arena);
+            // a bot run must never replace or delete the player's saved run
+            if (Autoplay && Arena.Get<AfterHour.Items.RunFlow>() is AfterHour.Items.RunFlow botFlow) botFlow.Store = new AfterHour.Items.MemoryRunStore();
 
             var cam = Camera.main;
             if (cam == null)
@@ -80,6 +82,7 @@ namespace AfterHour.UI
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();
             UI.Rig = Rig;
+            UI.KeepRecords = !Autoplay;
             UI.Songs = Audio != null ? Audio.Music : null;
             UI.transform.SetParent(transform, false);
             UI.BeforeStartRun = ApplyStartSettings;
@@ -161,7 +164,11 @@ namespace AfterHour.UI
             _brainBody = body;
             // the human plays: the only place the keyboard/mouse brain is plugged in
             if (body is AfterHour.Player.PlayerBody pb)
-                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? (System.Func<Vector2, Vector2>)Rig.ScreenToSim : null).AutoAim = () => Settings.Muschel;
+            {
+                var brain = AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? (System.Func<Vector2, Vector2>)Rig.ScreenToSim : null);
+                brain.AutoAim = () => Settings.Muschel;
+                brain.InputBlocked = () => UI != null && UI.InputBlocked;
+            }
         }
     }
 }

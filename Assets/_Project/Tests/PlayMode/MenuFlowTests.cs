@@ -67,10 +67,32 @@ namespace AfterHour.Tests.PlayMode
             var gear = Screen("Hud").Find("Gear").GetComponent<IPointerClickHandler>();
             var pause = Screen("Pause").gameObject;
             gear.OnPointerClick(Left());
+            Assert.IsTrue(_root.UI.InputBlocked, "the hero stands still under the menu");
             Assert.IsTrue(pause.activeSelf); Assert.IsTrue(pause.transform.Find("PauseItems").gameObject.activeSelf, "items are shown during a run");
             Assert.AreEqual(RunPhase.Intermission, _root.Arena.Phase);
             Click(pause.transform, Loc.T("pause.resume"));
+            Assert.IsFalse(_root.UI.InputBlocked);
             Assert.IsFalse(pause.activeSelf); Assert.AreEqual(RunPhase.Intermission, _root.Arena.Phase);
+        }
+
+        [UnityTest] public IEnumerator Autoplay_LeavesTheSaveAndTheBestWaveAlone()
+        {
+            Object.Destroy(_go);
+            yield return null;
+            int best = Settings.BestWave;
+            _go = new GameObject("AutoplayRoot");
+            _root = _go.AddComponent<GameRoot>(); _root.Seed = 78; _root.Autoplay = true;
+#if UNITY_EDITOR
+            _root.Config = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfigAsset>("Assets/_Project/Config/GameConfig.asset");
+#endif
+            yield return null;
+            _root.Arena.AutoTick = false;
+            _flow = _root.Arena.Get<RunFlow>();
+            Assert.IsInstanceOf<MemoryRunStore>(_flow.Store);
+            _root.Arena.Run.Wave = best + 5;
+            _flow.GameOver();
+            yield return null;
+            Assert.AreEqual(best, Settings.BestWave);
         }
 
         [UnityTest] public IEnumerator GearDuringAWave_PausesAndResumes()
