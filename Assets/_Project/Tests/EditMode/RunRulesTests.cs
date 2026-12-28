@@ -82,6 +82,18 @@ namespace AfterHour.Tests
             Assert.AreEqual(BossDecor.Dj, a.Get<BossDirector>().Decor);
         }
 
+        [Test] public void SavedRun_OfAnOlderVersion_WithATrackTempo_IsOriginalTempo()
+        {
+            var a = NewArena(); var flow = a.Get<RunFlow>();
+            flow.Store.SaveRun("{\"Wave\":3,\"BpmPreset\":143}");
+            Assert.IsTrue(flow.PeekSavedTempo(out _, out bool original)); Assert.IsTrue(original);
+            flow.Bpm = 150f;                                                    // the shell picked a new track
+            Assert.IsTrue(flow.ContinueSavedRun());
+            Assert.IsTrue(a.Run.OriginalTempo); Assert.AreEqual(150, a.Run.BpmPreset);
+            flow.Store.SaveRun("{\"Wave\":3,\"BpmPreset\":130}");
+            Assert.IsTrue(flow.PeekSavedTempo(out int bpm, out original)); Assert.IsFalse(original); Assert.AreEqual(130, bpm);
+        }
+
         [Test] public void PeekSavedTempo_WithoutSave_IsFalse() => Assert.IsFalse(NewArena().Get<RunFlow>().PeekSavedTempo(out _, out _));
 
         // ------------------------------------------------------------------ run start
@@ -204,6 +216,21 @@ namespace AfterHour.Tests
             Assert.IsTrue(HumanInputBrain.AcceptsPresses(RunPhase.Playing, RunPhase.Playing));
             Assert.IsFalse(HumanInputBrain.AcceptsPresses(RunPhase.Intermission, RunPhase.Playing), "Space that starts the wave");
             Assert.IsFalse(HumanInputBrain.AcceptsPresses(RunPhase.Paused, RunPhase.Paused));
+        }
+
+        [Test] public void AutoAim_LeavesFiringAndTheFocusOrderToTheMouse()
+        {
+            Assert.IsTrue(HumanInputBrain.AutoAims(true, false, PartnerOrder.None));
+            Assert.IsTrue(HumanInputBrain.AutoAims(true, false, PartnerOrder.Follow));
+            Assert.IsFalse(HumanInputBrain.AutoAims(true, false, PartnerOrder.Focus));
+            Assert.IsFalse(HumanInputBrain.AutoAims(true, true, PartnerOrder.None));
+            Assert.IsFalse(HumanInputBrain.AutoAims(false, false, PartnerOrder.None));
+        }
+
+        [Test] public void EveryItem_HasAnIcon()
+        {
+            foreach (var it in GameConfig.LoadFromFolder("Assets/_Project/Config").Economy.items)
+                Assert.IsTrue(AfterHour.Art.Original.OriginalSprites.Has(AfterHour.UI.OrigIcons.ForItem(it.id)), it.id);
         }
 
         [Test] public void AutoTarget_OnlyInWeaponRange()

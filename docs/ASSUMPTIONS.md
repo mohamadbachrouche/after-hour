@@ -45,3 +45,6 @@
 - **Test mode** (10x damage, free shop, equal rarities) is passed to the simulation by `GameRoot` only, never in autoplay, benchmarks or training.
 - **Frau Muschel** (auto-aim) lives in `HumanInputBrain`; it only presses fire, so range, cooldown and damage stay rules of the body.
 - **Key presses** (Space, Q, R, F/G/H, wheel, right click) count only while a wave is running, so the Space that starts a wave no longer dashes.
+- **Menu between waves:** the arena keeps running under it, but the hero ignores keys and mouse until it is closed (also while typing in a text field).
+- **Old saves** without the Original Tempo flag count as Original Tempo if their BPM is not 130, 140, 150 or 160.
+- **Autoplay** uses a memory save and does not store the best wave, so demos and benchmarks leave the player's run alone.

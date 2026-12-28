@@ -82,9 +82,13 @@ namespace AfterHour.Items
             var saved = new RunState();
             JsonUtility.FromJsonOverwrite(json, saved);
             if (saved.Wave <= 0) return false;
-            bpm = saved.BpmPreset; originalTempo = saved.OriginalTempo;
+            bpm = saved.BpmPreset; originalTempo = IsOriginalTempo(saved);
             return true;
         }
+
+        /// <summary>Saves of older versions lack the Original Tempo flag; a tempo that is no fixed difficulty can only come from that mode.</summary>
+        static bool IsOriginalTempo(RunState saved) =>
+            saved.OriginalTempo || System.Array.IndexOf(AfterHour.Audio.AudioLibrary.TrackBpms, saved.BpmPreset) < 0;
 
         /// <summary>Loads the saved run (if any) and enters its intermission. False if there is none.</summary>
         public bool ContinueSavedRun()
@@ -97,6 +101,7 @@ namespace AfterHour.Items
             JsonUtility.FromJsonOverwrite(json, Run);
             if (Run.Wave <= 0) { _a.ResetRun(); return false; }
             Run.Bind(Cfg, _a.Events);
+            Run.OriginalTempo = IsOriginalTempo(Run);
             if (Run.OriginalTempo) Run.BpmPreset = Mathf.RoundToInt(Bpm);   // a new track was picked for this session
             _a.Tempo = Arena.TempoForBpm(Run.BpmPreset);
             _a.Get<IHeroSpawner>()?.ResetHeroes(true);

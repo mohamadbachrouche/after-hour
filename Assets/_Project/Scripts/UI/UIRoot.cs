@@ -33,6 +33,10 @@ namespace AfterHour.UI
         float _nextRefresh;
 
         public bool SettingsOpen => _settingsOpen;
+        /// <summary>True while the menu is open or a text field is edited: keys and clicks belong to the UI, not to the hero.</summary>
+        public bool InputBlocked => _settingsOpen || Typing();
+        /// <summary>False for autoplay: a run of the bot does not change the player's best wave. Set before <see cref="Init"/>.</summary>
+        public bool KeepRecords = true;
         public Canvas Canvas => _canvas;
         public HudScreen Hud => _hud;
 
@@ -42,6 +46,7 @@ namespace AfterHour.UI
             _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, CloseSettings = CloseSettings, ToggleMenu = ToggleMenu, StartRun = StartRun, ContinueRun = ContinueRun, QuitRun = QuitRun, ToTitle = ToTitle };
             _ctx.SettingsOnly = () => RunPhases.OutsideRun(Arena.Phase);
             _ctx.Music = Songs;
+            _ctx.KeepRecords = KeepRecords;
             Loc.Fallback = _ctx.ConfigFallback;
 
             var cgo = new GameObject("Canvas", typeof(RectTransform));

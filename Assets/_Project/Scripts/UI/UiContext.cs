@@ -22,6 +22,8 @@ namespace AfterHour.UI
         public AfterHour.Audio.OwnSongs Songs => Music != null ? Music.Own : null;
         /// <summary>True while no run is going on, so the "Einstellungen" overlay shows only the settings (start / game over / win).</summary>
         public System.Func<bool> SettingsOnly;
+        /// <summary>Is the best wave stored? Off for autoplay.</summary>
+        public bool KeepRecords = true;
         public GameConfig Config => Arena.Config;
         public IRunFlow Flow => Arena.Get<IRunFlow>();
         public IShopView Shop => Arena.Get<IShopView>();
