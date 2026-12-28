@@ -116,7 +116,7 @@ namespace AfterHour.Art.Original
             {
                 if (!_dying) { _dying = true; _deathT0 = now; Fx.Dust(Pos.x, Pos.y + 16f); }
                 float t = now - _deathT0;
-                float k = Mathf.Clamp01(t / 0.38f), ke = Ease.QuadIn(k);
+                float k = Mathf.Clamp01(t / Mathf.Max(0.01f, A.Config.Enemies.dustTime)), ke = Ease.QuadIn(k);
                 tint = Px.Rgb(0x9a9088); scaleY = 1f - ke; yOff = 12f * ke; alpha = 1f - ke;
                 shadowAlpha = 1f - Mathf.Clamp01(t / 0.4f);
             }

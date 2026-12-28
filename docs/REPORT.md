@@ -282,18 +282,23 @@ Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (r
 | PlayMode | **30 / 30 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
-| WebGL | runs at 60 fps with the neural nets, no errors | bot plays wave 1 in headless Chrome |
+| WebGL | runs at 60 fps with the neural nets | wave 1 in headless Chrome, wave 29 in a visible Chrome window (section 5.2) |
 
 The six Classic tests (5 in `ClassicPresetTests`, 1 armchair check) moved to branch `classic-rules`; all other tests are unchanged.
 
 ### 5.2 Benchmark
 
-Built Mac app, 1920×1080, MacBook with M3 chip, wave 29, measured before the neural nets (`-afterhourBenchmark`):
+Wave 29, 1920×1080, MacBook with M3 chip, bot player. The new runs lasted 30 s each with about 40 vampires alive on average:
 
-| Mode | Average fps | 1 % low |
-|---|---|---|
-| vSync on (60 Hz) | **59.4** | 30.1 |
-| vSync off | **1655** | 337 |
+| Version | Mode | Average fps | 1 % low |
+|---|---|---|---|
+| Mac app, before the neural nets | vSync on (60 Hz) | **59.4** | 30.1 |
+| Mac app, before the neural nets | vSync off | **1655** | 337 |
+| Mac app, neural nets on (2026-12-28) | vSync on (60 Hz) | **58.3** | 29.8 |
+| Mac app, neural nets on (2026-12-28) | vSync off | **1828** | 384 |
+| Browser (Chrome 159, visible window), neural nets on (2026-12-28) | browser refresh (60 Hz) | **60.0** | 56.4 |
+
+One run each, so differences of about 1 fps may be chance; there is no sign that the neural nets slow the game down. The new Mac runs were on battery. The Chrome figures were measured from the page's own frame times, the Mac figures with `-afterhourBenchmark`.
 
 The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional missed refresh shows as a 33 ms frame. It also happens at wave 1 with five vampires (32.5), so it is not caused by the load. Uncapped the game runs at 1655 fps average and 337 fps 1 % low, so there is a very large reserve.
 
@@ -311,7 +316,6 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Partner, elites and traits look like **placeholders** | See section 4.3. |
 | Traits have no text labels | Only tint and effects. |
 | Windows build **not yet started on a PC** | Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64. |
-| WebGL frame rate in late waves **measured in a background pane only** | Wave 29, 2026-12-28, M3, 1920×1080, neural nets on, 40 vampires on average: 60.0 fps, 1 % low 49.9 (30 s, Claude desktop browser pane, Chromium 159). |
 | Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 

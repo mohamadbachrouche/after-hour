@@ -15,7 +15,6 @@ namespace AfterHour.Boss
     /// </summary>
     public sealed class BossBody : HostileBody
     {
-        const float JumpArc = 40f;      // TODO(config): jump height in px
         const float ContactPad = 0f;
 
         public IBossBrain Brain;
@@ -83,7 +82,7 @@ namespace AfterHour.Boss
             _tw = new Tween { Active = true, From = Position, To = to, T0 = Arena.SimTime, Delay = delay, Dur = Mathf.Max(0.01f, duration), Arc = arc, EaseIn = easeIn, Done = done };
         }
 
-        public void StartJump(Vector2 to, float delay, float duration, Action done) => StartTween(to, delay, duration, JumpArc, false, done);
+        public void StartJump(Vector2 to, float delay, float duration, Action done) => StartTween(to, delay, duration, Arena.Config.Boss.jumpArc, false, done);
 
         public void CancelTween() { _tw.Active = false; _tw.Done = null; VisualHeight = 0f; }
 

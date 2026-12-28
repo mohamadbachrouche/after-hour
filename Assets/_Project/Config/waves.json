@@ -39,6 +39,8 @@
     "eliteScale": 1.350000023841858,
     "eliteRewardMul": 3.0,
     "eliteSpeedMul": 1.0499999523162842,
+    "splitChildScale": 0.699999988079071,
+    "splitChildReward": 0.5,
     "bands": [
         {
             "fromWave": 1,
