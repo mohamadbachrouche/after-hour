@@ -20,7 +20,7 @@ namespace AfterHour.Editor
         public static void BuildMacUniversal() => BuildStandalone("Builds/MacUniversal/AfterHour.app", BuildTarget.StandaloneOSX, UnityEditor.Build.OSArchitecture.x64ARM64);
 
         /// <summary>Windows 64-bit. Needs the "Windows Build Support (Mono)" module in Unity Hub. → Builds/Windows/AfterHour.exe.
-        /// Batch mode: start Unity with <c>-buildTarget Win64</c>, otherwise the text tables cannot be built.</summary>
+        /// Batch mode: start Unity with <c>-buildTarget Win64</c>, so the target is active from the start.</summary>
         [MenuItem("Tools/AfterHour/Build Windows")]
         public static void BuildWindows()
         {

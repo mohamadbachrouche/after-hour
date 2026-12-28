@@ -310,8 +310,8 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Randomness differs from the web game | See section 4.1; this also limits the parity scores. |
 | Partner, elites and traits look like **placeholders** | See section 4.3. |
 | Traits have no text labels | Only tint and effects. |
-| Windows build **untested** | This Mac's Unity has no Windows module. The universal Mac app contains x86_64 and arm64. |
-| WebGL frame rate in late waves **not measured** | 60 fps in wave 1 (headless Chrome). |
+| Windows build **not yet started on a PC** | Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64. |
+| WebGL frame rate in late waves **measured in a background pane only** | Wave 29, 2026-12-28, M3, 1920×1080, neural nets on, 40 vampires on average: 60.0 fps, 1 % low 49.9 (30 s, Claude desktop browser pane, Chromium 159). |
 | Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 

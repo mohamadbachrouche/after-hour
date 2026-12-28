@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-28 (browser benchmark switch `?autoplay=1&wave=29&bench=30` added on `claude/project-thread-tk9s15`, not compiled yet; before: repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
+**Last heartbeat:** 2026-12-28 (browser benchmark switch `?autoplay=1&wave=29&bench=30` added on `claude/project-thread-tk9s15`: WebGL wave 29 = 60.0 fps, 1% low 49.9; Windows x64 build made, not started on a PC; next: Mac benchmark rerun with neural nets; before: repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
