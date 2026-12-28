@@ -30,7 +30,7 @@ namespace AfterHour.Core
             if (e == null || !e.IsAlive || (e.IsBoss && !e.Targetable)) return 0f;
             var s = S;
             e.LastHitKind = kind;
-            float dmg = baseDamage * s.dmgMul;
+            float dmg = baseDamage * s.dmgMul * (_a.TestMode ? Cfg.Tuning.testDamageMul : 1f);
             if (e.IsBoss) dmg *= s.bossDmg;
             bool elem = HitKind.IsElement(kind);
             if (elem) dmg *= s.elemMul;

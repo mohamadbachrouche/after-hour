@@ -23,6 +23,13 @@ namespace AfterHour.Core
         public List<UpgradePick> Picks = new List<UpgradePick>();
         public List<string> Owned = new List<string>();
         public int BpmPreset = 140;
+        /// <summary>Difficulty "Original Tempo": the run follows the tempo of the playing track instead of <see cref="BpmPreset"/>.</summary>
+        public bool OriginalTempo;
+        // State of the bodies, only valid inside a save: RunFlow writes it right before saving and reads it on continue.
+        // A save without these fields (older version) gives full HP, pistols and an empty floor.
+        public float SavedHp;
+        public bool SavedKatana;
+        public List<Vector2> SavedMarks = new List<Vector2>();
         // statistics for the pause / end screens
         public int Kills, EliteKills, BossKills, DamageTaken, MarksEarned, ItemsBought;
         public float DamageDealt;

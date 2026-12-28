@@ -6,6 +6,21 @@ namespace AfterHour.Core
     /// <summary>High-level state of a run. The simulation only advances in <see cref="Playing"/>.</summary>
     public enum RunPhase { Title, Playing, LevelUp, Intermission, Shop, Chest, Paused, GameOver, Win }
 
+    /// <summary>Questions about phase changes that several features ask, so they all agree on the answer.</summary>
+    public static class RunPhases
+    {
+        /// <summary>
+        /// True when this change starts a run: a new one (to Playing from the title, game over or win screen) or a
+        /// saved one (from the title straight into its intermission). Endless after the win continues the same run.
+        /// </summary>
+        public static bool StartsRun(RunPhase from, RunPhase to)
+            => (to == RunPhase.Playing && (from == RunPhase.Title || from == RunPhase.GameOver || from == RunPhase.Win))
+            || (to == RunPhase.Intermission && from == RunPhase.Title);
+
+        /// <summary>True on the screens outside a run (title, game over, win).</summary>
+        public static bool OutsideRun(RunPhase p) => p == RunPhase.Title || p == RunPhase.GameOver || p == RunPhase.Win;
+    }
+
     /// <summary>Generic named sound / effect cue so audio and VFX stay decoupled from gameplay.</summary>
     public enum Cue
     {

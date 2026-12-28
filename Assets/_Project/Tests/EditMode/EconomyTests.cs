@@ -41,6 +41,7 @@ namespace AfterHour.Tests
             public PartnerOrder PartnerOrder => PartnerOrder.None; public HostileBody FocusTarget => null;
             public int Resets;
             public void AddUlt(float p) { } public void OnKill(HostileBody v) { } public void ResetForWave() { Resets++; } public void ResetAbilityCooldown(string slot) { }
+            public void SwitchWeapon(bool silent) { }
         }
         sealed class FakeWave : IWaveInfo
         {

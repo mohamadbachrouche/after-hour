@@ -36,9 +36,9 @@ namespace AfterHour.UI
         public static bool ScreenShake { get => _shake; set { _shake = value; Save("shake", value ? 1 : 0); } }
         public static bool Lights { get => _lights; set { _lights = value; Save("lights", value ? 1 : 0); } }
         public static bool PlaySolo { get => _solo; set { _solo = value; Save("solo", value ? 1 : 0); PlayerPrefs.SetInt("afterhour.partner", value ? 0 : 1); } }
-        /// <summary>Test mode of the original (password 1234): jump to a wave, test shop. Persisted like clubSettings.test.</summary>
+        /// <summary>Test mode of the original (password 1234): jump to a wave, test shop, 10x damage, free shop. GameRoot passes it to the run flow. Persisted like clubSettings.test.</summary>
         public static bool TestMode { get => PlayerPrefs.GetInt(P + "test", 0) == 1; set { PlayerPrefs.SetInt(P + "test", value ? 1 : 0); Changed?.Invoke(); } }
-        /// <summary>Frau Muschel (auto-aim of the original). UI state only: the simulation has no hook for it yet.</summary>
+        /// <summary>Frau Muschel (auto-aim of the original); read by the human brain only (wired in GameRoot).</summary>
         public static bool Muschel { get => PlayerPrefs.GetInt(P + "muschel", 0) == 1; set { PlayerPrefs.SetInt(P + "muschel", value ? 1 : 0); Changed?.Invoke(); } }
         /// <summary>
         /// Difficulty as BPM: 130 / 140 / 150 / 160, or with <see cref="OriginalTempo"/> the tempo of the track that plays now

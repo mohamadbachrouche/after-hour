@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using AfterHour.Boss;
 using AfterHour.Core;
 
 namespace AfterHour.Items
@@ -23,6 +24,8 @@ namespace AfterHour.Items
 
         /// <summary>Run tempo preset (BPM) applied by <see cref="StartNewRun"/>.</summary>
         public float Bpm = 140f;
+        /// <summary>Difficulty "Original Tempo" (Bpm is then the tempo of the track that starts the run). Applied by <see cref="StartNewRun"/>.</summary>
+        public bool OriginalTempo;
         /// <summary>Save target. Default PlayerPrefs in interactive play (see ItemsInstaller), memory otherwise.</summary>
         public IRunStore Store;
 
@@ -63,9 +66,23 @@ namespace AfterHour.Items
             ResetWorld();
             _a.ResetRun();
             Run.BpmPreset = Mathf.RoundToInt(Bpm);
+            Run.OriginalTempo = OriginalTempo;
             _a.Tempo = Arena.TempoForBpm(Bpm);
             _a.Get<IHeroSpawner>()?.ResetHeroes(true);
             StartWave(1);
+        }
+
+        /// <summary>Tempo choice stored in the saved run, so the shell can start the music in it. False if there is no usable save.</summary>
+        public bool PeekSavedTempo(out int bpm, out bool originalTempo)
+        {
+            bpm = 0; originalTempo = false;
+            string json = Store != null && Store.HasRun ? Store.LoadRun() : null;
+            if (string.IsNullOrEmpty(json)) return false;
+            var saved = new RunState();
+            JsonUtility.FromJsonOverwrite(json, saved);
+            if (saved.Wave <= 0) return false;
+            bpm = saved.BpmPreset; originalTempo = saved.OriginalTempo;
+            return true;
         }
 
         /// <summary>Loads the saved run (if any) and enters its intermission. False if there is none.</summary>
@@ -79,11 +96,27 @@ namespace AfterHour.Items
             JsonUtility.FromJsonOverwrite(json, Run);
             if (Run.Wave <= 0) { _a.ResetRun(); return false; }
             Run.Bind(Cfg, _a.Events);
+            if (Run.OriginalTempo) Run.BpmPreset = Mathf.RoundToInt(Bpm);   // a new track was picked for this session
             _a.Tempo = Arena.TempoForBpm(Run.BpmPreset);
             _a.Get<IHeroSpawner>()?.ResetHeroes(true);
-            SyncBodyHp(0, true);
+            RestoreBodies();
             EnterIntermission(false);
             return true;
+        }
+
+        /// <summary>Puts HP, weapon, lying marks and the boss' place in his story back from the save (loadRun).</summary>
+        void RestoreBodies()
+        {
+            var player = Player; var body = player?.Body;
+            if (body != null)
+            {
+                body.MaxHp = Run.Stats.maxHp;
+                body.Hp = Run.SavedHp > 0f ? Mathf.Min(body.MaxHp, Run.SavedHp) : body.MaxHp;
+            }
+            if (player != null && Run.SavedKatana != player.UsingKatana) player.SwitchWeapon(true);
+            var pickups = _a.Get<IPickupFactory>();
+            if (pickups != null) foreach (var p in Run.SavedMarks) pickups.DropMark(p);
+            _a.Get<BossDirector>()?.RestoreAfterWave(Run.Wave);
         }
 
         void ResetWorld()
@@ -117,10 +150,49 @@ namespace AfterHour.Items
             string[] ups = { "u_dmg", "u_atk", "u_hp", "u_pdmg", "u_armor", "u_range", "u_crit" };
             for (int i = 0; i < n; i++) run.Picks.Add(new UpgradePick(ups[i % ups.Length], Mathf.Min(4, n / 10)));
             run.Level = n; run.Recalc();
-            var body = _a.Get<IPlayerInfo>()?.Body;
-            if (body != null) { body.MaxHp = run.Stats.maxHp; body.Hp = body.MaxHp; }
-            foreach (var v in new List<SimEntity>(_a.Roster.Of(EntityKind.Vampire))) _a.Get<ICombat>()?.Kill((HostileBody)v, false);
+            RestartAtWave(n);
+        }
+
+        /// <summary>
+        /// Jumps to wave n with the build as it is (test mode, port of jumpToWave): the floor is cleared, a boss fight
+        /// ends without reward, HP is full. Ignored outside a run.
+        /// </summary>
+        public void RestartAtWave(int n)
+        {
+            if (RunPhases.OutsideRun(_a.Phase)) return;
+            n = Mathf.Max(1, n);
+            if (n > Cfg.Waves.totalWaves) Run.Endless = true;
+            var combat = _a.Get<ICombat>();
+            foreach (var e in new List<SimEntity>(_a.Roster.Of(EntityKind.Vampire))) if (e is HostileBody h && !h.Dying) combat?.Kill(h, false);
+            foreach (var kind in new[] { EntityKind.Projectile, EntityKind.Hazard, EntityKind.Pickup })
+                foreach (var e in new List<SimEntity>(_a.Roster.Of(kind))) if (!e.Removed) e.Remove();
+            _a.Scheduler.Cancel(SchedTag.Wave);
+            _a.Scheduler.Cancel(SchedTag.Spawn);
+            _a.Get<BossDirector>()?.AbortFight();
+            var body = Player?.Body;
+            if (body != null) { body.MaxHp = Run.Stats.maxHp; body.Hp = body.MaxHp; }
             StartWave(n);
+        }
+
+        /// <summary>Test mode on/off (setTest): 10x damage, free shop, equal rarities; an open intermission gets new offers.</summary>
+        public void SetTestMode(bool on)
+        {
+            if (_a.TestMode == on) return;
+            _a.TestMode = _shop.TestMode = _level.TestMode = on;
+            if (_a.Phase == RunPhase.Intermission || _a.Phase == RunPhase.Shop) _shop.Roll(Run);
+        }
+
+        /// <summary>
+        /// Changes picks / items directly (test shop) and applies the HP rule of recalcStats. Between waves the change is
+        /// saved; during a wave it is not, because a save always means "this wave is done".
+        /// </summary>
+        public void EditBuild(System.Action<RunState> edit)
+        {
+            int oldMax = Run.Stats.maxHp;
+            edit(Run);
+            Run.Recalc();
+            SyncBodyHp(oldMax);
+            if (_a.Phase == RunPhase.Intermission) Save();
         }
 
         /// <summary>Wave over (timer ran out or boss defeated): port of endWave.</summary>
@@ -136,7 +208,7 @@ namespace AfterHour.Items
                 int old = Run.Stats.maxHp;
                 Run.Picks.Add(new UpgradePick(up.id, 0));
                 Run.Recalc();
-                SyncBodyHp(old, false);
+                SyncBodyHp(old);
                 if (Player?.Body != null) _a.Events.RaiseFloatText("ticket:" + up.id, 0, Player.Body.Position + new Vector2(0f, -44f), 0xff6ad5, 1.3f);   // presentation only (L2591)
             }
             var pickups = _a.Get<IPickupFactory>();
@@ -229,7 +301,7 @@ namespace AfterHour.Items
                 if (r == PurchaseResult.Poor) _a.Events.RaiseCue(Cue.Error, Vector2.zero);
                 return false;
             }
-            SyncBodyHp(oldMax, false);
+            SyncBodyHp(oldMax);
             _a.Events.RaiseCue(Cue.ShopBuy, Vector2.zero);
             _a.Events.RaiseItemBought(_shop.Offers[slot].ItemId);
             Save();
@@ -256,7 +328,7 @@ namespace AfterHour.Items
             if (_a.Phase != RunPhase.LevelUp) return;
             int oldMax = Run.Stats.maxHp;
             if (!_level.Pick(Run, index)) return;
-            SyncBodyHp(oldMax, false);
+            SyncBodyHp(oldMax);
             _a.Events.RaiseCue(Cue.ShopBuy, Vector2.zero);
             Save();
             if (Run.PendingLevels > 0) _level.Open(Run);
@@ -363,17 +435,21 @@ namespace AfterHour.Items
         void Save()
         {
             if (Store == null) return;
+            var player = Player;
+            Run.SavedHp = player?.Body != null ? player.Body.Hp : 0f;
+            Run.SavedKatana = player != null && player.UsingKatana;
+            Run.SavedMarks.Clear();
+            foreach (var e in _a.Roster.Of(EntityKind.Pickup)) if (e is MarkPickup && !e.Removed) Run.SavedMarks.Add(e.Position);
             Store.SaveRun(JsonUtility.ToJson(Run));
         }
 
         /// <summary>Port of recalcStats' HP rule: gaining max HP heals that amount; HP is capped to the new max.</summary>
-        void SyncBodyHp(int oldMax, bool setOnly)
+        void SyncBodyHp(int oldMax)
         {
             var body = Player?.Body;
             if (body == null) return;
             int max = Run.Stats.maxHp;
             body.MaxHp = max;
-            if (setOnly) { body.Hp = Mathf.Min(body.Hp, max); return; }
             if (max > oldMax) body.Heal(max - oldMax);
             body.Hp = Mathf.Min(body.Hp, max);
         }

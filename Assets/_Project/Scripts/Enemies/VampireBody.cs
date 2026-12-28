@@ -67,7 +67,7 @@ namespace AfterHour.Enemies
             {
                 if (Def == null) return 0f;
                 var player = Arena.Get<IPlayerInfo>();
-                float f = (player != null ? player.EnemySpeedMul : 1f) * (FogUntil > Arena.SimTime ? 0.5f : 1f) * Arena.Tempo;
+                float f = (player != null ? player.EnemySpeedMul : 1f) * (FogUntil > Arena.SimTime ? Arena.Config.Tuning.fogSlowMul : 1f) * Arena.Tempo;
                 float speed = Def.speed * f * _bandSpeed * _speedMul;
                 return Trait == TraitIds.Fast ? speed * _trait.value : speed;
             }
@@ -286,19 +286,31 @@ namespace AfterHour.Enemies
             if (k <= 0f) return p;
             var list = Arena.Roster.Of(EntityKind.Vampire);
             bool moved = false;
+            int me = -1;
             for (int i = 0; i < list.Count; i++)
             {
                 var o = list[i];
+                if (o == this) me = i;
                 if (o == this || o.Removed || !(o is HostileBody h) || h.Dying) continue;
                 Vector2 d = p - o.Position;
                 float min = Radius + o.Radius, sq = d.sqrMagnitude;
                 if (sq >= min * min) continue;
                 float dist = Mathf.Sqrt(sq);
-                Vector2 n = dist > 1e-3f ? d / dist : new Vector2(Mathf.Cos(GetInstanceID()), Mathf.Sin(GetInstanceID()));
+                Vector2 n = dist > 1e-3f ? d / dist : OverlapDirection(me, i);
                 p += n * ((min - dist) * 0.5f * k);
                 moved = true;
             }
             return moved ? Arena.Geometry.ResolveCircle(p, Radius) : p;
+        }
+
+        /// <summary>
+        /// Push direction for two vampires on exactly the same spot. It comes from their roster places, not from Unity
+        /// instance ids, so a seeded run stays identical. <paramref name="me"/> is -1 while this one comes later in the list.
+        /// </summary>
+        static Vector2 OverlapDirection(int me, int other)
+        {
+            float a = me < 0 ? other : me, sign = me < 0 ? -1f : 1f;
+            return new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * sign;
         }
 
         void Contact()

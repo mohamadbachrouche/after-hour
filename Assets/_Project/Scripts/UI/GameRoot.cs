@@ -132,7 +132,7 @@ namespace AfterHour.UI
             Arena.Tempo = Arena.TempoForBpm(Settings.Bpm);
             if (Arena.Run != null) Arena.Run.BpmPreset = Settings.Bpm;
             var flow = Arena.Get<AfterHour.Items.RunFlow>();
-            if (flow != null) flow.Bpm = Settings.Bpm;                       // RunFlow applies tempo on StartNewRun
+            if (flow != null) { flow.Bpm = Settings.Bpm; flow.OriginalTempo = Settings.OriginalTempo; }   // RunFlow applies the tempo when the run starts
             Arena.Get<AfterHour.Partner.PartnerSpawner>()?.SetEnabled(!Settings.PlaySolo);
         }
 
@@ -154,13 +154,14 @@ namespace AfterHour.UI
         void Update()
         {
             FollowMusicTempo();
-            if (Arena == null || Autoplay) return;
+            if (Arena == null || Autoplay) return;   // bots and benchmarks always play without the test mode
+            Arena.Get<AfterHour.Items.RunFlow>()?.SetTestMode(Settings.TestMode);
             var body = Arena.Get<IPlayerInfo>()?.Body;
             if (body == null || body == _brainBody) return;
             _brainBody = body;
             // the human plays: the only place the keyboard/mouse brain is plugged in
             if (body is AfterHour.Player.PlayerBody pb)
-                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? (System.Func<Vector2, Vector2>)Rig.ScreenToSim : null);
+                AfterHour.Player.HumanInputBrain.Attach(pb, Rig != null ? (System.Func<Vector2, Vector2>)Rig.ScreenToSim : null).AutoAim = () => Settings.Muschel;
         }
     }
 }

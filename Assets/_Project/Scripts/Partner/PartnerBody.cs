@@ -90,7 +90,7 @@ namespace AfterHour.Partner
             }
             var cfg = Arena.Config.Partner;
             var cmd = Brain != null ? Brain.Decide(this, dt) : default;
-            Velocity = cmd.Move * cfg.speed;
+            Velocity = Vector2.ClampMagnitude(cmd.Move, 1f) * cfg.speed;   // the body owns the top speed, whatever the brain asks
             if (Velocity.sqrMagnitude > 1e-4f)
                 Position = Arena.Geometry.ResolveCircle(Position + Velocity * dt, Radius);
             var aim = cmd.AimPoint - Position;

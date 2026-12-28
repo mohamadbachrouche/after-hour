@@ -39,8 +39,8 @@ namespace AfterHour.UI
         public void Init(Arena arena)
         {
             Arena = arena;
-            _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, CloseSettings = CloseSettings, StartRun = StartRun, QuitRun = QuitRun, ToTitle = ToTitle };
-            _ctx.SettingsOnly = () => Arena.Phase != RunPhase.Paused;
+            _ctx = new UiContext { Arena = arena, OpenSettings = OpenSettings, CloseSettings = CloseSettings, ToggleMenu = ToggleMenu, StartRun = StartRun, ContinueRun = ContinueRun, QuitRun = QuitRun, ToTitle = ToTitle };
+            _ctx.SettingsOnly = () => RunPhases.OutsideRun(Arena.Phase);
             _ctx.Music = Songs;
             Loc.Fallback = _ctx.ConfigFallback;
 
@@ -68,7 +68,7 @@ namespace AfterHour.UI
             foreach (var s in _all) s.Init(_ctx, t);
             _ctx.Tip.transform.SetAsLastSibling();
             _hud.Hook(arena.Events); _inter.Hook(arena.Events);
-            arena.Events.PhaseChanged += (a, b) => { if (b != RunPhase.Paused) _testShopOpen = false; ApplyPhase(); };
+            arena.Events.PhaseChanged += (a, b) => { _settingsOpen = false; if (b != RunPhase.Paused) _testShopOpen = false; ApplyPhase(); };
             Settings.Changed += OnSettingsChanged;
             ApplyPhase();
             if (UiTour.Requested) UiTour.Attach(this);
@@ -95,6 +95,17 @@ namespace AfterHour.UI
             Arena.Run.BpmPreset = Settings.Bpm;
         }
 
+        /// <summary>"Weiterspielen": the saved run keeps its own tempo, so the difficulty setting follows it before the run starts.</summary>
+        public void ContinueRun()
+        {
+            var flow = Arena.Get<AfterHour.Items.RunFlow>();
+            if (flow == null || !flow.PeekSavedTempo(out int bpm, out bool original)) { StartRun(); return; }
+            if (original) Settings.OriginalTempo = true; else Settings.Bpm = bpm;
+            _settingsOpen = false;
+            BeforeStartRun?.Invoke();
+            if (!flow.ContinueSavedRun()) StartRun();
+        }
+
         void QuitRun()
         {
             // Abort = game over -> back to a fresh title via the flow; if the flow is missing, go to Title directly.
@@ -106,7 +117,22 @@ namespace AfterHour.UI
         void ToTitle() { _settingsOpen = false; Arena.SetPhase(RunPhase.Title); ApplyPhase(); }
 
         void OpenSettings() { _settingsOpen = true; ApplyPhase(); }
-        void CloseSettings() { _settingsOpen = false; ApplyPhase(); }
+        /// <summary>Closes the menu: a paused wave goes on, otherwise only the overlay disappears (closeSettings).</summary>
+        void CloseSettings()
+        {
+            _settingsOpen = _testShopOpen = false;
+            if (Arena.Phase == RunPhase.Paused) _ctx.Flow?.TogglePause();
+            ApplyPhase();
+        }
+
+        /// <summary>Gear / Esc (toggleSettings): pauses a running wave; between waves the menu opens on top without stopping anything.</summary>
+        void ToggleMenu()
+        {
+            var p = Arena.Phase;
+            if (_settingsOpen || p == RunPhase.Paused) CloseSettings();
+            else if (p == RunPhase.Playing) _ctx.Flow?.TogglePause();
+            else if (p == RunPhase.Intermission) OpenSettings();
+        }
 
         void ApplyPhase()
         {
@@ -120,7 +146,7 @@ namespace AfterHour.UI
             _pause.SetVisible(p == RunPhase.Paused || _settingsOpen);
             _over.SetVisible(p == RunPhase.GameOver);
             _win.SetVisible(p == RunPhase.Win);
-            _testShop.SetVisible(_testShopOpen && p == RunPhase.Paused);
+            _testShop.SetVisible(_testShopOpen && (p == RunPhase.Paused || (_settingsOpen && !RunPhases.OutsideRun(p))));
         }
 
         void RefreshVisible() { foreach (var s in _all) if (s.Visible) s.Refresh(); }
@@ -150,9 +176,8 @@ namespace AfterHour.UI
             if (kb.escapeKey.wasPressedThisFrame)
             {
                 if (_testShopOpen) { _testShopOpen = false; ApplyPhase(); }
-                else if (_settingsOpen) CloseSettings();
                 else if (p == RunPhase.Shop) flow?.CloseShop();
-                else if (p == RunPhase.Playing || p == RunPhase.Paused) flow?.TogglePause();
+                else ToggleMenu();
             }
             if (kb.eKey.wasPressedThisFrame && !_settingsOpen)
             {

@@ -67,6 +67,16 @@ namespace AfterHour.Boss
             ResetForRun();
         }
 
+        /// <summary>Ends a running fight without reward (wave jump): boss, attacks and scheduled steps are gone, he is back at the DJ desk.</summary>
+        public void AbortFight() => ResetForRun();
+
+        /// <summary>A saved run continues after <paramref name="lastWave"/>: after a boss wave he lies in his coffin (loadRun).</summary>
+        public void RestoreAfterWave(int lastWave)
+        {
+            ResetForRun();
+            if (_a.Config.Waves.IsBossWave(lastWave)) Decor = BossDecor.Coffin;
+        }
+
         void ResetForRun()
         {
             _a.Scheduler.Cancel(SchedTag.Boss);

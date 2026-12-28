@@ -79,7 +79,7 @@ namespace AfterHour.Partner
 
         void OnPhase(RunPhase from, RunPhase to)
         {
-            if (to == RunPhase.Playing && (from == RunPhase.Title || from == RunPhase.GameOver)) ResetForRun();
+            if (RunPhases.StartsRun(from, to)) ResetForRun();
         }
 
         void OnDamage(SimEntity victim, DamageInfo hit, float applied)
