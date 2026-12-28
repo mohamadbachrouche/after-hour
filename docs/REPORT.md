@@ -363,7 +363,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 
 The zips are not in git (`Builds/` is ignored). Build them with `tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMacUniversal` and `...BuildWebGL`, then `tools/package.sh`. Details: [`docs/PLAYING.md`](PLAYING.md).
 
-**The repo is private again.** `mohamadbachrouche/after-hour` has no public access: every teammate needs a **collaborator invite**. **GitHub Pages for this repo no longer applies** (Pages on a private repo needs a paid plan). To put the browser version online use **itch.io** (kind "HTML", upload the zip, "played in the browser"; the page can stay private) or a **separate public repo** that contains only the WebGL files.
+**The repo is public**: anyone can clone it, and only pushing needs a collaborator invite. The browser version is online on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`). Ready-made Mac and browser zips are attached to the GitHub release `playtest-1`.
 
 ## 7. Where the 3D version lives
 
