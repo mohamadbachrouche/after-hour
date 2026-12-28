@@ -10,7 +10,6 @@ namespace AfterHour.Boss
     /// </summary>
     public sealed class DiscProjectile : SimEntity
     {
-        const float CatchRadius = 14f;   // TODO(config): distance to the boss at which a returning disc disappears
         BossBody _owner;
         Vector2 _homeFallback;
         float _out, _age, _damage;
@@ -39,7 +38,7 @@ namespace AfterHour.Boss
                 float a = SimMath.Angle(Position, target);
                 float k = Mathf.Min(1f, dt * c.discSteer);
                 Velocity += (SimMath.FromAngle(a, c.discReturnSpeed) - Velocity) * k;
-                if (Vector2.Distance(Position, target) < CatchRadius || _age > c.discMaxLife) { Remove(); return; }
+                if (Vector2.Distance(Position, target) < c.discCatchRadius || _age > c.discMaxLife) { Remove(); return; }
             }
             Position += Velocity * dt;
             if (_hit) return;

@@ -20,7 +20,6 @@ namespace AfterHour.Audio
     public sealed class AudioDirector : MonoBehaviour
     {
         public const int PoolSize = 24;
-        const float ArenaWidthPx = 640f;   // TODO(config): sim arena width in px (web game: 640)
         const float PanAmount = 0.5f;      // Unity-only sounds only; the original is mono / centred
         const float MaxTimeScale = 1.5f;
 
@@ -83,7 +82,7 @@ namespace AfterHour.Audio
         }
 
         // settings slider test sound (set-sfxvol 'input': SFX.play('hit') when the volume is above 0)
-        void OnSfxVolumeSet(float v) { if (v > 0f) Play(SfxMap.SlotOf("hit"), ArenaWidthPx * 0.5f); }
+        void OnSfxVolumeSet(float v) { if (v > 0f) PlayCentred(SfxMap.SlotOf("hit")); }
 
         /// <summary>Connects to an arena (call once from the shell; calling again re-binds).</summary>
         public void Bind(Arena arena)
@@ -167,21 +166,29 @@ namespace AfterHour.Audio
 
         void OnPhase(RunPhase from, RunPhase to)
         {
-            if (to == RunPhase.GameOver) Play(_slotGameOver, ArenaWidthPx * 0.5f);
-            else if (to == RunPhase.Win) Play(_slotWin, ArenaWidthPx * 0.5f);
+            if (to == RunPhase.GameOver) PlayCentred(_slotGameOver);
+            else if (to == RunPhase.Win) PlayCentred(_slotWin);
         }
 
-        void OnLevelUp(int l) => Play(_slotSecond, ArenaWidthPx * 0.5f);   // gainXp plays 'second' on every level-up
+        void OnLevelUp(int l) => PlayCentred(_slotSecond);   // gainXp plays 'second' on every level-up
 
         // ---- playback --------------------------------------------------------------------------------
-        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning Unity-only sounds). For UI / shell use.</summary>
-        public void PlayId(string id, float simX = ArenaWidthPx * 0.5f)
+        /// <summary>Plays a sound by id at a screen-x position in sim pixels (for panning Unity-only sounds); centred without one. For UI / shell use.</summary>
+        public void PlayId(string id, float? simX = null)
         {
             int slot = SfxMap.SlotOf(id);
-            if (slot >= 0) Play(slot, simX);
+            if (slot < 0) return;
+            if (simX.HasValue) Play(slot, simX.Value); else PlayCentred(slot);
         }
 
-        void Play(int slot, float simX)
+        void Play(int slot, float simX) => PlayPanned(slot, PanOf(simX));
+        void PlayCentred(int slot) => PlayPanned(slot, 0f);
+
+        /// <summary>Stereo position of a sim x across the arena width; centred while no arena is bound.</summary>
+        float PanOf(float simX)
+            => _arena == null ? 0f : Mathf.Clamp((simX / _arena.Config.Arena.width - 0.5f) * 2f, -1f, 1f) * PanAmount;
+
+        void PlayPanned(int slot, float pan)
         {
             if (slot < 0 || _clips == null) return;
             var clip = _clips[slot];
@@ -217,7 +224,7 @@ namespace AfterHour.Audio
             s.clip = clip;
             s.pitch = pitch;
             s.volume = vol * def.Gain;
-            s.panStereo = def.Orig ? 0f : Mathf.Clamp((simX / ArenaWidthPx - 0.5f) * 2f, -1f, 1f) * PanAmount;
+            s.panStereo = def.Orig ? 0f : pan;
             s.Play();
             _poolSlot[v] = slot; _poolStart[v] = now; _poolEnd[v] = now + clip.length / pitch;
             PlayCount++;

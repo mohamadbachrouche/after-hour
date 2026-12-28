@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-26 (repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
+**Last heartbeat:** 2026-12-28 (last hard-coded `TODO(config)` numbers moved into the JSON config on branch `claude/project-thread-04w6f7`, compile + tests on the Mac still to run; repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |

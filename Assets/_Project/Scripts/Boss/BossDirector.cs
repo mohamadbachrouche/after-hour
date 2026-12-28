@@ -18,9 +18,6 @@ namespace AfterHour.Boss
     /// </summary>
     public sealed class BossDirector : IArenaSystem
     {
-        const float JumpBackTime = 0.5f;   // TODO(config): jump back to the desk after the defeat
-        const float LeavingTime = 0.8f;    // TODO(config): coffin -> desk walk (300 ms delay + 500 ms)
-
         readonly Arena _a;
         readonly List<SimEntity> _tmp = new List<SimEntity>();
         BossDecor _decor = BossDecor.Dj;
@@ -89,7 +86,7 @@ namespace AfterHour.Boss
         {
             Decor = BossDecor.Leaving;
             _a.Events.RaiseCue(Cue.BossCoffin, _a.Config.Boss.coffin);
-            _a.Scheduler.After(LeavingTime, () => { if (Decor == BossDecor.Leaving) Decor = BossDecor.Dj; }, SchedTag.Boss);
+            _a.Scheduler.After(_a.Config.Boss.coffinLeaveTime, () => { if (Decor == BossDecor.Leaving) Decor = BossDecor.Dj; }, SchedTag.Boss);
         }
 
         // ------------------------------------------------------------------ fight
@@ -149,7 +146,7 @@ namespace AfterHour.Boss
             }
             _a.Events.RaiseMessage("boss.flees");
             var desk = new Vector2(c.home.x, c.home.y - 24);
-            b.StartTween(desk, c.fleeDelay, JumpBackTime, 40f, false, () =>
+            b.StartTween(desk, c.fleeDelay, c.fleeJumpTime, c.jumpArc, false, () =>
             {
                 _a.Events.RaiseCue(Cue.BossFlee, b.Position);
                 b.StartTween(new Vector2(c.coffin.x, c.coffin.y - 24), 0f, c.fleeTime, 0f, true, () =>

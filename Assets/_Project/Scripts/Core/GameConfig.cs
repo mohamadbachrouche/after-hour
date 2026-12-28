@@ -214,6 +214,7 @@ namespace AfterHour.Core
         public float separation = 1f;
         [Header("Hypnosis / death")]
         public float danceSpeed = 60f;
+        public float dustTime = 0.38f;          // turnToDust: seconds a dead vampire takes to crumble
 
         public EnemyDef Get(string id) { foreach (var t in types) if (t.id == id) return t; return types[0]; }
         public int IndexOf(string id) { for (int i = 0; i < types.Length; i++) if (types[i].id == id) return i; return 0; }
@@ -282,6 +283,8 @@ namespace AfterHour.Core
         public float rewardMulEarly = 0.65f; public int rewardMulFullFromWave = 12;
         [Header("Elites")]
         public float eliteHpMul = 2.5f, eliteDmgMul = 1.25f, eliteScale = 1.35f, eliteRewardMul = 3f, eliteSpeedMul = 1.05f;
+        [Header("Splitter children")]
+        public float splitChildScale = 0.7f, splitChildReward = 0.5f;   // size and reward multipliers
         public WaveBand[] bands =
         {
             new WaveBand { fromWave = 1, toWave = 5, hpMul = 1.0f, dmgMul = 1.0f, tags = new string[0] },
@@ -337,6 +340,8 @@ namespace AfterHour.Core
         public float floorY = 150f, radius = 15f;
         public float introDelayFromDj = 0.9f, introDelayFromCoffin = 1.7f;
         public float jumpTime = 0.65f, jumpDelay = 0.3f, firstAttackDelay = 1.2f;
+        public float jumpArc = 40f;              // jump height in px (intro jump and jump back to the desk)
+        public float coffinLeaveTime = 0.8f;     // coffin -> desk walk (300 ms delay + 500 ms)
         public float attackGapFirstFight = 1.9f, attackGap = 2.6f;
         public float wanderSpeed = 50f, wanderRetarget = 3f; public Rect wanderArea = new Rect(60, 120, 460, 190);
         [Header("Attacks per fight (cycled)")]
@@ -349,6 +354,7 @@ namespace AfterHour.Core
         public float[] discSpread = { 0.4f, 0.35f, 0.18f, 0.3f };
         public float[] discOut = { 0.35f, 0.6f, 1.0f };
         public float discSpeed = 220f, discSpeedFar = 260f, discReturnSpeed = 280f, discSteer = 4f, discHitRadius = 11f, discMaxLife = 4f;
+        public float discCatchRadius = 14f;      // distance to the boss at which a returning disc disappears
         [Header("Bass drop")]
         public float bassTelegraph = 0.9f, bassRingTime = 1.5f, bassRingRadius = 420f, bassRingWidth = 8f, bassSecondRingDelay = 0.45f;
         [Header("Scratch dash")]
@@ -357,6 +363,7 @@ namespace AfterHour.Core
         public int crowdBase = 2;
         [Header("Defeat")]
         public int rewardXp = 20, rewardMarks = 30; public float rewardUlt = 10;
+        public float fleeJumpTime = 0.5f;        // jump back to the desk after the defeat
         public float fleeDelay = 0.4f, fleeTime = 0.38f, endWaveDelay = 0.7f, petrifyTime = 2.6f;
         [Header("Endless")]
         public float endlessDmgPerCycle = 0.2f, endlessHpPerCycle = 0.6f;

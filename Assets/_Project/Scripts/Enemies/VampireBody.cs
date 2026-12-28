@@ -13,10 +13,7 @@ namespace AfterHour.Enemies
     /// </summary>
     public sealed class VampireBody : HostileBody, IRewardScaled
     {
-        const float DustTime = 0.38f;       // TODO(config): turnToDust tween duration
-        const float SplitChildScale = 0.7f; // TODO(config)
         const float MinBackOff = 0.4f;      // outward share of the direction that counts as backing off (scripted: 0.6, zigzagging glowstick raver 0.41)
-        const float SplitChildReward = 0.5f; // TODO(config)
 
         public override EntityKind Kind => EntityKind.Vampire;
         public string TypeId { get; private set; } = "raver";
@@ -136,7 +133,7 @@ namespace AfterHour.Enemies
         public override void OnKilled(bool rewarded)
         {
             base.OnKilled(rewarded);
-            _removeAt = Arena.SimTime + DustTime;
+            _removeAt = Arena.SimTime + Arena.Config.Enemies.dustTime;
             Velocity = Vector2.zero;
             if (!rewarded) return;
             if (Def.toxic) Arena.Get<IPickupFactory>()?.SpawnToxic(Position);
@@ -151,7 +148,7 @@ namespace AfterHour.Enemies
             for (int i = 0; i < n; i++)
             {
                 var o = VampireSpawnOptions.Default;
-                o.Scale = SplitChildScale; o.RewardMul = RewardMul * SplitChildReward;
+                o.Scale = Arena.Config.Waves.splitChildScale; o.RewardMul = RewardMul * Arena.Config.Waves.splitChildReward;
                 o.SpeedMul = _speedMul; o.DmgMul = 1f;   // band damage is re-applied by the child itself
                 var at = Position + new Vector2(Arena.Rng.Range(-8f, 8f), Arena.Rng.Range(-5f, 5f));
                 var child = factory.SpawnVampire(TypeId, at, o) as VampireBody;
