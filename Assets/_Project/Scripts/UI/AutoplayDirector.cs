@@ -38,7 +38,8 @@ namespace AfterHour.UI
         Unity.Profiling.ProfilerRecorder[] _rec;
         float _showcaseAt;
         int _startWave;
-        string _benchFile;
+        string _benchFile;   // null = log the result only (browser)
+        bool _bench;
         float _benchSeconds = 30f, _benchWarmup = 4f;
         readonly System.Collections.Generic.List<float> _frames = new System.Collections.Generic.List<float>(8192);
         long _aliveSum;
@@ -67,11 +68,27 @@ namespace AfterHour.UI
             int.TryParse(Arg("-afterhourStartWave"), out _startWave);
             _benchFile = Arg("-afterhourBenchmark");
             _benchSeconds = ArgF("-afterhourBenchSeconds", _benchSeconds);
-            if (_benchFile != null) _god = true;
+            if (_benchFile != null) { _bench = true; _god = true; }
             _diag = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourDiag") >= 0;
             _showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourShowcase") >= 0;
             if (_showcase) _god = true;
+            ReadWebOptions();
             _audioProbe = Array.IndexOf(Environment.GetCommandLineArgs(), "-afterhourAudioProbe") >= 0;
+        }
+
+        /// <summary>
+        /// Browser twin of the command-line flags (needs ?autoplay=1): <c>&amp;wave=29</c>, <c>&amp;god=1</c>,
+        /// <c>&amp;bench=30</c> (seconds; the result goes to the browser console, there is no file to write).
+        /// </summary>
+        void ReadWebOptions()
+        {
+            if (int.TryParse(WebLaunch.Query("wave"), out var wave)) _startWave = wave;
+            var god = WebLaunch.Query("god");
+            if (god != null && god != "0") _god = true;
+            if (float.TryParse(WebLaunch.Query("bench"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var secs) && secs > 0f)
+            {
+                _benchSeconds = secs; _bench = true; _god = true;
+            }
         }
 
         bool _audioProbe; float _nextProbe = 2f;
@@ -145,8 +162,9 @@ namespace AfterHour.UI
                 "\"wave\":{0},\"frames\":{1},\"avgFps\":{2:F1},\"onePercentLowFps\":{3:F1},\"avgAlive\":{4:F1},\"resolution\":\"{5}x{6}\",\"vSync\":{7}",
                 Arena.Run.Wave, _frames.Count, _frames.Count / Mathf.Max(0.001f, total), worstCount / Mathf.Max(0.001f, worst),
                 _aliveSum / (float)Mathf.Max(1, _frames.Count), Screen.width, Screen.height, QualitySettings.vSyncCount) + "}";
-            File.WriteAllText(_benchFile, json);
             Debug.Log("[AfterHour] Benchmark " + json);
+            if (_benchFile == null) return;   // browser: keep playing
+            File.WriteAllText(_benchFile, json);
             Application.Quit();
         }
 
@@ -189,11 +207,11 @@ namespace AfterHour.UI
             }
             if (_showcase && !_showcaseDone && Arena.Phase == RunPhase.Playing && Arena.SimTime > 2.5f) { _showcaseDone = true; Showcase(); }
             if (_god) { var b = Arena.Get<IPlayerInfo>()?.Body; if (b != null && b.Hp > 0) b.Hp = b.MaxHp; }
-            if (_benchFile != null)
+            if (_bench)
             {
                 float bt = Time.realtimeSinceStartup - _start;
                 if (bt > _benchWarmup && Arena.Phase == RunPhase.Playing) { _frames.Add(Time.unscaledDeltaTime); _aliveSum += Arena.Roster.Count(EntityKind.Vampire); }
-                if (bt > _benchWarmup + _benchSeconds) { FinishBenchmark(); _benchFile = null; }
+                if (bt > _benchWarmup + _benchSeconds) { FinishBenchmark(); _bench = false; }
             }
             if (Arena.Phase != RunPhase.Playing && Arena.Phase != RunPhase.Title && Arena.Phase != RunPhase.GameOver)
                 _decider.Decide(Arena);

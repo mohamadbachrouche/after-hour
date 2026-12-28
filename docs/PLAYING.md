@@ -26,6 +26,8 @@ On Windows use `py -m http.server 8000`.
 tick "This file will be played in the browser"). This repo's own copy runs on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`, which holds only the contents of `Builds/WebGL`; to update it, replace those files, without the `._*` files, and push).
 
 Handy URL option: `?autoplay=1` (the bot plays by itself, good for demos).
+Frame-rate test: `?autoplay=1&wave=29&bench=30` jumps to wave 29, measures 30 seconds and writes `[AfterHour] Benchmark {...}` to the
+browser console (keep the tab visible; the hero cannot die during it).
 Your settings and best score are stored in the browser. Own songs are not available in the browser build.
 
 ## C. Build it yourself
