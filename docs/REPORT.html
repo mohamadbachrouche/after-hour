@@ -728,17 +728,18 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 <tr>
 <td>WebGL</td>
-<td>runs at 60 fps with the neural nets, no errors</td>
-<td>bot plays wave 1 in headless Chrome</td>
+<td>runs at 60 fps with the neural nets</td>
+<td>wave 1 in headless Chrome, wave 29 in a visible Chrome window (section 5.2)</td>
 </tr>
 </tbody>
 </table>
 <p>The six Classic tests (5 in <code>ClassicPresetTests</code>, 1 armchair check) moved to branch <code>classic-rules</code>; all other tests are unchanged.</p>
 <h3>5.2 Benchmark</h3>
-<p>Built Mac app, 1920×1080, MacBook with M3 chip, wave 29, measured before the neural nets (<code>-afterhourBenchmark</code>):</p>
+<p>Wave 29, 1920×1080, MacBook with M3 chip, bot player. The new runs lasted 30 s each with about 40 vampires alive on average:</p>
 <table>
 <thead>
 <tr>
+<th>Version</th>
 <th>Mode</th>
 <th>Average fps</th>
 <th>1 % low</th>
@@ -746,17 +747,38 @@ hr { border: none; border-top: 1px solid #ddd; }
 </thead>
 <tbody>
 <tr>
+<td>Mac app, before the neural nets</td>
 <td>vSync on (60 Hz)</td>
 <td><strong>59.4</strong></td>
 <td>30.1</td>
 </tr>
 <tr>
+<td>Mac app, before the neural nets</td>
 <td>vSync off</td>
 <td><strong>1655</strong></td>
 <td>337</td>
 </tr>
+<tr>
+<td>Mac app, neural nets on (2026-12-28)</td>
+<td>vSync on (60 Hz)</td>
+<td><strong>58.3</strong></td>
+<td>29.8</td>
+</tr>
+<tr>
+<td>Mac app, neural nets on (2026-12-28)</td>
+<td>vSync off</td>
+<td><strong>1828</strong></td>
+<td>384</td>
+</tr>
+<tr>
+<td>Browser (Chrome 159, visible window), neural nets on (2026-12-28)</td>
+<td>browser refresh (60 Hz)</td>
+<td><strong>60.0</strong></td>
+<td>56.4</td>
+</tr>
 </tbody>
 </table>
+<p>One run each, so differences of about 1 fps may be chance; there is no sign that the neural nets slow the game down. The new Mac runs were on battery. The Chrome figures were measured from the page's own frame times, the Mac figures with <code>-afterhourBenchmark</code>.</p>
 <p>The 1 % low of 30.1 with vSync on is <strong>vSync quantisation</strong>: an occasional missed refresh shows as a 33 ms frame. It also happens at wave 1 with five vampires (32.5), so it is not caused by the load. Uncapped the game runs at 1655 fps average and 337 fps 1 % low, so there is a very large reserve.</p>
 <h3>5.3 Known bugs and limits</h3>
 <table>
@@ -804,12 +826,8 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>Only tint and effects.</td>
 </tr>
 <tr>
-<td>Windows build <strong>untested</strong></td>
-<td>This Mac's Unity has no Windows module. The universal Mac app contains x86_64 and arm64.</td>
-</tr>
-<tr>
-<td>WebGL frame rate in late waves <strong>not measured</strong></td>
-<td>60 fps in wave 1 (headless Chrome).</td>
+<td>Windows build <strong>not yet started on a PC</strong></td>
+<td>Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64.</td>
 </tr>
 <tr>
 <td>Neural nets <strong>not yet tested with people</strong></td>
