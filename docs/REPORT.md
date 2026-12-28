@@ -363,7 +363,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 
 The zips are not in git (`Builds/` is ignored). Build them with `tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMacUniversal` and `...BuildWebGL`, then `tools/package.sh`. Details: [`docs/PLAYING.md`](PLAYING.md).
 
-**The repo is public**: anyone can clone it, and only pushing needs a collaborator invite. The browser version is online on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`). Ready-made Mac and browser zips are attached to the GitHub release `playtest-1`.
+**The repo is public**: anyone can clone it, and only pushing needs a collaborator invite. The browser version is online on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`). Ready-made Windows, Mac and browser zips are attached to the GitHub release `playtest-2`.
 
 ## 7. Where the 3D version lives
 
