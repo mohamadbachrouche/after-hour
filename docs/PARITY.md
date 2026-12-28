@@ -291,7 +291,7 @@ Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-st
 | Z02 | ui-test | Level-upgrade grid (ucard, -, +values coloured) | L4874-4896 | done (verified): dashed card border, paddings and button sizes match the original px-exactly |  |
 | Z03 | ui-test | Item grid (tcard, 7 columns, owned ring) | L4897-4918 | done (verified) |  |
 | Z04 | ui-test | Alle entfernen / Zurück buttons | L331-334 | done (verified) |  |
-| Z05 | ui-test | Test mode effects (10x damage, free, equal rarities) | L2863,2868 | done |  |
+| Z05 | ui-test | Test mode effects (10x damage, free, equal rarities) | L2863,2868 | done (missing until 2026-12-28, see RunRulesTests) |  |
 | M01 | music | Hard House 130 BPM track (render) | L830-925 | done | offline render |
 | M02 | music | Trance 140 BPM track | L927-1012 | done |  |
 | M03 | music | Acid 150 BPM track | L364-607 | done |  |

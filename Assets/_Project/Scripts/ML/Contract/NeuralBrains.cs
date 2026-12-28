@@ -96,7 +96,7 @@ namespace AfterHour.ML
 
         void OnPhase(RunPhase from, RunPhase to)
         {
-            if (to == RunPhase.Playing && (from == RunPhase.Title || from == RunPhase.GameOver || from == RunPhase.Win)) ReadSettings();
+            if (RunPhases.StartsRun(from, to)) ReadSettings();
         }
 
         void OnSpawned(SimEntity e)

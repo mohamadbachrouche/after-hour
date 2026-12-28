@@ -15,12 +15,12 @@ namespace AfterHour.UI
     public sealed class UiContext
     {
         public Arena Arena;
-        public System.Action OpenSettings, CloseSettings, StartRun, QuitRun, ToTitle;
+        public System.Action OpenSettings, CloseSettings, ToggleMenu, StartRun, ContinueRun, QuitRun, ToTitle;
         public OrigTooltip Tip;
         /// <summary>The music player (own songs, song map); null when the game runs without audio.</summary>
         public AfterHour.Audio.MusicPlayer Music;
         public AfterHour.Audio.OwnSongs Songs => Music != null ? Music.Own : null;
-        /// <summary>True while the "Einstellungen" overlay is open outside of a run (start / game over / win).</summary>
+        /// <summary>True while no run is going on, so the "Einstellungen" overlay shows only the settings (start / game over / win).</summary>
         public System.Func<bool> SettingsOnly;
         public GameConfig Config => Arena.Config;
         public IRunFlow Flow => Arena.Get<IRunFlow>();

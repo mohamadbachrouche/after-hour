@@ -71,7 +71,7 @@ namespace AfterHour.ML
         /// <summary>New run in the game: apply the settings, release or take over the partner/player brain, cut the recording.</summary>
         void OnGamePhase(RunPhase from, RunPhase to)
         {
-            if (to != RunPhase.Playing || (from != RunPhase.Title && from != RunPhase.GameOver && from != RunPhase.Win)) return;
+            if (!RunPhases.StartsRun(from, to)) return;
             ApplyGameSettings();
             foreach (var e in _a.Roster.Of(EntityKind.Partner))
                 if (e is PartnerBody pb && pb.Brain is PartnerAgent pa && !_cfg.MlPartner) { pb.Brain = pa.Fallback; Detach(pa); }

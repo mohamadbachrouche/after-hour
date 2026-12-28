@@ -68,7 +68,7 @@ namespace AfterHour.UI
             _jump = Btn(jrow, "", Jump, true);
             _testShop = Btn(jrow, "", () => OpenTestShop?.Invoke(), true);
             var arow = OK.Row(o, "Actions", 1f); _actions = arow.gameObject;
-            _resume = Btn(arow, "", () => { if (SettingsOnly) Ctx.CloseSettings?.Invoke(); else Ctx.Flow?.TogglePause(); }, false);
+            _resume = Btn(arow, "", () => Ctx.CloseSettings?.Invoke(), false);
             _abort = Btn(arow, "", () => { _confirm.SetActive(true); _actions.SetActive(false); }, true); _abortBtn = _abort.gameObject;
             var crow = OK.Row(o, "Confirm", 1f); _confirm = crow.gameObject;
             _confirmAsk = OK.Label(crow, "", 1.4f, OrigColors.Text);
@@ -174,8 +174,9 @@ namespace AfterHour.UI
 
         void Jump()
         {
-            int w = 10; int.TryParse(_wave.text, out w); w = Mathf.Clamp(w, 1, 999);
-            Ctx.Arena.Get<AfterHour.Items.RunFlow>()?.StartWave(w);
+            if (!int.TryParse(_wave.text, out int w)) w = 1;
+            w = Mathf.Clamp(w, 1, 999);
+            Ctx.Arena.Get<AfterHour.Items.RunFlow>()?.RestartAtWave(w);
         }
 
         protected override void OnHidden() { _confirm.SetActive(false); _actions.SetActive(true); _itemSig = _statSig = ""; _testPass.SetActive(false); _muschelPass.SetActive(false); }
@@ -394,7 +395,10 @@ namespace AfterHour.UI
 
         protected override void OnHidden() { _sig = ""; }
 
-        void RemoveAll() { var run = Ctx.Run; run.Picks.Clear(); run.Owned.Clear(); run.Recalc(); _sig = ""; Refresh(); }
+        void RemoveAll() => Edit(run => { run.Picks.Clear(); run.Owned.Clear(); });
+
+        /// <summary>Changes the build through the run flow, which also adjusts the hero's HP, then redraws the cards.</summary>
+        void Edit(System.Action<RunState> change) { Ctx.Arena.Get<AfterHour.Items.RunFlow>()?.EditBuild(change); _sig = ""; Refresh(); }
 
         public override void Refresh()
         {
@@ -423,13 +427,13 @@ namespace AfterHour.UI
                 OK.Icon(head, OrigIcons.ForUpgrade(u.id), 2.6f);
                 OK.Label(head, Loc.T("stat." + u.stat), 1.15f, Color.white, true);
                 var btns = OK.Row(c.Rt, "Btns", 0.3f, TextAnchor.MiddleCenter, true);
-                var minus = UB(btns, "−", OrigColors.Hex("a3a3ab"), () => { int i = run.Picks.FindLastIndex(p => p.id == u.id); if (i >= 0) { run.Picks.RemoveAt(i); run.Recalc(); } _sig = ""; Refresh(); });
+                var minus = UB(btns, "−", OrigColors.Hex("a3a3ab"), () => Edit(r => { int i = r.Picks.FindLastIndex(p => p.id == u.id); if (i >= 0) r.Picks.RemoveAt(i); }));
                 if (!mine) minus.Interactable = false;
                 if (!mine) minus.GetComponent<CanvasGroup>().alpha = 0.3f;
                 for (int tier = 0; tier < 5; tier++)
                 {
                     int tr = tier;
-                    UB(btns, "+" + OrigFmt.Num(EconomyConfig.UpgradeValue(u, tier)), OrigColors.RarityColor(tier), () => { run.Picks.Add(new UpgradePick(u.id, tr)); run.Recalc(); _sig = ""; Refresh(); });
+                    UB(btns, "+" + OrigFmt.Num(EconomyConfig.UpgradeValue(u, tier)), OrigColors.RarityColor(tier), () => Edit(r => r.Picks.Add(new UpgradePick(u.id, tr))));
                 }
             }
             var list = new List<ItemDef>(System.Linq.Enumerable.OrderBy(eco.items, it0 => it0.rarity));   // stable like Array.sort in the original
@@ -448,11 +452,7 @@ namespace AfterHour.UI
                 if (d.Length > 0) { var t = OK.Para(c.Rt, "<line-height=112%>" + d, 0.95f, OrigColors.Dim, 0f); }
                 var sl = OrigFmt.StatLines(it); if (sl.Length > 0) OK.Para(c.Rt, sl, 0.95f, Color.white, 0f);
                 if (on) OK.Label(c.Rt, Loc.T("shop.sold").ToUpperInvariant(), 0.9f, OrigColors.Green, false, TextAlignmentOptions.Center, TextShadow.None, false, 0.1f);
-                c.Rt.gameObject.AddComponent<CardClick>().Click = () =>
-                {
-                    if (run.Owned.Contains(i2.id)) run.Owned.RemoveAll(x => x == i2.id); else run.Owned.Add(i2.id);
-                    run.Recalc(); _sig = ""; Refresh();
-                };
+                c.Rt.gameObject.AddComponent<CardClick>().Click = () => Edit(r => { if (r.Owned.RemoveAll(x => x == i2.id) == 0) r.Owned.Add(i2.id); });
             }
         }
 

@@ -120,6 +120,8 @@ namespace AfterHour.Core
         /// <summary>Called by combat after a rewarded kill (Blutmond speed buff etc.).</summary>
         void OnKill(HostileBody victim);
         void ResetForWave();
+        /// <summary>Swaps pistols / katana; silent = no cooldown and no sound (loading a saved run).</summary>
+        void SwitchWeapon(bool silent);
         /// <summary>Chest pick: the new ability in that slot is ready immediately ("q" or "space").</summary>
         void ResetAbilityCooldown(string slot);
     }

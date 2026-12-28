@@ -21,6 +21,8 @@ namespace AfterHour.Items
         public readonly List<ShopOffer> Offers = new List<ShopOffer>();
         public int Rerolls { get; private set; }
         public bool FreeUsed { get; private set; }
+        /// <summary>Test mode: every rarity equally likely, items and rerolls free.</summary>
+        public bool TestMode;
 
         public ShopService(GameConfig cfg, SimRandom rng) { _cfg = cfg; _rng = rng; }
 
@@ -31,13 +33,14 @@ namespace AfterHour.Items
         public float[] RarityWeights(RunState run)
         {
             var w = (float[])_cfg.Economy.RarityWeightsForWave(run.Wave, _cfg.Waves.bossEvery).Clone();
+            if (TestMode) { for (int i = 0; i < w.Length; i++) w[i] = 1f; return w; }
             float luck = Mathf.Max(0.1f, 1f + run.Stats.luck);
             for (int i = 1; i < w.Length; i++) w[i] *= luck;
             return w;
         }
 
         public int PriceOf(RunState run, ItemDef it)
-            => Mathf.Max(1, SimMath.Round(it.price * (1f - Mathf.Min(_cfg.Tuning.maxDiscount, run.Stats.discount))));
+            => TestMode ? 0 : Mathf.Max(1, SimMath.Round(it.price * (1f - Mathf.Min(_cfg.Tuning.maxDiscount, run.Stats.discount))));
 
         public int PriceOf(RunState run, string itemId) => PriceOf(run, _cfg.Economy.Item(itemId));
 
@@ -78,7 +81,7 @@ namespace AfterHour.Items
         public void RefreshPrices(RunState run) { foreach (var o in Offers) o.Price = PriceOf(run, o.ItemId); }
 
         public int RerollCost(RunState run)
-            => run.Stats.freeReroll && !FreeUsed ? 0 : _cfg.Economy.rerollBase + _cfg.Economy.rerollStep * Rerolls;
+            => TestMode || (run.Stats.freeReroll && !FreeUsed) ? 0 : _cfg.Economy.rerollBase + _cfg.Economy.rerollStep * Rerolls;
 
         public PurchaseResult Buy(RunState run, int slot)
         {
@@ -100,7 +103,7 @@ namespace AfterHour.Items
             int cost = RerollCost(run);
             if (run.Marks < cost) return PurchaseResult.Poor;
             if (cost > 0) run.TrySpend(cost);
-            if (cost == 0) FreeUsed = true; else Rerolls++;
+            if (!TestMode) { if (cost == 0) FreeUsed = true; else Rerolls++; }   // test mode never spends the Stammgast reroll
             Roll(run);
             return PurchaseResult.Ok;
         }

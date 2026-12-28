@@ -101,7 +101,7 @@ namespace AfterHour.UI
             public HudScreen Owner;
             public void OnPointerEnter(PointerEventData e) { Owner._gear.SetBorder(OrigColors.Red); }
             public void OnPointerExit(PointerEventData e) { Owner._gear.SetBorder(OrigColors.Edge); }
-            public void OnPointerClick(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) Owner.Ctx.Flow?.TogglePause(); }
+            public void OnPointerClick(PointerEventData e) { if (e.button == PointerEventData.InputButton.Left) Owner.Ctx.ToggleMenu?.Invoke(); }
         }
 
         void BuildBoss(RectTransform root)

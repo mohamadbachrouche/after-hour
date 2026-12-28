@@ -47,6 +47,8 @@ namespace AfterHour.Core
         /// </summary>
         public float Tempo = 1f;
         public RunState Run { get; private set; }
+        /// <summary>Test mode of the original: 10x player damage, everything free, all rarities equally likely. Set through RunFlow.SetTestMode.</summary>
+        public bool TestMode;
         public SimScheduler Scheduler { get; private set; }
 
         /// <summary>Diagnostics only: wall-clock ms spent in Step since the last read (see AutoplayDirector).</summary>

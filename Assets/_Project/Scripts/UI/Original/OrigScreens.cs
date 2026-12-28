@@ -101,7 +101,7 @@ namespace AfterHour.UI
             var srow = MRow(o, "Songs");
             _songs.Build(Ctx, srow);   // "Eigene Songs wählen" + status text
             var brow = MRow(o, "Buttons");
-            _cont = Btn(brow, "", () => { if (Ctx.Arena?.Get<AfterHour.Items.RunFlow>()?.ContinueSavedRun() != true) Ctx.StartRun?.Invoke(); }, false); _contGo = _cont.gameObject;
+            _cont = Btn(brow, "", () => Ctx.ContinueRun?.Invoke(), false); _contGo = _cont.gameObject;
             _start = Btn(brow, "", () => Ctx.StartRun?.Invoke(), false);
             // Language row (our only addition): hangs below the Neuer Run row outside the layout, so the column
             // (title, difficulty, songs, buttons) stays centred exactly like #start in the web game.
@@ -179,7 +179,15 @@ namespace AfterHour.UI
             _next = Btn(row, "", () => Ctx.Flow?.ContinueToNextWave(), false);
         }
 
-        public void Hook(ArenaEvents ev) { ev.PhaseChanged += (a, b) => { if (b == RunPhase.Intermission) _fresh = a != RunPhase.Shop; }; }
+        public void Hook(ArenaEvents ev)
+        {
+            ev.PhaseChanged += (a, b) =>
+            {
+                if (b != RunPhase.Intermission) return;
+                if (a == RunPhase.Playing || a == RunPhase.Win) _fresh = true;         // enterIntermission(true)
+                else if (a == RunPhase.Chest || a == RunPhase.Title) _fresh = false;   // after the chest / a loaded run; shop and level-up keep the text
+            };
+        }
 
         public override void Refresh()
         {
@@ -230,7 +238,7 @@ namespace AfterHour.UI
             var row = OK.Row(o, "Row", 1f);
             _reroll = Btn(row, "", () => { _lastMsg = (Ctx.Flow?.RerollShop() ?? false) ? "" : Loc.T("shop.poor"); Refresh(); }, true, 1.5f, false);
             _close = Btn(row, "", () => Ctx.Flow?.CloseShop(), true, 1.5f, false);
-            _next = Btn(row, "", () => Ctx.Flow?.ContinueToNextWave(), false, 1.5f, false);
+            _next = Btn(row, "", () => { Ctx.Flow?.CloseShop(); Ctx.Flow?.ContinueToNextWave(); }, false, 1.5f, false);   // continueRun: closes the shop first
             _ownedHead = OK.Label(o, "", 1.6f, OrigColors.Dim);
             _owned = OK.Row(o, "Owned", 0.6f, TextAnchor.MiddleCenter, false); OK.Le(_owned, -1, 3f);
         }

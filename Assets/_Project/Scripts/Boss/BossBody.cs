@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using AfterHour.Core;
+using AfterHour.Waves;
 
 namespace AfterHour.Boss
 {
@@ -225,9 +226,16 @@ namespace AfterHour.Boss
                     var f = Arena.Get<IVampireFactory>();
                     if (f == null) return;
                     for (int k = 0; k < n; k++)
-                        f.SpawnVampire("raver", e + new Vector2(Arena.Rng.Range(-14f, 14f), Arena.Rng.Range(-4f, 4f)), VampireSpawnOptions.Default);
+                        f.SpawnVampire(CrowdType(), e + new Vector2(Arena.Rng.Range(-14f, 14f), Arena.Rng.Range(-4f, 4f)), VampireSpawnOptions.Default);
                 });
             }
+        }
+
+        /// <summary>A random type unlocked in this wave, like the regular spawns (pickType of the original).</summary>
+        string CrowdType()
+        {
+            var cfg = Arena.Config; int wave = Arena.Run.Wave;
+            return cfg.Enemies.types[SpawnRoller.PickType(cfg, wave, WaveMath.ActiveEvents(cfg.Waves, wave), Arena.Rng)].id;
         }
     }
 }

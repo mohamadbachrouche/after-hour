@@ -1,6 +1,6 @@
 {
   "name": "AfterHour.Tests.PlayMode",
-  "references": ["AfterHour","UnityEngine.TestRunner","UnityEditor.TestRunner"],
+  "references": ["AfterHour","Unity.TextMeshPro","UnityEngine.TestRunner","UnityEditor.TestRunner"],
   "includePlatforms": [],
   "overrideReferences": true,
   "precompiledReferences": ["nunit.framework.dll"],

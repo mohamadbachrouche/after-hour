@@ -36,3 +36,12 @@
 - Desktop: "Songs wählen" opens the OS folder dialog (macOS osascript, Windows PowerShell, standalone player only); otherwise the fixed folder `<Music>/AfterHour Songs` is created and opened. `-afterhourOwnSongsDir <dir>` scans a folder at start (automation). WebGL: buttons disabled with a localized note.
 - Unity cannot time-stretch: a tempo change (song BPM to run BPM) also shifts the pitch; the original keeps the pitch. The dynamics compressor of the original is not applied to own songs; the 4.8 kHz club low-pass is (AudioLowPassFilter). Formats that Unity's decoder rejects (e.g. flac/opus on some platforms) are skipped with the original's "kann … nicht abspielen" message.
 - Reference numbers for the tests: `uv run --with playwright python tools/original/ownsongs/reference.py --ogg <file>`.
+
+## Code review 2026-12-28
+- **Save contents:** a saved run now also keeps HP, the weapon in hand, the marks on the floor and "Original Tempo" (like `saveRun` / `loadRun`). Saves of older versions still load: full HP, pistols, empty floor.
+- **Continue:** a saved run keeps its own tempo. The original leaves the difficulty button alone; here the difficulty setting follows the save, because HUD and music read the tempo from the settings.
+- **Test shop during a wave** changes the build but does not save. The original saves the running wave as finished; that would let a reload skip it.
+- **Wave jump** (`RunFlow.RestartAtWave`) clears the floor and ends a boss fight without reward. Autoplay and training use the same code through `JumpToWave`.
+- **Test mode** (10x damage, free shop, equal rarities) is passed to the simulation by `GameRoot` only, never in autoplay, benchmarks or training.
+- **Frau Muschel** (auto-aim) lives in `HumanInputBrain`; it only presses fire, so range, cooldown and damage stay rules of the body.
+- **Key presses** (Space, Q, R, F/G/H, wheel, right click) count only while a wave is running, so the Space that starts a wave no longer dashes.

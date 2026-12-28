@@ -16,6 +16,8 @@ namespace AfterHour.Items
         readonly GameConfig _cfg; readonly SimRandom _rng;
         public readonly List<LevelOffer> Offers = new List<LevelOffer>();
         public int Rerolls { get; private set; }
+        /// <summary>Test mode: every tier equally likely, rerolls free.</summary>
+        public bool TestMode;
 
         public LevelUpService(GameConfig cfg, SimRandom rng) { _cfg = cfg; _rng = rng; }
 
@@ -25,6 +27,7 @@ namespace AfterHour.Items
         public int RollTier(RunState run)
         {
             var w = (float[])_cfg.Economy.RarityWeightsForWave(run.Wave, _cfg.Waves.bossEvery).Clone();
+            if (TestMode) return _rng.Range(0, w.Length);
             float luck = Mathf.Max(0.1f, 1f + run.Stats.luck);
             for (int i = 1; i < w.Length; i++) w[i] *= luck;
             int t = _rng.Weighted(w);
@@ -46,7 +49,7 @@ namespace AfterHour.Items
             }
         }
 
-        public int RerollCost => _cfg.Economy.levelRerollBase + _cfg.Economy.levelRerollStep * Rerolls;
+        public int RerollCost => TestMode ? 0 : _cfg.Economy.levelRerollBase + _cfg.Economy.levelRerollStep * Rerolls;
 
         public bool Reroll(RunState run)
         {
