@@ -274,12 +274,12 @@ Only `partner_pistol` is wired in the code today; the other keys are agreed name
 
 ### 5.1 Test results
 
-Taken from `TestResults/EditMode.xml` and `PlayMode.xml` of the main checkout (re-run on 2026-12-25 with the neural nets as default).
+Run on 2026-12-29 on the Mac (Unity 6000.0.66f1) on the final code, after the code review fixes (commit a53f33e, merged as 14cb191).
 
 | Suite | Result | What it covers |
 |---|---|---|
-| EditMode | **163 / 163 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · vampire rules hold for every brain · our network runner = the trained model · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules |
-| PlayMode | **30 / 30 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off |
+| EditMode | **188 / 188 passed** | economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · vampire rules hold for every brain · our network runner = the trained model · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules · run rules: saved runs, test mode, wave jump, rerolls, auto-aim |
+| PlayMode | **35 / 35 passed** | the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off · menus between waves, shop buttons, autoplay leaves the player's save alone |
 | Autoplay | works | `-afterhourAutoplay` lets the bot play the built game; `-afterhourUiTour` captures every screen; also `-afterhourShowcase`, `-afterhourStartWave n`, `-afterhourGod`, `-afterhourShots dir`, `-afterhourShotEvery s`, `-afterhourLang de\|en` |
 | Parity | see section 2 | 19 scenes scored (tooling now on branch `classic-rules`), 46 audio clips scored |
 | WebGL | runs at 60 fps with the neural nets | wave 1 in headless Chrome, wave 29 in a visible Chrome window (section 5.2) |
@@ -309,13 +309,13 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Own songs: **pitch shifts with tempo** | Unity cannot time-stretch; when a song's BPM is changed to the run's BPM its pitch changes too. The web game keeps the pitch. |
 | Own songs: **no dynamics compressor** | The original compresses own songs; here only the 4.8 kHz club low-pass is applied. |
 | Own songs: **not in the browser build** | The buttons are disabled with a note. Formats the decoder rejects (e.g. flac/opus on some platforms) are skipped with the original's "can't play" message. Nothing is saved between sessions (like the original). |
-| A saved run **does not remember Original Tempo** | The save stores a whole BPM. "Continue" uses the tempo currently selected. |
-| A continued run restores **full hero life** | The save has no hero HP (accepted limitation from the first run). |
+| Saves from **older versions** load with full hero life | Runs saved since 2026-12-28 keep life, weapon, the marks on the floor and Original Tempo. |
 | The original's **crates are visual only** | See section 4.1. |
 | Randomness differs from the web game | See section 4.1; this also limits the parity scores. |
 | Partner, elites and traits look like **placeholders** | See section 4.3. |
 | Traits have no text labels | Only tint and effects. |
 | Windows build **not yet started on a PC** | Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64. |
+| Death rates in section 9 are **from before the code review** | The fixes of 2026-12-28 changed how overlapping vampires separate and capped the partner's speed. `tools/ml/evaluate.sh` was not run again. |
 | Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 
@@ -359,7 +359,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 |---|---|---|
 | **Mac app** | every Mac (Apple Silicon and Intel) | get `Builds/dist/AfterHour-mac-universal.zip` (**53 MB**), unzip, right-click `AfterHour.app` → **Open** → **Open** (first start only, the app is unsigned) |
 | **Browser (WebGL)** | Windows, Mac, Linux, desktop browsers | get `Builds/dist/AfterHour-webgl.zip` (**29 MB**), unzip, run `python3 -m http.server 8000` in the folder (Windows: `py -m http.server 8000`), open <http://localhost:8000>, click once so the music starts. `?autoplay=1` lets the bot play (demo). No own songs in the browser. |
-| **Unity project** | Mac / Windows with Unity | get access to the repo, install Git LFS, clone, open with Unity 6000.0.66f1, open `Assets/_Project/Scenes/Game.unity`, press Play |
+| **Unity project** | Mac / Windows with Unity | install Git LFS, clone the repo, open with Unity 6000.0.66f1, open `Assets/_Project/Scenes/Game.unity`, press Play |
 
 The zips are not in git (`Builds/` is ignored). Build them with `tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMacUniversal` and `...BuildWebGL`, then `tools/package.sh`. Details: [`docs/PLAYING.md`](PLAYING.md).
 

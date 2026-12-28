@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-28 (branch `claude/project-thread-m0e88z`: 5 bugs found after the merge of PR 1-3 fixed, tests on the Mac pending; before: branch `claude/project-thread-tk9s15`: browser benchmark `?autoplay=1&wave=29&bench=30`, Windows build fixed and built, not started on a PC; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; `TODO(config)` numbers moved into the JSON config (PR 1), its tests on the Mac are running; repo is public; browser version online at https://mohamadbachrouche.github.io/after-hour/; builds on GitHub release `playtest-1`; next: play tests)
+**Last heartbeat:** 2026-12-29 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-1` are still from before the fixes; next: start the Windows build on a real PC, play tests, optional `tools/ml/evaluate.sh`)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
