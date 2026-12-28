@@ -26,6 +26,8 @@ On Windows use `py -m http.server 8000`.
 tick "This file will be played in the browser"). This repo's own copy runs on GitHub Pages: <https://mohamadbachrouche.github.io/after-hour/> (branch `gh-pages`, which holds only the contents of `Builds/WebGL`; to update it, replace those files, without the `._*` files, and push).
 
 Handy URL option: `?autoplay=1` (the bot plays by itself, good for demos).
+Frame-rate test: `?autoplay=1&wave=29&bench=30` jumps to wave 29, measures 30 seconds and writes `[AfterHour] Benchmark {...}` to the
+browser console (keep the tab visible; the hero cannot die during it).
 Your settings and best score are stored in the browser. Own songs are not available in the browser build.
 
 ## C. Build it yourself
@@ -43,6 +45,7 @@ Your settings and best score are stored in the browser. Own songs are not availa
 Not possible from a Mac build. On a Windows PC (or a Mac whose Unity has the module) install
 **Windows Build Support (Mono)** in Unity Hub (Installs > gear > Add modules), then run **Tools > AfterHour > Build Windows**
 (`BuildTools.BuildWindows`) to get `Builds/Windows/AfterHour.exe`. Without the module it stops with a clear error.
+In batch mode: `tools/unity.sh buildwin -quit -buildTarget Win64 -executeMethod AfterHour.Editor.BuildTools.BuildWindows`.
 Zip the whole `Builds/Windows` folder to share it (the .exe needs the files next to it). If Windows SmartScreen warns, choose
 More info > Run anyway. If you just want to play, the browser build (B) is simpler.
 

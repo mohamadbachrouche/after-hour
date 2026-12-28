@@ -19,7 +19,8 @@ namespace AfterHour.Editor
         [MenuItem("Tools/AfterHour/Build macOS Universal App")]
         public static void BuildMacUniversal() => BuildStandalone("Builds/MacUniversal/AfterHour.app", BuildTarget.StandaloneOSX, UnityEditor.Build.OSArchitecture.x64ARM64);
 
-        /// <summary>Windows 64-bit. Needs the "Windows Build Support (Mono)" module in Unity Hub. → Builds/Windows/AfterHour.exe</summary>
+        /// <summary>Windows 64-bit. Needs the "Windows Build Support (Mono)" module in Unity Hub. → Builds/Windows/AfterHour.exe.
+        /// Batch mode: start Unity with <c>-buildTarget Win64</c>, so the target is active from the start.</summary>
         [MenuItem("Tools/AfterHour/Build Windows")]
         public static void BuildWindows()
         {
@@ -29,7 +30,26 @@ namespace AfterHour.Editor
                 if (Application.isBatchMode) EditorApplication.Exit(1);
                 return;
             }
+            if (!SetWindowsArchitectureX64()) { Fail("could not select 64-bit Intel/AMD for the Windows build."); return; }
             BuildStandalone("Builds/Windows/AfterHour.exe", BuildTarget.StandaloneWindows64, null);
+        }
+
+        // On an Apple Silicon Mac Unity defaults to ARM64 Windows, which normal PCs cannot run. The setting lives in the
+        // Windows module's own assembly, so it is reached by reflection: this file must compile without the module.
+        static bool SetWindowsArchitectureX64()
+        {
+            var prop = System.AppDomain.CurrentDomain.GetAssemblies()
+                .Select(a => a.GetType("UnityEditor.WindowsStandalone.UserBuildSettings"))
+                .FirstOrDefault(t => t != null)?.GetProperty("architecture");
+            if (prop == null) return false;
+            prop.SetValue(null, UnityEditor.Build.OSArchitecture.x64);
+            return true;
+        }
+
+        static void Fail(string reason)
+        {
+            Debug.LogError("[AfterHour] Build aborted: " + reason);
+            if (Application.isBatchMode) EditorApplication.Exit(1);
         }
 
         /// <summary>Browser build. → Builds/WebGL/ (index.html + Build/). Gzip + JS decompression fallback so it works on any
@@ -37,7 +57,7 @@ namespace AfterHour.Editor
         [MenuItem("Tools/AfterHour/Build WebGL")]
         public static void BuildWebGL()
         {
-            PrepareContent(BuildTarget.WebGL);
+            if (!PrepareContent(BuildTarget.WebGL)) return;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.threadsSupport = false;
@@ -52,13 +72,14 @@ namespace AfterHour.Editor
 
         static void BuildStandalone(string path, BuildTarget target, UnityEditor.Build.OSArchitecture? arch)
         {
-            PrepareContent(target);
+            if (!PrepareContent(target)) return;
             if (arch.HasValue) UnityEditor.OSXStandalone.UserBuildSettings.architecture = arch.Value;
             Run(path, target);
         }
 
         // Rebuilds the scene + audio index + Addressables so the build always matches the code/config.
-        static void PrepareContent(BuildTarget target)
+        // False = the content is incomplete and nothing may be built from it.
+        static bool PrepareContent(BuildTarget target)
         {
             // Addressables (localization tables) are built for the ACTIVE target: switch first, or a Mac build
             // ships the bundles of the last WebGL build and logs "missing …/aa/WebGL/localization-*.bundle"
@@ -68,12 +89,12 @@ namespace AfterHour.Editor
             // The audio index is what puts every clip into the player; refuse to ship a silent build.
             if (!AfterHour.Audio.Editor.AudioImportPostprocessor.RebuildLibrary())
             {
-                Debug.LogError("[AfterHour] Build aborted: audio library is empty or incomplete.");
-                EditorApplication.Exit(1); return;
+                Fail("audio library is empty or incomplete."); return false;
             }
             // Unity Localization string tables live in Addressables: build that content into the player
             UnityEditor.AddressableAssets.Settings.AddressableAssetSettings.BuildPlayerContent(out var addr);
-            if (!string.IsNullOrEmpty(addr.Error)) Debug.LogError("[AfterHour] Addressables build failed: " + addr.Error);
+            if (!string.IsNullOrEmpty(addr.Error)) { Fail("the text tables (Addressables) failed: " + addr.Error); return false; }
+            return true;
         }
 
         static void Run(string path, BuildTarget target)
