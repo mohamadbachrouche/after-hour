@@ -45,6 +45,7 @@ Your settings and best score are stored in the browser. Own songs are not availa
 Not possible from a Mac build. On a Windows PC (or a Mac whose Unity has the module) install
 **Windows Build Support (Mono)** in Unity Hub (Installs > gear > Add modules), then run **Tools > AfterHour > Build Windows**
 (`BuildTools.BuildWindows`) to get `Builds/Windows/AfterHour.exe`. Without the module it stops with a clear error.
+In batch mode: `tools/unity.sh buildwin -quit -buildTarget Win64 -executeMethod AfterHour.Editor.BuildTools.BuildWindows`.
 Zip the whole `Builds/Windows` folder to share it (the .exe needs the files next to it). If Windows SmartScreen warns, choose
 More info > Run anyway. If you just want to play, the browser build (B) is simpler.
 
