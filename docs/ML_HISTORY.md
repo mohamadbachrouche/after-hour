@@ -47,8 +47,9 @@ New test (`tools/ml/evaluate.sh`): start waves 1-30, fresh seeds, only the teste
 | `partner_r1` | trial and error (PPO) on top of c1 | 3 M steps, 1 h 20 | 49 % ±4 (c1 in the same test: 49 % ±4) | no difference, not used |
 | `vampire_r1` | team training (MA-POCA) on top of c1 | stopped at 1.35 M | at 1.25 M: 41 % ±5 (c1: 35 % ±5) | no difference, not used |
 
-**Final test of the two networks in the game** (four other seeds, 3,376 games in all setups): partner 43 % ±2, vampires 37 % ±4, both 44 % ±4, all
-scripted 39 % ±2.
+**Final test of the two networks in the game** (25 December, four other seeds, 3,376 games in all setups): partner 43 % ±2, vampires 37 % ±4, both 44 % ±4,
+all scripted 39 % ±2. **Repeated on 29/30 December** with the game after the code review fixes (ten seeds, 8,216 games): partner 43 % ±2, vampires 38 % ±2,
+both 41 % ±2, all scripted 41 % ±1. No measurable difference to the script in either test.
 
 ## 3. Learning curves
 
@@ -91,4 +92,4 @@ harder to copy than a vampire, above all where it should walk.
   game, the detailed logs and the exported data in `docs/ml/data/`: `learning_curves.csv`, `runs.csv` (start, end, duration), `run_results.csv` (this page as a table),
   `old_evaluations.md` (all test tables that survive).
 - Console output of the copying runs and of the tests after the review, recovered later: `late_runs_recovered.md` in the same folder.
-- Charts: `uv run --with matplotlib python tools/ml/plot_history.py`.
+- Charts: `uv run --with matplotlib python tools/ml/plot_charts.py`.

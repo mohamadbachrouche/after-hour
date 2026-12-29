@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Charts of the training history for docs/ML_HISTORY.md, ML_RESULTS.md and the report, drawn from docs/ml/data/*.csv.
+"""All charts of the neural nets for docs/ML_HISTORY.md, ML_RESULTS.md and the report, drawn from docs/ml/data/*.csv.
 
-  uv run --with matplotlib python tools/ml/plot_history.py [timeline|curves|...]      (no name: everything there is data for)
+  uv run --with matplotlib python tools/ml/plot_charts.py [timeline|curves|...]      (no name: everything there is data for)
 
+docs/ml/evaluation.png  final test of the networks in the game: player deaths per setup (eval_after_fixes.csv)
+docs/ml/by_wave.png  the same games by start wave, scripted game against both networks
+docs/ml/correction.png  the first networks measured fairly (fixed numbers, late_runs_recovered.md)
 docs/ml/learning_curves.png  reward during training of every run with a surviving log (learning_curves.csv, exported from TensorBoard)
 docs/ml/imitation.png  error of the two c0 copying runs (imitation_curves.csv, recovered console output)
 docs/ml/timeline.png  all 22 runs, what each one continued from, and how often the player died in its test"""
-import csv, pathlib, sys
+import csv, math, pathlib, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -144,11 +147,73 @@ def imitation():
     save(fig, "imitation.png")
 
 
+def dots(name, title, subtitle, rows, ref_label):
+    """rows: (label, episodes, share of episodes in which the player dies); the first one is the scripted reference."""
+    fig, ax = plt.subplots(figsize=(8.4, 1.5 + 0.5 * len(rows)), dpi=200)
+    ref = 100 * rows[0][2]
+    ax.axvline(ref, color=MUTED, linewidth=1.5, dashes=(4, 2.7), zorder=1)
+    ax.text(ref, -0.8, f"{ref_label} {ref:.0f} %", color=MUTED, fontsize=8.5, ha="center", va="bottom")
+    for i, (label, n, p) in enumerate(rows):
+        half = 196 * math.sqrt(p * (1 - p) / n)
+        ax.plot([max(0, 100 * p - half), min(100, 100 * p + half)], [i, i], color="#257de0", linewidth=2, solid_capstyle="round", zorder=2)
+        ax.plot(100 * p, i, "o", color="#257de0", markersize=10, markeredgecolor="white", markeredgewidth=2, zorder=3)
+        ax.text(min(100, 100 * p + half) + 1.6, i, f"{100 * p:.0f} %", color=INK, fontsize=9.5, va="center", zorder=4,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows], color=INK, fontsize=9.5)
+    ax.set_ylim(len(rows) - 0.45, -0.75); ax.set_xlim(0, 100); ax.set_xticks(range(0, 101, 20), [f"{v} %" for v in range(0, 101, 20)])
+    ax.tick_params(length=0, colors=MUTED, labelsize=9); ax.tick_params(axis="y", colors=INK)
+    ax.grid(True, axis="x", color=GRID, linewidth=1); ax.set_axisbelow(True)
+    for s in ax.spines.values(): s.set_visible(False)
+    fig.text(0.012, 0.985, title, color=INK, fontsize=12, fontweight="bold", va="top")
+    fig.text(0.012, 0.985 - 0.26 / fig.get_figheight(), subtitle, color=MUTED, fontsize=9, va="top")
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.55 / fig.get_figheight()))
+    save(fig, name)
+
+
+def games():
+    """Counted test games of the current version, by setup. All batches together: same code, different seeds."""
+    by = {}
+    for r in rows("eval_after_fixes.csv"):
+        if r["counted"] == "yes": by.setdefault(r["setup"], []).append((int(r["startWave"]), r["reason"] == "PlayerDied"))
+    return by
+
+
+def evaluation():
+    by = games(); names = {"scripted": "All scripted", "partner": "Neural partner", "vampires": "Neural vampires", "both": "Both neural (the game)"}
+    dots("evaluation.png", "How often the player dies", "Share of test games, bot player, start waves 1–30. Lines: 95 % interval",
+         [(names[k], len(by[k]), sum(d for _, d in by[k]) / len(by[k])) for k in names], "all scripted")
+
+
+def correction():
+    dots("correction.png", "The first networks, measured fairly", "Share of test games in which the player dies, start waves 8–30. Lines: 95 % interval",
+         [("All scripted", 288, .42), ("Vampires v2 as reported", 208, .88), ("Vampires v2 with the bottle cooldown", 144, .21), ("Partner v10", 280, .57)], "all scripted")
+
+
+def by_wave():
+    by, step = games(), 3
+    fig, ax = plt.subplots(figsize=(8.4, 4.1), dpi=200)
+    for k, name, c in (("scripted", "all scripted", MUTED), ("both", "both neural (the game)", COL["partner"])):
+        x, y, lo, hi = [], [], [], []
+        for a in range(1, 31, step):
+            g = [d for w, d in by[k] if a <= w < a + step]; n, q = len(g), sum(g) / len(g)
+            mid, half = (q + 1.92 / n) / (1 + 3.84 / n), 1.96 * math.sqrt(q * (1 - q) / n + 0.96 / n / n) / (1 + 3.84 / n)   # Wilson interval
+            x.append(a + 1); y.append(100 * q); lo.append(100 * (mid - half)); hi.append(100 * (mid + half))
+        ax.fill_between(x, lo, hi, color=c, alpha=0.13, lw=0); ax.plot(x, y, "-o", color=c, lw=2, ms=6.5, mec="white", mew=1.3, label=name, clip_on=False, zorder=3)
+    ax.set_xticks(range(2, 30, 3), [f"{a}–{a + 2}" for a in range(1, 31, 3)]); ax.set_ylim(0, 100); ax.set_xlim(1, 30)
+    ax.set_yticks(range(0, 101, 25), [f"{v} %" for v in range(0, 101, 25)]); ax.grid(True, axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
+    ax.tick_params(length=0, labelsize=9, colors=MUTED); ax.set_xlabel("start wave of the test game", fontsize=9, color=MUTED)
+    for s in ax.spines.values(): s.set_visible(False)
+    ax.legend(loc="upper left", frameon=False, fontsize=9.5, labelcolor=INK)
+    fig.text(0.012, 0.985, "The danger rises at the same waves", color=INK, fontsize=12, fontweight="bold", va="top")
+    fig.text(0.012, 0.92, "Share of test games in which the player dies within up to three waves. Shaded: 95 % interval", color=MUTED, fontsize=9, va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.88)); save(fig, "by_wave.png")
+
+
 def save(fig, name):
     fig.savefig(OUT / name, facecolor="white"); plt.close(fig); print("wrote", OUT / name)
 
 
-CHARTS = {"timeline": timeline, "curves": curves, "imitation": imitation}
+CHARTS = {"timeline": timeline, "curves": curves, "imitation": imitation, "evaluation": evaluation, "by_wave": by_wave, "correction": correction}
 if __name__ == "__main__":
     for n in sys.argv[1:] or CHARTS:
         CHARTS[n]()
