@@ -39,7 +39,13 @@ same. ± is one standard error; |z| above 2 means a real difference to the scrip
 the bot also gives random follow / hold / focus orders: "distance to spot" is how far the partner is from the place it should hold,
 "damage on target" how much of its damage hits the enemy it should focus.
 
+## What the networks see and decide
+
+![What the two networks see and decide](ml/network_io.svg)
+
 ## How the networks learn
+
+![Imitation, reinforcement learning, test games](ml/training_pipeline.svg)
 
 **1. Imitation (DAgger).** The hand-written AI is the teacher.
 
@@ -62,7 +68,7 @@ needed to play, and it works in the browser.
 
 ![The December networks, measured fairly](ml/correction.png)
 
-We trained eleven partner versions and two vampire teams (~128 M steps) before we looked closely enough. What we found:
+We trained eleven partner versions and two vampire teams (126 M steps) before we looked closely enough. What we found:
 
 | What we believed | What was really going on |
 |---|---|
@@ -70,7 +76,7 @@ We trained eleven partner versions and two vampire teams (~128 M steps) before w
 | "Partner v10 is level with the script (37 % vs 33 %)." | **The test was unfair.** Swapping one role also changed how the bot player was controlled, the test had always used the same random seed, and we had picked the best of eleven versions on that same test. Measured fairly: 57 % vs 42 %, clearly worse. It also ignored the player's orders, which it had never seen in training. |
 | "Copying the script only gets us so far, the rest needs better rewards." | **The copying was broken.** ML-Agents divides a network's movement output by 3 before the game sees it, but its built-in imitation does not account for that. Every copied agent moved at a third of the speed. With the correct scale, 3 minutes of imitation beat every earlier version. |
 | "The evaluation is stable." | **It drifted.** Game time restarts at 0 in every run, but the bot's timers did not, so it slowly stopped dodging properly. The same bug slowed down the scripted partner in real games after the first run. |
-| "Twelve neural vampires per game are enough for training." | **Train what you play.** Trained among scripted vampires, a team looked fine (45 %); when every vampire was neural it collapsed (6 %). |
+| "Twelve neural vampires per game are enough for training." | **Train what you play.** Trained among scripted vampires, a team looked fine (45 %); when every vampire was neural it collapsed (3 to 6 %). |
 
 What we take from it:
 
@@ -79,6 +85,12 @@ What we take from it:
   that tries to break them (`VampireRulesTests`).
 - **Test one change at a time, on fresh random seeds, with error bars**, and in the real game instead of the training reward.
 - **Look at the simplest explanation first.** We tuned rewards for days; the cause was a factor of 3.
+
+## All 22 runs
+
+![All 22 training runs and what came after each](ml/timeline.png)
+
+What each run was for, the learning curves and what they show: `docs/ML_HISTORY.md`.
 
 ## Open
 
@@ -94,4 +106,5 @@ What we take from it:
 | Imitation | `Scripts/ML/TeacherLog.cs`, `tools/ml/record_teacher.sh`, `tools/ml/clone.py` |
 | Reinforcement learning | `tools/ml/train.sh`, `ml/config/partner_rl.yaml`, `vampire_rl.yaml`, `Scripts/ML/Contract/RewardSpec.cs` |
 | Evaluation, charts | `tools/ml/evaluate.sh`, `eval_summary.py`, `plot_results.py` |
-| All runs / detailed log of the first 13 | `docs/ML_HISTORY.md` / `docs/ML_TRAINING_RUN.md` |
+| All runs, learning curves | `docs/ML_HISTORY.md`, `tools/ml/plot_history.py`, data in `docs/ml/data/` |
+| Detailed logs | `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9) |

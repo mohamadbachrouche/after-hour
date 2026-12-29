@@ -1,8 +1,23 @@
-# Log of the 9 runs after the review (24-25 December 2026)
+# Training log of the 9 runs after the review (24-25 December 2026)
 
-Counterpart to `docs/ML_TRAINING_RUN.md` for the runs `vampire_v3` to `vampire_r1`. Exported on 29 December 2026 from the files in the
-git-ignored `ml/results/` on the Mac. Times are local (CET). Everything here is read from the named source file; where nothing survives it says
-**no log**. "Documented" marks what comes from the repository and not from a log of the run. Full curves: `learning_curves.csv`, `runs.csv`.
+Continues `docs/ML_TRAINING_RUN.md` (runs v1-v11). What the runs mean: `docs/ML_HISTORY.md`. Curves: `docs/ml/learning_curves.png`,
+raw data in `docs/ml/data/` (`learning_curves.csv`, `runs.csv`). Collected on 29 December 2026 from `ml/results/` on Hamoudi's Mac.
+Times are local (CET). Every number is read from the named source file; where nothing survives it says **no log**. "Documented" means it
+comes from the repository, not from a log of the run.
+
+## The night in short
+
+| Time | What happened |
+|---|---|
+| 24 Dec 22:35 | `vampire_v3` and `partner_v12` start side by side: rules now enforced, ML-Agents imitation, then trial and error |
+| 25 Dec 00:25 | `vampire_v3` finishes (4 M steps). In the test, a game with only neural vampires is far too easy |
+| 00:37 | `vampire_v4` starts: every vampire neural, own hits paid, copying the script for the whole run |
+| 00:50 | The factor-3 error in the ML-Agents imitation has been found by now: the first copies made with our own `clone.py`, `vampire_c0` and `partner_c0`, are saved |
+| 00:51 | `vampire_v4` (0.2 M steps) and `partner_v12` (4.55 M steps) are stopped |
+| 01:00-01:01 | Second round with samples from the networks' own games: `vampire_c1` and `partner_c1`, the two networks in the game |
+| 01:06 | `partner_r1` and `vampire_r1` start: trial and error on top of c1. Their reward does not rise |
+| 02:26 | `partner_r1` finishes (3 M steps) |
+| 02:38 | `vampire_r1` is stopped after 1.35 M steps. The final test starts and ends at 02:54 |
 
 ## What exists
 

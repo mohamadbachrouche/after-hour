@@ -1,6 +1,6 @@
 > **Historical log of the runs v1-v11 (19-21 December 2026).** Several conclusions in it turned out to be wrong (the vampires' 88 % came from
 > a missing bottle cooldown, the evaluation was unfair, behaviour cloning trained at a third of the speed). Corrected results:
-> `docs/ML_RESULTS.md`.
+> `docs/ML_RESULTS.md`. Log of the 9 runs after it: `docs/ML_TRAINING_RUN_2.md`.
 
 # Training run 2026-12-19 (target: done by midnight)
 

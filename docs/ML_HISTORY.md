@@ -1,12 +1,14 @@
 # All training runs (December 2026)
 
 22 runs: 13 before the review of 24 December, 9 after it. Two of them are in the game: `partner_c1` and `vampire_c1`. Result and
-method: `docs/ML_RESULTS.md`. Detailed log of the first 13: `docs/ML_TRAINING_RUN.md`.
+method: `docs/ML_RESULTS.md`. Detailed logs: `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9).
+
+![All 22 training runs](ml/timeline.png)
 
 **How to read the numbers.** "Player dies" = share of test games with a bot player. Compare a run only with the script in the *same* test
 (in brackets): the tests changed. ± is one standard error.
 
-## 1. Before the review (19-21 December, ~128 M steps)
+## 1. Before the review (19-21 December, 126 M steps)
 
 Old test: start waves 8-30, always the same seed, the bot player was changed too and its timers drifted. **The numbers are rough**, and the
 imitation in v3-v11 trained at a third of the right speed (ML-Agents divides outputs by 3).
@@ -35,7 +37,7 @@ New test (`tools/ml/evaluate.sh`): start waves 1-30, fresh seeds, only the teste
 
 | Run (`ml/results/`) | Approach | Size | Player dies (script) | Verdict |
 |---|---|---|---|---|
-| `vampire_v3` | ML-Agents imitation + team training, rules enforced, from wave 1, 12 neural vampires per game | 4 M steps, 1 h 50 | 3 % ±2 (46 % ±3) | useless when every vampire is neural |
+| `vampire_v3` | ML-Agents imitation + team training, rules enforced, from wave 1, 12 neural vampires per game | 4 M steps, 1 h 50 | 3 % ±2 (46 % ±3); an older note says 6 %, the test log is gone | useless when every vampire is neural |
 | `vampire_v4` | every vampire neural, own hits paid | stopped at 0.2 M | – | stopped when the factor-3 error was found |
 | `partner_v12` | ML-Agents imitation + trial and error, with follow / hold / focus orders | stopped at 4.6 M | at 4 M: 57 % ±4 (49 % ±4) | obeyed "hold" (22 px) but only 6 kills (script 31), 173 px from the player |
 | `partner_c0` | **own imitation with the correct scale** (`clone.py`) | 3 min | 40 % ±4 (44 % ±4) | **breakthrough** |
@@ -48,7 +50,19 @@ New test (`tools/ml/evaluate.sh`): start waves 1-30, fresh seeds, only the teste
 **Final test of the two networks in the game** (four other seeds, 3,376 games in all setups): partner 43 % ±2, vampires 37 % ±4, both 44 % ±4, all
 scripted 39 % ±2.
 
-## 3. What the 22 runs say
+## 3. Learning curves
+
+![Reward during training](ml/learning_curves.png)
+
+18 of the 22 runs. The four copying runs (c0, c1) have no reward; `clone.py` printed its progress to the console only.
+
+- **A rising reward does not mean a better partner.** v11 continued v10 with the same reward rules: the average reward went up from 5.3 to 7.1, and in the test
+  the player died more often (55 % instead of 37 %). This is why only test games decide.
+- **v5** is the only partner whose reward clearly fell during most of the run (extra imitation reward). The dip of **v3** at 15 M steps is where it was stopped and continued.
+- **Vampires v1 and v2** are flat almost from the start. Probably they found the missing bottle cooldown early and had little more to gain.
+- **r1** (both roles) starts high, because it continues a good copy, and stays there: trial and error added nothing.
+
+## 4. What the 22 runs say
 
 - Trial and error never beat the script, neither from zero nor on top of a good copy.
 - Copying the script was the right idea from v3 on; it only worked once the scale was right.
@@ -60,4 +74,7 @@ scripted 39 % ±2.
 - Trainer settings of the removed runs: git history, `git show 2a138eb:ml/config/vampire_v3.yaml`, `2a138eb:ml/config/partner_orders.yaml` (v12),
   `bd4ed02:ml/config/vampire_v4.yaml`, `33101a2:ml/config/` (v3-v11).
 - Checkpoints, training logs and raw test logs: `ml/results/` on Mohamad's Mac only (git-ignored, ~500 MB). In git: the two networks of the
-  game and the tables here.
+  game, the detailed logs and the exported data in `docs/ml/data/`: `learning_curves.csv`, `runs.csv` (start, end, duration), `run_results.csv` (this page as a table),
+  `old_evaluations.md` (all test tables that survive).
+- No log survives of the test games of v3, v12, c0, r1 and of the first c1 test. Those numbers were written down at the time and cannot be checked again.
+- Charts: `uv run --with matplotlib python tools/ml/plot_history.py`.

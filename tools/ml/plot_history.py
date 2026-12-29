@@ -3,6 +3,7 @@
 
   uv run --with matplotlib python tools/ml/plot_history.py [timeline|curves|...]      (no name: everything there is data for)
 
+docs/ml/learning_curves.png  reward during training of every run with a surviving log (learning_curves.csv, exported from TensorBoard)
 docs/ml/timeline.png  all 22 runs, what each one continued from, and how often the player died in its test"""
 import csv, pathlib, sys
 import matplotlib
@@ -83,11 +84,48 @@ def timeline():
     save(fig, "timeline.png")
 
 
+def curves():
+    """One small panel per run: the reward changed between versions, so every panel has its own scale."""
+    data = {}
+    for r in rows("learning_curves.csv"):
+        data.setdefault((r["run"], r["metric"]), []).append((float(r["step"]) / 1e6, float(r["value"])))
+    names = {r["run"]: r for r in rows("run_results.csv")}
+    imitation = {"partner_v3": 4, "partner_v6": 4, "partner_v12": 4.55, "vampire_v3": 1.5, "vampire_v4": 0.2}   # M steps, trainer configs
+    metric = {"partner": "Environment/Cumulative Reward", "vampire": "Environment/Group Cumulative Reward"}
+    sets = {role: [n for n, r in names.items() if r["role"] == role and (n, metric[role]) in data] for role in metric}
+    C, W, PH, TOP, HEAD = 5, 11.2, 1.5, 0.95, 0.42
+    nrow = {k: -(-len(v) // C) for k, v in sets.items()}
+    H = TOP + sum(HEAD + PH * n for n in nrow.values()) + 0.1
+    fig = plt.figure(figsize=(W, H), dpi=200)
+    fig.text(0.018, 1 - 0.26 / H, "Reward during training", fontsize=14, fontweight="bold", color=INK, va="center")
+    fig.text(0.018, 1 - 0.53 / H, "Thin: as logged. Thick: moving average. Grey area: the trainer also copies the script. Across: million steps.", fontsize=9, color=MUTED, va="center")
+    fig.text(0.018, 1 - 0.71 / H, "The reward rules changed between versions, so compare the shape inside one panel, not the height between panels.", fontsize=9, color=MUTED, va="center")
+    y = TOP
+    for role, title in (("partner", "Partner (reward per episode)"), ("vampire", "Vampires (shared team reward per episode)")):
+        fig.text(0.018, 1 - (y + 0.17) / H, title, fontsize=11.5, fontweight="bold", color=INK, va="center"); y += HEAD
+        for i, n in enumerate(sets[role]):
+            pts = sorted(data[n, metric[role]]); xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            k = max(1, len(ys) // 16)
+            sm = [sum(ys[max(0, j - k):j + k + 1]) / len(ys[max(0, j - k):j + k + 1]) for j in range(len(ys))]
+            ax = fig.add_axes(((0.42 + (i % C) * 2.17) / W, 1 - (y + (i // C) * PH + 1.14) / H, 1.8 / W, 0.88 / H))
+            if n in imitation: ax.axvspan(0, imitation[n], color="#f0f0f0", lw=0, zorder=0)
+            if min(ys) < 0 < max(ys): ax.axhline(0, color="#bdbdbd", lw=0.8, zorder=1)
+            ax.plot(xs, ys, color=COL[role], lw=0.8, alpha=0.35, zorder=2)
+            if len(xs) >= 6: ax.plot(xs, sm, color=COL[role], lw=2, zorder=3, solid_capstyle="round")
+            if len(xs) < 6: ax.plot(xs, ys, "o", color=COL[role], ms=4, zorder=4)
+            ax.set_xlim(0, xs[-1]); ax.locator_params(axis="y", nbins=4); ax.locator_params(axis="x", nbins=4)
+            ax.grid(True, axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(length=0, labelsize=7.5, colors=MUTED, pad=2)
+            for s in ax.spines.values(): s.set_visible(False)
+            ax.set_title(names[n]["name"], fontsize=9.5, fontweight="bold", color=INK, loc="left", pad=4)
+        y += PH * nrow[role]
+    save(fig, "learning_curves.png")
+
+
 def save(fig, name):
     fig.savefig(OUT / name, facecolor="white"); plt.close(fig); print("wrote", OUT / name)
 
 
-CHARTS = {"timeline": timeline}
+CHARTS = {"timeline": timeline, "curves": curves}
 if __name__ == "__main__":
     for n in sys.argv[1:] or CHARTS:
         CHARTS[n]()
