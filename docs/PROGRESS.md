@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-29 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; next: start the Windows build on a real PC, play tests, optional `tools/ml/evaluate.sh`)
+**Last heartbeat:** 2026-12-30 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; test games repeated on the current version, all training runs documented with charts, see `docs/ML_HISTORY.md`; next: start the Windows build on a real PC, play tests)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
@@ -12,7 +12,8 @@
 | 5 | Neural nets on by default (own runner `PolicyNet`, also in the browser) | done |
 | 6 | `ML_RESULTS.md`, REPORT section 9 + PDF corrected | done |
 
-**Final evaluation** (`ml/results/eval_final`): scripted 39 % ±2, neural partner 43 % ±2, neural vampires 37 % ±4, both 44 % ±4 player deaths.
+**Repeated 29/30 December on the current version** (`docs/ml/data/eval_after_fixes.md`, ten seeds): scripted 41 % ±1, neural partner 43 % ±2, neural vampires 38 % ±2, both 41 % ±2.
+**Final evaluation of 25 December** (`ml/results/eval_final`): scripted 39 % ±2, neural partner 43 % ±2, neural vampires 37 % ±4, both 44 % ±4 player deaths.
 **Next:** play tests by the three of us (`docs/ML_TODO.md`).
 
 # (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<

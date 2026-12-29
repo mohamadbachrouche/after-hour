@@ -315,7 +315,6 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Partner, elites and traits look like **placeholders** | See section 4.3. |
 | Traits have no text labels | Only tint and effects. |
 | Windows build **not yet started on a PC** | Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64. |
-| Death rates in section 9 are **from before the code review** | The fixes of 2026-12-28 changed how overlapping vampires separate and capped the partner's speed. `tools/ml/evaluate.sh` was not run again. |
 | Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 
@@ -399,31 +398,40 @@ Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (ext
 ## 9. Neural nets as enemies and teammates (December 2026)
 
 **Every vampire and the AI partner in the game are played by neural networks** that we trained ourselves on a MacBook Air M3 (the boss is
-scripted). Full story with method and mistakes: **`docs/ML_RESULTS.md`**; commands: `ml/README.md`. In Settings either role can be
+scripted). Full story with method and mistakes: **`docs/ML_RESULTS.md`**; every training run: `docs/ML_HISTORY.md`; commands: `ml/README.md`. In Settings either role can be
 switched back to the scripted version.
+
+![What the two networks see and decide](ml/network_io.svg)
 
 **Method.** Two small networks (two hidden layers of 256 neurons) first learn by **imitation** from our hand-written AI (DAgger: the
 network plays, the teacher says what it would have done), then **reinforcement learning** (Unity ML-Agents: MA-POCA for the
 vampire team, PPO for the partner) tries to improve them. A network only goes into the game if it plays better in test games.
 The game runs the networks with our own C# code, so it needs no ML package and works in the browser.
 
-**Result.** The neural vampires are as dangerous as the scripted ones (the player dies in 37 % ±4 of the test games, all scripted: 39 % ±2). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 45 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px).
+![Imitation, reinforcement learning, test games](ml/training_pipeline.svg)
+
+**Result.** The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px).
 
 ![How often the player dies](ml/evaluation.png)
 
 | Setup | Games | Player dies | z | Waves 1-7 | 8-15 | 16-23 | 24-30 | Partner kills / game |
 |---|---|---|---|---|---|---|---|---|
-| All scripted | 832 | 39 % ±2 | – | 0 % | 11 % | 72 % | 88 % | 31.2 |
-| Neural partner | 696 | 43 % ±2 | +1.5 | 0 % | 19 % | 74 % | 88 % | 25.5 |
-| Neural vampires | 168 | 37 % ±4 | -0.5 | 0 % | 7 % | 72 % | 74 % | 32.5 |
-| **Both neural (the game)** | 160 | **44 % ±4** | +1.1 | 0 % | 15 % | 74 % | 94 % | 25.2 |
+| All scripted | 4,136 | 41 % ±1 | – | 0 % | 13 % | 73 % | 86 % | 31.5 |
+| Neural partner | 720 | 43 % ±2 | +1.0 | 0 % | 20 % | 74 % | 88 % | 25.3 |
+| Neural vampires | 912 | 38 % ±2 | -1.5 | 0 % | 12 % | 67 % | 77 % | 33.0 |
+| **Both neural (the game)** | 904 | **41 % ±2** | +0.4 | 0 % | 17 % | 71 % | 88 % | 25.6 |
 
 | With random orders | Games | Player dies | z | Hold: distance to the spot | Focus: damage on the target |
 |---|---|---|---|---|---|
-| Scripted partner | 832 | 45 % ±2 | – | 10 px | 65 % |
-| Neural partner | 688 | 44 % ±2 | -0.3 | 12 px | 54 % |
+| Scripted partner | 840 | 44 % ±2 | – | 10 px | 65 % |
+| Neural partner | 704 | 44 % ±2 | 0.0 | 12 px | 55 % |
 
-A bot plays the hero; start waves 1-30, four fresh random seeds; ± one standard error; |z| > 2 is a real difference to the scripted game.
+Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| > 2 is a real difference to the scripted game.
+
+![Player deaths by start wave](ml/by_wave.png)
+
+Neural and scripted games get dangerous at the same waves. The test before the code review fixes
+(25 December, four of the ten seeds) gave nearly the same numbers, but 93 % of those games ran exactly the same again; the independent check is the six new seeds.
 Reinforcement learning on top of the imitation made no measurable difference, so the networks are as good as their teacher, not better.
 
 **What went wrong first.** An earlier version of this report claimed vampires that kill the player in 88 % of the games "through teamwork" and a
@@ -440,6 +448,14 @@ partner level with the script. Checking those results showed that
 
 All three are fixed and covered by tests. The lesson we would pass on: an agent optimises what you measure, not what you mean, and a
 surprisingly good result is a reason to look for a bug.
+
+**All 22 training runs.** 13 before the review of 24 December that found these mistakes, 9 after it. Only the two green ones are in the game.
+
+![All 22 training runs and what came after each](ml/timeline.png)
+
+![Reward during training](ml/learning_curves.png)
+
+A rising reward did not mean a better network: the reward of partner v11 rose during its training (from about 5.3 to 7.1), and it still played worse than v10. That is why only test games decide.
 
 **Attack slots** (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.

@@ -1,0 +1,23 @@
+run,folder,has_curve,first_step,last_step,start_time,end_time,wall_minutes,init_from,source_file
+partner_v1,partner_main,yes,10000,5000000,2026-12-19 19:17:05,2026-12-19 19:59:30,42.4,,partner_main/AfterHourPartner/events.out.tfevents.1797704225
+partner_v2,partner_v2,yes,10000,5000000,2026-12-19 22:44:25,2026-12-19 23:26:26,42.0,,partner_v2/AfterHourPartner/events.out.tfevents.1797716665
+partner_v3,partner_v3,yes,10000,25000000,2026-12-20 00:02:25,2026-12-20 04:47:21,272.8,,partner_v3/AfterHourPartner/events.out.tfevents.1797721345;partner_v3/AfterHourPartner/events.out.tfevents.1797732829
+partner_v4,partner_v4,yes,10000,10000000,2026-12-20 09:52:14,2026-12-20 11:34:54,102.7,partner_v3,partner_v4/AfterHourPartner/events.out.tfevents.1797756734
+partner_v5,partner_v5,yes,10000,10000000,2026-12-20 14:01:07,2026-12-20 15:58:20,117.2,partner_v4,partner_v5/AfterHourPartner/events.out.tfevents.1797771667
+partner_v6,partner_v6,yes,10000,20000000,2026-12-20 18:08:27,2026-12-20 22:24:50,256.4,,partner_v6/AfterHourPartner/events.out.tfevents.1797786507
+partner_v7,partner_v7,yes,10000,8000000,2026-12-20 22:54:24,2026-12-21 00:05:15,70.9,partner_v6,partner_v7/AfterHourPartner/events.out.tfevents.1797803664
+partner_v8,partner_v8,yes,10000,8000000,2026-12-21 01:23:59,2026-12-21 02:45:15,81.3,partner_v6,partner_v8/AfterHourPartner/events.out.tfevents.1797812639
+partner_v9,partner_v9,yes,10000,8000000,2026-12-21 03:14:32,2026-12-21 04:34:51,80.3,partner_v8,partner_v9/AfterHourPartner/events.out.tfevents.1797819272
+partner_v10,partner_v10,yes,10000,8000000,2026-12-21 05:07:07,2026-12-21 06:28:32,81.4,partner_v8,partner_v10/AfterHourPartner/events.out.tfevents.1797826027
+partner_v11,partner_v11,yes,10000,8000000,2026-12-21 06:56:40,2026-12-21 08:17:23,80.7,partner_v10,partner_v11/AfterHourPartner/events.out.tfevents.1797832600
+partner_v12,partner_v12,yes,50000,4550000,2026-12-24 22:37:12,2026-12-25 00:50:48,133.6,,partner_v12/AfterHourPartner/events.out.tfevents.1798148232
+vampire_v1,vampire_main,yes,10000,8000000,2026-12-19 20:04:10,2026-12-19 22:17:46,133.6,,vampire_main/AfterHourVampire/events.out.tfevents.1797707050
+vampire_v2,vampire_v2,yes,10000,3000000,2026-12-20 16:31:45,2026-12-20 17:18:49,47.1,,vampire_v2/AfterHourVampire/events.out.tfevents.1797780705
+vampire_v3,vampire_v3,yes,50000,4000000,2026-12-24 22:35:22,2026-12-25 00:25:45,110.4,,vampire_v3/AfterHourVampire/events.out.tfevents.1798148122
+vampire_v4,vampire_v4,yes,50000,200000,2026-12-25 00:37:04,2026-12-25 00:50:55,13.8,,vampire_v4/AfterHourVampire/events.out.tfevents.1798155424
+partner_c0,partner_c0,no,,,,,,,
+vampire_c0,vampire_c0,no,,,,,,,
+partner_c1,partner_c1,no,,,,,,,
+vampire_c1,vampire_c1,no,,,,,,,
+partner_r1,partner_r1,yes,50000,3000000,2026-12-25 01:06:29,2026-12-25 02:26:27,80.0,partner_c1,partner_r1/AfterHourPartner/events.out.tfevents.1798157189
+vampire_r1,vampire_r1,yes,50000,1350000,2026-12-25 01:06:28,2026-12-25 02:35:31,89.0,vampire_c1,vampire_r1/AfterHourVampire/events.out.tfevents.1798157188
