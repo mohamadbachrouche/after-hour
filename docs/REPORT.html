@@ -826,10 +826,6 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64.</td>
 </tr>
 <tr>
-<td>Death rates in section 9 are <strong>from before the code review</strong></td>
-<td>The fixes of 2026-12-28 changed how overlapping vampires separate and capped the partner's speed. <code>tools/ml/evaluate.sh</code> was not run again.</td>
-</tr>
-<tr>
 <td>Neural nets <strong>not yet tested with people</strong></td>
 <td>All results in section 9 come from a bot player.</td>
 </tr>
@@ -960,13 +956,15 @@ git checkout 3d-brawl-stars
 <p>Details in <code>CREDITS.md</code>. All art, music and sound effects are <strong>Philipp's</strong> (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in <code>tools/original/</code>, not by the game. No third-party models, fonts or audio libraries are in <code>main</code>.</p>
 <h2>9. Neural nets as enemies and teammates (December 2026)</h2>
 <p><strong>Every vampire and the AI partner in the game are played by neural networks</strong> that we trained ourselves on a MacBook Air M3 (the boss is
-scripted). Full story with method and mistakes: <strong><code>docs/ML_RESULTS.md</code></strong>; commands: <code>ml/README.md</code>. In Settings either role can be
+scripted). Full story with method and mistakes: <strong><code>docs/ML_RESULTS.md</code></strong>; every training run: <code>docs/ML_HISTORY.md</code>; commands: <code>ml/README.md</code>. In Settings either role can be
 switched back to the scripted version.</p>
+<p><img alt="What the two networks see and decide" src="ml/network_io.svg" /></p>
 <p><strong>Method.</strong> Two small networks (two hidden layers of 256 neurons) first learn by <strong>imitation</strong> from our hand-written AI (DAgger: the
 network plays, the teacher says what it would have done), then <strong>reinforcement learning</strong> (Unity ML-Agents: MA-POCA for the
 vampire team, PPO for the partner) tries to improve them. A network only goes into the game if it plays better in test games.
 The game runs the networks with our own C# code, so it needs no ML package and works in the browser.</p>
-<p><strong>Result.</strong> The neural vampires are as dangerous as the scripted ones (the player dies in 37 % ±4 of the test games, all scripted: 39 % ±2). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 45 % when it gets orders), with about a fifth fewer kills, and it <strong>obeys orders</strong>: told to hold, it stays within 12 px of the spot (script: 10 px).</p>
+<p><img alt="Imitation, reinforcement learning, test games" src="ml/training_pipeline.svg" /></p>
+<p><strong>Result.</strong> The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it <strong>obeys orders</strong>: told to hold, it stays within 12 px of the spot (script: 10 px).</p>
 <p><img alt="How often the player dies" src="ml/evaluation.png" /></p>
 <table>
 <thead>
@@ -985,47 +983,47 @@ The game runs the networks with our own C# code, so it needs no ML package and w
 <tbody>
 <tr>
 <td>All scripted</td>
-<td>832</td>
-<td>39 % ±2</td>
+<td>4,136</td>
+<td>41 % ±1</td>
 <td>–</td>
 <td>0 %</td>
-<td>11 %</td>
-<td>72 %</td>
-<td>88 %</td>
-<td>31.2</td>
+<td>13 %</td>
+<td>73 %</td>
+<td>86 %</td>
+<td>31.5</td>
 </tr>
 <tr>
 <td>Neural partner</td>
-<td>696</td>
+<td>720</td>
 <td>43 % ±2</td>
-<td>+1.5</td>
+<td>+1.0</td>
 <td>0 %</td>
-<td>19 %</td>
+<td>20 %</td>
 <td>74 %</td>
 <td>88 %</td>
-<td>25.5</td>
+<td>25.3</td>
 </tr>
 <tr>
 <td>Neural vampires</td>
-<td>168</td>
-<td>37 % ±4</td>
-<td>-0.5</td>
+<td>912</td>
+<td>38 % ±2</td>
+<td>-1.5</td>
 <td>0 %</td>
-<td>7 %</td>
-<td>72 %</td>
-<td>74 %</td>
-<td>32.5</td>
+<td>12 %</td>
+<td>67 %</td>
+<td>77 %</td>
+<td>33.0</td>
 </tr>
 <tr>
 <td><strong>Both neural (the game)</strong></td>
-<td>160</td>
-<td><strong>44 % ±4</strong></td>
-<td>+1.1</td>
+<td>904</td>
+<td><strong>41 % ±2</strong></td>
+<td>+0.4</td>
 <td>0 %</td>
-<td>15 %</td>
-<td>74 %</td>
-<td>94 %</td>
-<td>25.2</td>
+<td>17 %</td>
+<td>71 %</td>
+<td>88 %</td>
+<td>25.6</td>
 </tr>
 </tbody>
 </table>
@@ -1043,23 +1041,25 @@ The game runs the networks with our own C# code, so it needs no ML package and w
 <tbody>
 <tr>
 <td>Scripted partner</td>
-<td>832</td>
-<td>45 % ±2</td>
+<td>840</td>
+<td>44 % ±2</td>
 <td>–</td>
 <td>10 px</td>
 <td>65 %</td>
 </tr>
 <tr>
 <td>Neural partner</td>
-<td>688</td>
+<td>704</td>
 <td>44 % ±2</td>
-<td>-0.3</td>
+<td>0.0</td>
 <td>12 px</td>
-<td>54 %</td>
+<td>55 %</td>
 </tr>
 </tbody>
 </table>
-<p>A bot plays the hero; start waves 1-30, four fresh random seeds; ± one standard error; |z| &gt; 2 is a real difference to the scripted game.
+<p>Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| &gt; 2 is a real difference to the scripted game.</p>
+<p><img alt="Player deaths by start wave" src="ml/by_wave.png" /></p>
+<p>Neural and scripted games get dangerous at the same waves. The test before the code review fixes (25 December) gave nearly the same numbers.
 Reinforcement learning on top of the imitation made no measurable difference, so the networks are as good as their teacher, not better.</p>
 <p><strong>What went wrong first.</strong> An earlier version of this report claimed vampires that kill the player in 88 % of the games "through teamwork" and a
 partner level with the script. Checking those results showed that</p>
@@ -1074,6 +1074,10 @@ partner level with the script. Checking those results showed that</p>
 <p><img alt="The December networks, measured fairly" src="ml/correction.png" /></p>
 <p>All three are fixed and covered by tests. The lesson we would pass on: an agent optimises what you measure, not what you mean, and a
 surprisingly good result is a reason to look for a bug.</p>
+<p><strong>All 22 training runs.</strong> 13 before the review of 24 December that found these mistakes, 9 after it. Only the two green ones are in the game.</p>
+<p><img alt="All 22 training runs and what came after each" src="ml/timeline.png" /></p>
+<p><img alt="Reward during training" src="ml/learning_curves.png" /></p>
+<p>A rising reward did not mean a better network: partner v11 earned more reward than v10 and played worse. That is why only test games decide.</p>
 <p><strong>Attack slots</strong> (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.</p>
 <h2>Appendix: reproducing this report</h2>
