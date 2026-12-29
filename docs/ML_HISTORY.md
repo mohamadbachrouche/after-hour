@@ -57,7 +57,8 @@ both 41 % ±2, all scripted 41 % ±1. No measurable difference to the script in 
 
 18 of the 22 runs. The four copying runs (c0, c1) learn from samples and have no reward, see below.
 
-- **A rising reward does not mean a better partner.** v11 continued v10 with the same reward rules: the average reward went up from 5.3 to 7.1, and in the test
+- **A rising reward does not mean a better partner.** v11 continued v10 with the same reward rules: its average reward rose from 5.3 to 7.1 during the run, and in the test
+ 
   the player died more often (55 % instead of 37 %). This is why only test games decide.
 - **v5** is the only partner whose reward clearly fell during most of the run (extra imitation reward). The dip of **v3** at 15 M steps is where it was stopped and continued.
 - **Vampires v1 and v2** are flat almost from the start. Probably they found the missing bottle cooldown early and had little more to gain.

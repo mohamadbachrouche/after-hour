@@ -430,7 +430,8 @@ Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot pl
 
 ![Player deaths by start wave](ml/by_wave.png)
 
-Neural and scripted games get dangerous at the same waves. The test before the code review fixes (25 December) gave nearly the same numbers.
+Neural and scripted games get dangerous at the same waves. The test before the code review fixes
+(25 December, four of the ten seeds) gave nearly the same numbers, but 93 % of those games ran exactly the same again; the independent check is the six new seeds.
 Reinforcement learning on top of the imitation made no measurable difference, so the networks are as good as their teacher, not better.
 
 **What went wrong first.** An earlier version of this report claimed vampires that kill the player in 88 % of the games "through teamwork" and a
@@ -454,7 +455,7 @@ surprisingly good result is a reason to look for a bug.
 
 ![Reward during training](ml/learning_curves.png)
 
-A rising reward did not mean a better network: partner v11 earned more reward than v10 and played worse. That is why only test games decide.
+A rising reward did not mean a better network: the reward of partner v11 rose during its training (from about 5.3 to 7.1), and it still played worse than v10. That is why only test games decide.
 
 **Attack slots** (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.
