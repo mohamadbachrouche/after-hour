@@ -16,6 +16,7 @@ namespace AfterHour.Editor
     {
         public const string SettingsDir = "Assets/_Project/Settings";
         public const string UrpAssetPath = SettingsDir + "/AfterHour_URP.asset";
+        public const string AppIconPath = "Assets/_Project/Art/Logo/app_icon.png";   // made by tools/logo/make_icon.py
         public const string RendererPath = SettingsDir + "/AfterHour_Renderer.asset";
 
         [MenuItem("Tools/AfterHour/Setup Project Settings")]
@@ -60,6 +61,10 @@ namespace AfterHour.Editor
             PlayerSettings.productName = "After Hour";
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "de.htw.afterhour");
             PlayerSettings.bundleVersion = "1.0.0";
+            // Unknown = the default icon, used by every platform without its own
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
+            if (icon != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+            else Debug.LogError("[AfterHour] App icon missing: " + AppIconPath);
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;

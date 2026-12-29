@@ -12,6 +12,8 @@ namespace AfterHour.Editor
     /// </summary>
     public static class BuildTools
     {
+        const string FaviconPath = "tools/logo/favicon.ico";   // browser tab icon, made by tools/logo/make_icon.py
+
         [MenuItem("Tools/AfterHour/Build macOS App")]
         public static void BuildMac() => BuildStandalone("Builds/Mac/AfterHour.app", BuildTarget.StandaloneOSX, UnityEditor.Build.OSArchitecture.ARM64);
 
@@ -67,7 +69,9 @@ namespace AfterHour.Editor
             PlayerSettings.WebGL.memoryGrowthMode = WebGLMemoryGrowthMode.Geometric;
             PlayerSettings.WebGL.nameFilesAsHashes = false;
             PlayerSettings.defaultWebScreenWidth = 960; PlayerSettings.defaultWebScreenHeight = 540;   // 16:9 like the original's 640x360 canvas
-            Run("Builds/WebGL", BuildTarget.WebGL);
+            if (!Run("Builds/WebGL", BuildTarget.WebGL)) return;
+            // Unity's default web template always ships the Unity favicon: replace it with ours
+            System.IO.File.Copy(FaviconPath, "Builds/WebGL/TemplateData/favicon.ico", true);
         }
 
         static void BuildStandalone(string path, BuildTarget target, UnityEditor.Build.OSArchitecture? arch)
@@ -97,7 +101,7 @@ namespace AfterHour.Editor
             return true;
         }
 
-        static void Run(string path, BuildTarget target)
+        static bool Run(string path, BuildTarget target)
         {
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             var opts = new BuildPlayerOptions
@@ -110,7 +114,9 @@ namespace AfterHour.Editor
             };
             var report = BuildPipeline.BuildPlayer(opts);
             Debug.Log($"[AfterHour] Build {report.summary.result}: {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalErrors} errors, {report.summary.totalTime}");
-            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+            if (report.summary.result == BuildResult.Succeeded) return true;
+            EditorApplication.Exit(1);
+            return false;
         }
     }
 }
