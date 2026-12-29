@@ -2,7 +2,8 @@
 
 Continues `docs/ML_TRAINING_RUN.md` (runs v1-v11). What the runs mean: `docs/ML_HISTORY.md`. Curves: `docs/ml/learning_curves.png`,
 raw data in `docs/ml/data/` (`learning_curves.csv`, `runs.csv`). Collected on 29 December 2026 from `ml/results/` on Hamoudi's Mac.
-Times are local (CET). Every number is read from the named source file; where nothing survives it says **no log**. "Documented" means it
+Times are local (CET). Every number is read from the named source file; where nothing survives it says **no log**. The output of the four copying runs and of the
+tests was not saved as files; it was recovered from the console record of that night: `docs/ml/data/late_runs_recovered.md` (**recovered**). "Documented" means it
 comes from the repository, not from a log of the run.
 
 ## The night in short
@@ -23,22 +24,18 @@ comes from the repository, not from a log of the run.
 
 | Run | Trainer log (.out) | Player logs | Event file | configuration.yaml | Checkpoints (.pt) | clone.py output | Test logs |
 |---|---|---|---|---|---|---|---|
-| `vampire_v3` | yes | 3 | yes | yes | 10 | - | no log |
-| `vampire_v4` | yes | 3 | yes | no | 0 | - | no log |
-| `partner_v12` | yes | 2 | yes | no | 10 | - | no log |
-| `partner_c0` | no | 0 | no | no | 1 | no log | no log |
-| `vampire_c0` | no | 0 | no | no | 1 | no log | no log |
-| `partner_c1` | no | 0 | no | no | 1 | no log | `eval_final` |
-| `vampire_c1` | no | 0 | no | no | 1 | no log | `eval_final` |
-| `partner_r1` | yes | 2 | yes | yes | 11 | - | no log |
-| `vampire_r1` | yes | 3 | yes | no | 6 | - | no log |
+| `vampire_v3` | yes | 3 | yes | yes | 10 | - | recovered |
+| `vampire_v4` | yes | 3 | yes | no | 0 | - | not tested |
+| `partner_v12` | yes | 2 | yes | no | 10 | - | recovered |
+| `partner_c0` | no | 0 | no | no | 1 | recovered | recovered |
+| `vampire_c0` | no | 0 | no | no | 1 | recovered | recovered |
+| `partner_c1` | no | 0 | no | no | 1 | recovered | `eval_final` |
+| `vampire_c1` | no | 0 | no | no | 1 | recovered | `eval_final` |
+| `partner_r1` | yes | 2 | yes | yes | 11 | - | recovered |
+| `vampire_r1` | yes | 3 | yes | no | 6 | - | recovered |
 
-- `clone.py` prints to the console only. Searched for its output: `After_Hour/ml`, `After_Hour/logs`, `After_Hour_bench`, `~/.afterhour-ml`, `/tmp`. Nothing found,
-  so there is no `imitation_curves.csv`.
-- The teacher recordings of the clone runs (`.bin` files of `record_teacher.sh`) were not found in these places either.
-- `ml/results/eval_final.out` is **not** the output of `eval_final`: it is from 20 December and belongs to `eval_20261220_1720` (vampires v2).
-- The only test folder from after 24 December is `eval_final`. The test numbers of v3, v12, c0, r1 and the first c1 test in `docs/ML_HISTORY.md` cannot be
-  checked against a log.
+"Recovered": no log file, but the console output was found, see below and `docs/ml/data/late_runs_recovered.md`.
+The teacher recordings themselves (`.bin`) are gone. `ml/results/eval_final.out` is **not** the output of `eval_final`: it belongs to `eval_20261220_1720`.
 
 ## vampire_v3
 
@@ -68,7 +65,7 @@ Reward (event file, single 50,000-step summaries, not smoothed):
 - End: finished, final model exported. No crash and resume in the log. `vampire_v3.out` last written 25 Dec 00:25:46.
 - After the training ended, the shell script itself reported `tools/ml/train.sh: line 52: syntax error near unexpected token `('`. The model was already exported.
 - Exceptions in the game logs (`vampire_v3/run_logs/Player-*.log`): none.
-- Test of this run or of a checkpoint: **no log**.
+- Test (recovered; seeds 1 and 2, 200 s, every vampire neural): player dies in 3 % ±2 (72 games), script 46 % ±3 (376 games). A quick check with only 16 games gave 6 %. With 12 neural vampires among scripted ones, as in training: 45 % (40 games).
 
 ## vampire_v4
 
@@ -91,7 +88,7 @@ Reward (event file, single 50,000-step summaries, not smoothed):
 - Checkpoints written (`vampire_v4.out`): none.
 - End: stopped from outside before the step limit (`Terminated: 15`); the `EOFError` / `BrokenPipeError` lines of the game copies follow from that. No crash and resume in the log. `vampire_v4.out` last written 25 Dec 00:51:07.
 - Exceptions in the game logs (`vampire_v4/run_logs/Player-*.log`): none.
-- Test of this run or of a checkpoint: **no log**.
+- Test: none, it was stopped before the first checkpoint.
 
 ## partner_v12
 
@@ -120,37 +117,38 @@ Reward (event file, single 50,000-step summaries, not smoothed):
 - Checkpoints written (`partner_v12.out`): 499,987, 999,991, 1,499,995, 1,999,990, 2,499,990, 2,999,934, 3,499,989, 3,999,875, 4,499,873.
 - End: stopped from outside before the step limit (`Terminated: 15`); the `EOFError` / `BrokenPipeError` lines of the game copies follow from that. No crash and resume in the log. `partner_v12.out` last written 25 Dec 00:51:07.
 - Exceptions in the game logs (`partner_v12/run_logs/Player-*.log`): none.
-- Test of this run or of a checkpoint: **no log**.
+- Test at 4 M steps (recovered; seed 1, 200 s): player dies in 57 % ±4 (144 games), script 49 % ±4. With orders 54 % ±4, script 38 % ±4. 6 kills per game (script 31), 173 px from the player, 22 px from the spot it should hold.
 
 ## partner_c0
 
-- Command, start time, duration, number of samples, train/validation loss, move and aim error, button accuracy: **no log**.
-- Files written: `checkpoint.pt` 25 Dec 00:50:57, `AfterHourPartner.onnx` 25 Dec 00:50:57 (time stamps of `partner_c0/AfterHourPartner/checkpoint.pt` and `partner_c0/AfterHourPartner.onnx`). This is the end of the run.
-- Documented only (`ml/README.md`, general recipe, not a log of this run): `clone.py partner partner_c0 ... --minutes 3`.
-- Test: **no log**.
+- Command (recovered): `clone.py partner partner_c0 <teach>/p0 --obs 130 --minutes 3`, run together with `vampire_c0`, 25 Dec 00:47:51 to 00:50:57.
+- Samples: 80 s of the scripted partner with random orders, three seeds. The number of samples is **missing** (output cut off).
+- Error on unseen samples: 0.433 after 48 s, 0.393 after 98 s, 0.385 after 148 s, 0.384 after 179 s.
+- On samples it never saw: walking direction off by 11.9 degrees (median), speed 0.75 instead of 1.00, trigger right in 98.5 %, aim off by 3.3 degrees while shooting.
+- Test (seed 1, 200 s): player dies in 40 % ±4 (168 games), script 44 % ±4 (200 games). With orders 43 % ±4, script 39 % ±4.
 
 ## vampire_c0
 
-- Command, start time, duration, number of samples, train/validation loss, move and aim error, button accuracy: **no log**.
-- Files written: `checkpoint.pt` 25 Dec 00:50:26, `AfterHourVampire.onnx` 25 Dec 00:50:27 (time stamps of `vampire_c0/AfterHourVampire/checkpoint.pt` and `vampire_c0/AfterHourVampire.onnx`). This is the end of the run.
-- Documented only (`ml/README.md`, general recipe, not a log of this run): `clone.py vampire vampire_c0 ... --minutes 3`.
-- Test: **no log**.
+- Command (recovered): `clone.py vampire vampire_c0 <teach>/v0 --obs 53 --minutes 2.5`, same time as `partner_c0`.
+- 120,444 samples. Error on unseen samples: 0.057 after 41 s, 0.049 after 84 s, 0.047 after 128 s.
+- On samples it never saw: walking direction off by 1.0 degree (median), speed 0.97 instead of 1.00, throw button right in 100.0 % (pressed 1.2 %).
+- Test (seed 1, 200 s): player dies in 38 % ±6 (56 games), script 44 % ±4. With both networks 23 % ±6 (48 games).
 
 ## partner_c1
 
-- Command, start time, duration, number of samples, train/validation loss, move and aim error, button accuracy: **no log**.
-- Files written: `checkpoint.pt` 25 Dec 01:01:40, `AfterHourPartner.onnx` 25 Dec 01:01:40 (time stamps of `partner_c1/AfterHourPartner/checkpoint.pt` and `partner_c1/AfterHourPartner.onnx`). This is the end of the run.
-- Documented only (`ml/README.md`, general recipe, not a log of this run): `clone.py partner partner_c1 ... --minutes 5 --init partner_c0`.
-
-Test: `eval_final`, 25 Dec 2026, 02:38-02:54, seeds 31 32 33 34, six runs at a time, table below.
+- Command (recovered): `clone.py partner partner_c1 <teach>/p0 <teach>/p1 <teach>/b1 --obs 130 --minutes 5 --init partner_c0`. Recording round 2 and training: 25 Dec 00:55:07 to 01:01:40.
+- 543,583 samples. The error over time is **missing** (the output was filtered), so there is no curve.
+- On samples it never saw: walking direction off by 9.7 degrees (median), speed 0.80 instead of 1.00, trigger right in 98.7 %, aim off by 3.9 degrees while shooting.
+- First test (seed 2, 240 s): player dies in 42 % ±3 (200 games), script 44 % ±3 (232 games). With orders 45 % ±4, script 45 % ±3.
+- Final test: `eval_final`, 25 Dec 02:38-02:54, `AH_SEEDS="31 32 33 34" AH_JOBS=6 tools/ml/evaluate.sh 230`, table below.
 
 ## vampire_c1
 
-- Command, start time, duration, number of samples, train/validation loss, move and aim error, button accuracy: **no log**.
-- Files written: `checkpoint.pt` 25 Dec 01:00:40, `AfterHourVampire.onnx` 25 Dec 01:00:40 (time stamps of `vampire_c1/AfterHourVampire/checkpoint.pt` and `vampire_c1/AfterHourVampire.onnx`). This is the end of the run.
-- Documented only (`ml/README.md`, general recipe, not a log of this run): `clone.py vampire vampire_c1 ... --minutes 5 --init vampire_c0`.
-
-Test: `eval_final`, 25 Dec 2026, 02:38-02:54, seeds 31 32 33 34, six runs at a time, table below.
+- Command (recovered): `clone.py vampire vampire_c1 <teach>/v0 <teach>/v1 <teach>/b1 --obs 53 --minutes 4 --init vampire_c0`, same time as `partner_c1`.
+- 1,029,499 samples. The error over time is **missing**, as for `partner_c1`.
+- On samples it never saw: walking direction off by 0.6 degrees (median), speed 0.98 instead of 1.00, throw button right in 100.0 % (pressed 1.1 %).
+- First test (seed 2, 240 s): player dies in 42 % ±6 (64 games), script 44 % ±3. With both networks 28 % ±5 (72 games).
+- Final test: `eval_final`, see `partner_c1`.
 
 ## partner_r1
 
@@ -179,7 +177,7 @@ Reward (event file, single 50,000-step summaries, not smoothed):
 - End: finished, final model exported. No crash and resume in the log. `partner_r1.out` last written 25 Dec 02:26:27.
 - Warnings: `Failed to load for module Optimizer:critic. Initializing`; `Failed to load for module Optimizer:value_optimizer. Initializing`.
 - Exceptions in the game logs (`partner_r1/run_logs/Player-*.log`): none.
-- Test of this run or of a checkpoint: **no log**.
+- Tests against `partner_c1` (recovered). At 0.75 M steps, seed 3: 39 % ±5, c1 45 % ±4. Seed 11, 144 games each: c1 49 % ±4, half-way (1.5 M) 47 % ±4, final 49 % ±4. With orders, 152 games each: 41 %, 50 %, 40 %.
 
 ## vampire_r1
 
@@ -209,7 +207,7 @@ Reward (event file, single 50,000-step summaries, not smoothed):
 - End: stopped from outside before the step limit (`Terminated: 15`); the `EOFError` / `BrokenPipeError` lines of the game copies follow from that. No crash and resume in the log. `vampire_r1.out` last written 25 Dec 02:38:23.
 - Warnings: `Failed to load for module Optimizer:adam. Initializing`; `Failed to load for module Optimizer:critic. Initializing`.
 - Exceptions in the game logs (`vampire_r1/run_logs/Player-*.log`): none.
-- Test of this run or of a checkpoint: **no log**.
+- Tests against `vampire_c1` (recovered). At 0.25 M steps, seed 3, 32 games each: 53 % ±9, c1 69 % ±8. At 1.25 M steps, seed 12: 41 % ±5 (88 games), c1 35 % ±5 (80 games). With `partner_c1` as partner: 32 % ±5, c1 36 % ±5.
 
 ## Test `eval_final` (partner_c1, vampire_c1)
 
@@ -225,21 +223,15 @@ Source: `ml/results/eval_final/*.log`, table by `tools/ml/eval_summary.py`.
 | Orders: AI partner | 688 | 44 % ±2 | -0.3 | 0 % | 19 % | 73 % | 81 % | 98 | 24.1 | 80 px | 12 px | 54 % |
 
 - Seeds 31, 32, 33, 34 (file names). The six setups of a seed ran at the same time (`AH_JOBS=6`, from the file time stamps).
-- Seconds: the command was not logged. Each log spans 231-233 s from creation to the last write, so about 230 s per run (**inferred**).
+- 230 s per run (recovered command).
 - That the app contained `partner_c1` and `vampire_c1` is documented (`docs/ML_HISTORY.md`); the logs do not name the network.
 
 ## Compared with docs/ML_HISTORY.md
 
-Confirmed by the logs: the steps and end of `vampire_v3` (4 M, 110 min), `vampire_v4` (stopped at 0.2 M), `partner_v12` (stopped at 4.55 M, "4.6 M"),
-`partner_r1` (3 M, 80 min) and `vampire_r1` (stopped at 1.35 M); the checkpoints named in the tests (4 M of v12, 1.25 M of `vampire_r1`) exist; `eval_final` has
-3,376 counted games and the documented percentages.
+The logs and the recovered output confirm the steps, durations, sample counts and test results of all 9 runs. What they add:
 
-Contradictions and open points:
-
-1. **`vampire_v3`, player dies when every vampire is neural:** `docs/ML_HISTORY.md` says 3 % ±2, `docs/ML_RESULTS.md` and the comment in
-   `bd4ed02:ml/config/vampire_v4.yaml` say 6 %. No test log survives, so it cannot be decided here.
-2. **`vampire_c0`, duration:** `docs/ML_HISTORY.md` says 2.5 min, the recipe in `ml/README.md` uses `--minutes 3`. No log.
-3. **`vampire_c1`, duration:** `docs/ML_HISTORY.md` says 4 min, the recipe in `ml/README.md` uses `--minutes 5`. No log.
-4. **Not checkable (no log):** all test results of v3, v12, c0 and r1, the first c1 test (42 %), the sample counts (0.54 M, 1.03 M) and the
-   accuracy figures in `docs/ML_RESULTS.md` (direction within 1 degree, aim within 4 degrees).
-5. **Not mentioned in `docs/ML_HISTORY.md`:** `partner_r1` trained with random F/G/H orders and with neural vampires in half of the arenas (its command line).
+1. `vampire_v3`: 3 % (72 games) is the proper test, the 6 % in an older note came from 16 games.
+2. `partner_r1` trained with random F/G/H orders and with neural vampires in half of the arenas.
+3. In the two early tests with **both** networks the player died less often than with the scripts (23 % ±6 and 28 % ±5 against 44 %), in 48 and 72 games.
+   The larger `eval_final` did not show this (44 % ±4 against 39 % ±2).
+4. Still missing: the number of samples of `partner_c0` and the error over time of the two c1 runs.

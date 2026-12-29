@@ -37,7 +37,7 @@ New test (`tools/ml/evaluate.sh`): start waves 1-30, fresh seeds, only the teste
 
 | Run (`ml/results/`) | Approach | Size | Player dies (script) | Verdict |
 |---|---|---|---|---|
-| `vampire_v3` | ML-Agents imitation + team training, rules enforced, from wave 1, 12 neural vampires per game | 4 M steps, 1 h 50 | 3 % ±2 (46 % ±3); an older note says 6 %, the test log is gone | useless when every vampire is neural |
+| `vampire_v3` | ML-Agents imitation + team training, rules enforced, from wave 1, 12 neural vampires per game | 4 M steps, 1 h 50 | 3 % ±2 (46 % ±3) | useless when every vampire is neural |
 | `vampire_v4` | every vampire neural, own hits paid | stopped at 0.2 M | – | stopped when the factor-3 error was found |
 | `partner_v12` | ML-Agents imitation + trial and error, with follow / hold / focus orders | stopped at 4.6 M | at 4 M: 57 % ±4 (49 % ±4) | obeyed "hold" (22 px) but only 6 kills (script 31), 173 px from the player |
 | `partner_c0` | **own imitation with the correct scale** (`clone.py`) | 3 min | 40 % ±4 (44 % ±4) | **breakthrough** |
@@ -54,13 +54,27 @@ scripted 39 % ±2.
 
 ![Reward during training](ml/learning_curves.png)
 
-18 of the 22 runs. The four copying runs (c0, c1) have no reward; `clone.py` printed its progress to the console only.
+18 of the 22 runs. The four copying runs (c0, c1) learn from samples and have no reward, see below.
 
 - **A rising reward does not mean a better partner.** v11 continued v10 with the same reward rules: the average reward went up from 5.3 to 7.1, and in the test
   the player died more often (55 % instead of 37 %). This is why only test games decide.
 - **v5** is the only partner whose reward clearly fell during most of the run (extra imitation reward). The dip of **v3** at 15 M steps is where it was stopped and continued.
 - **Vampires v1 and v2** are flat almost from the start. Probably they found the missing bottle cooldown early and had little more to gain.
 - **r1** (both roles) starts high, because it continues a good copy, and stays there: trial and error added nothing.
+
+**The copying runs** (`clone.py`). Error of the first copies; for the two c1 runs only the end result survives:
+
+![Error of the first copies](ml/imitation.png)
+
+| Run | Samples | Walking direction, median error | Speed (script = 1) | Shoot / throw right | Aim, median error |
+|---|---|---|---|---|---|
+| `partner_c0` | not recorded | 11.9° | 0.75 | 98.5 % | 3.3° |
+| **`partner_c1`** | 543,583 | 9.7° | 0.80 | 98.7 % | 3.9° |
+| `vampire_c0` | 120,444 | 1.0° | 0.97 | 100.0 % | – |
+| **`vampire_c1`** | 1,029,499 | 0.6° | 0.98 | 100.0 % | – |
+
+Measured on samples the network never saw. The c1 samples are harder: they include the situations the networks got themselves into. The partner is clearly
+harder to copy than a vampire, above all where it should walk.
 
 ## 4. What the 22 runs say
 
@@ -76,5 +90,5 @@ scripted 39 % ±2.
 - Checkpoints, training logs and raw test logs: `ml/results/` on Mohamad's Mac only (git-ignored, ~500 MB). In git: the two networks of the
   game, the detailed logs and the exported data in `docs/ml/data/`: `learning_curves.csv`, `runs.csv` (start, end, duration), `run_results.csv` (this page as a table),
   `old_evaluations.md` (all test tables that survive).
-- No log survives of the test games of v3, v12, c0, r1 and of the first c1 test. Those numbers were written down at the time and cannot be checked again.
+- Console output of the copying runs and of the tests after the review, recovered later: `late_runs_recovered.md` in the same folder.
 - Charts: `uv run --with matplotlib python tools/ml/plot_history.py`.

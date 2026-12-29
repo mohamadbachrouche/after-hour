@@ -54,7 +54,8 @@ the bot also gives random follow / hold / focus orders: "distance to spot" is ho
 3. Now the network plays, makes its own mistakes and gets into situations the teacher never does; the teacher is asked what it would
    have done there. With these samples added, the network is trained again (4-5 minutes).
 
-After round 2 the vampires choose the teacher's direction within 1° (median), the partner aims within 4° while shooting.
+After round 2 the vampires choose the teacher's direction within 1° (median), the partner aims within 4° while shooting. Where to walk is
+harder for the partner: 10° off (median) and 20 % slower than the script.
 
 **2. Reinforcement learning.** From there Unity ML-Agents continued by trial and error, the vampires as a team (MA-POCA: shared reward for
 hurting the player), the partner with PPO (rewards for protecting the player and following orders). In test games on fresh seeds the
@@ -76,7 +77,7 @@ We trained eleven partner versions and two vampire teams (126 M steps) before we
 | "Partner v10 is level with the script (37 % vs 33 %)." | **The test was unfair.** Swapping one role also changed how the bot player was controlled, the test had always used the same random seed, and we had picked the best of eleven versions on that same test. Measured fairly: 57 % vs 42 %, clearly worse. It also ignored the player's orders, which it had never seen in training. |
 | "Copying the script only gets us so far, the rest needs better rewards." | **The copying was broken.** ML-Agents divides a network's movement output by 3 before the game sees it, but its built-in imitation does not account for that. Every copied agent moved at a third of the speed. With the correct scale, 3 minutes of imitation beat every earlier version. |
 | "The evaluation is stable." | **It drifted.** Game time restarts at 0 in every run, but the bot's timers did not, so it slowly stopped dodging properly. The same bug slowed down the scripted partner in real games after the first run. |
-| "Twelve neural vampires per game are enough for training." | **Train what you play.** Trained among scripted vampires, a team looked fine (45 %); when every vampire was neural it collapsed (3 to 6 %). |
+| "Twelve neural vampires per game are enough for training." | **Train what you play.** Trained among scripted vampires, a team looked fine (45 %); when every vampire was neural it collapsed (3 %). |
 
 What we take from it:
 

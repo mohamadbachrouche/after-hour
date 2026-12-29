@@ -4,6 +4,7 @@
   uv run --with matplotlib python tools/ml/plot_history.py [timeline|curves|...]      (no name: everything there is data for)
 
 docs/ml/learning_curves.png  reward during training of every run with a surviving log (learning_curves.csv, exported from TensorBoard)
+docs/ml/imitation.png  error of the two c0 copying runs (imitation_curves.csv, recovered console output)
 docs/ml/timeline.png  all 22 runs, what each one continued from, and how often the player died in its test"""
 import csv, pathlib, sys
 import matplotlib
@@ -121,11 +122,33 @@ def curves():
     save(fig, "learning_curves.png")
 
 
+def imitation():
+    """Error on the training samples and on samples the network never saw, for the two first copies."""
+    data = {}
+    for r in rows("imitation_curves.csv"):
+        data.setdefault(r["run"], []).append([float(r[k]) for k in ("seconds", "train", "val")])
+    W, H = 8.4, 2.9
+    fig = plt.figure(figsize=(W, H), dpi=200)
+    fig.text(0.018, 1 - 0.2 / H, "Copying the script takes about three minutes", fontsize=12, fontweight="bold", color=INK, va="center")
+    fig.text(0.018, 1 - 0.44 / H, "Error of the copy over training time (lower is better, own scale per panel)", fontsize=9, color=MUTED, va="center")
+    for i, (run, title) in enumerate((("partner_c0", "Partner c0"), ("vampire_c0", "Vampires c0"))):
+        d, c = data[run], COL[run.split("_")[0]]
+        ax = fig.add_axes(((0.5 + i * 4.1) / W, 0.42 / H, 2.2 / W, 1.5 / H))
+        t = [x[0] for x in d]
+        ax.plot(t, [x[2] for x in d], "-o", color=c, lw=2, ms=6, mec="white", mew=1.2, clip_on=False); ax.plot(t, [x[1] for x in d], "-o", color=c, alpha=0.4, lw=2, ms=6, mec="white", mew=1.2, clip_on=False)
+        ax.text(t[-1] + 5, d[-1][2], f"unseen samples {d[-1][2]:.2g}", fontsize=8.5, color=INK, va="center"); ax.text(t[-1] + 5, d[-1][1], f"training samples {d[-1][1]:.2g}", fontsize=8.5, color=INK, va="center")
+        ax.set_ylim(0, 1.15 * max(max(x[1:]) for x in d)); ax.set_xlim(0, t[-1]); ax.locator_params(axis="both", nbins=4)
+        ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f} s"); ax.grid(True, axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+        ax.tick_params(length=0, labelsize=8, colors=MUTED); ax.set_title(title, fontsize=10, fontweight="bold", color=INK, loc="left")
+        for s in ax.spines.values(): s.set_visible(False)
+    save(fig, "imitation.png")
+
+
 def save(fig, name):
     fig.savefig(OUT / name, facecolor="white"); plt.close(fig); print("wrote", OUT / name)
 
 
-CHARTS = {"timeline": timeline, "curves": curves}
+CHARTS = {"timeline": timeline, "curves": curves, "imitation": imitation}
 if __name__ == "__main__":
     for n in sys.argv[1:] or CHARTS:
         CHARTS[n]()
