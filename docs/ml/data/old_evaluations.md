@@ -318,7 +318,7 @@ As printed then:
 
 ## eval_final
 
-- 25 Dec 2026 02:38 to 25 Dec 2026 02:53, networks `partner_c1` and `vampire_c1`, start waves 1-30, seeds 31 32 33 34, `AH_JOBS=6` (time stamps), about 230 s per run (inferred: each log spans 231-233 s; the command was not logged).
+- 25 Dec 2026 02:38 to 25 Dec 2026 02:53, networks `partner_c1` and `vampire_c1`, start waves 1-30, seeds 31 32 33 34, `AH_JOBS=6` (time stamps), 230 s per run (command: `late_runs_recovered.md`).
 
 Equal count:
 
