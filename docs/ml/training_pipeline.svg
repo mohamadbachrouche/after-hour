@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" width="980" height="640" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="How a network is trained: imitation, reinforcement learning, test games">
+<title>How a network is trained: imitation, reinforcement learning, test games</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect width="980" height="640" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" fill="#191919" font-weight="bold" text-anchor="start">1  Imitation</text>
+<text x="20" y="49" font-size="12.5" fill="#666666" font-weight="normal" text-anchor="start">Minutes. The hand-written script is the teacher (tools/ml/clone.py).</text>
+<rect x="20" y="70" width="250" height="84" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="145.0" y="101.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Someone plays</text>
+<text x="145.0" y="119.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">Round 1: the script</text>
+<text x="145.0" y="135.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">Round 2: the network itself</text>
+<rect x="365" y="70" width="250" height="84" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="490.0" y="101.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Every decision is recorded</text>
+<text x="490.0" y="119.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">what the network would see</text>
+<text x="490.0" y="135.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">+ what the script would do</text>
+<rect x="710" y="70" width="250" height="84" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="835.0" y="101.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">The network learns</text>
+<text x="835.0" y="119.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">to give the same answer</text>
+<text x="835.0" y="135.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">(supervised learning)</text>
+<path d="M270,112 H361" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M615,112 H706" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M835,154 V186 H145 V158" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="330" y="175" width="320" height="22" rx="0" fill="#ffffff" stroke="none" stroke-width="1.2"/>
+<text x="490" y="191" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="middle">round 2: play with the trained network (DAgger)</text>
+<path d="M835,186 V262" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="845" y="232" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">copy of the script</text>
+<text x="20" y="238" font-size="16" fill="#191919" font-weight="bold" text-anchor="start">2  Reinforcement learning</text>
+<text x="20" y="257" font-size="12.5" fill="#666666" font-weight="normal" text-anchor="start">Hours. Trial and error with rewards (tools/ml/train.sh).</text>
+<rect x="20" y="280" width="400" height="92" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="220.0" y="307.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Training app (Unity)</text>
+<text x="220.0" y="325.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">3 copies of the game, 8 arenas each, no graphics</text>
+<text x="220.0" y="341.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">a bot plays the hero</text>
+<text x="220.0" y="357.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">rewards: RewardSpec.cs</text>
+<rect x="560" y="280" width="400" height="92" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="760.0" y="307.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Trainer (Python, ML-Agents)</text>
+<text x="760.0" y="325.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">PPO for the partner, one agent</text>
+<text x="760.0" y="341.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">MA-POCA for the vampires, one shared team reward</text>
+<text x="760.0" y="357.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">changes the network so that rewards go up</text>
+<path d="M420,308 H556" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="488" y="300" font-size="12" fill="#191919" font-weight="normal" text-anchor="middle">what it sees, reward</text>
+<path d="M560,346 H424" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="490" y="364" font-size="12" fill="#191919" font-weight="normal" text-anchor="middle">what to do</text>
+<path d="M760,372 V462" fill="none" stroke="#666666" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="770" y="420" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">candidate network (from 1 or 2)</text>
+<text x="20" y="430" font-size="16" fill="#191919" font-weight="bold" text-anchor="start">3  Test games</text>
+<text x="20" y="449" font-size="12.5" fill="#666666" font-weight="normal" text-anchor="start">The only judge (tools/ml/evaluate.sh). Training rewards do not count.</text>
+<rect x="560" y="466" width="400" height="92" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="760.0" y="493.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Test on fresh random seeds</text>
+<text x="760.0" y="511.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">only the tested role is swapped, all else stays scripted</text>
+<text x="760.0" y="527.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">start waves 1–30, hundreds of games</text>
+<text x="760.0" y="543.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">how often does the player die? how large is the error?</text>
+<rect x="290" y="474" width="190" height="76" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="385.0" y="501.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Good enough?</text>
+<text x="385.0" y="519.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">at least as good as</text>
+<text x="385.0" y="535.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">what is there now</text>
+<rect x="20" y="474" width="190" height="76" rx="8" fill="#e8f7ee" stroke="#008a17" stroke-width="1.2"/>
+<text x="115.0" y="501.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">In the game</text>
+<text x="115.0" y="519.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">PolicyNet.cs</text>
+<text x="115.0" y="535.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">plain C#, also in the browser</text>
+<path d="M560,512 H484" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M290,512 H214" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="252" y="503" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="middle">yes</text>
+<path d="M385,550 V590 H440" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="395" y="578" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">no</text>
+<text x="448" y="594" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">not used; look for the reason, change one thing, train again</text>
+<text x="20" y="626" font-size="12" fill="#666666" font-weight="normal" text-anchor="start">December 2026: partner_c1 and vampire_c1 came out of stage 1 and are in the game. partner_r1 and vampire_r1 (stage 2) were no better and are not used.</text>
+</svg>

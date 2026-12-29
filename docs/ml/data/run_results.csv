@@ -1,0 +1,23 @@
+run,role,name,parent,link,lane,date,steps,approach,outcome,test,deaths,reference,fair_deaths,fair_reference
+partner_v1,partner,v1,,,0,19 Dec,5 M,"Trial and error from zero, paid for any kill of the team","Stands next to the player and does nothing. Next: pay only its own kills",old,74,43,,
+partner_v2,partner,v2,partner_v1,new,0,19 Dec,5 M,Paid for its own kills and damage,"Shoots a little, far too weak. Next: copy the script first",old,66,41,,
+partner_v3,partner,v3,partner_v2,new,0,20 Dec,25 M,"Copies the script (ML-Agents imitation), then trial and error","Big step: as many kills as the script, but protects the player less",old,58,43,,
+partner_v4,partner,v4,partner_v3,weights,0,20 Dec,10 M,"v3 continued, protecting the player pays more","Better. Next: stay closer to the style of the script",old,47,43,,
+partner_v5,partner,v5,partner_v4,weights,1,20 Dec,10 M,"v4 continued, extra imitation reward (GAIL)","Worse, half the kills. Dropped",old,48,36,,
+partner_v6,partner,v6,partner_v4,new,0,20 Dec,20 M,"New start with new inputs: who threatens the player, line of sight","Better only against neural vampires. Keeps twice the script's distance",old,50,33,,
+partner_v7,partner,v7,partner_v6,weights,1,20 Dec,8 M,"v6 continued, stronger protection reward",No change. Dropped,old,50,33,,
+partner_v8,partner,v8,partner_v6,weights,0,21 Dec,8 M,"v6 continued, paid for staying close to the player","Better. Next: pull it even closer",old,42,33,,
+partner_v9,partner,v9,partner_v8,weights,1,21 Dec,8 M,"v8 continued, pulled closer still","Closer, but fights less. Dropped",old,47,33,,
+partner_v10,partner,v10,partner_v8,weights,0,21 Dec,8 M,"v8 continued, paid for standing where the script stands","Looked level with the script. The fair test showed it was not",old,37,33,57,42
+partner_v11,partner,v11,partner_v10,weights,1,21 Dec,8 M,"v10 continued, more steps",Worse. Dropped,old,55,33,,
+partner_v12,partner,v12,partner_v10,new,0,24 Dec,4.6 M,"New start, now with follow / hold / focus orders","Obeys, but hardly shoots. Stopped: the imitation was broken (factor 3)",new,57,49,,
+partner_c0,partner,c0,partner_v12,new,0,25 Dec,3 min,"Own imitation with the correct scale (clone.py)","Breakthrough: level with the script after 3 minutes",new,40,44,,
+partner_c1,partner,c1,partner_c0,weights,0,25 Dec,5 min,"c0 + samples from its own games (DAgger)",IN THE GAME,new,42,44,,
+partner_r1,partner,r1,partner_c1,weights,1,25 Dec,3 M,"c1 continued with trial and error (PPO)","No difference to c1 in the same test. Not used",c1,49,49,,
+vampire_v1,vampire,v1,,,0,19 Dec,8 M,Team training from zero (MA-POCA),"Looked like teamwork, was a missing rule: no bottle cooldown",old,89,43,,
+vampire_v2,vampire,v2,vampire_v1,new,0,20 Dec,3 M,The same with attack slots,"Same bug. With the cooldown enforced it is weaker than the script",old,88,33,21,42
+vampire_v3,vampire,v3,vampire_v2,new,0,24 Dec,4 M,"Rules enforced, imitation + team training, 12 neural vampires","Useless when every vampire is neural. Next: train with all neural",new,3,46,,
+vampire_v4,vampire,v4,vampire_v3,new,0,25 Dec,0.2 M,"Every vampire neural, own hits paid","Stopped after 0.2 M steps: the factor-3 error was found",none,,,,
+vampire_c0,vampire,c0,vampire_v4,new,0,25 Dec,2.5 min,"Own imitation with the correct scale (clone.py)","Breakthrough: level with the script after 2.5 minutes",new,38,44,,
+vampire_c1,vampire,c1,vampire_c0,weights,0,25 Dec,4 min,"c0 + samples from its own games (DAgger)",IN THE GAME,new,42,44,,
+vampire_r1,vampire,r1,vampire_c1,weights,1,25 Dec,1.35 M,"c1 continued with team training (MA-POCA)","No measurable difference to c1. Not used",c1,41,35,,

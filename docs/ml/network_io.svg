@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 860" width="980" height="860" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="What the two networks see and decide">
+<title>What the two networks see and decide</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs>
+<rect width="980" height="860" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" fill="#191919" font-weight="bold" text-anchor="start">Partner network</text>
+<text x="20" y="50" font-size="12.5" fill="#666666" font-weight="normal" text-anchor="start">One network, decides 10 times per second of game time.</text>
+<text x="20" y="82" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">Itself</text>
+<text x="20" y="97" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">position, speed, direction, health</text>
+<rect x="370" y="76" width="14" height="16" rx="3" fill="#257de0"/>
+<text x="390.25925925925924" y="89" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">7</text>
+<text x="20" y="115" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">The player</text>
+<text x="20" y="130" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where, health, partner on its feet</text>
+<rect x="370" y="109" width="8" height="16" rx="3" fill="#257de0"/>
+<text x="384.14814814814815" y="122" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">4</text>
+<text x="20" y="148" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">6 nearest enemies</text>
+<text x="20" y="163" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where, health, type, clear line of fire</text>
+<rect x="370" y="142" width="110" height="16" rx="3" fill="#257de0"/>
+<text x="486.0" y="155" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">54</text>
+<text x="20" y="181" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">4 nearest bottles in the air</text>
+<text x="20" y="196" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where, how fast</text>
+<rect x="370" y="175" width="41" height="16" rx="3" fill="#257de0"/>
+<text x="416.74074074074076" y="188" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">20</text>
+<text x="20" y="214" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">Walls</text>
+<text x="20" y="229" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">free distance in 8 directions</text>
+<rect x="370" y="208" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="392.2962962962963" y="221" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">8</text>
+<text x="20" y="247" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">The fight</text>
+<text x="20" y="262" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">wave, boss, time left, music tempo, crowd</text>
+<rect x="370" y="241" width="10" height="16" rx="3" fill="#257de0"/>
+<text x="386.18518518518516" y="254" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">5</text>
+<text x="20" y="280" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">4 enemies closest to the player</text>
+<text x="20" y="295" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">who threatens the player, can I hit them</text>
+<rect x="370" y="274" width="45" height="16" rx="3" fill="#257de0"/>
+<text x="420.8148148148148" y="287" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">22</text>
+<text x="20" y="313" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">Orders (F / G / H)</text>
+<text x="20" y="328" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">follow, hold which spot, focus on whom</text>
+<rect x="370" y="307" width="20" height="16" rx="3" fill="#257de0"/>
+<text x="396.3703703703704" y="320" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">10</text>
+<text x="20" y="350" font-size="12.5" fill="#191919" font-weight="bold" text-anchor="start">130 numbers in total, all scaled to about -1..1</text>
+<path d="M520,198.0 H556" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="560" y="128.0" width="82" height="140" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="601.0" y="187.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">256</text>
+<text x="601.0" y="205.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">neurons</text>
+<text x="601.0" y="221.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">(swish)</text>
+<path d="M642,198.0 H664" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="668" y="128.0" width="82" height="140" rx="8" fill="#eaf3fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="709.0" y="187.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">256</text>
+<text x="709.0" y="205.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">neurons</text>
+<text x="709.0" y="221.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">(swish)</text>
+<path d="M750,198.0 L786,122.0" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="91.0" width="170" height="62" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="875.0" y="119.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Walk</text>
+<text x="875.0" y="137.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">direction and speed</text>
+<path d="M750,198.0 L786,198.0" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="167.0" width="170" height="62" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="875.0" y="195.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Aim</text>
+<text x="875.0" y="213.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">direction</text>
+<path d="M750,198.0 L786,274.0" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="243.0" width="170" height="62" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="875.0" y="271.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Shoot</text>
+<text x="875.0" y="289.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">yes / no</text>
+<text x="655" y="290.0" font-size="12" fill="#666666" font-weight="normal" text-anchor="middle">about 101,000 weights</text>
+<text x="20" y="442" font-size="17" fill="#191919" font-weight="bold" text-anchor="start">Vampire network</text>
+<text x="20" y="462" font-size="12.5" fill="#666666" font-weight="normal" text-anchor="start">One shared network for every vampire on the floor. Each vampire asks it 5 times per second of game time.</text>
+<text x="20" y="494" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">Itself</text>
+<text x="20" y="509" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">position, speed, health, type, may attack, may throw, ...</text>
+<rect x="370" y="488" width="29" height="16" rx="3" fill="#f47230"/>
+<text x="404.51851851851853" y="501" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">14</text>
+<text x="20" y="527" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">The player</text>
+<text x="20" y="542" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where, health, hidden, speed, direction</text>
+<rect x="370" y="521" width="20" height="16" rx="3" fill="#f47230"/>
+<text x="396.3703703703704" y="534" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">10</text>
+<text x="20" y="560" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">The partner</text>
+<text x="20" y="575" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where, health, hidden</text>
+<rect x="370" y="554" width="12" height="16" rx="3" fill="#f47230"/>
+<text x="388.22222222222223" y="567" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">6</text>
+<text x="20" y="593" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">4 nearest other vampires</text>
+<text x="20" y="608" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">where</text>
+<rect x="370" y="587" width="24" height="16" rx="3" fill="#f47230"/>
+<text x="400.44444444444446" y="600" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">12</text>
+<text x="20" y="626" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">Walls</text>
+<text x="20" y="641" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">free distance in 8 directions</text>
+<rect x="370" y="620" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="392.2962962962963" y="633" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">8</text>
+<text x="20" y="659" font-size="13" fill="#191919" font-weight="bold" text-anchor="start">The fight</text>
+<text x="20" y="674" font-size="11.5" fill="#555555" font-weight="normal" text-anchor="start">wave, boss, music tempo</text>
+<rect x="370" y="653" width="6" height="16" rx="3" fill="#f47230"/>
+<text x="382.1111111111111" y="666" font-size="12.5" fill="#191919" font-weight="normal" text-anchor="start">3</text>
+<text x="20" y="696" font-size="12.5" fill="#191919" font-weight="bold" text-anchor="start">53 numbers in total, all scaled to about -1..1</text>
+<path d="M520,577.0 H556" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="560" y="507.0" width="82" height="140" rx="8" fill="#fef1ea" stroke="#f47230" stroke-width="1.2"/>
+<text x="601.0" y="566.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">256</text>
+<text x="601.0" y="584.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">neurons</text>
+<text x="601.0" y="600.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">(swish)</text>
+<path d="M642,577.0 H664" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="668" y="507.0" width="82" height="140" rx="8" fill="#fef1ea" stroke="#f47230" stroke-width="1.2"/>
+<text x="709.0" y="566.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">256</text>
+<text x="709.0" y="584.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">neurons</text>
+<text x="709.0" y="600.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">(swish)</text>
+<path d="M750,577.0 L786,539.0" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="508.0" width="170" height="62" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="875.0" y="536.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Walk</text>
+<text x="875.0" y="554.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">direction and speed</text>
+<path d="M750,577.0 L786,615.0" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="790" y="584.0" width="170" height="62" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="875.0" y="612.0" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="middle">Throw a bottle</text>
+<text x="875.0" y="630.0" font-size="12" fill="#444444" font-weight="normal" text-anchor="middle">yes / no</text>
+<text x="655" y="669.0" font-size="12" fill="#666666" font-weight="normal" text-anchor="middle">about 81,000 weights</text>
+<rect x="20" y="738" width="940" height="104" rx="8" fill="#f6f6f6" stroke="#c9c9c9" stroke-width="1.2"/>
+<text x="36" y="762" font-size="13.5" fill="#191919" font-weight="bold" text-anchor="start">The rules stay in the game, not in the network</text>
+<text x="36" y="784" font-size="12.5" fill="#444444" font-weight="normal" text-anchor="start">The network only makes a wish. The body carries it out if the rules allow it: bottle cooldown and range, attack slots, walls, speed limits.</text>
+<text x="36" y="803" font-size="12.5" fill="#444444" font-weight="normal" text-anchor="start">A network can therefore not cheat. Our first vampires could: the bottle cooldown was only in the script, and they threw 4–5 times too often.</text>
+<text x="36" y="822" font-size="12.5" fill="#444444" font-weight="normal" text-anchor="start">The boss is still a script. Full list of all inputs, outputs and rewards: docs/ML_CONTRACT.md.</text>
+</svg>
