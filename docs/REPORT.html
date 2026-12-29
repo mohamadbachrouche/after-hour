@@ -696,7 +696,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <p>Only <code>partner_pistol</code> is wired in the code today; the other keys are agreed names and need one <code>if (OriginalSprites.Has(key))</code> line each when the art exists.</p>
 <h2>5. Tests, benchmark, known limits</h2>
 <h3>5.1 Test results</h3>
-<p>Taken from <code>TestResults/EditMode.xml</code> and <code>PlayMode.xml</code> of the main checkout (re-run on 2026-12-25 with the neural nets as default).</p>
+<p>Run on 2026-12-29 on the Mac (Unity 6000.0.66f1) on the final code, after the code review fixes (commit a53f33e, merged as 14cb191).</p>
 <table>
 <thead>
 <tr>
@@ -708,13 +708,13 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tbody>
 <tr>
 <td>EditMode</td>
-<td><strong>163 / 163 passed</strong></td>
-<td>economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · vampire rules hold for every brain · our network runner = the trained model · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules</td>
+<td><strong>188 / 188 passed</strong></td>
+<td>economy, shop, stats, XP · waves, bands, events, elites, traits · player · boss · partner · localization EN/DE (every key in both languages) · audio sidecars, beat maths, clip index, original music and SFX present · ML contract and independent arenas · vampire rules hold for every brain · our network runner = the trained model · armchair gaps stay walkable · Original-only guard (no 3D asset, shader or theme code, every extracted texture present) · own-songs analysis against the JS reference · character look rules · run rules: saved runs, test mode, wave jump, rerolls, auto-aim</td>
 </tr>
 <tr>
 <td>PlayMode</td>
-<td><strong>30 / 30 passed</strong></td>
-<td>the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off</td>
+<td><strong>35 / 35 passed</strong></td>
+<td>the bot plays waves, boss wave 10, death, same seed = same run, every ability · audio playback (music per tempo, light sync, SFX events) · boss choreography visuals · Original UI (HUD, overlays, language) · character visuals · shell smoke test · the game is driven by the neural nets by default, by the scripts when switched off · menus between waves, shop buttons, autoplay leaves the player's save alone</td>
 </tr>
 <tr>
 <td>Autoplay</td>
@@ -802,12 +802,8 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>The buttons are disabled with a note. Formats the decoder rejects (e.g. flac/opus on some platforms) are skipped with the original's "can't play" message. Nothing is saved between sessions (like the original).</td>
 </tr>
 <tr>
-<td>A saved run <strong>does not remember Original Tempo</strong></td>
-<td>The save stores a whole BPM. "Continue" uses the tempo currently selected.</td>
-</tr>
-<tr>
-<td>A continued run restores <strong>full hero life</strong></td>
-<td>The save has no hero HP (accepted limitation from the first run).</td>
+<td>Saves from <strong>older versions</strong> load with full hero life</td>
+<td>Runs saved since 2026-12-28 keep life, weapon, the marks on the floor and Original Tempo.</td>
 </tr>
 <tr>
 <td>The original's <strong>crates are visual only</strong></td>
@@ -828,6 +824,10 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tr>
 <td>Windows build <strong>not yet started on a PC</strong></td>
 <td>Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64.</td>
+</tr>
+<tr>
+<td>Death rates in section 9 are <strong>from before the code review</strong></td>
+<td>The fixes of 2026-12-28 changed how overlapping vampires separate and capped the partner's speed. <code>tools/ml/evaluate.sh</code> was not run again.</td>
 </tr>
 <tr>
 <td>Neural nets <strong>not yet tested with people</strong></td>
@@ -934,7 +934,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tr>
 <td><strong>Unity project</strong></td>
 <td>Mac / Windows with Unity</td>
-<td>get access to the repo, install Git LFS, clone, open with Unity 6000.0.66f1, open <code>Assets/_Project/Scenes/Game.unity</code>, press Play</td>
+<td>install Git LFS, clone the repo, open with Unity 6000.0.66f1, open <code>Assets/_Project/Scenes/Game.unity</code>, press Play</td>
 </tr>
 </tbody>
 </table>
