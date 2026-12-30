@@ -1,0 +1,1 @@
+{ "comment": "difficulty of the vampire network (0 easy .. 1 hard) by wave, straight lines in between; set so that the deaths match balance_target.json", "1": 1.0, "15": 1.0, "18": 0.6, "23": 0.54, "30": 0.53 }

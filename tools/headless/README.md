@@ -58,3 +58,28 @@ Goal since 30 December: a balanced game instead of more kills and fewer deaths. 
 | Always cut off the player's way (`vp:1,0,0,1,110,160,1,60`) | 18 % | 0 % | 5 % | 36 % | 35 % | 8 |
 
 The test player is a bot. Real players will die at other waves, so the target has to be checked with recorded human games.
+
+## Vampire network with a difficulty setting (30 December 2026)
+
+One network steers all vampires (`Vampires.cs`): about three times a second each vampire decides where to go around the player and whether to throw. An extra input sets
+the difficulty from 0 (easy) to 1 (hard). `difficulty.json` holds the level per wave, so **changing the balance means editing that file, not training again**.
+Train: `python tools/headless/train.py vampire <out dir> --gamma 0.97 --lr 8e-4 --batch 8192 --arenas 48 --per-arena 1` (rewards: `vampire_reward.json`).
+Play: `vnet:tools/headless/networks/vampire_team.bytes:tools/headless/difficulty.json`, or a fixed level instead of the file; `vbase` = script with the same measurements.
+**Not in the game yet.**
+
+Two mistakes on the way: in the first run hits explained only 2 % of the reward, so easy and hard did not separate; then the difficulty input was scaled too steeply and
+worked like a switch (below 0.34 easy, above 0.66 hard). `networks/vampire_team.bytes` has both fixed. It learned from about 8,500 games in total.
+
+Fixed levels, start waves 8-30, 256 games each, seed 56001: player dies 3 / 7 / 17 / 34 / 36 % at 0 / 0.25 / 0.5 / 0.75 / 1; script 55 %.
+
+Final test, new games (1,024 each, seeds 120001-123001, start waves 1-30; levels were set on seeds 56001-62001):
+
+| Setup | Waves 1-7 | 8-15 | 16-23 | 24-30 | Gap to target | Vampires around the player (0 = one side, 1 = all sides) |
+|---|---|---|---|---|---|---|
+| Target (assumed) | 5 % | 15 % | 30 % | 45 % | 0 | |
+| Script | 0 % | 18 % ±5 | 69 % ±6 | 87 % ±4 | 22 | 0.37 |
+| Vampire network | 0 % | 8 % ±3 | 32 % ±6 | 44 % ±7 | 4 | 0.44 |
+| Vampire network + `partner_tactics` | 0 % | 6 % ±3 | 45 % ±6 | 46 % ±6 | 8 | 0.44 |
+
+(± = 95 % range.) Limits: no setting makes waves 1-7 dangerous, and waves 8-15 stay below the target even at full difficulty. The network is not stronger than the script at its hardest;
+its advantage is that the difficulty can be set. The test player is a bot.
