@@ -18,7 +18,9 @@ public static class Harness {
     Debug.Sink=_=>{}; Make(1,0,"warm").StepOnce(0.02f); Debug.Sink=s=>{ lock(outp) outp.Add(T.Value+" "+s); }; long ticks=0; var sw=System.Diagnostics.Stopwatch.StartNew();
     Parallel.For(0,arenas,new ParallelOptions{MaxDegreeOfParallelism=4},i=>{ T.Value="a"+i; var ta=Make(1000+i*7919,so,mode); long n=0; while(ta.Episodes<eps&&n<20_000_000){ta.StepOnce(0.02f);n++;} Interlocked.Add(ref ticks,n); });
     foreach(var l in outp) Console.WriteLine(l);
+    if(Teams.Count>0)Console.WriteLine($"# spread {Teams.Sum(t=>t.SpreadSum)/Math.Max(1,Teams.Sum(t=>t.SpreadN)):F3}");
     Console.Error.WriteLine($"{mode}: {ticks} ticks in {sw.Elapsed.TotalSeconds:F1}s = {ticks*0.02/sw.Elapsed.TotalSeconds:F0}x realtime");
   }
+  public static readonly System.Collections.Concurrent.ConcurrentBag<VampireTeam> Teams=new();
   public static ThreadLocal<string> T=new(()=>"");
 }

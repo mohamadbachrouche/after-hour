@@ -2,7 +2,7 @@
 
 Plays the real game rules (`Scripts/Core`, `Player`, `Enemies`, `Boss`, `Partner`, `Items`, `Waves`, `ML/Contract`, the JSON config and the networks) without Unity:
 `UnityShim.cs` replaces the few Unity types the simulation uses. Needs only the .NET 8 SDK. On 4 cloud cores about 3,000x real time.
-`train_partner.py` also trains a partner network. The final verdict on a network stays `tools/ml/evaluate.sh`.
+`train.py` also trains a partner network. The final verdict on a network stays `tools/ml/evaluate.sh`.
 
 ```
 dotnet build tools/headless -c Release -o tools/headless/out          # run everything from the repo root
@@ -33,7 +33,7 @@ death costs 4. A lost game still pays 13.6. The partner in front kills more and 
 
 ## Learning partner (30 December 2026)
 
-`SW=8-23 python tools/headless/train_partner.py <out dir> --minutes 25 --lr 3e-4` (Python with `jax`). The network first copies the script, then learns by
+`SW=8-23 python tools/headless/train.py partner <out dir> --minutes 25 --lr 3e-4` (Python with `jax`). The network first copies the script, then learns by
 trial and error (PPO) with the rewards in `partner_reward.json`. It decides where to stand and whom to shoot, three times a second (`TacticalBrain`);
 walking and aiming use the script's helpers. **Not in the game yet.** Direct stick control was tried first: 6,500 games, no progress.
 

@@ -31,7 +31,7 @@ public sealed class ParamVampire:IVampireBrain{
 public static class Variants {
  public static float[] VP={0,0,0,0,110,160,1,60}; public static float[] PP={.5f,0,0,50,0,45,0,.5f};
  public static void Apply(TrainingArena ta,string mode){ var a=ta.Arena; Func<IPartnerBrain,IPartnerBrain> p=null; Func<VampireBody,IVampireBrain> v=null;
-  foreach(var m in mode.Split('+')){ var x=m.Split(':'); var q=x.Length>1&&x[0]!="net"?x[1].Split(',').Select(s=>float.Parse(s,CultureInfo.InvariantCulture)).ToArray():null;
+  foreach(var m in mode.Split('+')){ var x=m.Split(':'); var q=x.Length>1&&!x[0].EndsWith("net")?x[1].Split(',').Select(s=>float.Parse(s,CultureInfo.InvariantCulture)).ToArray():null;
    if(x[0]=="nopartner")a.Get<PartnerSpawner>().ForceEnabled=false;
    if(x[0]=="idle")p=s=>new FnPartner{F=(b,dt)=>default};
    if(x[0]=="nofire")p=s=>new FnPartner{F=(b,dt)=>{var c=s.Decide(b,dt);c.Fire=false;return c;}};
@@ -39,6 +39,9 @@ public static class Variants {
    if(x[0]=="pp"){var w=q??PP;p=s=>new ParamPartner(a,w);}
    if(x[0]=="vp"){var w=q??VP;v=b=>new ParamVampire(a,w);}
    if(x[0]=="net")new TacticalBrain(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))};
+   // vnet:<file>:<level> - vampire network at a fixed difficulty
+   if(x[0]=="vnet"){ var t=new VampireTeam(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))}; t.G=float.Parse(x[2],CultureInfo.InvariantCulture); Harness.Teams.Add(t); }
+   if(x[0]=="vbase"){ var t=new VampireTeam(ta,0){Teach=true}; Harness.Teams.Add(t); }   // the script, only measured
    if(x[0]=="slots")a.Config.Enemies.attackSlots=(int)q[0];
    // vadapt:<health share> - the tactic follows the player: pressing while healthy, wide interception (much easier) when hurt
    if(x[0]=="vadapt")v=b=>{ var hard=new ParamVampire(a,new float[]{0,0,0,0,65,120,0.7f,60}); var easy=new ParamVampire(a,new float[]{1,0,0,1,110,160,1,60}); return new FnVamp{F=(h,dt)=>{ var pl=a.Get<IPlayerInfo>().Body; return (pl.Hp<q[0]*pl.MaxHp?easy:hard).Decide(h,dt);}}; };

@@ -1,0 +1,7 @@
+{
+  "ownHit": 0.05,
+  "teamHit": 0.01,
+  "engage": 0.02,
+  "engageRadius": 130.0,
+  "spread": 0.03
+}
