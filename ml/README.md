@@ -12,6 +12,10 @@ A network goes into the game only if `evaluate.sh` says it plays better, never b
 - Results, method and mistakes: **`docs/ML_RESULTS.md`**. Interface (observations, actions, rewards): `docs/ML_CONTRACT.md`.
 - All 22 training runs and what each one brought: `docs/ML_HISTORY.md` (detailed logs: `docs/ML_TRAINING_RUN.md`, `docs/ML_TRAINING_RUN_2.md`; charts: `tools/ml/plot_charts.py`). Speed: `docs/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
 
+**New on 30 December:** a simulator that plays and trains without Unity (`tools/headless`). It is on the branch
+[`claude/project-thread-ycbs68`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless), not merged yet; commands are in its README. The goal is now a balanced game, and the final verdict on a
+network stays `evaluate.sh`. Results: `docs/ML_RESULTS.md`, "Next goal: a balanced game".
+
 ## Commands (from the repo root)
 
 ```
@@ -70,6 +74,8 @@ Results: `ml/results/<run-id>/` (git-ignored). TensorBoard: `~/.afterhour-ml/ven
 - **Time restarts at 0 with every run.** Timers in long-living brains must be reset (`IRunResettable`); the bot slowly stopped
   dodging and the evaluation drifted.
 - **Train the situation you play.** Vampires trained as 12 networks among scripted ones were useless when all were networks.
+- **Say what "better" means first.** We trained for more kills and fewer deaths; what we want is a balanced game.
+- **Check what the reward really pays.** The partner earned about 18 points per game for kills close to the player and lost only 4 when the player died.
 - **Training reward is not the goal.** Look at `evaluate.sh`, with several seeds.
 
 ## Recording human play

@@ -1,5 +1,8 @@
 # ML contract
 
+> This page describes the networks in the game and the ML-Agents training. The simulator networks of 30 December (`docs/ML_RESULTS.md`, "Next goal: a balanced
+> game") use other outputs, extra vampire inputs and other rewards; they are not in the game yet.
+
 The vampires and the partner of the game are neural nets built on this contract (results: `docs/ML_RESULTS.md`). Everything ML-Agents specific compiles only with the scripting define
 `AFTERHOUR_ML`; the observation/action/reward contract and the training arena are define-free so they are
 unit-tested (`Tests/EditMode/MLContractTests.cs`).

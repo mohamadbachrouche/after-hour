@@ -5,6 +5,7 @@
 
 docs/ml/evaluation.png  final test of the networks in the game: player deaths per setup (eval_after_fixes.csv)
 docs/ml/by_wave.png  the same games by start wave, scripted game against both networks
+docs/ml/balance.png  simulator only: player deaths per wave band, script and vampire network against the assumed target (balance_simulator.csv)
 docs/ml/correction.png  the first networks measured fairly (fixed numbers, late_runs_recovered.md)
 docs/ml/learning_curves.png  reward during training of every run with a surviving log (learning_curves.csv, exported from TensorBoard)
 docs/ml/imitation.png  error of the two c0 copying runs (imitation_curves.csv, recovered console output)
@@ -189,6 +190,12 @@ def correction():
          [("All scripted", 288, .42), ("Vampires v2 as reported", 208, .88), ("Vampires v2 with the bottle cooldown", 144, .21), ("Partner v10", 280, .57)], "all scripted")
 
 
+def wilson(q, n):
+    """95 % Wilson interval of a share; unlike the simple formula it does not shrink to nothing at 0 % and 100 %."""
+    mid, half = (q + 1.92 / n) / (1 + 3.84 / n), 1.96 * math.sqrt(q * (1 - q) / n + 0.96 / n / n) / (1 + 3.84 / n)
+    return min(q, max(0.0, mid - half)), max(q, min(1.0, mid + half))
+
+
 def by_wave():
     by, step = games(), 3
     fig, ax = plt.subplots(figsize=(8.4, 4.1), dpi=200)
@@ -196,8 +203,7 @@ def by_wave():
         x, y, lo, hi = [], [], [], []
         for a in range(1, 31, step):
             g = [d for w, d in by[k] if a <= w < a + step]; n, q = len(g), sum(g) / len(g)
-            mid, half = (q + 1.92 / n) / (1 + 3.84 / n), 1.96 * math.sqrt(q * (1 - q) / n + 0.96 / n / n) / (1 + 3.84 / n)   # Wilson interval
-            x.append(a + 1); y.append(100 * q); lo.append(100 * (mid - half)); hi.append(100 * (mid + half))
+            l, h = wilson(q, n); x.append(a + 1); y.append(100 * q); lo.append(100 * l); hi.append(100 * h)
         ax.fill_between(x, lo, hi, color=c, alpha=0.13, lw=0); ax.plot(x, y, "-o", color=c, lw=2, ms=6.5, mec="white", mew=1.3, label=name, clip_on=False, zorder=3)
     ax.set_xticks(range(2, 30, 3), [f"{a}–{a + 2}" for a in range(1, 31, 3)]); ax.set_ylim(0, 100); ax.set_xlim(1, 30)
     ax.set_yticks(range(0, 101, 25), [f"{v} %" for v in range(0, 101, 25)]); ax.grid(True, axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
@@ -209,11 +215,34 @@ def by_wave():
     fig.tight_layout(rect=(0, 0, 1, 0.88)); save(fig, "by_wave.png")
 
 
+def balance():
+    """Simulator test: script and vampire network per wave band, with the assumed target as a tick."""
+    bands, target = ((1, 7), (8, 15), (16, 23), (24, 30)), (5, 15, 30, 45)
+    data = rows("balance_simulator.csv")
+    fig, ax = plt.subplots(figsize=(8.4, 4.1), dpi=200)
+    for k, name, c, dx in (("script", "script", "#a6a6a6", -0.19), ("vampire_network", "vampire network with difficulty setting", COL["vampire"], 0.19)):
+        for i, (a, b) in enumerate(bands):
+            g = [int(r["player_died"]) for r in data if r["setup"] == k and a <= int(r["start_wave"]) <= b]; n, q = len(g), sum(g) / len(g)
+            ax.bar(i + dx, 100 * q, 0.36, color=c, zorder=2, label=name if i == 0 else None)
+            lo, hi = wilson(q, n)
+            ax.errorbar(i + dx, 100 * q, [[100 * (q - lo)], [100 * (hi - q)]], color=INK, lw=1, capsize=2.5, zorder=3)
+            top = 100 * hi + 1.8; top = target[i] + 1.8 if top - 1 < target[i] < top + 5 else top   # a label that would touch the target line goes just above it
+            ax.text(i + dx, top, f"{100 * q:.0f} %", ha="center", fontsize=9, color=INK)
+    for i, v in enumerate(target): ax.plot([i - 0.44, i + 0.44], [v, v], color=INK, lw=2, ls=(0, (3, 1.5)), zorder=4, label="target (placeholder, not agreed yet)" if i == 0 else None)
+    ax.set_xticks(range(4), [f"waves {a}–{b}" for a, b in bands]); ax.set_ylim(0, 100); ax.set_yticks(range(0, 101, 25), [f"{v} %" for v in range(0, 101, 25)])
+    ax.grid(True, axis="y", color=GRID, lw=1); ax.set_axisbelow(True); ax.tick_params(length=0, labelsize=9, colors=MUTED)
+    for s in ax.spines.values(): s.set_visible(False)
+    ax.legend(loc="upper left", frameon=False, fontsize=9.5, labelcolor=INK)
+    fig.text(0.012, 0.985, "The vampire network can follow a difficulty curve", color=INK, fontsize=12, fontweight="bold", va="top")
+    fig.text(0.012, 0.92, "Player dies within up to three waves, by start wave. Simulator with a bot player, 1,024 games each. Lines: 95 % range", color=MUTED, fontsize=9, va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.88)); save(fig, "balance.png")
+
+
 def save(fig, name):
     fig.savefig(OUT / name, facecolor="white"); plt.close(fig); print("wrote", OUT / name)
 
 
-CHARTS = {"timeline": timeline, "curves": curves, "imitation": imitation, "evaluation": evaluation, "by_wave": by_wave, "correction": correction}
+CHARTS = {"timeline": timeline, "curves": curves, "imitation": imitation, "evaluation": evaluation, "by_wave": by_wave, "balance": balance, "correction": correction}
 if __name__ == "__main__":
     for n in sys.argv[1:] or CHARTS:
         CHARTS[n]()

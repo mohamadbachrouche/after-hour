@@ -2,6 +2,7 @@
 
 22 runs: 13 before the review of 24 December, 9 after it. Two of them are in the game: `partner_c1` and `vampire_c1`. Result and
 method: `docs/ML_RESULTS.md`. Detailed logs: `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9).
+Training went on in a simulator on 30 December, see [section 5](#5-after-the-22-runs-training-in-the-simulator-30-december). Those networks are not in the game.
 
 ![All 22 training runs](ml/timeline.png)
 
@@ -83,6 +84,23 @@ harder to copy than a vampire, above all where it should walk.
 - Copying the script was the right idea from v3 on; it only worked once the scale was right.
 - More steps of the same setup rarely helped. The gains came from a new method or a fixed bug.
 - The networks in the game are the first that match the script in a fair test. None is better than the script.
+- Only 4.35 M of the 139 M steps (`partner_r1`, `vampire_r1`) could have made a good copy better. The rest ran with a known fault. Why the networks do not beat the
+  script: `docs/ML_RESULTS.md`.
+
+## 5. After the 22 runs: training in the simulator (30 December)
+
+Not Unity and not ML-Agents: the real game rules run in a small C# program, the learning (PPO) in Python. It ran in the cloud, not on the Mac. The goal is new too: a
+**balanced game** instead of more kills or more deaths. **All numbers come from the simulator with a bot player; none of these networks is in the game.** Code and networks:
+branch [`claude/project-thread-ycbs68`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless), not merged yet.
+
+| Run | Approach | Size | Result | Verdict |
+|---|---|---|---|---|
+| Partner, stick control | the network steers the partner directly | 6,500 games | no progress | dropped: random moves cancel out within a few pixels, so it never tried another position |
+| **`partner_tactics`** | copies the script, then decides only where to stand and whom to shoot | 27,136 games | 42.7 kills per game (script 31.3), player dies in 42 % ±1 (script 42 % ±1) | **first network that clearly beats the script in kills**; no effect on deaths |
+| Vampires, first tries | one network for all vampires with a difficulty input from 0 to 1 | several short runs | easy and hard played almost the same, later like a switch | two mistakes: hits were only 2 % of the reward; the difficulty input was scaled wrongly |
+| **`vampire_team`** | the same with both mistakes fixed | about 8,500 games | deaths 4 points from the placeholder target on average, script 22 | **difficulty can be set per wave**; not stronger than the script |
+
+Steps are not listed because they cannot be compared: here a game counts, not the steps of every single vampire. The numbers per wave: `docs/ML_RESULTS.md`, "Next goal: a balanced game".
 
 ## Where the material is
 
@@ -92,4 +110,5 @@ harder to copy than a vampire, above all where it should walk.
   game, the detailed logs and the exported data in `docs/ml/data/`: `learning_curves.csv`, `runs.csv` (start, end, duration), `run_results.csv` (this page as a table),
   `old_evaluations.md` (all test tables that survive).
 - Console output of the copying runs and of the tests after the review, recovered later: `late_runs_recovered.md` in the same folder.
+- Test games of the vampire network in the simulator: `balance_simulator.csv` in the same folder.
 - Charts: `uv run --with matplotlib python tools/ml/plot_charts.py`.
