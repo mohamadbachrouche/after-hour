@@ -190,6 +190,12 @@ def correction():
          [("All scripted", 288, .42), ("Vampires v2 as reported", 208, .88), ("Vampires v2 with the bottle cooldown", 144, .21), ("Partner v10", 280, .57)], "all scripted")
 
 
+def wilson(q, n):
+    """95 % Wilson interval of a share; unlike the simple formula it does not shrink to nothing at 0 % and 100 %."""
+    mid, half = (q + 1.92 / n) / (1 + 3.84 / n), 1.96 * math.sqrt(q * (1 - q) / n + 0.96 / n / n) / (1 + 3.84 / n)
+    return min(q, max(0.0, mid - half)), max(q, min(1.0, mid + half))
+
+
 def by_wave():
     by, step = games(), 3
     fig, ax = plt.subplots(figsize=(8.4, 4.1), dpi=200)
@@ -197,8 +203,7 @@ def by_wave():
         x, y, lo, hi = [], [], [], []
         for a in range(1, 31, step):
             g = [d for w, d in by[k] if a <= w < a + step]; n, q = len(g), sum(g) / len(g)
-            mid, half = (q + 1.92 / n) / (1 + 3.84 / n), 1.96 * math.sqrt(q * (1 - q) / n + 0.96 / n / n) / (1 + 3.84 / n)   # Wilson interval
-            x.append(a + 1); y.append(100 * q); lo.append(100 * (mid - half)); hi.append(100 * (mid + half))
+            l, h = wilson(q, n); x.append(a + 1); y.append(100 * q); lo.append(100 * l); hi.append(100 * h)
         ax.fill_between(x, lo, hi, color=c, alpha=0.13, lw=0); ax.plot(x, y, "-o", color=c, lw=2, ms=6.5, mec="white", mew=1.3, label=name, clip_on=False, zorder=3)
     ax.set_xticks(range(2, 30, 3), [f"{a}–{a + 2}" for a in range(1, 31, 3)]); ax.set_ylim(0, 100); ax.set_xlim(1, 30)
     ax.set_yticks(range(0, 101, 25), [f"{v} %" for v in range(0, 101, 25)]); ax.grid(True, axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
@@ -219,9 +224,9 @@ def balance():
         for i, (a, b) in enumerate(bands):
             g = [int(r["player_died"]) for r in data if r["setup"] == k and a <= int(r["start_wave"]) <= b]; n, q = len(g), sum(g) / len(g)
             ax.bar(i + dx, 100 * q, 0.36, color=c, zorder=2, label=name if i == 0 else None)
-            e = 196 * math.sqrt(q * (1 - q) / n)
-            if e: ax.errorbar(i + dx, 100 * q, e, color=INK, lw=1, capsize=2.5, zorder=3)
-            top = 100 * q + e + 1.8; top = target[i] + 1.8 if top - 1 < target[i] < top + 5 else top   # never on the target line
+            lo, hi = wilson(q, n)
+            ax.errorbar(i + dx, 100 * q, [[100 * (q - lo)], [100 * (hi - q)]], color=INK, lw=1, capsize=2.5, zorder=3)
+            top = 100 * hi + 1.8; top = target[i] + 1.8 if top - 1 < target[i] < top + 5 else top   # a label that would touch the target line goes just above it
             ax.text(i + dx, top, f"{100 * q:.0f} %", ha="center", fontsize=9, color=INK)
     for i, v in enumerate(target): ax.plot([i - 0.44, i + 0.44], [v, v], color=INK, lw=2, ls=(0, (3, 1.5)), zorder=4, label="target (placeholder, not agreed yet)" if i == 0 else None)
     ax.set_xticks(range(4), [f"waves {a}–{b}" for a, b in bands]); ax.set_ylim(0, 100); ax.set_yticks(range(0, 101, 25), [f"{v} %" for v in range(0, 101, 25)])

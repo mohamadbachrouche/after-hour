@@ -467,11 +467,11 @@ rules without Unity and trained two new networks in it. **They are not in the ga
 | Player dies in waves | 1-7 | 8-15 | 16-23 | 24-30 | Mean distance to the target |
 |---|---|---|---|---|---|
 | Target (**placeholder**, not agreed yet) | 5 % | 15 % | 30 % | 45 % | – |
-| Script | 0 % | 18 % ±5 | 69 % ±6 | 87 % ±4 | 22 points |
-| Vampire network with difficulty setting | 0 % | 8 % ±3 | 32 % ±6 | 44 % ±6 | 4 points |
-| The same + new partner network | 0 % | 6 % ±3 | 45 % ±6 | 46 % ±6 | 8 points |
+| Script | 0 % | 18 % ±2 | 69 % ±3 | 87 % ±2 | 22 points |
+| Vampire network with difficulty setting | 0 % | 8 % ±2 | 32 % ±3 | 44 % ±3 | 4 points |
+| The same + new partner network | 0 % | 6 % ±1 | 45 % ±3 | 46 % ±3 | 8 points |
 
-1,024 games per setup; ± is the 95 % range in this table.
+1,024 games per setup; ± one standard error (the lines in the chart: 95 % range).
 
 - **Vampires with a difficulty setting:** one network, set from easy to hard per wave. It comes much closer to the target than the script, but it is not stronger than the script,
   and nobody dies in waves 1-7 at any setting.

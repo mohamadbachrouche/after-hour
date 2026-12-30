@@ -1,6 +1,10 @@
 # Renders docs/REPORT.md to docs/REPORT.html and docs/REPORT.pdf (headless Chrome).
 # Run: uv run --with markdown python tools/report/render_report.py
-import markdown, pathlib, subprocess, sys
+import markdown, os, pathlib, subprocess, sys
+browsers = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/opt/pw-browsers/chromium")   # Mac, cloud container
+chrome = next((c for c in browsers if pathlib.Path(c).exists()), None)
+if chrome is None: sys.exit("No Chrome found, nothing written. Looked for: " + ", ".join(browsers))
+no_sandbox = ["--no-sandbox"] if os.geteuid() == 0 else []   # Chrome refuses to start with its sandbox as root (cloud container only)
 root = pathlib.Path(__file__).resolve().parents[2]
 md = (root / "docs/REPORT.md").read_text(encoding="utf-8")
 body = markdown.markdown(md, extensions=["tables", "fenced_code"])
@@ -23,7 +27,6 @@ hr { border: none; border-top: 1px solid #ddd; }
 html = f"<!doctype html><html><head><meta charset='utf-8'><title>After Hour – Report</title><style>{css}</style></head><body>{body}</body></html>"
 out_html = root / "docs/REPORT.html"
 out_html.write_text(html, encoding="utf-8")
-chrome = next(c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/opt/pw-browsers/chromium") if pathlib.Path(c).exists())   # Mac, cloud container
 pdf = root / "docs/REPORT.pdf"
-subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True)
+subprocess.run([chrome, "--headless=new", "--disable-gpu", *no_sandbox, "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True)
 print("wrote", pdf, pdf.stat().st_size // 1024, "KB")

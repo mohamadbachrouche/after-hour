@@ -138,11 +138,11 @@ player. It first copied the script, then learned by trial and error in about 8,5
 | Player dies in waves | 1-7 | 8-15 | 16-23 | 24-30 | Mean distance to the target |
 |---|---|---|---|---|---|
 | Target (**placeholder**, not agreed yet) | 5 % | 15 % | 30 % | 45 % | – |
-| Script | 0 % | 18 % ±5 | 69 % ±6 | 87 % ±4 | 22 points |
-| Vampire network with difficulty setting | 0 % | 8 % ±3 | 32 % ±6 | 44 % ±6 | 4 points |
-| The same + new partner network | 0 % | 6 % ±3 | 45 % ±6 | 46 % ±6 | 8 points |
+| Script | 0 % | 18 % ±2 | 69 % ±3 | 87 % ±2 | 22 points |
+| Vampire network with difficulty setting | 0 % | 8 % ±2 | 32 % ±3 | 44 % ±3 | 4 points |
+| The same + new partner network | 0 % | 6 % ±1 | 45 % ±3 | 46 % ±3 | 8 points |
 
-1,024 new games per setup; ± is the 95 % range here. All games: `docs/ml/data/balance_simulator.csv`.
+1,024 new games per setup; ± is one standard error, the lines in the chart are the 95 % range. All games: `docs/ml/data/balance_simulator.csv`.
 
 - **The gain is control, not strength.** In waves 8-30 the setting moves the deaths from 3 % to 36 %. The script stands at 55 %, so even the hardest setting is easier than the script.
 - **Early waves stay too easy.** In waves 1-7 nobody dies at any setting. That needs other game numbers, for example more vampires.
