@@ -53,7 +53,7 @@ Goal since 30 December: a balanced game instead of more kills and fewer deaths. 
 
 | Vampires | Player dies | Waves 1-7 | 8-15 | 16-23 | 24-30 | Gap to target |
 |---|---|---|---|---|---|---|
-| Script | 42 % | 0 % | 17 % | 72 % | 86 % | 23 |
+| Script | 42 % | 0 % | 17 % | 72 % | 86 % | 22 |
 | Easier when the player has less than half health (`vadapt:0.5`) | 32 % | 0 % | 6 % | 59 % | 69 % | 17 |
 | Always cut off the player's way (`vp:1,0,0,1,110,160,1,60`) | 18 % | 0 % | 5 % | 36 % | 35 % | 8 |
 
