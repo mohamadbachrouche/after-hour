@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-30 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; test games repeated on the current version, all training runs documented with charts, see `docs/ML_HISTORY.md`; next: start the Windows build on a real PC, play tests)
+**Last heartbeat:** 2026-12-30 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; test games repeated on the current version, all training runs documented with charts, see `docs/ML_HISTORY.md`; next: start the Windows build on a real PC, play tests; 2026-12-30: why the nets do not beat the script measured with the new `tools/headless` simulator, next training round: new rewards, see its README)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |

@@ -1,0 +1,11 @@
+using System; using System.Linq; using System.Collections.Generic; using System.Threading.Tasks; using System.Globalization; using System.Text.RegularExpressions; using UnityEngine; using AfterHour.Core; using AfterHour.ML;
+/// <summary>Cross-entropy search over the parameterised brains in Variants.cs.</summary>
+public static class Search{ static string F(float[] v)=>string.Join(",",v.Select(x=>x.ToString("0.###",CultureInfo.InvariantCulture)));
+ // mean over games of (died + damage per second/4), one game per seed: every candidate plays the same games
+ public static double Eval(string mode,int seed0,int games,ParallelOptions o){ double s=0; object L=new(); Parallel.For(0,games/2,o,i=>{ var ta=Harness.Make(seed0+i*31,0,mode); double r=0; long n=0; int dmg=0; float t=0; ta.EpisodeEnded+=w=>{ if(ta.Episodes<=2)r+=(w==EpisodeEndReason.PlayerDied?1:0)+ta.Arena.Run.DamageTaken/Math.Max(1.0,ta.Arena.SimTime)/4; }; while(ta.Episodes<2&&n++<100000)ta.StepOnce(0.02f); lock(L)s+=r; }); return s/games; }
+ public static void Run(string role,int gens,int pop,int games,int threads){ var o=new ParallelOptions{MaxDegreeOfParallelism=threads}; Debug.Sink=_=>{}; bool P=role=="pp"; float sign=P?1:-1;
+  float[] lo=P?new float[]{-0.5f,0,-3,10,0,20,0,0}:new float[]{0,0,-20,0,0,60,0,20}; float[] hi=P?new float[]{3,150,3,130,3.14f,70,1.2f,1}:new float[]{2.5f,1.2f,80,1,160,209,1.5f,200};
+  var mu=(P?Variants.PP:Variants.VP).ToArray(); var sd=lo.Zip(hi,(a,b)=>(b-a)*0.3f).ToArray(); var R=new System.Random(1); double G(){return Math.Sqrt(-2*Math.Log(1-R.NextDouble()))*Math.Cos(2*Math.PI*R.NextDouble());}
+  for(int g=0;g<gens;g++){ int s0=100000+g*50000; var c=Enumerable.Range(0,pop).Select(k=>k==0?mu.ToArray():mu.Select((m,i)=>(float)Math.Clamp(m+sd[i]*G(),lo[i],hi[i])).ToArray()).ToList(); var sc=c.Select(q=>Eval(role+":"+F(q),s0,games,o)).ToArray(); double b=Eval("base",s0,games,o);
+   var el=Enumerable.Range(0,pop).OrderBy(k=>sign*sc[k]).Take(pop/4).ToArray(); for(int i=0;i<mu.Length;i++){float m=el.Average(k=>c[k][i]); float v=(float)Math.Sqrt(el.Average(k=>(c[k][i]-m)*(c[k][i]-m)));mu[i]=m;sd[i]=Math.Max(v,(hi[i]-lo[i])*0.03f);}
+   Console.WriteLine($"gen {g} script {b:F3} mean {sc.Average():F3} best {sc[el[0]]:F3} | {F(mu)}"); } } }
