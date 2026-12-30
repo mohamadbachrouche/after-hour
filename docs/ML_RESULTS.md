@@ -4,6 +4,9 @@ In After Hour every vampire and the AI partner are played by **neural networks**
 explains how, how well they play, and what went wrong on the way. All 22 training runs: `docs/ML_HISTORY.md`. Commands: `ml/README.md`. Inputs, outputs, rewards:
 `docs/ML_CONTRACT.md`.
 
+> **New on 30 December 2026.** Our goal changed: we no longer want the strongest networks, we want a **balanced game**. First networks trained for that work
+> in a simulator, but they are **not in the game yet**: [Next goal: a balanced game](#next-goal-a-balanced-game).
+
 > **Correction (25 December 2026).** An earlier version of this page reported vampires that kill the player in 88 % of the games
 > and a partner "level with the script". Both were wrong, see [What went wrong](#what-went-wrong). The networks described
 > here are new.
@@ -15,7 +18,8 @@ explains how, how well they play, and what went wrong on the way. All 22 trainin
 | **What** | Two small networks: one shared by all vampires (53 inputs), one for the partner (130 inputs). Two hidden layers of 256 neurons each. |
 | **How** | They first learn by **imitation** from our hand-written AI (minutes), then we tried to improve them by **reinforcement learning** (hours). |
 | **Result** | The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px). |
-| **Honest limit** | They play *as well as* their teacher, not better: 3 M (partner) and 1.35 M (vampires) more steps of reinforcement learning made no measurable difference. The boss is still scripted. |
+| **Honest limit** | They play *as well as* their teacher, not better: 3 M (partner) and 1.35 M (vampires) more steps of reinforcement learning made no measurable difference ([why](#why-the-networks-in-the-game-do-not-beat-the-script)). The boss is still scripted. |
+| **Next** | Networks that keep the game balanced. In the simulator a new vampire network with a difficulty setting comes much closer to a target curve than the script. |
 
 ![How often the player dies](ml/evaluation.png)
 
@@ -98,6 +102,59 @@ What we take from it:
 - **Test one change at a time, on fresh random seeds, with error bars**, and in the real game instead of the training reward.
 - **Look at the simplest explanation first.** We tuned rewards for days; the cause was a factor of 3.
 
+## Why the networks in the game do not beat the script
+
+Measured on 30 December. The most important reasons first:
+
+1. **They are copies.** `partner_c1` and `vampire_c1` learned to repeat the script's decisions. A copy gets nothing for finding something new.
+2. **Only 3 % of the training could have improved them.** About 135 M of the 139 M steps ran with a known fault (missing bottle cooldown, unfair test,
+   broken imitation). Only `partner_r1` (3 M) and `vampire_r1` (1.35 M) improved a good copy under correct rules.
+3. **Steps are not games.** Every vampire counts its own steps, so `vampire_r1` saw only about 150 games, `partner_r1` about 2,500.
+4. **The partner was paid for the wrong thing.** In waves 8-23 the scripted partner earns about 18 points per game for hits and kills close to the player; the
+   player's death costs only 4. It also gets points for standing where the script stands, so a better position pays less.
+5. **The test was too small for small progress.** With 80-144 games per network only a difference of about 16-22 points would have shown reliably.
+
+Better play does exist. A hand-written partner that stands **in front of** the player makes 47 kills per game instead of 31, and in waves 8-23 the player dies in
+38 % ±2 of the games instead of 44 % ±2 (1,920 simulator games each, ± one standard error).
+
+## Next goal: a balanced game
+
+> **Simulator only.** Everything in this section was measured without Unity, with a bot as the player. None of these networks is in the game. The code is on the
+> branch [`claude/project-thread-ycbs68`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless), not merged into `main` yet.
+
+**What "better" means now** (Mohamad, 30 December). If the player dies less and less, the game gets too easy. If the vampires win every time, it is no fun
+either. So a better game is a **balanced** game with richer play than the script offers, not the highest number of kills or the fewest deaths. Today it is a cliff:
+with the script the bot never dies in waves 1-7, but in about 70 % of the games in waves 16-23 and 87 % in waves 24-30.
+
+**The simulator** (`tools/headless`) runs the real game rules without Unity, about 3,000 times faster than real time. It gives the same averages as the Unity test:
+the player dies in 41 % of the games with the script in both, and with the neural partner in 44 % ±1 (simulator) and 43 % ±2 (Unity). Neural vampires were only compared roughly (128 games).
+
+**A vampire network with a difficulty setting.** One network steers all vampires. About three times a second each vampire decides which spot near the player it
+walks to and whether it throws. Besides what it saw before, it gets a **difficulty from 0 (easy) to 1 (hard)** and how many vampires are on each side of the
+player. It first copied the script, then learned by trial and error in about 8,500 games. The level per wave is in a small file, so **a new target needs no new training**.
+
+![Player deaths by start wave: script, vampire network and target](ml/balance.png)
+
+| Player dies in waves | 1-7 | 8-15 | 16-23 | 24-30 | Mean distance to the target |
+|---|---|---|---|---|---|
+| Target (**placeholder**, not agreed yet) | 5 % | 15 % | 30 % | 45 % | – |
+| Script | 0 % | 18 % ±5 | 69 % ±6 | 87 % ±4 | 22 points |
+| Vampire network with difficulty setting | 0 % | 8 % ±3 | 32 % ±6 | 44 % ±6 | 4 points |
+| The same + new partner network | 0 % | 6 % ±3 | 45 % ±6 | 46 % ±6 | 8 points |
+
+1,024 new games per setup; ± is the 95 % range here. All games: `docs/ml/data/balance_simulator.csv`.
+
+- **The gain is control, not strength.** In waves 8-30 the setting moves the deaths from 3 % to 36 %. The script stands at 55 %, so even the hardest setting is easier than the script.
+- **Early waves stay too easy.** In waves 1-7 nobody dies at any setting. That needs other game numbers, for example more vampires.
+- **More creative? Only a hint so far.** The vampires surround the player a little more evenly (0.44 instead of 0.37 on a scale from 0 = one side to 1 = all sides).
+- **A network is not the only way.** A simple hand-written tactic (always cut off the player's way) also came closer to the target: 8 points instead of 22 (800 games).
+
+**A new partner network** decides where to stand and whom to shoot. After about 27,000 training games it makes **42.7 kills per game, the script 31.3**
+(2,080 new games each). The player dies just as often (42 % ±1 in both). So it plays better, but it hardly changes the balance.
+
+**Two mistakes on the way.** First the hits on the player made up only 2 % of the vampires' reward, so easy and hard did not separate. Then the difficulty input was
+scaled wrongly and worked like a switch: easy below 0.34, hard above 0.66.
+
 ## All 22 runs
 
 ![All 22 training runs and what came after each](ml/timeline.png)
@@ -106,8 +163,10 @@ What each run was for, the learning curves and what they show: `docs/ML_HISTORY.
 
 ## Open
 
-- Play tests with real people: the bot is not a human player.
-- Networks that beat their teacher (`docs/ML_TODO.md`), a neural boss.
+- **Agree on the target:** how often should the player die in which wave? The numbers above are a placeholder until the three of us decide.
+- Put the new networks into the game and confirm them with `tools/ml/evaluate.sh`; make waves 1-7 more dangerous.
+- Play tests with real people: the bot is not a human player, people will die at other waves.
+- A neural boss. The full list: `docs/ML_TODO.md`.
 
 ## Files
 
@@ -118,5 +177,6 @@ What each run was for, the learning curves and what they show: `docs/ML_HISTORY.
 | Imitation | `Scripts/ML/TeacherLog.cs`, `tools/ml/record_teacher.sh`, `tools/ml/clone.py` |
 | Reinforcement learning | `tools/ml/train.sh`, `ml/config/partner_rl.yaml`, `vampire_rl.yaml`, `Scripts/ML/Contract/RewardSpec.cs` |
 | Evaluation, charts | `tools/ml/evaluate.sh`, `eval_summary.py`, `plot_charts.py` |
+| Simulator, new networks (branch, not merged) | [`tools/headless`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless) |
 | All runs, learning curves | `docs/ML_HISTORY.md`, data in `docs/ml/data/` |
 | Detailed logs | `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9) |

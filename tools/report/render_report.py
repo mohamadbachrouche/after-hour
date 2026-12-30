@@ -23,7 +23,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 html = f"<!doctype html><html><head><meta charset='utf-8'><title>After Hour – Report</title><style>{css}</style></head><body>{body}</body></html>"
 out_html = root / "docs/REPORT.html"
 out_html.write_text(html, encoding="utf-8")
-chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+chrome = next(c for c in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/opt/pw-browsers/chromium") if pathlib.Path(c).exists())   # Mac, cloud container
 pdf = root / "docs/REPORT.pdf"
-subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True)
+subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", out_html.as_uri()], check=True, capture_output=True)
 print("wrote", pdf, pdf.stat().st_size // 1024, "KB")

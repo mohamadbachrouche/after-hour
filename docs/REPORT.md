@@ -316,6 +316,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 | Traits have no text labels | Only tint and effects. |
 | Windows build **not yet started on a PC** | Built on the Mac on 2026-12-28 (x86-64, 45 MB zip); only the files were checked. The universal Mac app contains x86_64 and arm64. |
 | Neural nets **not yet tested with people** | All results in section 9 come from a bot player. |
+| **Difficulty is a cliff** | The test bot never dies in waves 1-7, but in about 70 % of the games in waves 16-23 and 87 % in waves 24-30. A balanced curve is the next goal, see section 9. |
 | macOS "unsigned app" warning | First start: right-click → Open. |
 
 ## 6. How to play
@@ -456,6 +457,25 @@ surprisingly good result is a reason to look for a bug.
 ![Reward during training](ml/learning_curves.png)
 
 A rising reward did not mean a better network: the reward of partner v11 rose during its training (from about 5.3 to 7.1), and it still played worse than v10. That is why only test games decide.
+
+**Next goal: a balanced game (30 December, simulator only).** The networks in the game are copies of the script, and only 3 % of our 139 M training steps could have made them
+better. We also changed what "better" means: not the strongest network, but a game that is neither too easy nor too hard. We built a simulator that runs the real game
+rules without Unity and trained two new networks in it. **They are not in the game yet**, the player in these tests is a bot, and the target numbers are a placeholder until the team agrees.
+
+![Player deaths by start wave: script, vampire network and target](ml/balance.png)
+
+| Player dies in waves | 1-7 | 8-15 | 16-23 | 24-30 | Mean distance to the target |
+|---|---|---|---|---|---|
+| Target (**placeholder**, not agreed yet) | 5 % | 15 % | 30 % | 45 % | – |
+| Script | 0 % | 18 % ±5 | 69 % ±6 | 87 % ±4 | 22 points |
+| Vampire network with difficulty setting | 0 % | 8 % ±3 | 32 % ±6 | 44 % ±6 | 4 points |
+| The same + new partner network | 0 % | 6 % ±3 | 45 % ±6 | 46 % ±6 | 8 points |
+
+1,024 games per setup; ± is the 95 % range in this table.
+
+- **Vampires with a difficulty setting:** one network, set from easy to hard per wave. It comes much closer to the target than the script, but it is not stronger than the script,
+  and nobody dies in waves 1-7 at any setting.
+- **A partner that chooses its own position:** 42.7 kills per game instead of 31.3 (2,080 games each); the player dies just as often (42 %).
 
 **Attack slots** (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.

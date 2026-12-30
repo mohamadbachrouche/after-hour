@@ -830,6 +830,10 @@ hr { border: none; border-top: 1px solid #ddd; }
 <td>All results in section 9 come from a bot player.</td>
 </tr>
 <tr>
+<td><strong>Difficulty is a cliff</strong></td>
+<td>The test bot never dies in waves 1-7, but in about 70 % of the games in waves 16-23 and 87 % in waves 24-30. A balanced curve is the next goal, see section 9.</td>
+</tr>
+<tr>
 <td>macOS "unsigned app" warning</td>
 <td>First start: right-click → Open.</td>
 </tr>
@@ -1079,6 +1083,62 @@ surprisingly good result is a reason to look for a bug.</p>
 <p><img alt="All 22 training runs and what came after each" src="ml/timeline.png" /></p>
 <p><img alt="Reward during training" src="ml/learning_curves.png" /></p>
 <p>A rising reward did not mean a better network: the reward of partner v11 rose during its training (from about 5.3 to 7.1), and it still played worse than v10. That is why only test games decide.</p>
+<p><strong>Next goal: a balanced game (30 December, simulator only).</strong> The networks in the game are copies of the script, and only 3 % of our 139 M training steps could have made them
+better. We also changed what "better" means: not the strongest network, but a game that is neither too easy nor too hard. We built a simulator that runs the real game
+rules without Unity and trained two new networks in it. <strong>They are not in the game yet</strong>, the player in these tests is a bot, and the target numbers are a placeholder until the team agrees.</p>
+<p><img alt="Player deaths by start wave: script, vampire network and target" src="ml/balance.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Player dies in waves</th>
+<th>1-7</th>
+<th>8-15</th>
+<th>16-23</th>
+<th>24-30</th>
+<th>Mean distance to the target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target (<strong>placeholder</strong>, not agreed yet)</td>
+<td>5 %</td>
+<td>15 %</td>
+<td>30 %</td>
+<td>45 %</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>0 %</td>
+<td>18 % ±5</td>
+<td>69 % ±6</td>
+<td>87 % ±4</td>
+<td>22 points</td>
+</tr>
+<tr>
+<td>Vampire network with difficulty setting</td>
+<td>0 %</td>
+<td>8 % ±3</td>
+<td>32 % ±6</td>
+<td>44 % ±6</td>
+<td>4 points</td>
+</tr>
+<tr>
+<td>The same + new partner network</td>
+<td>0 %</td>
+<td>6 % ±3</td>
+<td>45 % ±6</td>
+<td>46 % ±6</td>
+<td>8 points</td>
+</tr>
+</tbody>
+</table>
+<p>1,024 games per setup; ± is the 95 % range in this table.</p>
+<ul>
+<li><strong>Vampires with a difficulty setting:</strong> one network, set from easy to hard per wave. It comes much closer to the target than the script, but it is not stronger than the script,
+  and nobody dies in waves 1-7 at any setting.</li>
+<li><strong>A partner that chooses its own position:</strong> 42.7 kills per game instead of 31.3 (2,080 games each); the player dies just as often (42 %).</li>
+</ul>
 <p><strong>Attack slots</strong> (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.</p>
 <h2>Appendix: reproducing this report</h2>
