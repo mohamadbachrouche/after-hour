@@ -111,6 +111,7 @@ if it == 0 and not a.init:   # first the network copies the script (where it wal
     for u in range(1, 4001):
         b = rng.integers(0, len(X), 1024); net, cm, cs, l = clone_step(net, cm, cs, u, 1e-3 * (1 - u / 4001), X[b], D[b, OBS:OBS + 2], D[b, OBS + 2].astype("i4"), bits(D[b, OBS + 3]))
     q["p"]["net"] = jax.tree.map(np.asarray, net); print(f"copied the script from {len(X)} decisions, error {float(l):.3f}, {time.time() - t0:.0f} s", flush=True)
+if VAMP: mean, inv = np.array(mean), np.array(inv); mean[53], inv[53] = 0.5, 10.0   # difficulty 0..1 -> -5..5; it is constant while copying, so its spread says nothing (inputs are cut off at 5)
 if it == 0: write_net(os.path.join(a.out, "copy.bytes"), q["p"]["net"])
 write_net(NET, q["p"]["net"])
 while games < a.games and time.time() - t0 < a.minutes * 60:
