@@ -1,0 +1,1 @@
+{ "comment": "working assumption: how often the test player should die in a 3-wave game, percent, by start wave", "1-7": 5, "8-15": 15, "16-23": 30, "24-30": 45 }

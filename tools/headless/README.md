@@ -2,7 +2,7 @@
 
 Plays the real game rules (`Scripts/Core`, `Player`, `Enemies`, `Boss`, `Partner`, `Items`, `Waves`, `ML/Contract`, the JSON config and the networks) without Unity:
 `UnityShim.cs` replaces the few Unity types the simulation uses. Needs only the .NET 8 SDK. On 4 cloud cores about 3,000x real time.
-It measures and plays; it does not train. The final verdict on a network stays `tools/ml/evaluate.sh`.
+`train_partner.py` also trains a partner network. The final verdict on a network stays `tools/ml/evaluate.sh`.
 
 ```
 dotnet build tools/headless -c Release -o tools/headless/out          # run everything from the repo root
@@ -30,3 +30,31 @@ Smaller test (360 games each, seed 700): script 46 % ±3, no partner at all 55 %
 
 What the partner is paid (rewards of `RewardSpec`, 240 games, waves 8-23): script 20.6 per game, of that 18.4 for hits and kills close to the player; the player's
 death costs 4. A lost game still pays 13.6. The partner in front kills more and is paid less (18.5).
+
+## Learning partner (30 December 2026)
+
+`SW=8-23 python tools/headless/train_partner.py <out dir> --minutes 25 --lr 3e-4` (Python with `jax`). The network first copies the script, then learns by
+trial and error (PPO) with the rewards in `partner_reward.json`. It decides where to stand and whom to shoot, three times a second (`TacticalBrain`);
+walking and aiming use the script's helpers. **Not in the game yet.** Direct stick control was tried first: 6,500 games, no progress.
+
+`networks/partner_tactics.bytes`, 27,136 games. Test on new games (2,080 each, seed 99001, start waves 1-30):
+
+| Partner | Kills per game | Player dies | Damage to the player per second |
+|---|---|---|---|
+| Script | 31.3 | 42.4 % ±1.1 | 1.109 ±0.027 |
+| Trained network | 42.7 | 42.1 % ±1.1 | 1.132 ±0.028 |
+
+More kills, but the player dies just as often. Mode: `net:tools/headless/networks/partner_tactics.bytes`.
+
+## Balance
+
+Goal since 30 December: a balanced game instead of more kills and fewer deaths. `balance_target.json` holds the wanted deaths per wave band (**assumed numbers**);
+`summary.py` prints the gap. Who can move the difficulty (hand-written vampire tactics, 800 games, seed 66001; script: 2,080 games, seed 99001):
+
+| Vampires | Player dies | Waves 1-7 | 8-15 | 16-23 | 24-30 | Gap to target |
+|---|---|---|---|---|---|---|
+| Script | 42 % | 0 % | 17 % | 72 % | 86 % | 23 |
+| Easier when the player has less than half health (`vadapt:0.5`) | 32 % | 0 % | 6 % | 59 % | 69 % | 17 |
+| Always cut off the player's way (`vp:1,0,0,1,110,160,1,60`) | 18 % | 0 % | 5 % | 36 % | 35 % | 8 |
+
+The test player is a bot. Real players will die at other waves, so the target has to be checked with recorded human games.

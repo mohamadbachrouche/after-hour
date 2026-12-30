@@ -9,7 +9,7 @@ public static class Harness {
     var go=new GameObject("TrainingArena"); var ar=go.AddComponent<Arena>(); ar.AutoTick=false; var tc=go.AddComponent<TrainingConfig>(); var ta=go.AddComponent<TrainingArena>();
     var args=new List<string>{"-afterhourLogEpisodes","-afterhourMaxVampireAgents","200","-afterhourDeterministic","-afterhourStartWaves",Environment.GetEnvironmentVariable("SW")??"1-30","-afterhourSeed",seedOffset.ToString()};
     var inf=new List<string>(); if(mode.Contains("neuralpartner"))inf.Add("partner"); if(mode.Contains("neuralvamp"))inf.Add("vampire"); if(inf.Count>0){args.Add("-afterhourInfer");args.Add(string.Join(",",inf));}
-    tc.ApplyCommandLine(args.ToArray()); ta.ConfigAsset=Cfg(); ta.Seed=seed; ta.AutoStart=false; ta.Begin();
+    if(mode.Contains("neural")&&Environment.GetEnvironmentVariable("AH_POLICY_DIR") is string pd){args.Add("-afterhourPolicyDir");args.Add(pd);} tc.ApplyCommandLine(args.ToArray()); ta.ConfigAsset=Cfg(); ta.Seed=seed; ta.AutoStart=false; ta.Begin();
     Variants.Apply(ta,mode); return ta; }
   public static void Init(){ Resources.Root=Repo+"Resources/"; CultureInfo.DefaultThreadCurrentCulture=CultureInfo.InvariantCulture; Debug.Sink=_=>{}; Make(1,0,"warm").StepOnce(0.02f);} public static void Run(string[] a){
     Resources.Root=Repo+"Resources/"; CultureInfo.DefaultThreadCurrentCulture=CultureInfo.InvariantCulture;

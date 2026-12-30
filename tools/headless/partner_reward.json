@@ -1,0 +1,11 @@
+{
+  "ownKill": 0.1,
+  "ownDamage": 0.01,
+  "playerHpLost": -0.02,
+  "playerDeath": -5.0,
+  "waveCleared": 0.5,
+  "partnerDown": -0.3,
+  "holdPerDecision": 0.01,
+  "holdRange": 40.0,
+  "focusDamage": 0.02
+}
