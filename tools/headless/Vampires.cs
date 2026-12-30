@@ -1,6 +1,11 @@
-using System; using System.Collections.Generic; using System.Linq; using System.Text.Json; using UnityEngine; using AfterHour.Core; using AfterHour.ML; using AfterHour.Enemies; using AfterHour.Player; using V2=UnityEngine.Vector2;
+using System; using System.Collections.Generic; using System.IO; using System.Linq; using System.Text.Json; using UnityEngine; using AfterHour.Core; using AfterHour.ML; using AfterHour.Enemies; using AfterHour.Player; using V2=UnityEngine.Vector2;
 /// <summary>Reward weights of the learning vampires (vampire_reward.json). Hits count positive at difficulty 1 and negative at 0; pressure and spread always count.</summary>
 public sealed class VW{ public float ownHit,teamHit,engage,engageRadius,spread; }
+
+/// <summary>Difficulty per wave (difficulty.json: wave -> 0..1), straight lines in between. Changing the balance means editing this file, not training again.</summary>
+public sealed class DifficultyCurve{ readonly float[] w,g;
+ public DifficultyCurve(string file){ var d=JsonSerializer.Deserialize<Dictionary<string,JsonElement>>(File.ReadAllText(file)).Where(p=>int.TryParse(p.Key,out _)).OrderBy(p=>int.Parse(p.Key)).ToArray(); w=d.Select(p=>(float)int.Parse(p.Key)).ToArray(); g=d.Select(p=>p.Value.GetSingle()).ToArray(); }
+ public float At(float wave){ if(wave<=w[0])return g[0]; for(int i=1;i<w.Length;i++)if(wave<=w[i])return g[i-1]+(g[i]-g[i-1])*(wave-w[i-1])/(w[i]-w[i-1]); return g[^1]; } }
 
 /// <summary>
 /// The vampire team of one arena, one shared network with a difficulty input (0 easy .. 1 hard). Every vampire decides about three times a second which point
@@ -8,11 +13,11 @@ public sealed class VW{ public float ownHit,teamHit,engage,engageRadius,spread; 
 /// </summary>
 public sealed class VampireTeam:IArenaSystem{ public const int Period=15,Obs=58; const float Unit=60f; public int Order=>1003; readonly TrainingArena ta; public readonly Arena A; public RawNet Net; public float[] Sigma; public VW R; public bool Learn,Teach; public Func<float> Level; readonly System.Random rng;
  public float G=0.5f; float nextG; readonly List<Mate> all=new(); public readonly List<Traj> Done=new(); int dmg; public int Quad; readonly int[] quad=new int[4]; int near;
- public double SpreadSum; public long SpreadN; readonly float[] mu=new float[2],lg=new float[2];
+ public double SpreadSum; public long SpreadN,NearSum,Ticks; readonly float[] mu=new float[2],lg=new float[2];
  public VampireTeam(TrainingArena t,int seed){ ta=t;A=t.Arena;rng=new System.Random(seed); A.Events.EntitySpawned+=e=>{ if(e is VampireBody b&&b.Brain is ScriptedVampireBrain s){ var m=new Mate(this,b,s); all.Add(m); b.Brain=m; } }; A.Events.EntityKilled+=(v,h)=>{ for(int i=0;i<all.Count;i++)if(all[i].B==v){ all[i].Close(true); all.RemoveAt(i); break; } }; ta.EpisodeEnded+=w=>{ foreach(var m in all)m.Close(w==EpisodeEndReason.PlayerDied); all.Clear(); dmg=0; nextG=0; }; A.Register(this); }
  static int Q(V2 d)=>(d.x>=0?1:0)+(d.y>=0?2:0);
  public void SimTick(float dt){ if(A.Phase!=RunPhase.Playing)return; int d=A.Run.DamageTaken-dmg; if(d<0)d=0; dmg=A.Run.DamageTaken; var pl=A.Get<IPlayerInfo>().Body; Array.Clear(quad,0,4); near=0; foreach(var m in all){ var r=m.B.Position-pl.Position; if(r.magnitude<130){quad[Q(r)]++;near++;} float o=m.B.HeroDamage-m.Hit; m.Hit=m.B.HeroDamage; if(R!=null&&d>0)m.Acc+=(2*m.G-1)*(R.teamHit*d+R.ownHit*Math.Min(o,d)); if(d>0)m.Own+=Math.Min(o,d); }
-  if(near>=4){ double h=0; foreach(var n in quad)if(n>0){double p=n/(double)near;h-=p*Math.Log(p);} SpreadSum+=h/Math.Log(4); SpreadN++; }
+  Ticks++; NearSum+=near; if(near>=4){ double h=0; foreach(var n in quad)if(n>0){double p=n/(double)near;h-=p*Math.Log(p);} SpreadSum+=h/Math.Log(4); SpreadN++; }
   if(Learn&&A.SimTime>=nextG){ G=(float)rng.NextDouble(); nextG=A.SimTime+15+15*(float)rng.NextDouble(); } else if(!Learn&&Level!=null)G=Level(); }
  double N()=>Math.Sqrt(-2*Math.Log(1-rng.NextDouble()))*Math.Cos(2*Math.PI*rng.NextDouble());
  /// <summary>One vampire of the team: its brain and its record.</summary>

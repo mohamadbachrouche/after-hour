@@ -39,8 +39,8 @@ public static class Variants {
    if(x[0]=="pp"){var w=q??PP;p=s=>new ParamPartner(a,w);}
    if(x[0]=="vp"){var w=q??VP;v=b=>new ParamVampire(a,w);}
    if(x[0]=="net")new TacticalBrain(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))};
-   // vnet:<file>:<level> - vampire network at a fixed difficulty
-   if(x[0]=="vnet"){ var t=new VampireTeam(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))}; t.G=float.Parse(x[2],CultureInfo.InvariantCulture); Harness.Teams.Add(t); }
+   // vnet:<file>:<level> - vampire network at a fixed difficulty, or with a file wave -> difficulty (difficulty.json)
+   if(x[0]=="vnet"){ var t=new VampireTeam(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))}; if(x[2].EndsWith(".json")){ var c=new DifficultyCurve(x[2]); t.Level=()=>c.At(ta.Arena.Run.Wave); } else t.G=float.Parse(x[2],CultureInfo.InvariantCulture); Harness.Teams.Add(t); }
    if(x[0]=="vbase"){ var t=new VampireTeam(ta,0){Teach=true}; Harness.Teams.Add(t); }   // the script, only measured
    if(x[0]=="slots")a.Config.Enemies.attackSlots=(int)q[0];
    // vadapt:<health share> - the tactic follows the player: pressing while healthy, wide interception (much easier) when hurt
