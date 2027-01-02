@@ -71,7 +71,6 @@ namespace AfterHour.UI
         public static readonly string[] LanguageCodes = { "en", "de" };
         public static readonly string[] LanguageNames = { "English", "Deutsch" };
         public static int LanguageIndex => System.Math.Max(0, System.Array.IndexOf(LanguageCodes, _lang));
-        public static int BestWave { get => PlayerPrefs.GetInt(P + "best", 0); set { PlayerPrefs.SetInt(P + "best", value); } }
 
         // ---- neural vampires / partner and play recording. On by default since 2026-12-24: the game is played with neural nets,
         // the scripted brains stay as an option (NeuralBrainSystem reads them at run start). Only the recording needs the

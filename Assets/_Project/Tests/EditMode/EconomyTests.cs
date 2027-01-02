@@ -459,6 +459,26 @@ namespace AfterHour.Tests
             Assert.AreEqual(RunPhase.GameOver, w.A.Phase); Assert.AreEqual(2, w.Flow.BestWave); Assert.IsFalse(w.Flow.HasSavedRun);
         }
 
+        [TestCase(40, 2, 40)]   // won, then died early: the old game-over record was too low
+        [TestCase(2, 7, 7)]
+        [TestCase(0, 7, 7)]
+        [TestCase(5, 0, 5)]
+        public void BestWave_OldSecondRecordIsMerged_HigherOneWins(int kept, int old, int expected)
+        {
+            const string prefix = "afterhour.test.";
+            string[] keys = { prefix + "best", prefix + "bestWave" };
+            foreach (var k in keys) PlayerPrefs.DeleteKey(k);
+            try
+            {
+                if (old > 0) PlayerPrefs.SetInt(keys[0], old);
+                if (kept > 0) PlayerPrefs.SetInt(keys[1], kept);
+                Assert.AreEqual(expected, new PlayerPrefsRunStore(prefix).BestWave);
+                Assert.IsFalse(PlayerPrefs.HasKey(keys[0]), "only one record is left");
+                Assert.AreEqual(expected, new PlayerPrefsRunStore(prefix).BestWave);
+            }
+            finally { foreach (var k in keys) PlayerPrefs.DeleteKey(k); }
+        }
+
         [Test] public void SaveAndContinue_RestoresRun()
         {
             var w = NewWorld(); w.Flow.StartNewRun();

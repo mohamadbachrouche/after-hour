@@ -1,5 +1,7 @@
 # After Hour
 
+[![Checks](https://github.com/mohamadbachrouche/after-hour/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mohamadbachrouche/after-hour/actions/workflows/checks.yml)
+
 A top-down vampire survival game set in a club, built in **Unity 6** from Philipp's web game (`reference/After_Hour.html`, Phaser).
 HTW Berlin · Unternehmenssoftware group project.
 
@@ -81,6 +83,15 @@ Not shared between devices (on purpose): your language, tempo, volumes, best sco
 The game starts in German on a German system and in English everywhere else, on Normal (140 BPM). Everyone picks their own on the title screen or in **Settings** (gear icon or Esc).
 
 Do **not** commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Builds/` or Mixamo files (see `.gitignore`).
+
+## Run the tests
+
+- **On GitHub:** every pull request is checked automatically (`.github/workflows/checks.yml`): the scripts on Linux, macOS and
+  Windows, then compile + all Unity tests. Results are on the pull request under *Checks*. If *Unity tests* says "skipped",
+  the secrets `UNITY_EMAIL` / `UNITY_PASSWORD` are missing or the pull request comes from a fork.
+- **On your computer** (Mac, Linux, or Git Bash on Windows; close the Unity Editor first, Python 3 needed): `tools/compile.sh`,
+  `tools/test.sh EditMode`, `tools/test.sh PlayMode`. Builds: `tools/build.sh mac-universal|windows|web`.
+  Unity is found in the usual Unity Hub folder; if yours is elsewhere, set `AH_UNITY` to the Unity program.
 
 ## Controls
 

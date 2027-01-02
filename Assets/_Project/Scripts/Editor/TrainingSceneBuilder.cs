@@ -101,8 +101,13 @@ namespace AfterHour.Editor
                 if (Application.isBatchMode) EditorApplication.Exit(1);
                 return;
             }
+            if (!BuildTools.SetMacArchitecture(UnityEditor.Build.OSArchitecture.ARM64))
+            {
+                Debug.LogError("[AfterHour] Build Training App needs Unity's Mac build support (Unity Hub > Installs > Add modules).");
+                if (Application.isBatchMode) EditorApplication.Exit(1);
+                return;
+            }
             BuildAll();
-            UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.ARM64;
             string outPath = System.Environment.GetEnvironmentVariable("AH_TRAIN_OUT");
             if (string.IsNullOrEmpty(outPath)) outPath = "Builds/Training/AfterHourTraining.app";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
