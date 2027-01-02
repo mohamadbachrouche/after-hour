@@ -1,18 +1,20 @@
 # After Hour – Unity port (project instructions for every Claude session)
 
 **Read first, in this order:**
-1. `docs/PROGRESS.md` – current state, exact next step, open problems, model log. Update its *Last heartbeat* line when you start and after every step.
-2. `docs/SPEC.md` – the original brief (what to build, priorities in §4, code rules in §5, tests §6, report §7).
-3. `docs/PORT_PLAN.md` – every system and number of the web game (`reference/After_Hour.html`) mapped to Unity.
-4. `docs/ARCHITECTURE.md` – how the Unity code is structured.
-5. `docs/ASSUMPTIONS.md` – decisions taken without asking.
+1. `README.md` – what the project is, where it stands, and that the networks match the scripts but do not beat them.
+2. `docs/ARCHITECTURE.md` – how the Unity code is structured and which decisions still apply.
+3. `docs/ML_TODO.md` – open work and the next goal. Keep it current when you finish or find something.
+4. `docs/ML_RESULTS.md` – the neural networks: method, results, mistakes (commands: `ml/README.md`, inputs and rewards: `docs/ML_CONTRACT.md`).
 
-**Workflow:** the main session (Opus) orchestrates; implementation goes to worker subagents (Sonnet for engineering, Haiku for simple well-specified work). Workers never edit `Assets/_Project/Scripts/Core/` or shared interfaces – they write requests to `docs/CORE_REQUESTS.md`. Commit after every sub-step. Each milestone: compile + tests green → commit `Milestone N: <name>` → tag `mN` → `git push origin main --tags`. Never force-push, never commit `Library/`, `Builds/` or Mixamo files.
+**Documentation:** keep these documents, `docs/PLAYING.md` and `docs/REPORT.md` correct instead of adding new ones. `docs/archive/` is history (original brief `SPEC.md`, `PORT_PLAN.md`
+with every number of the web game, `ASSUMPTIONS.md` with the reasons for decisions, training logs): look things up there, but do not update it and do not trust its status notes.
+
+**Workflow:** the main session (Opus) orchestrates; implementation goes to worker subagents (Sonnet for engineering, Haiku for simple well-specified work). Workers never edit `Assets/_Project/Scripts/Core/` or shared interfaces – they report what they need to the main session. Commit after every sub-step. Each milestone: compile + tests green → commit `Milestone N: <name>` → tag `mN` → `git push origin main --tags`. Never force-push, never commit `Library/`, `Builds/` or Mixamo files.
 
 **Unity:** 6000.0.66f1 at `/Applications/Unity/Hub/Editor/6000.0.66f1/Unity.app/Contents/MacOS/Unity`. Batch mode only:
-`$U -batchmode -nographics -quit -projectPath <repo> -burst-disable-compilation -logFile <log>`; helper scripts in `tools/` (`tools/compile.sh`, `tools/test.sh`, `tools/build.sh`). If the Editor is open on the project, work on an APFS copy (`cp -Rc`) and sync back.
+`$U -batchmode -nographics -quit -projectPath <repo> -burst-disable-compilation -logFile <log>`; helper scripts in `tools/` (`tools/compile.sh`, `tools/test.sh`, `tools/unity.sh` for builds). If the Editor is open on the project, work on an APFS copy (`cp -Rc`) and sync back.
 
-## Code rules (SPEC §5)
+## Code rules
 - **Body + brain everywhere:** `PlayerBody`+`IPlayerBrain` (`HumanInputBrain`, `BotPlayerBrain`), `VampireBody`+`IVampireBrain` (`ScriptedVampireBrain`), `BossBody`+`IBossBrain`, `PartnerBody`+`IPartnerBrain`. Brains return a command struct; bodies execute it. Only `HumanInputBrain` reads keyboard/mouse.
 - **Arena-scoped:** everything under one `Arena` root with its own events, roster, wave manager and seeded RNG. No static singletons in simulation code, no `FindObjectOfType`. Several arenas must run side by side.
 - **Simulation in `FixedUpdate`** (driven by `Arena`), seeded RNG per arena, identical at `Time.timeScale = 20`. Visuals/audio/UI only listen to events and never feed back.

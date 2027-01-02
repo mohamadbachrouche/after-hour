@@ -1,6 +1,6 @@
 # After Hour – Unity port: report for the "Original look" run
 
-*HTW Berlin · Unternehmenssoftware · state of `main` after milestone 20 (tag `m20`), report = milestone 21.*
+*HTW Berlin · Unternehmenssoftware · first written after milestone 20 (tag `m20`, 10 December 2026); tests, benchmark and the neural nets (sections 5 and 9) updated until 2 January 2027.*
 
 This report covers the second run of the project. In the first run the web game by Philipp (`reference/After_Hour.html`, Phaser) was ported to Unity as a 3D "Brawl Stars" style game. Philipp did not want an AI-made look, so in this run the **presentation was replaced** by an exact copy of his game: his pixel art, his menus, his music and his sound effects. The simulation (waves, weapons, shop, boss, AI partner) was not touched. The 3D version is kept on its own branch (section 7).
 
@@ -17,7 +17,7 @@ This report covers the second run of the project. In the first run the web game 
 | Menus and HUD | Every overlay recreated 1:1 as uGUI in his HTML/CSS layout (1 cqw = 1 % of the game width), font **Cascadia Mono**. |
 | Audio | His four music tracks (130 / 140 / 150 / 160 BPM) and 42 sound effects, rendered from his Web-Audio code unchanged; light show synchronised to the music clock. |
 | Own songs | Port of his "choose own songs" feature (tempo and section detection). |
-| New (not in the web game) | Language switch English / German, **neural nets as vampires and AI partner** (section 9), elite vampires and traits, wave events, wave-modifier chips (the **After Hour** rules). |
+| New (not in the web game) | Language switch English / German, **neural nets as vampires and AI partner** (they match our scripts and do not beat them, section 9), elite vampires and traits, wave events, wave-modifier chips (the **After Hour** rules). |
 | Classic rules | The **Classic** rules preset (original rules) is no longer on `main`; it lives on branch `classic-rules`, tag `classic-final` (section 3.9). |
 | Removed | All 3D models, shaders, the Neon/Bunker themes, the generated music and its tools. A test (`OriginalOnlyTests`) fails if any of it comes back. |
 
@@ -27,7 +27,7 @@ Orchestrator: **Claude Opus 5.5**. Workers: **Claude Sonnet 5.5** (Haiku was not
 
 | # | Milestone | Status | Tag | Models |
 |---|---|---|---|---|
-| 1 | Setup: private repo, 3D branch archived, plan, presentation spec, parity table, capture runner | done | `m12` | Opus (setup, plan); Sonnet (capture runner, presentation spec, PARITY.md with 349 rows) |
+| 1 | Setup: repo (private then, public now), 3D branch archived, plan, presentation spec, parity table, capture runner | done | `m12` | Opus (setup, plan); Sonnet (capture runner, presentation spec, PARITY.md with 349 rows) |
 | 2 | Assets: all images extracted, generated textures ported, music + 42 SFX rendered | done | `m13` | Sonnet (extraction, audio rendering) |
 | 3 | 2D renderer + club (camera, decor, depth sorting, beams and lights); 3D removed | done | `m14` | Opus (camera, pixel-image layer); Sonnet (decor, lights) |
 | 4 | Characters + effects (player, vampires, elites/traits, partner placeholder, boss, FX, numbers, shake) | done | `m15` | Sonnet (two workers) |
@@ -38,7 +38,7 @@ Orchestrator: **Claude Opus 5.5**. Workers: **Claude Sonnet 5.5** (Haiku was not
 | 9 | Own songs, polish, benchmark, Mac universal + WebGL builds | done | `m20` | Sonnet (own songs); Opus (benchmark, builds, Addressables fix) |
 | 10 | Tests + this report (screenshots, parity chapter, PDF) | done | `m21` (set by the orchestrator after merge) | Sonnet (report worker) |
 
-Worker/model log: `docs/PROGRESS.md`. Decisions taken without asking: `docs/ASSUMPTIONS.md` (A17–A26 and the own-songs notes).
+Worker/model log: `docs/archive/PROGRESS.md`. Decisions taken without asking: `docs/archive/ASSUMPTIONS.md` (A17–A26 and the own-songs notes).
 
 ## 2. Philipp's web game vs the Unity Original, side by side
 
@@ -67,7 +67,7 @@ Worker/model log: `docs/PROGRESS.md`. Decisions taken without asking: `docs/ASSU
 
 Reading the numbers: the **static canvas matches at 0.95**; the remaining difference is random content (see section 4). The blackout scene scores 0.71 in the random version only because each side picks different lamp targets and colours; with the lamps frozen the canvas scores **0.998**. The parity pass raised the mean full SSIM from 0.830 to 0.849 on the 16 original scenarios (Chrome paints CSS borders in whole pixels, dashed borders, shop card heights and stat-row pitch were the real differences found and fixed).
 
-**Parity table.** `docs/PARITY.md` lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): **316 done** (verified in screenshots or by reading the cited original lines), **26 differ** (reason given, section 4), **7 n/a** (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).
+**Parity table.** `docs/archive/PARITY.md` lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): **316 done** (verified in screenshots or by reading the cited original lines), **26 differ** (reason given, section 4), **7 n/a** (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).
 
 ### 2.1 Screen by screen (left: web game, right: Unity; Classic preset, German)
 
@@ -125,7 +125,7 @@ Source: `docs/parity/AUDIO_SCORES.md` (`tools/original/audio_score.py`). The ref
 | sound effects | 42 | 0.986 (min 0.887, `ultready__B`) | ≤ 0.65 dB | 0 ms |
 | **all** | **46** | **0.9863** | max 0.65 dB | max 0 ms |
 
-The music comes through the importer essentially bit-exact. The few lower sound-effect scores are very quiet clips whose tails are dominated by Vorbis quantisation noise; level and length are unchanged, so nothing is missing or cut. An earlier Python re-creation of the sounds had been compared in `docs/audio_parity.md` (similarity 0.90–0.99, but its peak levels were far off the original); that is why the exact render of his code is used now.
+The music comes through the importer essentially bit-exact. The few lower sound-effect scores are very quiet clips whose tails are dominated by Vorbis quantisation noise; level and length are unchanged, so nothing is missing or cut. An earlier Python re-creation of the sounds had been compared in `docs/archive/audio_parity.md` (similarity 0.90–0.99, but its peak levels were far off the original); that is why the exact render of his code is used now.
 
 The sound of the game cannot be shown in a PDF; it was checked by the numbers above.
 
@@ -242,7 +242,7 @@ The **Classic** rules preset (Philipp's original rules: 20 + 2 × wave vampires,
 | Dead code in the original is not shown: B/W strobe, boss "phase 2", "E: Bar" prompt; `levelup` sound is silent | These never appear in the web game either (A23, A25). | L18, B22, P35 |
 | Touch controls not ported | Desktop only. | H16 |
 
-### 4.2 Decisions taken without asking (docs/ASSUMPTIONS.md)
+### 4.2 Decisions taken without asking (docs/archive/ASSUMPTIONS.md)
 
 | # | Decision |
 |---|---|
@@ -351,7 +351,7 @@ The 1 % low of 30.1 with vSync on is **vSync quantisation**: an occasional misse
 - **Title screen:** difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or **Original tempo** (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); hovering a button shows what it does to the vampires' speed; **Choose own songs**; New run / Continue; **Sprache / Language** (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch `classic-rules`).
 - **Settings (pause menu, gear icon in the HUD):** music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), AI vampires / AI partner (neural nets, on by default; off = scripted), language, test mode (his cheat shop).
 - **Own songs:** "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder `AfterHour Songs` in your Music folder.
-- Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.
+- Language, tempo, volumes, best wave and the saved run are stored per device; the game starts in German on a German system, otherwise in English, and on Normal.
 
 ### 6.4 How teammates get the game
 
@@ -399,19 +399,19 @@ Details in `CREDITS.md`. All art, music and sound effects are **Philipp's** (ext
 ## 9. Neural nets as enemies and teammates (December 2026)
 
 **Every vampire and the AI partner in the game are played by neural networks** that we trained ourselves on a MacBook Air M3 (the boss is
-scripted). Full story with method and mistakes: **`docs/ML_RESULTS.md`**; every training run: `docs/ML_HISTORY.md`; commands: `ml/README.md`. In Settings either role can be
+scripted). Full story with method and mistakes: **`docs/ML_RESULTS.md`**; every training run: `docs/archive/ML_HISTORY.md`; commands: `ml/README.md`. In Settings either role can be
 switched back to the scripted version.
 
 ![What the two networks see and decide](ml/network_io.svg)
 
 **Method.** Two small networks (two hidden layers of 256 neurons) first learn by **imitation** from our hand-written AI (DAgger: the
 network plays, the teacher says what it would have done), then **reinforcement learning** (Unity ML-Agents: MA-POCA for the
-vampire team, PPO for the partner) tries to improve them. A network only goes into the game if it plays better in test games.
+vampire team, PPO for the partner) tries to improve them. Test games decide, not the training reward: the versions after reinforcement learning were not measurably better, so the game uses the imitated networks.
 The game runs the networks with our own C# code, so it needs no ML package and works in the browser.
 
 ![Imitation, reinforcement learning, test games](ml/training_pipeline.svg)
 
-**Result.** The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px).
+**Result: the networks match our scripts and do not beat them.** The neural vampires are slightly less dangerous than the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1; compared within the same start waves 4 points less, z = -3.7). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px).
 
 ![How often the player dies](ml/evaluation.png)
 
@@ -427,7 +427,7 @@ The game runs the networks with our own C# code, so it needs no ML package and w
 | Scripted partner | 840 | 44 % ±2 | – | 10 px | 65 % |
 | Neural partner | 704 | 44 % ±2 | 0.0 | 12 px | 55 % |
 
-Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| > 2 is a real difference to the scripted game.
+Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| > 2 is a real difference to the scripted game. The z in the table compares plain averages; within the same start waves it is -3.7 for the neural vampires, +1.9 for the neural partner and +0.7 for both.
 
 ![Player deaths by start wave](ml/by_wave.png)
 
@@ -477,7 +477,7 @@ rules without Unity and trained two new networks in it. **They are not in the ga
   and nobody dies in waves 1-7 at any setting.
 - **A partner that chooses its own position:** 42.7 kills per game instead of 31.3 (2,080 games each); the player dies just as often (42 %).
 
-**Attack slots** (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
+**Attack slots** (rule since 20 December, `docs/archive/ASSUMPTIONS.md` A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.
 
 ## Appendix: reproducing this report

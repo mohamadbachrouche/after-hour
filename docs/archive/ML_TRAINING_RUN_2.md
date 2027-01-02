@@ -1,6 +1,6 @@
 # Training log of the 9 runs after the review (24-25 December 2026)
 
-Continues `docs/ML_TRAINING_RUN.md` (runs v1-v11). What the runs mean: `docs/ML_HISTORY.md`. Curves: `docs/ml/learning_curves.png`,
+Continues `docs/archive/ML_TRAINING_RUN.md` (runs v1-v11). What the runs mean: `docs/archive/ML_HISTORY.md`. Curves: `docs/ml/learning_curves.png`,
 raw data in `docs/ml/data/` (`learning_curves.csv`, `runs.csv`). Collected on 29 December 2026 from `ml/results/` on Hamoudi's Mac.
 Times are local (CET). Every number is read from the named source file; where nothing survives it says **no log**. The output of the four copying runs and of the
 tests was not saved as files; it was recovered from the console record of that night: `docs/ml/data/late_runs_recovered.md` (**recovered**). "Documented" means it
@@ -224,9 +224,9 @@ Source: `ml/results/eval_final/*.log`, table by `tools/ml/eval_summary.py`.
 
 - Seeds 31, 32, 33, 34 (file names). The six setups of a seed ran at the same time (`AH_JOBS=6`, from the file time stamps).
 - 230 s per run (recovered command).
-- That the app contained `partner_c1` and `vampire_c1` is documented (`docs/ML_HISTORY.md`); the logs do not name the network.
+- That the app contained `partner_c1` and `vampire_c1` is documented (`docs/archive/ML_HISTORY.md`); the logs do not name the network.
 
-## Compared with docs/ML_HISTORY.md
+## Compared with docs/archive/ML_HISTORY.md
 
 The logs and the recovered output confirm the steps, durations, sample counts and test results of all 9 runs. What they add:
 
