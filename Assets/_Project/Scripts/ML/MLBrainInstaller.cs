@@ -64,7 +64,7 @@ namespace AfterHour.ML
             _cfg.MlPlayer = AfterHour.UI.Settings.RecordPlay;
             _cfg.MlBoss = false;
             _cfg.RecordDemosDir = _cfg.MlPlayer
-                ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfile)
+                ? System.IO.Path.Combine(Application.persistentDataPath, "demos", AfterHour.UI.Settings.PlayProfileIn(_a.Config.Tuning.playProfiles))
                 : null;
         }
 

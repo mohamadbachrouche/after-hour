@@ -13,7 +13,7 @@ namespace AfterHour.UI
     /// installs all gameplay features (ArenaBootstrap), then attaches the presentation: ArtDirector,
     /// CameraRig and UIRoot, plus an EventSystem if the scene has none. Also plugs in the human input brain
     /// (HumanInputBrain on the player body) unless autoplay is on.
-    /// Everything is null-safe: missing gameplay services never break the shell.
+    /// A missing gameplay service stops the start with an error (ArenaBootstrap); audio is optional.
     /// </summary>
     [DefaultExecutionOrder(-200)]
     public sealed class GameRoot : MonoBehaviour
@@ -110,7 +110,7 @@ namespace AfterHour.UI
 
         /// <summary>
         /// Original Tempo: the tempo of the playing track becomes the HUD BPM and the game tempo eases towards it
-        /// (ClubScene.updateTempo: tempo += (target - tempo) * min(1, dt / 1.5 s)).
+        /// (ClubScene.updateTempo). Only the goal is passed in here; <see cref="Arena"/> changes the tempo itself.
         /// </summary>
         void FollowMusicTempo()
         {
@@ -121,8 +121,7 @@ namespace AfterHour.UI
             if (m.Own != null) m.Own.SetRunTempo(Settings.OriginalTempo, Settings.OriginalTempo ? (m.Playing ? m.CurrentBpm : Settings.LiveBpm) : Settings.FixedBpm);
             if (!m.Playing || !m.OriginalTempo || Arena.Phase == RunPhase.Title) return;
             Settings.LiveBpm = Mathf.RoundToInt(m.TempoBpm);   // an own song in Original Tempo sets its own tempo
-            float target = Arena.TempoForBpm(m.TempoBpm);
-            Arena.Tempo += (target - Arena.Tempo) * Mathf.Min(1f, Time.unscaledDeltaTime / 1.5f);
+            Arena.TargetTempo = Arena.TempoForBpm(m.TempoBpm);   // the arena eases towards it in its fixed steps
         }
 
         /// <summary>Applies Settings that influence a new run: tempo from the difficulty BPM and the solo toggle.</summary>
@@ -141,9 +140,7 @@ namespace AfterHour.UI
         void StartAutoplay()
         {
             ApplyStartSettings();   // the run flow is installed now (the first call in Boot ran before InstallAll)
-            var flow = Arena.Get<IRunFlow>();
-            if (flow != null) flow.StartNewRun();
-            else Arena.SetPhase(RunPhase.Playing);     // no run flow installed: still tick the empty arena
+            Arena.Require<IRunFlow>().StartNewRun();
         }
 
         static void EnsureEventSystem()

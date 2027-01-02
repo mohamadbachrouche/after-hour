@@ -1,6 +1,14 @@
 {
     "testDamageMul": 10.0,
     "autoAimKatanaMargin": 6.0,
+    "testPassword": "1234",
+    "muschelPassword": "ich bin ein loser",
+    "playProfiles": [
+        "Mohamad",
+        "Philipp",
+        "Khan"
+    ],
+    "tempoEaseSeconds": 1.5,
     "playerSpeed": 105.0,
     "playerRadius": 6.0,
     "baseMaxHp": 100.0,

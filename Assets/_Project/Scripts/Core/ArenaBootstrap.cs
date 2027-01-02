@@ -18,6 +18,18 @@ namespace AfterHour.Core
         {
             arena.Register<ICombat>(new Combat(arena));
             foreach (var (_, m) in Installers()) m.Invoke(null, new object[] { arena });
+            RequireServices(arena);
+        }
+
+        /// <summary>
+        /// Stops with a clear error if a feature the game cannot run without did not install itself. Callers look services up with
+        /// <c>Get&lt;T&gt;()?.</c>, so without this check a missing one would only show as damage, rewards or waves that never come.
+        /// </summary>
+        static void RequireServices(Arena arena)
+        {
+            arena.Require<ICombat>(); arena.Require<IPlayerInfo>(); arena.Require<IHeroSpawner>();
+            arena.Require<IVampireFactory>(); arena.Require<IWaveInfo>(); arena.Require<IPickupFactory>();
+            arena.Require<IRunFlow>(); arena.Require<IShopView>();
         }
 
         static List<(int, MethodInfo)> Installers()

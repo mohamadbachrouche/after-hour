@@ -24,6 +24,9 @@ namespace AfterHour.Core
     [DefaultExecutionOrder(-100)]
     public class Arena : MonoBehaviour
     {
+        /// <summary>Length of one simulation step in the game (50 per second): project setting "Fixed Timestep", also used by tests and training.</summary>
+        public const float FixedStep = 0.02f;
+
         [Tooltip("Seed for this arena's RNG; 0 = derive from time.")]
         public int Seed;
         [Tooltip("World units per web pixel (sim works in the original game's pixels).")]
@@ -45,7 +48,14 @@ namespace AfterHour.Core
         /// Tempo multiplier from the BPM preset: 1 + (BPM-140)/100 (130→0.9 … 160→1.2).
         /// Like the original it only speeds up the vampires (walking, throwing), not the player.
         /// </summary>
-        public float Tempo = 1f;
+        /// <remarks>Setting it applies at once (run start); use <see cref="TargetTempo"/> to change it during a run.</remarks>
+        public float Tempo { get => _tempo; set => _tempo = TargetTempo = value; }
+        float _tempo = 1f;
+        /// <summary>
+        /// Tempo the run eases towards. Input of the presentation (Original Tempo follows the music): it only names the goal,
+        /// the change itself happens in the fixed steps, so it does not depend on the frame rate.
+        /// </summary>
+        public float TargetTempo { get; set; } = 1f;
         public RunState Run { get; private set; }
         /// <summary>Test mode of the original: 10x player damage, everything free, all rarities equally likely. Set through RunFlow.SetTestMode.</summary>
         public bool TestMode;
@@ -94,7 +104,11 @@ namespace AfterHour.Core
                 _systems.Sort((a, b) => a.Order.CompareTo(b.Order));
             }
         }
+        /// <summary>The service, or null if this arena has none (for optional parts).</summary>
         public T Get<T>() where T : class => _services.TryGetValue(typeof(T), out var s) ? (T)s : null;
+        /// <summary>The service; a missing one is a setup mistake and throws instead of being ignored.</summary>
+        public T Require<T>() where T : class
+            => Get<T>() ?? throw new InvalidOperationException($"[AfterHour] {typeof(T).Name} is missing in arena '{name}'. Is its [ArenaInstaller] installed?");
 
         // ---------- phase machine ----------
         /// <summary>Tempo multiplier for a BPM preset (targetTempo in the original).</summary>
@@ -135,6 +149,7 @@ namespace AfterHour.Core
             float dt = fixedDt;
             _sw.Restart();
             SimTime += dt; TickCount++;
+            if (_tempo != TargetTempo) _tempo += (TargetTempo - _tempo) * Mathf.Min(1f, dt / Config.Tuning.tempoEaseSeconds);   // updateTempo of the original
             Roster.TickAll(dt);
             for (int i = 0; i < _systems.Count; i++) _systems[i].SimTick(dt);
             Roster.Cleanup();

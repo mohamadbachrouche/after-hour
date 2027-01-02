@@ -121,7 +121,7 @@ namespace AfterHour.Editor
             var report = BuildPipeline.BuildPlayer(opts);
             Debug.Log($"[AfterHour] Build {report.summary.result}: {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalErrors} errors, {report.summary.totalTime}");
             if (report.summary.result == BuildResult.Succeeded) return true;
-            EditorApplication.Exit(1);
+            Fail($"{target} build ended with \"{report.summary.result}\" ({report.summary.totalErrors} errors, see the messages above).");
             return false;
         }
     }
