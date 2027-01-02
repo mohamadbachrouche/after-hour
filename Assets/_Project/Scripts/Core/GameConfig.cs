@@ -86,7 +86,7 @@ namespace AfterHour.Core
             B("stool_1", 552, 130, 14, 12), B("stool_2", 552, 172, 14, 12), B("stool_3", 552, 214, 14, 12), B("stool_4", 552, 256, 14, 12),
             // pillars: collision block at (px, py+20, 33, 27)
             B("pillar_0", 135, 128, 33, 27), B("pillar_1", 135, 230, 33, 27), B("pillar_2", 472, 128, 33, 27), B("pillar_3", 472, 230, 33, 27),
-            B("sofa", 13, 152, 32, 86), B("armchair", 45, 121, 34, 24),
+            B("sofa", 13, 152, 32, 86), B("armchair", 77, 121, 34, 24),
         };
         public ObstacleCircle[] circles = new ObstacleCircle[0];
         /// <summary>Exit spawn points (EXITS[].spawn) and their EXIT-sign positions.</summary>
@@ -95,7 +95,7 @@ namespace AfterHour.Core
         /// <summary>Pillar art anchors (PILLARS) — bass rings are blocked behind them.</summary>
         public Vector2[] pillars = { new Vector2(135, 108), new Vector2(135, 210), new Vector2(472, 108), new Vector2(472, 210) };
         public Rect barZone = new Rect(515, 90, 97, 202);
-        public Vector2 sofaPos = new Vector2(13, 150), armchairPos = new Vector2(45, 114);
+        public Vector2 sofaPos = new Vector2(13, 150), armchairPos = new Vector2(77, 114);
         public float lampY = 13f, axis = 323f;
         public float[] lampX = { 163, 203, 243, 283, 323, 363, 403, 443, 483 };
         /// <summary>Clamp rectangle for ability targets (x 20..620, y 30..334).</summary>
@@ -311,8 +311,8 @@ namespace AfterHour.Core
         public float endlessDmgPerWave = 0.05f;
         public float endlessHpPerWave = 0.06f;
         [Header("Rewards (compensate for fewer vampires)")]
-        public float xpMul = 1.6f, marksMul = 1.6f;
-        public float rewardMulEarly = 0.65f; public int rewardMulFullFromWave = 12;
+        public float xpMul = 1.15f, marksMul = 1.2f;
+        public float rewardMulEarly = 0.85f; public int rewardMulFullFromWave = 12;
         [Header("Elites")]
         public float eliteHpMul = 2.5f, eliteDmgMul = 1.25f, eliteScale = 1.35f, eliteRewardMul = 3f, eliteSpeedMul = 1.05f;
         [Header("Splitter children")]
