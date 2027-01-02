@@ -7,7 +7,7 @@ All art, music and sound effects of the game on `main` are **Philipp's**, from h
 - **Music:** the four tracks (Hard house 130, Trance 140, Acid 150, Hard techno 160 BPM) in `Assets/_Project/Audio/Original/Music/` are rendered
   from his Web-Audio code, unchanged, with an `OfflineAudioContext` (`tools/original/audio/`).
 - **Sound effects:** the 42 sounds in `Assets/_Project/Audio/Original/Sfx/` are rendered the same way from his code.
-- **Game design, numbers, UI layout and texts** are ported from his code (`docs/PORT_PLAN.md`, `docs/ORIGINAL_PRESENTATION.md`).
+- **Game design, numbers, UI layout and texts** are ported from his code (`docs/archive/PORT_PLAN.md`, `docs/archive/ORIGINAL_PRESENTATION.md`).
 - The new elements (AI partner, elite and trait looks, wave-event banners, chips) are placeholders built only from his sprites and effects;
   see `docs/ART_TODO_PHILIPP.md` for what he still needs to draw.
 

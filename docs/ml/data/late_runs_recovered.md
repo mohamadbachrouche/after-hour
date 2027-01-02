@@ -4,7 +4,7 @@
 commands and their output were still in the record of the working session on the Mac. Copied literally on 30 December 2026; only paths are shortened
 (`<temp>` = the temporary folder). Times are local (CET) and are those of the whole command, which often did more than one thing. ± is one standard error.
 
-It completes `docs/ML_TRAINING_RUN_2.md` ("no log"). Learning curves of the two c0 runs: `imitation_curves.csv`.
+It completes `docs/archive/ML_TRAINING_RUN_2.md` ("no log"). Learning curves of the two c0 runs: `imitation_curves.csv`.
 
 ## Teacher recordings
 
@@ -114,7 +114,7 @@ held-out: move error 0.6 deg (median), speed 0.98 vs 1.00
 button right in 100.0 % (pressed 1.1 %)
 ```
 
-First test: table above. `docs/ML_HISTORY.md` does not mention the "Both AI" rows of the c0 and c1 tests: the player died clearly **less** often than with the
+First test: table above. `docs/archive/ML_HISTORY.md` does not mention the "Both AI" rows of the c0 and c1 tests: the player died clearly **less** often than with the
 scripts there (23 % against 44 %, 28 % against 44 %). The larger final test did not show this (44 % ±4 against 39 % ±2).
 
 ## vampire_v3: 3 % or 6 %?

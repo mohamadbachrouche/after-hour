@@ -1,7 +1,7 @@
 # After Hour – the neural nets (December 2026)
 
 In After Hour every vampire and the AI partner are played by **neural networks** that we trained on a MacBook Air M3. This page
-explains how, how well they play, and what went wrong on the way. All 22 training runs: `docs/ML_HISTORY.md`. Commands: `ml/README.md`. Inputs, outputs, rewards:
+explains how, how well they play, and what went wrong on the way. All 22 training runs: `docs/archive/ML_HISTORY.md`. Commands: `ml/README.md`. Inputs, outputs, rewards:
 `docs/ML_CONTRACT.md`.
 
 > **New on 30 December 2026.** Our goal changed: we no longer want the strongest networks, we want a **balanced game**. First networks trained for that work
@@ -17,7 +17,7 @@ explains how, how well they play, and what went wrong on the way. All 22 trainin
 |---|---|
 | **What** | Two small networks: one shared by all vampires (53 inputs), one for the partner (130 inputs). Two hidden layers of 256 neurons each. |
 | **How** | They first learn by **imitation** from our hand-written AI (minutes), then we tried to improve them by **reinforcement learning** (hours). |
-| **Result** | The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px). |
+| **Result** | The networks match the scripts and do not beat them. The neural vampires are slightly **less** dangerous than the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1; compared within the same start waves 4 points less, z = -3.7). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it **obeys orders**: told to hold, it stays within 12 px of the spot (script: 10 px). |
 | **Honest limit** | They play *as well as* their teacher, not better: 3 M (partner) and 1.35 M (vampires) more steps of reinforcement learning made no measurable difference ([why](#why-the-networks-in-the-game-do-not-beat-the-script)). The boss is still scripted. |
 | **Next** | Networks that keep the game balanced. In the simulator a new vampire network with a difficulty setting comes much closer to a target curve than the script. |
 
@@ -41,7 +41,9 @@ Measured on 29 and 30 December 2026 with the current game (after the code review
 
 How to read it: a bot plays the hero. Every test game starts at a random wave from 1 to 30 with a matching build and lasts up to three
 waves. Ten random seeds that were never used for choosing a network (four for the neural partner alone and for the orders); only the role under test changes, everything else stays the
-same. ± is one standard error; |z| above 2 means a real difference to the scripted game, below that it is noise. In the "orders" rows
+same. ± is one standard error; |z| above 2 means a real difference to the scripted game. The z in the table compares plain averages, although every setup drew other
+start waves. Compared within the same start waves (Mantel-Haenszel test) the neural vampires are really a bit weaker (-4.0 points, z = -3.7); the neural partner (+2.3, z = +1.9)
+and both together (+0.7, z = +0.7) stay within the noise. 599 of the 8,216 games hit the time limit and count as survived. In the "orders" rows
 the bot also gives random follow / hold / focus orders: "distance to spot" is how far the partner is from the place it should hold,
 "damage on target" how much of its damage hits the enemy it should focus.
 
@@ -159,7 +161,7 @@ scaled wrongly and worked like a switch: easy below 0.34, hard above 0.66.
 
 ![All 22 training runs and what came after each](ml/timeline.png)
 
-What each run was for, the learning curves and what they show: `docs/ML_HISTORY.md`.
+What each run was for, the learning curves and what they show: `docs/archive/ML_HISTORY.md`.
 
 ## Open
 
@@ -178,5 +180,5 @@ What each run was for, the learning curves and what they show: `docs/ML_HISTORY.
 | Reinforcement learning | `tools/ml/train.sh`, `ml/config/partner_rl.yaml`, `vampire_rl.yaml`, `Scripts/ML/Contract/RewardSpec.cs` |
 | Evaluation, charts | `tools/ml/evaluate.sh`, `eval_summary.py`, `plot_charts.py` |
 | Simulator, new networks (branch, not merged) | [`tools/headless`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless) |
-| All runs, learning curves | `docs/ML_HISTORY.md`, data in `docs/ml/data/` |
-| Detailed logs | `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9) |
+| All runs, learning curves | `docs/archive/ML_HISTORY.md`, data in `docs/ml/data/` |
+| Detailed logs | `docs/archive/ML_TRAINING_RUN.md` (first 13), `docs/archive/ML_TRAINING_RUN_2.md` (last 9) |

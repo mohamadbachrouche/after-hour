@@ -1,9 +1,9 @@
 # Original presentation spec – `reference/After_Hour.html`
 
 Exact description of everything the player **sees and hears** in Philipp's web game (Phaser 4.2.1, 640x360, HTML/CSS overlay, Web Audio),
-for the Unity `Original` presentation (see `docs/ORIGINAL_THEME_PLAN.md`). `L1234` = line number in `reference/After_Hour.html` (5,227 lines).
-Gameplay numbers (HP, damage, speeds, wave tables) are in `docs/PORT_PLAN.md`; this file only covers presentation, plus the gameplay
-numbers that are needed to draw things correctly. The checklist of every item is `docs/PARITY.md`.
+for the Unity `Original` presentation (see `docs/archive/ORIGINAL_THEME_PLAN.md`). `L1234` = line number in `reference/After_Hour.html` (5,227 lines).
+Gameplay numbers (HP, damage, speeds, wave tables) are in `docs/archive/PORT_PLAN.md`; this file only covers presentation, plus the gameplay
+numbers that are needed to draw things correctly. The checklist of every item is `docs/archive/PARITY.md`.
 
 Line numbers: function starts and the cited statements were checked against the file; ranges inside long functions can be off by a few lines. When in doubt, search the quoted identifier.
 Items marked **verify** (Phaser draw-order effects, camera shake fall-off) should be confirmed with the Playwright capture harness before the Unity version is tuned.
@@ -1044,7 +1044,7 @@ Sounds with **no sfx call** in the original (silent): enemy pistol bullet hits w
 
 ## i. Mapping: original visual/sound trigger -> Unity event (`ArenaEvents`)
 
-Status: **OK** = an existing event carries everything needed; **partial** = event exists but misses a parameter (given in the note); **MISSING** = no event, a presentation-only event/state accessor must be added to Core (via `docs/CORE_REQUESTS.md`).
+Status: **OK** = an existing event carries everything needed; **partial** = event exists but misses a parameter (given in the note); **MISSING** = no event, a presentation-only event/state accessor must be added to Core (via `docs/archive/CORE_REQUESTS.md`).
 Events available today (`Assets/_Project/Scripts/Core/ArenaEvents.cs`): `PhaseChanged(old,new)`, `WaveStarted(n)`, `WaveCleared(n)`, `DamageDealt(victim, DamageInfo{Amount,IsCrit,Source,Direction,Knockback}, applied)`, `EntityKilled(victim, hit)`, `EntitySpawned(e)`, `EntityRemoved(e)`, `LevelUp(lvl)`, `CurrencyChanged(delta,total)`, `ItemBought(id)`, `CueRaised(Cue, simPos)`, `ShakeRequested(intensity, seconds)`, `Message(key)`, `BossPhaseChanged(n)` (fight index+1, 0 = hide bar), `BlastStarted(centre, radius, seconds, big, kind)`, `AttackFx(id, a, b)`, `PartnerOrderGiven`, `BeatTick`, `DropTick`. Audio side: `MusicClock.CurrentSection` (kind, progress, silent, dropId), `BeatPosition`, `BeatFraction`.
 
 ### i1. Entity visuals (EntitySpawned / EntityRemoved, `VisualKey`)

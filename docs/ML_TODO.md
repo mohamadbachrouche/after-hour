@@ -1,4 +1,4 @@
-# ML to-do (Mohamad, Philipp, Khan)
+# To-do (Mohamad, Philipp, Khan)
 
 Results: `docs/ML_RESULTS.md`. How to train: `ml/README.md`. Submission: 19 January 2027.
 
@@ -17,6 +17,12 @@ Results: `docs/ML_RESULTS.md`. How to train: `ml/README.md`. Submission: 19 Janu
       hard, does the partner feel helpful? The bot cannot answer that.
 - [ ] Record our play (Settings > "Record my play", desktop build) and test the networks against each style.
 
+## Game
+
+- [ ] Start the Windows build once on a real Windows PC.
+- [ ] Sprites for the partner, elites and traits (`docs/ART_TODO_PHILIPP.md`).
+- [ ] Make the crates solid, as in the web game (they are only drawn today).
+
 ## Ideas
 
 - [ ] Vampires and partner training against each other, so that each side has to answer the other's new tactics. Accept a network only if
@@ -29,7 +35,7 @@ Results: `docs/ML_RESULTS.md`. How to train: `ml/README.md`. Submission: 19 Janu
 ## Done (December 2026)
 
 - [x] Simulator without Unity, a partner network with more kills than the script, a vampire network with a difficulty setting (30 December, simulator only).
-- [x] All 22 training runs documented with charts (`docs/ML_HISTORY.md`).
+- [x] All 22 training runs documented with charts (`docs/archive/ML_HISTORY.md`).
 - [x] Neural vampires and partner on by default, also in the browser; the partner follows F / G / H.
 - [x] Rules in the bodies, fair evaluation, correct imitation (see "What went wrong" in `docs/ML_RESULTS.md`).
-- [x] First runs v1-v11 (`docs/ML_TRAINING_RUN.md`).
+- [x] First runs v1-v11 (`docs/archive/ML_TRAINING_RUN.md`).

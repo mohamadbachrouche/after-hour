@@ -10,7 +10,7 @@
 - **Remaining differences with reasons:** random content (decor scatter, lamp targets/colour per beat, vampire positions, shop/level offers - Unity uses the arena RNG and the real music clock); banner animation timing (CSS animation runs on real time under the fake clock in the capture); crosshair position (no pointer in the capture); best-wave line depends on the save; start screen / settings are centred differently because of the extra rows.
 
 
-One line per visual, UI and audio item of `reference/After_Hour.html` (Philipp's web game). Details and exact numbers: `docs/ORIGINAL_PRESENTATION.md`
+One line per visual, UI and audio item of `reference/After_Hour.html` (Philipp's web game). Details and exact numbers: `docs/archive/ORIGINAL_PRESENTATION.md`
 (section letters a-i). `original (line)` = line(s) in `reference/After_Hour.html`. `Unity status`: `todo` -> `wip` -> `done` -> `verified` (pixel/ear check against the web capture).
 Areas: render, club, decor, light, player, vampire, boss, fx, pickup, hud, ui-start, ui-shop, ui-level, ui-chest, ui-inter, ui-pause, ui-settings, ui-win, ui-over, ui-test, music, sfx, new.
 

@@ -5,7 +5,7 @@ namespace AfterHour.Art.Original
 {
     /// <summary>
     /// Runtime access to the original textures as sprites with a Phaser origin baked into the pivot
-    /// (cached per key + origin). Presentation-only static cache (docs/ASSUMPTIONS.md A4).
+    /// (cached per key + origin). Presentation-only static cache (docs/archive/ASSUMPTIONS.md A4).
     /// Missing keys return a magenta 8x8 placeholder and log once, so a missing texture never breaks the game.
     /// </summary>
     public static class OriginalSprites
