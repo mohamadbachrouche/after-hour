@@ -42,16 +42,12 @@ namespace AfterHour.Player
         {
             get
             {
-                float now = Now;
                 if (Arena.Run.AbilitySpace == "dash")
                 {
-                    int slots = DashSlots();
-                    float next = _dashReady[0];
-                    for (int i = 1; i < slots; i++) next = Mathf.Min(next, _dashReady[i]);
-                    return Mathf.Clamp01(Mathf.Max(0f, next - now) / PlayerMath.DashCooldown(Stats.dashCd, Tun.dashMinCooldown));
+                    return Mathf.Clamp01(SpaceCooldownLeft / PlayerMath.DashCooldown(Stats.dashCd, Tun.dashMinCooldown));
                 }
                 float cd = SpaceCd();
-                return cd <= 0f ? 0f : Mathf.Clamp01(Mathf.Max(0f, _spaceReady - now) / cd);
+                return cd <= 0f ? 0f : Mathf.Clamp01(SpaceCooldownLeft / cd);
             }
         }
 
@@ -62,9 +58,27 @@ namespace AfterHour.Player
             {
                 if (Arena.Run.AbilityQ == "ult") return 1f - Mathf.Clamp01(Arena.Run.UltPoints / Mathf.Max(1f, Stats.ultCost));
                 float cd = QCd();
-                return cd <= 0f ? 0f : Mathf.Clamp01(Mathf.Max(0f, _qReady - Now) / cd);
+                return cd <= 0f ? 0f : Mathf.Clamp01(QCooldownLeft / cd);
             }
         }
+
+        /// <summary>Seconds until the Space ability (with several dash charges: the next one) is ready.</summary>
+        public float SpaceCooldownLeft
+        {
+            get
+            {
+                float ready = _spaceReady;
+                if (Arena.Run.AbilitySpace == "dash")
+                {
+                    ready = _dashReady[0];
+                    for (int i = 1, slots = DashSlots(); i < slots; i++) ready = Mathf.Min(ready, _dashReady[i]);
+                }
+                return Mathf.Max(0f, ready - Now);
+            }
+        }
+
+        /// <summary>Seconds until the Q ability is ready; 0 for the ult, which charges with points instead.</summary>
+        public float QCooldownLeft => Arena.Run.AbilityQ == "ult" ? 0f : Mathf.Max(0f, _qReady - Now);
 
         int DashSlots() => Mathf.Clamp(Mathf.RoundToInt(Stats.dashCharges), 1, _dashReady.Length);
 
