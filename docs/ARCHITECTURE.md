@@ -18,13 +18,14 @@ GameRoot (scene)                         Presentation (listens only)
 
 ## Rules
 - **Simulation units are the original web pixels** (arena 640 x 360), seconds, px/s. All numbers come from `Assets/_Project/Config/*.json` (`GameConfig`). `Arena.ToWorld()` maps sim (x,y) → world (x*s, h, -y*s), s = `Arena.WorldScale` (the game sets 0.05 → arena 32 x 18 m).
-- **Tick order** (`Arena.Step`, FixedUpdate, 50 steps per second as set in `ProjectSettings/TimeManager.asset`, in `RunPhase.Playing` and `RunPhase.Intermission`): all entities by kind (Player, Partner, Vampire, Boss, Projectile, Hazard, Pickup), then systems by `Order` (Scheduler -50, …), then removal of entities flagged with `Remove()`.
+- **Tick order** (`Arena.Step`, FixedUpdate, 50 steps per second = `Arena.FixedStep`, which a test compares with the project setting, in `RunPhase.Playing` and `RunPhase.Intermission`): all entities by kind (Player, Partner, Vampire, Boss, Projectile, Hazard, Pickup), then systems by `Order` (Scheduler -50, …), then removal of entities flagged with `Remove()`.
 - **Time:** use `arena.SimTime` (seconds) for every timer; never `Time.time`. Delays: `arena.Scheduler.After(sec, action, tag)`.
 - **Randomness:** only `arena.Rng`. Never `UnityEngine.Random` in simulation code.
-- **Tempo:** `arena.Tempo` (1 + (BPM−140)/100) multiplies vampire speed and throw rate only (like the original).
+- **Tempo:** `arena.Tempo` (1 + (BPM−140)/100) multiplies vampire speed and throw rate only (like the original). During a run only `arena.TargetTempo` is set; the arena eases towards it in its fixed steps.
+- **Missing services:** `Arena.Get<T>` returns null, `Arena.Require<T>` throws. `ArenaBootstrap.InstallAll` requires all core services, so a feature that did not install itself stops the start with an error.
 - **Body + brain:** brains return a command struct (`Scripts/Core/Brains.cs`), bodies execute. Only `HumanInputBrain` reads input.
 - **Damage:** always through `ICombat` (`Combat.cs`): hero→hostile (`DamageHostile(target, base, HitKind.X, knockAngle)`), enemy→player (`HurtPlayer` → `HeroBody.Hurt`), area (`Blast`). Kills/rewards are handled there (XP, Pfandmarken, ult).
-- **Events:** simulation raises `arena.Events.*`; presentation subscribes. Presentation should never write simulation state; the one exception is the **Original Tempo** mode, where `GameRoot.FollowMusicTempo` adjusts `Arena.Tempo` to the playing music every frame, so a seed does not repeat a run exactly in that mode. UI calls `IRunFlow` methods for player decisions (that is input, not feedback).
+- **Events:** simulation raises `arena.Events.*`; presentation subscribes. Presentation never writes simulation state directly. In the **Original Tempo** mode the playing track chooses the tempo: `GameRoot.FollowMusicTempo` passes it in as `Arena.TargetTempo` (an input, like the keyboard). The speed-up does not depend on the frame rate, but since the music decides when the tempo changes, a seed still does not repeat a run exactly in that mode. UI calls `IRunFlow` methods for player decisions (that is input, not feedback).
 - **Art:** every entity exposes `VisualKey`, `VisualColor`, `VisualScale`; the Art layer creates a child named `Visual`. Gameplay never reads it.
 - **No statics in simulation**, no `FindObjectOfType`. Several arenas may run at once (`Arena.AutoTick`, separate RNG/Events/Roster).
 

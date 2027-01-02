@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using AfterHour.Core;
 using AfterHour.Items;
 using NUnit.Framework;
@@ -50,13 +52,13 @@ namespace AfterHour.Tests.PlayMode
             _phases.Clear(); _levelUps = _itemsBought = _bossPhaseEvents = 0;
         }
 
-        /// <summary>Steps the sim (60 Hz) and lets the bot make menu decisions, yielding now and then.</summary>
+        /// <summary>Steps the sim (fixed game step) and lets the bot make menu decisions, yielding now and then.</summary>
         IEnumerator Run(System.Func<bool> until, float maxSimSeconds)
         {
-            int steps = 0, maxSteps = Mathf.CeilToInt(maxSimSeconds * 60f);
+            int steps = 0, maxSteps = Mathf.RoundToInt(maxSimSeconds / Arena.FixedStep);
             while (!until() && steps < maxSteps)
             {
-                if (_arena.Phase == RunPhase.Playing || _arena.Phase == RunPhase.Intermission) _arena.Step(1f / 60f);
+                if (_arena.Phase == RunPhase.Playing || _arena.Phase == RunPhase.Intermission) _arena.Step(Arena.FixedStep);
                 if (_arena.Phase != RunPhase.Playing) _decider.Decide(_arena);
                 steps++;
                 if (steps % 900 == 0) yield return null;   // let Destroy() run
@@ -101,8 +103,10 @@ namespace AfterHour.Tests.PlayMode
             Assert.Greater(_arena.Roster.Count(EntityKind.Boss), 0, "boss spawned on wave 10");
             yield return Run(() => _arena.Phase != RunPhase.Playing, 240f);
             Debug.Log($"[Smoke] boss wave ended phase={_arena.Phase} bossKills={run.BossKills} hp={body.Hp}");
-            Assert.IsTrue(run.BossKills == 1 || _arena.Phase == RunPhase.GameOver, "boss fight resolved");
-            if (run.BossKills == 1) Assert.IsTrue(flow.HasChest || _phases.Contains(RunPhase.Chest), "chest after boss");
+            var bosses = _arena.Roster.Of(EntityKind.Boss);
+            string state = $"phase={_arena.Phase} bossKills={run.BossKills} playerHp={body.Hp} bossHp={(bosses.Count > 0 ? ((HostileBody)bosses[0]).Hp.ToString() : "none")}";
+            Assert.AreEqual(1, run.BossKills, "the boss is beaten: " + state);
+            Assert.IsTrue(flow.HasChest || _phases.Contains(RunPhase.Chest), "chest after boss: " + state);
         }
 
         [UnityTest]
@@ -118,19 +122,46 @@ namespace AfterHour.Tests.PlayMode
             Assert.AreEqual(RunPhase.GameOver, _arena.Phase, "player died → game over");
         }
 
+        /// <summary>Everything that should be equal between two runs with the same seed.</summary>
+        string Snapshot()
+        {
+            var run = _arena.Run;
+            var sb = new StringBuilder();
+            sb.Append("tick ").Append(_arena.TickCount).Append(" tempo ").Append(F(_arena.Tempo)).Append(" phase ").Append(_arena.Phase)
+              .Append(" kills ").Append(run.Kills).Append(" xp ").Append(run.Xp).Append(" marks ").Append(run.Marks).Append(" wave ").Append(run.Wave);
+            foreach (var kind in new[] { EntityKind.Player, EntityKind.Partner, EntityKind.Vampire })
+                foreach (var e in _arena.Roster.Of(kind))
+                {
+                    sb.Append(" | ").Append(kind).Append(' ').Append(F(e.Position.x)).Append(',').Append(F(e.Position.y))
+                      .Append(" hp ").Append(e is HeroBody hero ? F(hero.Hp) : F(((HostileBody)e).Hp));
+                }
+            return sb.ToString();
+        }
+
+        static string F(float v) => v.ToString("R", CultureInfo.InvariantCulture);
+
+        /// <summary>Plays 25 s with one seed and takes a snapshot every 5 s.</summary>
+        IEnumerator Record(int seed, List<string> into)
+        {
+            Setup(seed);
+            _arena.Get<IRunFlow>().StartNewRun();
+            for (int i = 0; i < 5; i++)
+            {
+                yield return Run(() => false, 5f);
+                into.Add(Snapshot());
+            }
+            Object.Destroy(_arena.gameObject); yield return null;
+        }
+
         [UnityTest]
         public IEnumerator SameSeedGivesSameRun()
         {
-            Setup(4242);
-            _arena.Get<IRunFlow>().StartNewRun();
-            yield return Run(() => false, 25f);
-            var a = (_arena.Run.Kills, _arena.Run.Xp, _arena.Run.Marks, _arena.Get<IPlayerInfo>().Body.Position);
-            Object.Destroy(_arena.gameObject); yield return null;
-            Setup(4242);
-            _arena.Get<IRunFlow>().StartNewRun();
-            yield return Run(() => false, 25f);
-            var b = (_arena.Run.Kills, _arena.Run.Xp, _arena.Run.Marks, _arena.Get<IPlayerInfo>().Body.Position);
-            Assert.AreEqual(a, b, "deterministic for a fixed seed");
+            var first = new List<string>(); var again = new List<string>(); var other = new List<string>();
+            yield return Record(4242, first);
+            yield return Record(4242, again);
+            yield return Record(4243, other);
+            CollectionAssert.AreEqual(first, again, "deterministic for a fixed seed");
+            CollectionAssert.AreNotEqual(first, other, "another seed gives another run");
         }
     }
 }

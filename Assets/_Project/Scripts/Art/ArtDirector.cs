@@ -9,7 +9,7 @@ namespace AfterHour.Art
     /// Presentation layer of one arena. Runs the art modules (the Original presentation installs itself as one),
     /// creates a "Visual" child for every spawned entity through <see cref="Factory"/> and lets the factory recycle it
     /// on removal. Without modules it draws a flat greybox club from <c>Config.Arena</c> and coloured squares.
-    /// Listens to arena events only; a missing or failing visual is logged once and never breaks gameplay.
+    /// Listens to arena events only; a failing visual is logged as an error (once per entity type) and never breaks gameplay.
     /// </summary>
     public sealed class ArtDirector : MonoBehaviour
     {
@@ -23,7 +23,7 @@ namespace AfterHour.Art
         Arena _arena;
         CameraRig _rig;
         readonly HashSet<SimEntity> _visuals = new HashSet<SimEntity>();
-        bool _warned;
+        readonly HashSet<string> _failedCreate = new HashSet<string>(), _failedRelease = new HashSet<string>();
 
         public void Attach(Arena arena, CameraRig rig)
         {
@@ -57,7 +57,7 @@ namespace AfterHour.Art
             }
             catch (System.Exception ex)
             {
-                if (!_warned) { _warned = true; Debug.LogWarning("[AfterHour] visual creation failed (gameplay continues): " + ex); }
+                if (_failedCreate.Add(e.VisualKey ?? e.GetType().Name)) Debug.LogError("[AfterHour] visual creation failed for '" + e.VisualKey + "' (gameplay continues): " + ex);
             }
         }
 
@@ -68,7 +68,10 @@ namespace AfterHour.Art
             var vis = e.transform.Find("Visual");
             if (vis == null || Factory == null) return;
             try { Factory.Release(e, vis.gameObject); }
-            catch (System.Exception ex) { Debug.LogWarning("[AfterHour] visual release failed: " + ex.Message); }
+            catch (System.Exception ex)
+            {
+                if (_failedRelease.Add(e.VisualKey ?? e.GetType().Name)) Debug.LogError("[AfterHour] visual release failed for '" + e.VisualKey + "': " + ex);
+            }
         }
 
         /// <summary>Flat greybox club (only when no art module draws one): floor, blocking boxes, exits.</summary>

@@ -126,7 +126,8 @@ namespace AfterHour.Audio
                 foreach (var f in Directory.GetFiles(dir)) if (IsAudioFile(f)) into.Add(f);
                 foreach (var d in Directory.GetDirectories(dir)) { if (!Path.GetFileName(d).StartsWith(".")) Scan(d, into, depth + 1); }
             }
-            catch (Exception) { /* unreadable folder: skip */ }
+            catch (UnauthorizedAccessException e) { Debug.LogWarning("[AfterHour] OwnSongs: skipped unreadable folder " + dir + ": " + e.Message); }
+            catch (IOException e) { Debug.LogWarning("[AfterHour] OwnSongs: skipped unreadable folder " + dir + ": " + e.Message); }
         }
 
         /// <summary>Music.setFiles: keeps the audio files, shuffles and starts the first one. Returns the count.</summary>
@@ -177,7 +178,8 @@ namespace AfterHour.Audio
             {
                 Status = OwnSongStatus.EmptyFolder; Notify();
                 _awaitFill = true;
-                try { Application.OpenURL(new Uri(dir).AbsoluteUri); } catch (Exception) { }
+                try { Application.OpenURL(new Uri(dir).AbsoluteUri); }
+                catch (Exception e) { Debug.LogWarning("[AfterHour] OwnSongs: cannot open " + dir + ": " + e.Message); }
             }
         }
 
@@ -209,7 +211,7 @@ namespace AfterHour.Audio
                     return o.Length > 0 ? o : null;   // empty output = cancelled
                 }
             }
-            catch (Exception) { return ""; }
+            catch (Exception e) { Debug.LogWarning("[AfterHour] OwnSongs: folder dialog not available: " + e.Message); return ""; }
         }
 
         // ---------------------------------------------------------------- controls

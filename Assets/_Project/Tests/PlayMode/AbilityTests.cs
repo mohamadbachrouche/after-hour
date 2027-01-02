@@ -56,7 +56,7 @@ namespace AfterHour.Tests.PlayMode
             return v;
         }
 
-        void Step(float seconds) { int n = Mathf.CeilToInt(seconds * 60f); for (int i = 0; i < n; i++) _a.Step(1f / 60f); }
+        void Step(float seconds) { int n = Mathf.RoundToInt(seconds / Arena.FixedStep); for (int i = 0; i < n; i++) _a.Step(Arena.FixedStep); }
 
         [UnityTest]
         public IEnumerator HypnoseFreezesVampires()
@@ -141,7 +141,7 @@ namespace AfterHour.Tests.PlayMode
         {
             yield return Setup("ult", "dash");
             _brain.Next.Space = true; _brain.Next.Move = Vector2.left;
-            Step(1f / 60f * 2);
+            Step(2 * Arena.FixedStep);
             float hp = _p.Hp;
             Assert.IsFalse(_a.Get<ICombat>().HurtPlayer(20f), "no damage while dashing");
             Assert.AreEqual(hp, _p.Hp);

@@ -42,7 +42,7 @@ namespace AfterHour.Tests
             return list;
         }
 
-        static void Run(TrainingArena ta, int ticks) { for (int i = 0; i < ticks; i++) ta.StepOnce(1f / 50f); }
+        static void Run(TrainingArena ta, int ticks) { for (int i = 0; i < ticks; i++) ta.StepOnce(Arena.FixedStep); }
 
         [Test]
         public void OnlyTheSlotCountMayAttack()

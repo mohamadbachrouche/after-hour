@@ -45,7 +45,7 @@ namespace AfterHour.Art
             foreach (var (_, m) in _mods)
             {
                 try { m.Invoke(null, new object[] { arena, rig, art }); }
-                catch (Exception e) { Debug.LogError("[AfterHour] art module " + m.DeclaringType.Name + " failed: " + (e.InnerException ?? e).Message); }
+                catch (Exception e) { Debug.LogError("[AfterHour] art module " + m.DeclaringType.Name + " failed: " + (e.InnerException ?? e)); }
             }
         }
     }

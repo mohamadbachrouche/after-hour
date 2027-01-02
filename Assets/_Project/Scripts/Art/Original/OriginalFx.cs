@@ -146,7 +146,7 @@ namespace AfterHour.Art.Original
             FloatText(b.Position.x, b.Position.y - 34f, "LEVEL UP", 0x28e66e);
         }
 
-        static string L(string key, string fallback) { try { if (Loc.Has(key)) return Loc.T(key); } catch { } return fallback; }
+        static string L(string key, string fallback) => Loc.Has(key) ? Loc.T(key) : fallback;
 
         void OnMessage(string key)
         {

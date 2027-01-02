@@ -120,6 +120,12 @@ namespace AfterHour.Core
         [Header("Test mode / Frau Muschel (settings of the original)")]
         public float testDamageMul = 10f;       // test mode: factor on all hero damage
         public float autoAimKatanaMargin = 6f;  // px added to the katana radius when the auto-aim looks for a target
+        public string testPassword = "";        // opens the test mode; empty = cannot be opened
+        public string muschelPassword = "";     // opens Frau Muschel (auto-aim), compared in lower case
+        [Header("Play recording (training builds)")]
+        public string[] playProfiles = new string[0];   // people whose play can be recorded; the first one is the default
+        [Header("Original Tempo")]
+        public float tempoEaseSeconds = 1.5f;   // the game tempo eases towards the tempo of the playing track (updateTempo)
         [Header("Player")]
         public float playerSpeed = 105f;
         public float playerRadius = 6f;

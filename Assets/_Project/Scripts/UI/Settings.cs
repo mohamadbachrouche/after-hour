@@ -36,7 +36,7 @@ namespace AfterHour.UI
         public static bool ScreenShake { get => _shake; set { _shake = value; Save("shake", value ? 1 : 0); } }
         public static bool Lights { get => _lights; set { _lights = value; Save("lights", value ? 1 : 0); } }
         public static bool PlaySolo { get => _solo; set { _solo = value; Save("solo", value ? 1 : 0); PlayerPrefs.SetInt("afterhour.partner", value ? 0 : 1); } }
-        /// <summary>Test mode of the original (password 1234): jump to a wave, test shop, 10x damage, free shop. GameRoot passes it to the run flow. Persisted like clubSettings.test.</summary>
+        /// <summary>Test mode of the original (password in tuning.json): jump to a wave, test shop, 10x damage, free shop. GameRoot passes it to the run flow. Persisted like clubSettings.test.</summary>
         public static bool TestMode { get => PlayerPrefs.GetInt(P + "test", 0) == 1; set { PlayerPrefs.SetInt(P + "test", value ? 1 : 0); Changed?.Invoke(); } }
         /// <summary>Frau Muschel (auto-aim of the original); read by the human brain only (wired in GameRoot).</summary>
         public static bool Muschel { get => PlayerPrefs.GetInt(P + "muschel", 0) == 1; set { PlayerPrefs.SetInt(P + "muschel", value ? 1 : 0); Changed?.Invoke(); } }
@@ -80,9 +80,15 @@ namespace AfterHour.UI
         public static bool AiPartner { get => PlayerPrefs.GetInt(P + "ai.partner", 1) == 1; set { PlayerPrefs.SetInt(P + "ai.partner", value ? 1 : 0); Changed?.Invoke(); } }
         public static bool RecordPlay { get => PlayerPrefs.GetInt(P + "record", 0) == 1; set { PlayerPrefs.SetInt(P + "record", value ? 1 : 0); Changed?.Invoke(); } }
         /// <summary>Whose play is recorded (one folder per person, never mixed).</summary>
-        public static string PlayProfile { get => PlayerPrefs.GetString(P + "profile", Profiles[1]); set { PlayerPrefs.SetString(P + "profile", value); Changed?.Invoke(); } }
-        public static readonly string[] Profiles = { "philipp", "mohamad", "khan" };
-        public static readonly string[] ProfileNames = { "Philipp", "Mohamad", "Khan" };
+        public static string PlayProfile { get => PlayerPrefs.GetString(P + "profile", ""); set { PlayerPrefs.SetString(P + "profile", value); Changed?.Invoke(); } }
+        /// <summary>Folder name of a person in the config list (tuning.json, playProfiles).</summary>
+        public static string ProfileId(string person) => person.ToLowerInvariant();
+        /// <summary>The chosen person if the config still lists them, else the first one in the list.</summary>
+        public static string PlayProfileIn(string[] people)
+        {
+            foreach (var p in people) if (ProfileId(p) == PlayProfile) return PlayProfile;
+            return people.Length > 0 ? ProfileId(people[0]) : "unknown";
+        }
 
         static void Save(string k, float v) { PlayerPrefs.SetFloat(P + k, v); Changed?.Invoke(); }
     }

@@ -13,6 +13,7 @@ What is true now is in the [main README](../../README.md) and the documents it l
 | [PROGRESS.md](PROGRESS.md) | progress log. Out of date: the repo is public now, and the steps marked "pending" or "running" are finished |
 | [WORKER_BRIEF.md](WORKER_BRIEF.md), [CORE_REQUESTS.md](CORE_REQUESTS.md) | working notes for the AI assistants that helped to write the code |
 | [ASSET_PLAN.md](ASSET_PLAN.md), [MIXAMO.md](MIXAMO.md) | 3D models and animations of the old version (branch `3d-brawl-stars`) |
+| [asset_search](asset_search) | scripts that searched free 3D models for the old version |
 | [architecture.svg](architecture.svg) | old architecture diagram; the current text is [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | [balance_probe.md](balance_probe.md) | early balance measurements with the bot, partly with the old, unfair test |
 | [ML_HISTORY.md](ML_HISTORY.md) | all 22 training runs with results and charts |

@@ -47,6 +47,15 @@ namespace AfterHour.Art.Original
 
         public void Clear() { _list.Clear(); _add.Clear(); }
 
+        /// <summary>Callbacks that already failed: the same code is started again and again, so each is reported once.</summary>
+        readonly HashSet<System.Reflection.MethodInfo> _failed = new HashSet<System.Reflection.MethodInfo>();
+
+        void Report(string what, Delegate callback, Exception e)
+        {
+            if (callback == null || _failed.Add(callback.Method))
+                Debug.LogError("[AfterHour] tween " + what + " failed (" + callback?.Method.DeclaringType?.Name + "." + callback?.Method.Name + "): " + e);
+        }
+
         public void Tick(float dt)
         {
             if (Paused) return;
@@ -66,8 +75,8 @@ namespace AfterHour.Art.Original
                 if (k > 1f) k = 2f - k;        // yoyo back half
                 if (done && t.Yoyo) k = 0f;
                 k = Mathf.Clamp01(k);
-                try { t.Update?.Invoke(t.Ease(k)); } catch (Exception e) { Debug.LogWarning("[AfterHour] tween update: " + e.Message); t.Dead = true; }
-                if (done) { t.Dead = true; try { t.Done?.Invoke(); } catch (Exception e) { Debug.LogWarning("[AfterHour] tween done: " + e.Message); } }
+                try { t.Update?.Invoke(t.Ease(k)); } catch (Exception e) { Report("update", t.Update, e); t.Dead = true; }
+                if (done) { t.Dead = true; try { t.Done?.Invoke(); } catch (Exception e) { Report("done", t.Done, e); } }
             }
             _list.RemoveAll(t => t.Dead);
         }

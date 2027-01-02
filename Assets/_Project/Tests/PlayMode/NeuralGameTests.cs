@@ -30,7 +30,6 @@ namespace AfterHour.Tests.PlayMode
         IEnumerator Play(bool neural)
         {
             Settings.AiVampires = Settings.AiPartner = neural;
-            Time.timeScale = 5f;
             _go = new GameObject("GameRoot");
             var root = _go.AddComponent<GameRoot>();
 #if UNITY_EDITOR
@@ -38,6 +37,8 @@ namespace AfterHour.Tests.PlayMode
 #endif
             root.Autoplay = true; root.Seed = 77;
             yield return null;
+            yield return null;
+            Time.timeScale = 5f;             // the autoplay driver sets its own time scale when it starts
             var a = root.Arena;
             float until = Time.realtimeSinceStartup + 15f;
             while (a.Roster.Count(EntityKind.Vampire) < 2 && Time.realtimeSinceStartup < until) yield return null;
@@ -46,8 +47,13 @@ namespace AfterHour.Tests.PlayMode
             foreach (var e in a.Roster.Of(EntityKind.Vampire)) Assert.AreEqual(vampire, ((VampireBody)e).Brain.GetType().Name);
             Assert.AreEqual(partner, ((PartnerBody)a.Roster.Of(EntityKind.Partner)[0]).Brain.GetType().Name);
             int kills = a.Run.Kills;
-            yield return new WaitForSecondsRealtime(3f);
-            Assert.IsTrue(a.Run.Kills > kills || a.Phase != RunPhase.Playing || a.TickCount > 0, "the run goes on without errors");
+            long ticks = a.TickCount;
+            until = Time.realtimeSinceStartup + 25f;
+            while (a.Run.Kills < kills + 3 && a.Phase != RunPhase.GameOver && Time.realtimeSinceStartup < until) yield return null;
+            string state = $"kills {kills} -> {a.Run.Kills}, ticks {ticks} -> {a.TickCount}, phase {a.Phase}";
+            Assert.GreaterOrEqual(a.Run.Kills, kills + 3, "vampires get killed: " + state);
+            Assert.Greater(a.TickCount, ticks, "the simulation runs: " + state);
+            Assert.AreNotEqual(RunPhase.GameOver, a.Phase, "the run is still going: " + state);
         }
 
         [UnityTest] public IEnumerator TheGameUsesTheTrainedNetworks()

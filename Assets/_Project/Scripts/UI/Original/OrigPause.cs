@@ -87,11 +87,11 @@ namespace AfterHour.UI
             _record = OK.Check(box, "", Settings.RecordPlay, v => { Settings.RecordPlay = v; Refresh(); });
             var prow = OK.Row(box, "Profile", 1f); _profileRow = prow.gameObject;
             _profileL = OK.Label(prow, "", 1.5f, OrigColors.Text);
-            _profiles = new OrigButton[Settings.Profiles.Length];
+            _profiles = new OrigButton[Ctx.Config.Tuning.playProfiles.Length];
             for (int i = 0; i < _profiles.Length; i++)
             {
-                string id = Settings.Profiles[i];
-                _profiles[i] = Btn(prow, Settings.ProfileNames[i], () => { Settings.PlayProfile = id; Refresh(); }, true, 1.3f);
+                string person = Ctx.Config.Tuning.playProfiles[i], id = Settings.ProfileId(person);
+                _profiles[i] = Btn(prow, person, () => { Settings.PlayProfile = id; Refresh(); }, true, 1.3f);
             }
             _aiNote = OK.Label(box, "", 1.3f, OrigColors.Text);
         }
@@ -141,7 +141,7 @@ namespace AfterHour.UI
             OK.V(m, 0.5f, TextAnchor.LowerRight, false);
             var f = m.gameObject.AddComponent<ContentSizeFitter>(); f.horizontalFit = f.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             var prow = OK.Row(m, "Pass", 0.6f); _muschelPass = prow.gameObject;
-            _muschelInput = OK.Input(prow, 14f, 1.4f, true, "Passwort");
+            _muschelInput = OK.Input(prow, 14f, 1.4f, true);
             _muschelInput.onSubmit.AddListener(_ => MuschelOk());
             _muschelOk = Btn(prow, "OK", MuschelOk, false);
             _muschelMsg = OK.Label(prow, "", 1.3f, OrigColors.RedLight);
@@ -162,13 +162,15 @@ namespace AfterHour.UI
 
         void CheckPassword()
         {
-            if (_pass.text == "1234") { Settings.TestMode = true; _testPass.SetActive(false); _pass.text = ""; _passMsg.text = ""; Refresh(); }
+            string password = Ctx.Config.Tuning.testPassword;
+            if (password.Length > 0 && _pass.text == password) { Settings.TestMode = true; _testPass.SetActive(false); _pass.text = ""; _passMsg.text = ""; Refresh(); }
             else _passMsg.text = Loc.T("set.pass.wrong");
         }
 
         void MuschelOk()
         {
-            if (_muschelInput.text.Trim().ToLowerInvariant() == "ich bin ein loser") { Settings.Muschel = true; _muschelInput.text = ""; _muschelPass.SetActive(false); _muschelMsg.text = ""; Refresh(); }
+            string password = Ctx.Config.Tuning.muschelPassword;
+            if (password.Length > 0 && _muschelInput.text.Trim().ToLowerInvariant() == password) { Settings.Muschel = true; _muschelInput.text = ""; _muschelPass.SetActive(false); _muschelMsg.text = ""; Refresh(); }
             else _muschelMsg.text = Loc.T("set.muschel.wrong");
         }
 
@@ -199,11 +201,12 @@ namespace AfterHour.UI
             OK.SetActive(_record.gameObject, Settings.MLAvailable);
             OK.SetActive(_profileRow, Settings.MLAvailable && Settings.RecordPlay);
             OK.SetText(_profileL, Loc.T("set.profile") + ":");
-            for (int i = 0; i < _profiles.Length; i++) _profiles[i].On = Settings.PlayProfile == Settings.Profiles[i];
+            var people = Ctx.Config.Tuning.playProfiles; string chosen = Settings.PlayProfileIn(people);
+            for (int i = 0; i < _profiles.Length; i++) _profiles[i].On = chosen == Settings.ProfileId(people[i]);
             OK.SetText(_aiNote, Loc.T("set.ai.note"));
             OK.SetText(_langL, Loc.T("set.language") + ":"); _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";
             OK.SetText(_test.Label, Loc.T(Settings.TestMode ? "set.test.off" : "set.test"));
-            OK.SetText(_passL, Loc.T("set.pass"));
+            OK.SetText(_passL, Loc.T("set.pass")); OK.SetText((TextMeshProUGUI)_muschelInput.placeholder, Loc.T("set.pass"));
             OK.SetActive(_testJump, Settings.TestMode && !only);
             OK.SetText(_jumpL, Loc.T("set.jump")); OK.SetText(_jump.Label, Loc.T("set.jump.go")); OK.SetText(_testShop.Label, Loc.T("set.testshop"));
             OK.SetText(_resume.Label, Loc.T(only ? "ui.back" : "pause.resume"));
@@ -289,7 +292,7 @@ namespace AfterHour.UI
         }
 
         // ---------------------------------------------------------------- stats sheet
-        static string R1(float x) => (Mathf.Floor(x * 10f + 0.5f) / 10f).ToString("0.#", CultureInfo.GetCultureInfo("de-DE"));
+        static string R1(float x) => (Mathf.Floor(x * 10f + 0.5f) / 10f).ToString("0.#", Settings.Language == "de" ? CultureInfo.GetCultureInfo("de-DE") : CultureInfo.InvariantCulture);
         static string Pct(float x) => Mathf.RoundToInt(x * 100f) + " %";
 
         void RefreshStats(RunState run)

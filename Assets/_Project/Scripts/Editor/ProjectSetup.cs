@@ -78,7 +78,7 @@ namespace AfterHour.Editor
             var prop = so.FindProperty("activeInputHandler");
             if (prop != null) { prop.intValue = 1; so.ApplyModifiedPropertiesWithoutUndo(); }
 
-            Time.fixedDeltaTime = 1f / 60f;
+            Time.fixedDeltaTime = AfterHour.Core.Arena.FixedStep;
             AssetDatabase.SaveAssets();
             Debug.Log("[AfterHour] Project settings applied.");
         }

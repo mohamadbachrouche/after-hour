@@ -93,6 +93,9 @@ namespace AfterHour.Art.Original
             _markReason.Remove(mark); return r;
         }
 
+        /// <summary>PoolKeys whose tick already failed (ticks run every frame: report each kind once).</summary>
+        readonly HashSet<string> _failedTicks = new HashSet<string>();
+
         public void Tick(float dt)
         {
             for (int i = Live.Count - 1; i >= 0; i--)
@@ -100,7 +103,7 @@ namespace AfterHour.Art.Original
                 var v = Live[i];
                 if (v == null) { Live.RemoveAt(i); continue; }
                 try { v.Tick(dt); }
-                catch (System.Exception e) { Debug.LogWarning("[AfterHour] visual tick failed (" + v.PoolKey + "): " + e.Message); }
+                catch (System.Exception e) { if (_failedTicks.Add(v.PoolKey)) Debug.LogError("[AfterHour] visual tick failed (" + v.PoolKey + "): " + e); }
                 if (v.Orphan && v.IsFinished) { Live.RemoveAt(i); Factory.Pool(v); }
             }
             Crosshair();
@@ -130,6 +133,7 @@ namespace AfterHour.Art.Original
         readonly PrimitiveVisualFactory _fallback = new PrimitiveVisualFactory();
         readonly Dictionary<string, Stack<OriginalVisual>> _pool = new Dictionary<string, Stack<OriginalVisual>>();
         Transform _poolRoot;
+        readonly HashSet<string> _failedReleases = new HashSet<string>();
 
         public OriginalVisualFactory(OriginalCharacters ch) { _ch = ch; }
 
@@ -177,7 +181,8 @@ namespace AfterHour.Art.Original
             var v = visual != null ? visual.GetComponent<OriginalVisual>() : null;
             if (v == null) return false;                       // fallback primitive: destroyed with the entity
             bool keep = false;
-            try { keep = v.OnEntityRemoved(); } catch (System.Exception ex) { Debug.LogWarning("[AfterHour] visual release: " + ex.Message); }
+            try { keep = v.OnEntityRemoved(); }
+            catch (System.Exception ex) { if (_failedReleases.Add(v.PoolKey)) Debug.LogError("[AfterHour] visual release failed (" + v.PoolKey + "): " + ex); }
             if (keep) { v.Orphan = true; visual.transform.SetParent(_ch.Root, false); return true; }
             _ch.Live.Remove(v);
             Pool(v);
