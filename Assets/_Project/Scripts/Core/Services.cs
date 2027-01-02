@@ -5,7 +5,7 @@ namespace AfterHour.Core
     // =====================================================================================
     // Arena-scoped service contracts. Each is registered once per arena (Arena.Register) and looked
     // up with Arena.Get<T>(). Implementations live in the feature namespaces; this file is the
-    // shared interface layer owned by the orchestrator (workers request changes via CORE_REQUESTS.md).
+    // shared interface layer used by every feature: change it with care.
     // =====================================================================================
 
     /// <summary>Hit kinds of the original (`source` strings) – decide crit/lifesteal/element rules.</summary>

@@ -5,7 +5,7 @@ Brief (2026-12-09, from the user via the orchestrating session): replace the 3D 
 (Phaser 4.2.1, 640×360, pixel art, HTML/CSS overlay UI, Web-Audio music + SFX). The simulation stays untouched.
 The 3D version is archived on branch `3d-brawl-stars` (tag `3d-final`, pushed + verified 2026-12-09).
 
-## Fixed decisions (details in docs/ASSUMPTIONS.md A17+)
+## Fixed decisions (details in docs/archive/ASSUMPTIONS.md A17+)
 - **Rendering:** the world is drawn by an orthographic, straight top-down camera into a **640×360 RenderTexture**
   (point filter, no MSAA) and blitted to the screen with letterboxing like Phaser `Scale.FIT` + `CENTER_BOTH`
   (the original canvas is 640×360 too and is CSS-scaled with `image-rendering: pixelated`). Sprites: PPU 20
@@ -40,4 +40,4 @@ The 3D version is archived on branch `3d-brawl-stars` (tag `3d-final`, pushed + 
 - `tools/original/` – Playwright (uv: `uv run --with playwright python …`) harness for the web game: local
   Phaser copy, seeded `Math.random`, controllable clock, test-mode wave select, screenshot scenarios;
   image extraction; audio rendering.
-- Parity table: `docs/PARITY.md`. Presentation spec of the original: `docs/ORIGINAL_PRESENTATION.md`.
+- Parity table: `docs/archive/PARITY.md`. Presentation spec of the original: `docs/archive/ORIGINAL_PRESENTATION.md`.

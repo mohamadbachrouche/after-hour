@@ -1,0 +1,116 @@
+# Automatic checks for every pull request and every change on main.
+# "Scripts": quick checks without Unity. "Unity tests": compile + EditMode + PlayMode tests in the Unity Docker image.
+# The Unity tests need the repository secrets UNITY_EMAIL and UNITY_PASSWORD (free Unity Personal account without 2FA).
+# GitHub gives secrets to branches of this repository only, so pull requests from forks run just the quick checks.
+# Anyone with push access could change this file and read the login: use a Unity account made only for this.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scripts:
+    name: Scripts (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test and build scripts work on this system
+        run: tools/ci/test_scripts.sh
+      - name: Shell, Python and JSON files have no syntax errors
+        run: |
+          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+          . tools/python.sh
+          PYTHONUTF8=1 "$PYTHON" - <<'PY'
+          import json, subprocess
+          def files(*patterns): return subprocess.check_output(["git", "ls-files", "-z", *patterns], text=True).split("\0")[:-1]
+          for f in files("*.py"): compile(open(f, encoding="utf-8").read(), f, "exec")
+          for f in files("Assets/_Project/*.json"): json.load(open(f, encoding="utf-8-sig"))
+          PY
+
+  unity-login:
+    name: Unity login available?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then echo "available=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "available=false" >> "$GITHUB_OUTPUT"
+          echo "::warning title=Unity tests did NOT run::The secrets UNITY_EMAIL and UNITY_PASSWORD are missing (or this pull request comes from a fork)."
+
+  unity:
+    name: Unity tests
+    needs: unity-login
+    if: needs.unity-login.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Make room for the Unity image
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Git LFS downloads are limited per month: fetch only what the game needs, and keep it in the cache
+      - name: List the LFS files of the game
+        id: lfs
+        run: echo "hash=$(git lfs ls-files --long --include "Assets/**" | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs
+          key: lfs-${{ steps.lfs.outputs.hash }}
+          restore-keys: lfs-
+      - run: git lfs pull --include "Assets/**"
+      # Library (Unity's import cache, large): every run reads it, only main writes it, or pull requests would fill the cache limit
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: library
+        with:
+          path: Library
+          key: library-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/**') }}-${{ hashFiles('Assets/**') }}
+          restore-keys: library-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/**') }}-
+      - name: Compile and test
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          IMAGE: unityci/editor:ubuntu-6000.0.66f1-base-4.0.0   # same version as ProjectSettings/ProjectVersion.txt
+        run: |
+          VERSION="${IMAGE#*:ubuntu-}"; grep -qF "${VERSION%-base-*}" ProjectSettings/ProjectVersion.txt || { echo "::error::Update IMAGE in checks.yml to the project's Unity version."; exit 1; }
+          docker run --rm --init -e UNITY_EMAIL -e UNITY_PASSWORD -v "$PWD:/project" -w /project "$IMAGE" tools/ci/unity_tests.sh
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.ref == 'refs/heads/main' && steps.library.outputs.cache-hit != 'true'
+        with:
+          path: Library
+          key: ${{ steps.library.outputs.cache-primary-key }}
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          { echo '```'; python3 tools/py/test_summary.py TestResults/EditMode.xml TestResults/PlayMode.xml; CODE=$?; echo '```'; exit $CODE; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: unity-test-results
+          path: |
+            TestResults
+            Logs/batch
+          retention-days: 14

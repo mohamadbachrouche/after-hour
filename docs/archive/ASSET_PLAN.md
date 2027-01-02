@@ -17,7 +17,7 @@ Other rigs:
 | Tank vampire | Zombie (EnemyArmature: Idle/Walk/Run/Attack/HitRecieve/Death), scaled 1.5, red, sunglasses | https://static.poly.pizza/af74108f-e770-4ed0-9d17-83576afece78.glb |
 | Boss Bvici (vampire DJ) | Man in Suit (HumanArmature: Man_Idle/Run/Punch/SwordSlash/Clapping/Death), dark purple + cape | https://static.poly.pizza/66b57880-bcb0-479a-8d72-5c3e88afaa39.glb |
 
-Dance for idle/hypnotised vampires: procedural (bounce/sway on the beat) unless Mixamo clips are present in the git-ignored `Assets/_Project/ThirdParty/Mixamo/` (see docs/MIXAMO.md).
+Dance for idle/hypnotised vampires: procedural (bounce/sway on the beat) unless Mixamo clips are present in the git-ignored `Assets/_Project/ThirdParty/Mixamo/` (see docs/archive/MIXAMO.md).
 
 ## Club environment (to source)
 bar counter, bottles, bar stools, DJ booth/decks/speakers, sofa + armchair, pillars, posters, EXIT signs, disco floor (procedural emissive tiles), disco ball, fog machine, crates — Kenney Furniture Kit / Poly Pizza CC0, or simple stylised procedural meshes when nothing fits.

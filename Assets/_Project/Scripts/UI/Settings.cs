@@ -5,7 +5,7 @@ namespace AfterHour.UI
 {
     /// <summary>
     /// Player settings persisted in PlayerPrefs (music/sfx volume, shake, lights, language, difficulty BPM,
-    /// "play solo"). Presentation-only static (docs/ASSUMPTIONS.md A4): simulation never reads it,
+    /// "play solo"). Presentation-only static (docs/archive/ASSUMPTIONS.md A4): simulation never reads it,
     /// except the shell which applies partner/tempo choices when a run starts.
     /// </summary>
     public static class Settings
