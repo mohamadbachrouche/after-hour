@@ -52,7 +52,7 @@ namespace AfterHour.UI
             Arena.Initialise(cfg, Seed);
             ApplyStartSettings();
             ArenaBootstrap.InstallAll(Arena);
-            // a bot run must never replace or delete the player's saved run
+            // a bot run must never replace or delete the player's saved run or change the best wave
             if (Autoplay && Arena.Get<AfterHour.Items.RunFlow>() is AfterHour.Items.RunFlow botFlow) botFlow.Store = new AfterHour.Items.MemoryRunStore();
 
             var cam = Camera.main;
@@ -82,7 +82,6 @@ namespace AfterHour.UI
             EnsureEventSystem();
             UI = new GameObject("UI").AddComponent<UIRoot>();
             UI.Rig = Rig;
-            UI.KeepRecords = !Autoplay;
             UI.Songs = Audio != null ? Audio.Music : null;
             UI.transform.SetParent(transform, false);
             UI.BeforeStartRun = ApplyStartSettings;

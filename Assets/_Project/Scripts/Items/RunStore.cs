@@ -14,10 +14,26 @@ namespace AfterHour.Items
         int SaveBest(int wave);
     }
 
-    /// <summary>PlayerPrefs store: keys afterhour.bestWave and afterhour.run (JSON of RunState).</summary>
+    /// <summary>
+    /// PlayerPrefs store: keys afterhour.bestWave and afterhour.run (JSON of RunState). The best wave is kept only here;
+    /// older versions had a second record under afterhour.best, which the constructor merges (the higher one wins) and removes.
+    /// </summary>
     public sealed class PlayerPrefsRunStore : IRunStore
     {
-        public const string RunKey = "afterhour.run", BestKey = "afterhour.bestWave";
+        public const string DefaultPrefix = "afterhour.";
+        readonly string RunKey, BestKey;
+
+        /// <param name="prefix">Start of the PlayerPrefs keys; tests pass their own so they never touch the player's save.</param>
+        public PlayerPrefsRunStore(string prefix = DefaultPrefix)
+        {
+            RunKey = prefix + "run"; BestKey = prefix + "bestWave";
+            string oldBest = prefix + "best";
+            if (!PlayerPrefs.HasKey(oldBest)) return;
+            int old = PlayerPrefs.GetInt(oldBest, 0);
+            PlayerPrefs.DeleteKey(oldBest);
+            SaveBest(old);
+        }
+
         public bool HasRun => PlayerPrefs.HasKey(RunKey);
         public string LoadRun() => PlayerPrefs.GetString(RunKey, null);
         public void SaveRun(string json) { PlayerPrefs.SetString(RunKey, json); PlayerPrefs.Save(); }

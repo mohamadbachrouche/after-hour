@@ -418,10 +418,9 @@ namespace AfterHour.UI
         }
         public override void Refresh()
         {
-            int reached = Ctx.Run.Wave, cleared = Mathf.Max(0, reached - 1);
-            if (Ctx.KeepRecords && cleared > Settings.BestWave) Settings.BestWave = cleared;
+            int reached = Ctx.Run.Wave;
             OK.SetText(_title, Loc.T("over.title"));
-            OK.SetText(_sub, Loc.T("over.sub", B(reached), B(Settings.BestWave)));
+            OK.SetText(_sub, Loc.T("over.sub", B(reached), B(Ctx.BestWave)));
             OK.SetText(_new.Label, Loc.T("over.new")); OK.SetText(_settings.Label, Loc.T("ui.settings")); OK.SetText(_menu.Label, Loc.T("ui.menu"));
         }
         internal static string B(object v) => "<b>" + OK.Tint(v.ToString(), OrigColors.Blue) + "</b>";
