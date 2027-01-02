@@ -36,7 +36,7 @@ namespace AfterHour.Tests
         sealed class FakePlayer : IPlayerInfo
         {
             public HeroBody Body { get; set; }
-            public bool UsingKatana => false; public float UltPoints => 0; public float SpaceCooldown01 => 0; public float QCooldown01 => 0;
+            public bool UsingKatana => false; public float UltPoints => 0; public float SpaceCooldown01 => 0; public float QCooldown01 => 0; public float SpaceCooldownLeft => 0; public float QCooldownLeft => 0;
             public Vector2 AimPoint => Vector2.zero; public bool KingRed => false; public float EnemySpeedMul => 1;
             public PartnerOrder PartnerOrder => PartnerOrder.None; public HostileBody FocusTarget => null;
             public int Resets;

@@ -57,5 +57,5 @@ The full list with reasons, including superseded entries, is in [archive/ASSUMPT
 - **Fewer but stronger vampires:** a cap of 10 + wave instead of 20 + 2 x wave, with higher rewards, elites, traits and events to compensate (A9, A10).
 - **Crates are only drawn**, you can walk through them. In the web game they are solid (A24).
 - **R swaps weapons** instead of the original key, because F / G / H are the partner orders (A6).
-- **A saved run** keeps life, weapon, the marks on the floor and its tempo. Autoplay never touches the player's save.
+- **A saved run** keeps life, weapon, the marks on the floor and its tempo, plus the intermission (shop offers and rerolls, open level-up cards, the boss chest and its cards); saves carry a version, and a damaged or newer one is ignored. Autoplay never touches the player's save.
 - **Target difficulty** is a placeholder until the team agrees on numbers (A29, [ML_TODO.md](ML_TODO.md)).

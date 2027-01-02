@@ -61,6 +61,25 @@ namespace AfterHour.Core
 
         public bool Hypnotised(float now) => HypnoUntil > now;
 
+        const float BurnInterval = 1f, BurnSlack = 0.01f;   // slack: adding whole seconds to a float time is not exact
+        /// <summary>At least one burn tick is still to come (the last one falls on <see cref="BurnUntil"/> itself).</summary>
+        public bool Burning => BurnUntil > 0f && NextBurn <= BurnUntil + BurnSlack;
+
+        /// <summary>Sets the body on fire or makes the fire last longer. A new hit never delays the next tick, so the burn also works under sustained fire.</summary>
+        public void Ignite(float now, float duration)
+        {
+            if (!Burning) NextBurn = now + BurnInterval;
+            BurnUntil = now + duration;
+        }
+
+        /// <summary>True once per second while burning: the body takes one burn tick now.</summary>
+        protected bool TakeBurnTick(float now)
+        {
+            if (!Burning || now < NextBurn) return false;
+            NextBurn += BurnInterval;
+            return true;
+        }
+
         /// <summary>
         /// Applies final damage (after the attacker's multipliers). The body may reduce it (armour,
         /// shield). Returns the damage actually applied. Death handling is done by <see cref="ICombat"/>.

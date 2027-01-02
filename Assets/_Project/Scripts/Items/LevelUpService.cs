@@ -59,6 +59,27 @@ namespace AfterHour.Items
             return true;
         }
 
+        /// <summary>Writes the open cards into the save.</summary>
+        public void Store(RunState run)
+        {
+            run.SavedLevelCards.Clear();
+            foreach (var o in Offers) run.SavedLevelCards.Add(new SavedOffer { Id = o.Id, Tier = o.Tier });
+            run.SavedLevelRerolls = Rerolls;
+        }
+
+        /// <summary>Puts the saved cards back. False (nothing changed) if the save has none, an unknown upgrade or a bad tier.</summary>
+        public bool Restore(RunState run)
+        {
+            if (run.SavedLevelCards.Count == 0) return false;
+            foreach (var s in run.SavedLevelCards)
+                if (_cfg.Economy.Upgrade(s.Id) == null || s.Tier < 0 || s.Tier > 4) return false;
+            Offers.Clear();
+            foreach (var s in run.SavedLevelCards)
+                Offers.Add(new LevelOffer { Id = s.Id, Tier = s.Tier, Value = EconomyConfig.UpgradeValue(_cfg.Economy.Upgrade(s.Id), s.Tier) });
+            Rerolls = Mathf.Max(0, run.SavedLevelRerolls);
+            return true;
+        }
+
         /// <summary>Applies the pick: adds it to the run, consumes one pending level, recomputes stats.</summary>
         public bool Pick(RunState run, int index)
         {

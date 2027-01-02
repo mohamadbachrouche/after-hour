@@ -21,6 +21,7 @@ namespace AfterHour.Items
         readonly LevelUpService _level;
         readonly List<ChestOffer> _chestOffers = new List<ChestOffer>();
         ChestPickup _chest;
+        string _savedJson; RunState _savedRun;   // last save that was read, and what it parsed to (see LoadSaved)
 
         /// <summary>Run tempo preset (BPM) applied by <see cref="StartNewRun"/>.</summary>
         public float Bpm = 140f;
@@ -46,7 +47,9 @@ namespace AfterHour.Items
         public int LastLyingDelta { get; private set; }
         public int LastInterest { get; private set; }
         public int BestWave => Store?.BestWave ?? 0;
-        public bool HasSavedRun => Store != null && Store.HasRun;
+        /// <summary>Wave of the saved run; 0 = there is no usable save.</summary>
+        public int SavedWave => LoadSaved()?.Wave ?? 0;
+        public bool HasSavedRun => SavedWave > 0;
         public ShopService Shop => _shop;
         public LevelUpService LevelUp => _level;
 
@@ -72,16 +75,34 @@ namespace AfterHour.Items
             StartWave(1);
         }
 
+        /// <summary>
+        /// The one place that reads the save. Null if there is none or it is unusable (damaged, no wave, or written by a
+        /// newer game); an unusable one stays stored until a new run clears it. The result is cached by the JSON text,
+        /// because the title screen asks ~10x per second. Callers must not change the returned object.
+        /// </summary>
+        RunState LoadSaved()
+        {
+            string json = Store != null && Store.HasRun ? Store.LoadRun() : null;
+            if (string.IsNullOrEmpty(json)) return null;
+            if (json == _savedJson) return _savedRun;
+            var saved = new RunState();
+            string problem = null;
+            try { JsonUtility.FromJsonOverwrite(json, saved); }
+            catch (System.Exception e) { problem = "damaged: " + e.Message; }   // whatever is wrong with the text, the title screen must still work
+            if (problem == null && saved.SaveVersion > RunState.CurrentSaveVersion) problem = "written by a newer version of the game";
+            if (problem == null && saved.Wave <= 0) problem = "it has no wave";
+            if (problem != null) { saved = null; Debug.LogWarning("[AfterHour] The saved run is ignored (" + problem + ")."); }
+            _savedJson = json; _savedRun = saved;
+            return saved;
+        }
+
         /// <summary>Tempo choice stored in the saved run, so the shell can start the music in it. With Original Tempo the BPM is only
         /// the one of the last track: the shell picks a new track and passes its tempo in <see cref="Bpm"/>. False if there is no usable save.</summary>
         public bool PeekSavedTempo(out int bpm, out bool originalTempo)
         {
             bpm = 0; originalTempo = false;
-            string json = Store != null && Store.HasRun ? Store.LoadRun() : null;
-            if (string.IsNullOrEmpty(json)) return false;
-            var saved = new RunState();
-            JsonUtility.FromJsonOverwrite(json, saved);
-            if (saved.Wave <= 0) return false;
+            var saved = LoadSaved();
+            if (saved == null) return false;
             bpm = saved.BpmPreset; originalTempo = IsOriginalTempo(saved);
             return true;
         }
@@ -90,16 +111,14 @@ namespace AfterHour.Items
         static bool IsOriginalTempo(RunState saved) =>
             saved.OriginalTempo || System.Array.IndexOf(AfterHour.Audio.AudioLibrary.TrackBpms, saved.BpmPreset) < 0;
 
-        /// <summary>Loads the saved run (if any) and enters its intermission. False if there is none.</summary>
+        /// <summary>Loads the saved run and enters its intermission. False (arena untouched) if there is no usable save.</summary>
         public bool ContinueSavedRun()
         {
-            if (Store == null || !Store.HasRun) return false;
-            string json = Store.LoadRun();
-            if (string.IsNullOrEmpty(json)) return false;
+            if (LoadSaved() == null) return false;
             ResetWorld();
             _a.ResetRun();
-            JsonUtility.FromJsonOverwrite(json, Run);
-            if (Run.Wave <= 0) { _a.ResetRun(); return false; }
+            JsonUtility.FromJsonOverwrite(_savedJson, Run);
+            Sanitise(Run);
             Run.Bind(Cfg, _a.Events);
             Run.OriginalTempo = IsOriginalTempo(Run);
             if (Run.OriginalTempo) Run.BpmPreset = Mathf.RoundToInt(Bpm);   // a new track was picked for this session
@@ -108,6 +127,15 @@ namespace AfterHour.Items
             RestoreBodies();
             EnterIntermission(false);
             return true;
+        }
+
+        /// <summary>Repairs values a save must not contain (negative counters, unknown abilities).</summary>
+        void Sanitise(RunState run)
+        {
+            run.Marks = Mathf.Max(0, run.Marks); run.Level = Mathf.Max(0, run.Level);
+            run.Xp = Mathf.Max(0, run.Xp); run.PendingLevels = Mathf.Max(0, run.PendingLevels);
+            if (System.Array.IndexOf(Cfg.Abilities.qIds, run.AbilityQ) < 0) run.AbilityQ = "ult";
+            if (System.Array.IndexOf(Cfg.Abilities.spaceIds, run.AbilitySpace) < 0) run.AbilitySpace = "dash";
         }
 
         /// <summary>Puts HP, weapon, lying marks and the boss' place in his story back from the save (loadRun).</summary>
@@ -128,6 +156,7 @@ namespace AfterHour.Items
         void ResetWorld()
         {
             _chest = null;
+            _chestOffers.Clear();
             _a.Roster.Clear(true);
             _a.Scheduler.Clear();
         }
@@ -136,6 +165,7 @@ namespace AfterHour.Items
         public void StartWave(int n)
         {
             RemoveChest();
+            _chestOffers.Clear();
             Run.Wave = n;
             Player?.ResetForWave();
             _a.SetPhase(RunPhase.Playing);
@@ -271,10 +301,13 @@ namespace AfterHour.Items
                     _a.Events.RaiseFloatText("float.regen", LastHealed, body.Position + new Vector2(0f, -30f), 0x28e66e, 0.4f);   // presentation only
                 }
             }
-            _shop.NewVisit(Run);
-            if (fresh && Cfg.Waves.IsBossWave(Run.Wave)) SpawnChest();
+            // a loaded run: everything saved has to be read here, before the first Save() overwrites it
+            bool levelRestored = !fresh && _level.Restore(Run);
+            if (fresh || !_shop.Restore(Run)) _shop.NewVisit(Run);
+            if (fresh ? Cfg.Waves.IsBossWave(Run.Wave) : Run.SavedChest) SpawnChest();
+            if (!fresh && Run.SavedChest) RestoreChestCards();
             Save();
-            if (Run.PendingLevels > 0) OpenLevelUp();
+            if (Run.PendingLevels > 0) OpenLevelUp(levelRestored);
         }
 
         public void ContinueToNextWave()
@@ -319,14 +352,16 @@ namespace AfterHour.Items
             if (_a.Phase != RunPhase.Shop) return false;
             if (_shop.Reroll(Run) != PurchaseResult.Ok) { _a.Events.RaiseCue(Cue.Error, Vector2.zero); return false; }
             _a.Events.RaiseCue(Cue.ShopReroll, Vector2.zero);
+            Save();
             return true;
         }
 
         // ------------------------------------------------------------------ level-up
-        void OpenLevelUp()
+        void OpenLevelUp(bool restored)
         {
             _a.SetPhase(RunPhase.LevelUp);
-            _level.Open(Run);
+            if (!restored) _level.Open(Run);
+            Save();
         }
 
         public void PickLevelUp(int index)
@@ -336,9 +371,9 @@ namespace AfterHour.Items
             if (!_level.Pick(Run, index)) return;
             SyncBodyHp(oldMax);
             _a.Events.RaiseCue(Cue.ShopBuy, Vector2.zero);
-            Save();
             if (Run.PendingLevels > 0) _level.Open(Run);
             else _a.SetPhase(RunPhase.Intermission);
+            Save();
         }
 
         public bool RerollLevelUp()
@@ -346,6 +381,7 @@ namespace AfterHour.Items
             if (_a.Phase != RunPhase.LevelUp) return false;
             if (!_level.Reroll(Run)) { _a.Events.RaiseCue(Cue.Error, Vector2.zero); return false; }
             _a.Events.RaiseCue(Cue.ShopReroll, Vector2.zero);
+            Save();
             return true;
         }
 
@@ -372,11 +408,27 @@ namespace AfterHour.Items
         void OpenChest()
         {
             RemoveChest();
-            _chestOffers.Clear();
-            AddChestOffer("q", Cfg.Abilities.qIds, Run.AbilityQ);
-            AddChestOffer("space", Cfg.Abilities.spaceIds, Run.AbilitySpace);
+            if (_chestOffers.Count == 0)   // a loaded run brings back the cards it had already rolled
+            {
+                AddChestOffer("q", Cfg.Abilities.qIds, Run.AbilityQ);
+                AddChestOffer("space", Cfg.Abilities.spaceIds, Run.AbilitySpace);
+            }
             _a.Events.RaiseCue(Cue.ChestOpen, Cfg.Arena.chestPos);
             _a.SetPhase(RunPhase.Chest);
+            Save();
+        }
+
+        /// <summary>Takes the chest cards from the save; all of them are dropped if one does not fit any more.</summary>
+        void RestoreChestCards()
+        {
+            _chestOffers.Clear();
+            foreach (var s in Run.SavedChestCards)
+            {
+                string[] ids = s.Slot == "q" ? Cfg.Abilities.qIds : s.Slot == "space" ? Cfg.Abilities.spaceIds : null;
+                string current = s.Slot == "q" ? Run.AbilityQ : Run.AbilitySpace;
+                if (ids == null || s.Id == current || System.Array.IndexOf(ids, s.Id) < 0) { _chestOffers.Clear(); return; }
+                _chestOffers.Add(new ChestOffer { Slot = s.Slot, AbilityId = s.Id });
+            }
         }
 
         void AddChestOffer(string slot, string[] ids, string current)
@@ -446,6 +498,13 @@ namespace AfterHour.Items
             Run.SavedKatana = player != null && player.UsingKatana;
             Run.SavedMarks.Clear();
             foreach (var e in _a.Roster.Of(EntityKind.Pickup)) if (e is MarkPickup && !e.Removed) Run.SavedMarks.Add(e.Position);
+            Run.SaveVersion = RunState.CurrentSaveVersion;
+            _shop.Store(Run);
+            Run.SavedChest = HasChest || _a.Phase == RunPhase.Chest;
+            Run.SavedChestCards.Clear();
+            foreach (var o in _chestOffers) Run.SavedChestCards.Add(new SavedOffer { Id = o.AbilityId, Slot = o.Slot });
+            if (_a.Phase == RunPhase.LevelUp) _level.Store(Run);
+            else { Run.SavedLevelCards.Clear(); Run.SavedLevelRerolls = 0; }
             Store.SaveRun(JsonUtility.ToJson(Run));
         }
 

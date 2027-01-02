@@ -77,6 +77,26 @@ namespace AfterHour.Items
             }
         }
 
+        /// <summary>Writes the visit into the save, so that quit + continue neither rolls new offers nor refunds rerolls.</summary>
+        public void Store(RunState run)
+        {
+            run.SavedShop.Clear();
+            foreach (var o in Offers) run.SavedShop.Add(new SavedOffer { Id = o.ItemId, Sold = o.Sold });
+            run.SavedShopRerolls = Rerolls; run.SavedShopFreeUsed = FreeUsed;
+        }
+
+        /// <summary>Puts the saved visit back. False (nothing changed) if the save has no offers or an unknown item.</summary>
+        public bool Restore(RunState run)
+        {
+            if (run.SavedShop.Count == 0) return false;
+            foreach (var s in run.SavedShop) if (string.IsNullOrEmpty(s.Id) || _cfg.Economy.Item(s.Id) == null) return false;
+            Offers.Clear();
+            foreach (var s in run.SavedShop) Offers.Add(new ShopOffer { ItemId = s.Id, Sold = s.Sold });
+            Rerolls = Mathf.Max(0, run.SavedShopRerolls); FreeUsed = run.SavedShopFreeUsed;
+            RefreshPrices(run);
+            return true;
+        }
+
         /// <summary>Prices change when a discount item is bought.</summary>
         public void RefreshPrices(RunState run) { foreach (var o in Offers) o.Price = PriceOf(run, o.ItemId); }
 
