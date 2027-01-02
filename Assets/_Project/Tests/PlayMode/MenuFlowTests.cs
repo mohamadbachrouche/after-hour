@@ -3,6 +3,7 @@ using AfterHour.Core;
 using AfterHour.Items;
 using AfterHour.Partner;
 using AfterHour.UI;
+using TMPro;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -79,7 +80,7 @@ namespace AfterHour.Tests.PlayMode
         {
             Object.Destroy(_go);
             yield return null;
-            int best = Settings.BestWave;
+            int best = new PlayerPrefsRunStore().BestWave;
             _go = new GameObject("AutoplayRoot");
             _root = _go.AddComponent<GameRoot>(); _root.Seed = 78; _root.Autoplay = true;
 #if UNITY_EDITOR
@@ -92,8 +93,26 @@ namespace AfterHour.Tests.PlayMode
             _root.Arena.Run.Wave = best + 5;
             _flow.GameOver();
             yield return null;
-            Assert.AreEqual(best, Settings.BestWave);
+            Assert.AreEqual(best, new PlayerPrefsRunStore().BestWave);
         }
+
+        [UnityTest] public IEnumerator GameOverAfterAWin_ShowsTheWinAsBestWave()
+        {
+            int last = _root.Arena.Config.Waves.totalWaves;
+            _flow.StartNewRun(); _root.Arena.Run.Wave = last;
+            _flow.WaveCleared();
+            Assert.AreEqual(RunPhase.Win, _root.Arena.Phase);
+            _flow.StartNewRun(); _root.Arena.Run.Wave = 3;
+            _flow.GameOver();
+            yield return null;
+            string expected = Loc.T("over.sub", GameOverText(3), GameOverText(last));
+            var shown = new System.Collections.Generic.List<string>();
+            foreach (var t in Screen("GameOver").GetComponentsInChildren<TextMeshProUGUI>()) shown.Add(t.text);
+            CollectionAssert.Contains(shown, expected);
+        }
+
+        /// <summary>A number as the game-over screen writes it (bold, blue).</summary>
+        static string GameOverText(int n) => "<b>" + OK.Tint(n.ToString(), OrigColors.Blue) + "</b>";
 
         [UnityTest] public IEnumerator GearDuringAWave_PausesAndResumes()
         {
