@@ -36,15 +36,21 @@ namespace AfterHour.Editor
             BuildStandalone("Builds/Windows/AfterHour.exe", BuildTarget.StandaloneWindows64, null);
         }
 
-        // On an Apple Silicon Mac Unity defaults to ARM64 Windows, which normal PCs cannot run. The setting lives in the
-        // Windows module's own assembly, so it is reached by reflection: this file must compile without the module.
-        static bool SetWindowsArchitectureX64()
+        // On an Apple Silicon Mac Unity defaults to ARM64 Windows, which normal PCs cannot run.
+        static bool SetWindowsArchitectureX64() => SetArchitecture("UnityEditor.WindowsStandalone.UserBuildSettings", UnityEditor.Build.OSArchitecture.x64);
+
+        /// <summary>Selects the CPU type of macOS builds. False = the "Mac Build Support" module is not installed.</summary>
+        internal static bool SetMacArchitecture(UnityEditor.Build.OSArchitecture arch) => SetArchitecture("UnityEditor.OSXStandalone.UserBuildSettings", arch);
+
+        // These settings live in the platform modules' own assemblies, so they are reached by reflection: the project
+        // must compile on computers that don't have the module (Windows PCs without Mac support, the GitHub checks).
+        static bool SetArchitecture(string settingsType, UnityEditor.Build.OSArchitecture arch)
         {
             var prop = System.AppDomain.CurrentDomain.GetAssemblies()
-                .Select(a => a.GetType("UnityEditor.WindowsStandalone.UserBuildSettings"))
+                .Select(a => a.GetType(settingsType))
                 .FirstOrDefault(t => t != null)?.GetProperty("architecture");
             if (prop == null) return false;
-            prop.SetValue(null, UnityEditor.Build.OSArchitecture.x64);
+            prop.SetValue(null, arch);
             return true;
         }
 
@@ -76,8 +82,8 @@ namespace AfterHour.Editor
 
         static void BuildStandalone(string path, BuildTarget target, UnityEditor.Build.OSArchitecture? arch)
         {
+            if (arch.HasValue && !SetMacArchitecture(arch.Value)) { Fail("Mac build support is not installed. In Unity Hub: Installs > Add modules > 'Mac Build Support (Mono)', then retry."); return; }
             if (!PrepareContent(target)) return;
-            if (arch.HasValue) UnityEditor.OSXStandalone.UserBuildSettings.architecture = arch.Value;
             Run(path, target);
         }
 

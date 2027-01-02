@@ -42,3 +42,6 @@ crashlytics-buildid.txt
 # ML training results (tools/ml/train.sh)
 /ml/results/
 /ml/demos/
+
+# Python
+__pycache__/
