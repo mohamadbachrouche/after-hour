@@ -142,14 +142,9 @@ namespace AfterHour.UI
             OK.SetText(_langLabel, Loc.T("set.language") + ":");
             _de.On = Settings.Language == "de"; _en.On = Settings.Language == "en";
             var rf = Ctx.Arena?.Get<AfterHour.Items.RunFlow>();
-            bool has = rf != null && rf.HasSavedRun;
-            OK.SetActive(_contGo, has);
-            if (has)
-            {
-                int wave = 0;
-                try { wave = JsonUtility.FromJson<RunState>(rf.Store.LoadRun()).Wave; } catch { }
-                OK.SetText(_cont.Label, Loc.T("ui.continue", wave));
-            }
+            int wave = rf != null ? rf.SavedWave : 0;   // 0 = no usable save
+            OK.SetActive(_contGo, wave > 0);
+            if (wave > 0) OK.SetText(_cont.Label, Loc.T("ui.continue", wave));
         }
     }
 

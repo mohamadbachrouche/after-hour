@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace AfterHour.Core
 {
+    /// <summary>One offer inside a save: a shop slot (Id, Sold), a level-up card (Id, Tier) or a chest card (Id, Slot).</summary>
+    [System.Serializable]
+    public struct SavedOffer { public string Id; public int Tier; public bool Sold; public string Slot; }
+
     /// <summary>
     /// Everything that belongs to the current run (not to a body): wave, currency (Pfandmarken),
     /// XP/level, level-up picks, owned items, ability slots, ult points, once-per-run flags and the
@@ -30,10 +34,25 @@ namespace AfterHour.Core
         public float SavedHp;
         public bool SavedKatana;
         public List<Vector2> SavedMarks = new List<Vector2>();
+        // State of the intermission, also only valid inside a save.
+        /// <summary>Format of the save: 0 = before versions existed, see <see cref="CurrentSaveVersion"/>.</summary>
+        public int SaveVersion;
+        public const int CurrentSaveVersion = 1;
+        /// <summary>The boss chest is still waiting (or its cards were open); the cards, once rolled, are in <see cref="SavedChestCards"/>.</summary>
+        public bool SavedChest;
+        public List<SavedOffer> SavedChestCards = new List<SavedOffer>();
+        public List<SavedOffer> SavedShop = new List<SavedOffer>();
+        public int SavedShopRerolls;
+        public bool SavedShopFreeUsed;
+        /// <summary>Open level-up cards; empty if no level-up screen was open.</summary>
+        public List<SavedOffer> SavedLevelCards = new List<SavedOffer>();
+        public int SavedLevelRerolls;
         // statistics for the pause / end screens
         public int Kills, EliteKills, BossKills, DamageTaken, MarksEarned, ItemsBought;
         public float DamageDealt;
 
+        /// <summary>Sim time of the next possible lifesteal heal. Kept here because a new run restarts the sim clock.</summary>
+        [System.NonSerialized] public float StealReady;
         [System.NonSerialized] public PlayerStats Stats;
         [System.NonSerialized] GameConfig _cfg;
         [System.NonSerialized] ArenaEvents _events;

@@ -14,7 +14,6 @@ namespace AfterHour.Core
     public sealed class Combat : ICombat
     {
         readonly Arena _a;
-        float _stealReady;
         readonly List<SimEntity> _tmp = new List<SimEntity>();
 
         public Combat(Arena arena) { _a = arena; }
@@ -38,9 +37,9 @@ namespace AfterHour.Core
             if (s.danceKing && p != null && p.KingRed) dmg *= Cfg.Tuning.danceKingMul;
             bool crit = false;
             if ((kind != HitKind.Burn || e.IsBoss) && _a.Rng.Chance(s.crit)) { dmg *= Cfg.Tuning.baseCritMultiplier + s.critDmg; crit = true; }
-            if (!elem && kind != HitKind.Chain && s.lifesteal > 0 && Now >= _stealReady && _a.Rng.Chance(s.lifesteal))
+            if (!elem && kind != HitKind.Chain && s.lifesteal > 0 && Now >= _a.Run.StealReady && _a.Rng.Chance(s.lifesteal))
             {
-                _stealReady = Now + Cfg.Tuning.lifestealCooldown;
+                _a.Run.StealReady = Now + Cfg.Tuning.lifestealCooldown;
                 p?.Body?.Heal(1);
             }
             dmg = SimMath.Round1(dmg);
@@ -55,7 +54,7 @@ namespace AfterHour.Core
                 e.KnockVel = SimMath.FromAngle(knockAngle.Value, k);
                 e.KnockUntil = Now + Cfg.Tuning.knockTime;
             }
-            if (kind == HitKind.Pistol && s.burn && !e.IsBoss) { e.BurnUntil = Now + Cfg.Tuning.burnTime; e.NextBurn = Now + 1f; }
+            if (kind == HitKind.Pistol && s.burn && !e.IsBoss) e.Ignite(Now, Cfg.Tuning.burnTime);
             if (e.Hp <= 0f && !e.IsBoss) Kill(e, true);
             return applied;
         }

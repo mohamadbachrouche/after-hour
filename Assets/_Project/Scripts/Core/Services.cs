@@ -108,6 +108,9 @@ namespace AfterHour.Core
         float UltPoints { get; }
         float SpaceCooldown01 { get; }   // 0 = ready
         float QCooldown01 { get; }
+        /// <summary>Real seconds until the Space / Q ability is ready again, with all item effects (0 = ready; the ult has no cooldown).</summary>
+        float SpaceCooldownLeft { get; }
+        float QCooldownLeft { get; }
         Vector2 AimPoint { get; }
         /// <summary>König der Tanzfläche: red ring active (+30 % damage).</summary>
         bool KingRed { get; }
