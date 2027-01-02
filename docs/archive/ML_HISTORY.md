@@ -1,10 +1,10 @@
 # All training runs (December 2026)
 
 22 runs: 13 before the review of 24 December, 9 after it. Two of them are in the game: `partner_c1` and `vampire_c1`. Result and
-method: `docs/ML_RESULTS.md`. Detailed logs: `docs/ML_TRAINING_RUN.md` (first 13), `docs/ML_TRAINING_RUN_2.md` (last 9).
+method: `docs/ML_RESULTS.md`. Detailed logs: `docs/archive/ML_TRAINING_RUN.md` (first 13), `docs/archive/ML_TRAINING_RUN_2.md` (last 9).
 Training went on in a simulator on 30 December, see [section 5](#5-after-the-22-runs-training-in-the-simulator-30-december). Those networks are not in the game.
 
-![All 22 training runs](ml/timeline.png)
+![All 22 training runs](../ml/timeline.png)
 
 **How to read the numbers.** "Player dies" = share of test games with a bot player. Compare a run only with the script in the *same* test
 (in brackets): the tests changed. ± is one standard error.
@@ -54,7 +54,7 @@ both 41 % ±2, all scripted 41 % ±1. No measurable difference to the script in 
 
 ## 3. Learning curves
 
-![Reward during training](ml/learning_curves.png)
+![Reward during training](../ml/learning_curves.png)
 
 18 of the 22 runs. The four copying runs (c0, c1) learn from samples and have no reward, see below.
 
@@ -66,7 +66,7 @@ both 41 % ±2, all scripted 41 % ±1. No measurable difference to the script in 
 
 **The copying runs** (`clone.py`). Error of the first copies; for the two c1 runs only the end result survives:
 
-![Error of the first copies](ml/imitation.png)
+![Error of the first copies](../ml/imitation.png)
 
 | Run | Samples | Walking direction, median error | Speed (script = 1) | Shoot / throw right | Aim, median error |
 |---|---|---|---|---|---|

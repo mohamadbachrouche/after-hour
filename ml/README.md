@@ -7,10 +7,11 @@ The vampires and the AI partner of the game are neural nets. Training happens in
 2. **Reinforcement learning** (hours): Unity ML-Agents continues from the imitated network and improves it by trial and error with
    the rewards of `RewardSpec.cs` (vampires as a team with MA-POCA, partner with PPO).
 
-A network goes into the game only if `evaluate.sh` says it plays better, never because its training reward went up.
+`evaluate.sh` decides about a network, never its training reward. The two networks in the game are the exception to "only if it plays better": they match the
+scripts and do not beat them (the partner even makes about a fifth fewer kills). A new network has to play better than what is in the game.
 
 - Results, method and mistakes: **`docs/ML_RESULTS.md`**. Interface (observations, actions, rewards): `docs/ML_CONTRACT.md`.
-- All 22 training runs and what each one brought: `docs/ML_HISTORY.md` (detailed logs: `docs/ML_TRAINING_RUN.md`, `docs/ML_TRAINING_RUN_2.md`; charts: `tools/ml/plot_charts.py`). Speed: `docs/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
+- All 22 training runs and what each one brought: `docs/archive/ML_HISTORY.md` (detailed logs: `docs/archive/ML_TRAINING_RUN.md`, `docs/archive/ML_TRAINING_RUN_2.md`; charts: `tools/ml/plot_charts.py`). Speed: `docs/archive/ML_BENCHMARK.md`. Open work: `docs/ML_TODO.md`.
 
 **New on 30 December:** a simulator that plays and trains without Unity (`tools/headless`). It is on the branch
 [`claude/project-thread-ycbs68`](https://github.com/mohamadbachrouche/after-hour/tree/claude/project-thread-ycbs68/tools/headless), not merged yet; commands are in its README. The goal is now a balanced game, and the final verdict on a

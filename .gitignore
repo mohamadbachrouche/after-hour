@@ -28,7 +28,7 @@ crashlytics-buildid.txt
 .idea/
 .vscode/
 .DS_Store
-# Mixamo animations: licence forbids redistribution -> downloaded locally only (see docs/MIXAMO.md)
+# Mixamo animations: licence forbids redistribution -> downloaded locally only (see docs/archive/MIXAMO.md)
 /Assets/_Project/ThirdParty/Mixamo/
 /Assets/_Project/ThirdParty/Mixamo.meta
 # local test output

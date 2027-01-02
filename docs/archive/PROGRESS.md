@@ -1,6 +1,6 @@
 # PROGRESS – After Hour Unity port
 
-**Last heartbeat:** 2026-12-30 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; test games repeated on the current version, all training runs documented with charts, see `docs/ML_HISTORY.md`; next: start the Windows build on a real PC, play tests; 2026-12-30: why the nets do not beat the script measured with the new `tools/headless` simulator, see its README; vampire network with a difficulty setting trained there, deaths per wave 4 points from the assumed target instead of 22 with the script; not in the game yet)
+**Last heartbeat:** 2026-12-30 (PR 1-4 merged, main 14cb191: 188 EditMode + 35 PlayMode tests pass; code review fixes in; Windows build script fixed; wave 29 with neural nets: Mac 58.3 fps vSync, Chrome 60.0 fps; browser version online at https://mohamadbachrouche.github.io/after-hour/ and release `playtest-2` (Windows, Mac, browser) are built from 14cb191; test games repeated on the current version, all training runs documented with charts, see `docs/archive/ML_HISTORY.md`; next: start the Windows build on a real PC, play tests; 2026-12-30: why the nets do not beat the script measured with the new `tools/headless` simulator, see its README; vampire network with a difficulty setting trained there, deaths per wave 4 points from the assumed target instead of 22 with the script; not in the game yet)
 
 # >>> Neural nets by default (branch `neural-by-default`, 2026-12-24/25) <<<
 | # | Step | Status |
@@ -18,7 +18,7 @@
 `claude/project-thread-ycbs68`, not merged, not in the game, tested only with a bot.
 **Next:** agree on the target deaths per wave, merge the simulator, put the new networks into the game, play tests by the three of us (`docs/ML_TODO.md`).
 
-# (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
+# (previous) Original theme (Philipp's look) – see docs/archive/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status
 | # | Milestone | Status |
 |---|---|---|
@@ -27,7 +27,7 @@
 | 2–10 | see ORIGINAL_THEME_PLAN.md | pending |
 
 ## Original run – done so far
-- M1: repo private; branch `3d-brawl-stars` + tag `3d-final` pushed and verified on GitHub; resume task; Playwright chromium; docs/ORIGINAL_THEME_PLAN.md; capture runner tools/original/capture.py (16 scenarios → docs/parity/original/).
+- M1: repo private; branch `3d-brawl-stars` + tag `3d-final` pushed and verified on GitHub; resume task; Playwright chromium; docs/archive/ORIGINAL_THEME_PLAN.md; capture runner tools/original/capture.py (16 scenarios → docs/parity/original/).
 - M2 (images): 16 ASSETS + 114 ICONS + 113 decor frames + 8 generated textures extracted (Assets/_Project/Art/Original, manifest.json); Cascadia Mono fonts; Phaser 4.2.1 vendored for the harness.
 - M3 foundation (commit cfeb8be): 3D presentation + ThemePrefs removed; gamma colour space; CameraRig = 640x360 RT pixel camera with FIT letterbox; PImage/PGraphics (Phaser image/graphics); OriginalSpriteLibrary (Tools/AfterHour/Build Original Sprite Library); OriginalStage parts; OriginalClub static club; snapshot tool `AH_GFX=1 tools/unity.sh snap -quit -executeMethod AfterHour.Art.Editor.OriginalSnapshot.Run -afterhourNoAudio -snapOut <png> -snapSeconds 4 [-snapWave N]`. EditMode 123/123, PlayMode 17/17 (3 ThemeTests deleted).
 
@@ -39,7 +39,7 @@
 - None: the run is finished (tag m21). Possible follow-ups: Philipp draws the partner frames (docs/ART_TODO_PHILIPP.md), solid crates in the sim (OriginalDecor.CrateBlocks), WebGL fps in a visible browser, Windows build.
 
 ## Original run – earlier next-step notes (historical)
-- Waiting for workers: presentation spec docs/ORIGINAL_PRESENTATION.md + docs/PARITY.md; audio renders (tools/original/audio). Then: club decor/lights worker (M3), characters/FX worker (M4), UI worker (M5), audio integration (M6). Generated music (Audio/Music Neon/Bunker) and tools/audio/make_audio*.py are still in the tree: delete when the original music is integrated.
+- Waiting for workers: presentation spec docs/archive/ORIGINAL_PRESENTATION.md + docs/archive/PARITY.md; audio renders (tools/original/audio). Then: club decor/lights worker (M3), characters/FX worker (M4), UI worker (M5), audio integration (M6). Generated music (Audio/Music Neon/Bunker) and tools/audio/make_audio*.py are still in the tree: delete when the original music is integrated.
 
 ## Original run – worker / model log
 | Task | Model | Result |
@@ -79,14 +79,14 @@
 
 ## Done
 - Unity 6000.0.66f1 project at repo root; packages: URP 17.0.4, Input System 1.14.2, Cinemachine 3.1.4, uGUI/TMP 2.0, Localization 1.5.4, glTFast 6.13.1, Test Framework 1.6.0, ML-Agents 4.0.0 (+Inference Engine 2.4.1) – all compile.
-- `.gitignore`, `.gitattributes` (LFS), `CLAUDE.md`, `docs/SPEC.md`, scheduled task `after-hour-resume` (hourly, minute 7), caffeinate running.
+- `.gitignore`, `.gitattributes` (LFS), `CLAUDE.md`, `docs/archive/SPEC.md`, scheduled task `after-hour-resume` (hourly, minute 7), caffeinate running.
 
 - GitHub repo `after-hour` (private) created, pushed.
-- docs/PORT_PLAN.md (full extraction of the web game), docs/ARCHITECTURE.md, docs/WORKER_BRIEF.md.
+- docs/archive/PORT_PLAN.md (full extraction of the web game), docs/ARCHITECTURE.md, docs/archive/WORKER_BRIEF.md.
 - Core contracts (Scripts/Core): Arena, Roster, SimEntity, Bodies, Brains, Services, Combat, RunState, PlayerStats, GameConfig (+ JSON in Config/), Scheduler, RNG, geometry, installers. Compiles.
 
 - All gameplay merged; EditMode 101/101, PlayMode 5/5 (bot plays waves, boss wave, death, determinism). macOS build works (`tools/unity.sh build -quit -executeMethod AfterHour.Editor.BuildTools.BuildMac`); autoplay screenshots via `-afterhourAutoplay -afterhourShots <dir>`.
-- Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
+- Balance probe (`AfterHour.Editor.BalanceProbe.Run` → docs/archive/balance_probe.md): reward multipliers calibrated (xpMul 1.15, marksMul 1.2, ramp from 0.85).
 
 ## In progress
 - nothing – all milestones done.

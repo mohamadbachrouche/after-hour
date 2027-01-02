@@ -1,4 +1,4 @@
-"""Compare the rendered original SFX with the Unity SFX made by tools/audio/make_sfx.py; write docs/audio_parity.md.
+"""Compare the rendered original SFX with the Unity SFX made by tools/audio/make_sfx.py; write docs/archive/audio_parity.md.
 
 Names map 1:1 (SfxMap ids == original SFX ids); Unity-only ids (partner_*, chest_open, ...) have no original.
 similarity = mean( max normalised cross-correlation of 5 ms RMS envelopes (lag +-120 ms),
@@ -112,7 +112,7 @@ def main():
           "Note: the original calls `sfx('levelup')` but `SFX` defines no such sound, so the level-up is silent there; the Unity `levelup` is kept.",
           "Level note: original files are at user volume 100 % (master gain 0.4); in game the default user volume is 35 %, so Unity should play them at gain 0.35.",
           "Verdict for the Original presentation: replace every Unity sound that has an original with the rendered original."]
-    (REPO / "docs/audio_parity.md").write_text("\n".join(L) + "\n")
+    (REPO / "docs/archive/audio_parity.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 

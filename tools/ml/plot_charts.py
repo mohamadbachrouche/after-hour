@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All charts of the neural nets for docs/ML_HISTORY.md, ML_RESULTS.md and the report, drawn from docs/ml/data/*.csv.
+"""All charts of the neural nets for docs/archive/ML_HISTORY.md, ML_RESULTS.md and the report, drawn from docs/ml/data/*.csv.
 
   uv run --with matplotlib python tools/ml/plot_charts.py [timeline|curves|...]      (no name: everything there is data for)
 
