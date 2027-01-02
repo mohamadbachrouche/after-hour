@@ -31,7 +31,8 @@ namespace AfterHour.Tests
             return ta;
         }
 
-        static void Run(TrainingArena ta, int ticks) { for (int i = 0; i < ticks; i++) ta.StepOnce(1f / 60f); }
+        static void Run(TrainingArena ta, int ticks) { for (int i = 0; i < ticks; i++) ta.StepOnce(Arena.FixedStep); }
+        static int Ticks(float seconds) => Mathf.RoundToInt(seconds / Arena.FixedStep);
 
         static string Signature(TrainingArena ta)
         {
@@ -64,12 +65,12 @@ namespace AfterHour.Tests
         public void ObservationsHaveExactSizeAndStayInRange()
         {
             var ta = MakeArena(5);
-            Run(ta, 700);   // vampires, projectiles and the partner exist by now
+            Run(ta, Ticks(11.7f));   // vampires, projectiles and the partner exist by now
             var a = ta.Arena;
             var player = a.Get<IPlayerInfo>().Body;
             var partner = a.Roster.Of(EntityKind.Partner).Count > 0 ? a.Roster.Of(EntityKind.Partner)[0] : null;
             SimEntity vampire = a.Roster.Of(EntityKind.Vampire).Count > 0 ? a.Roster.Of(EntityKind.Vampire)[0] : null;
-            Assert.IsNotNull(vampire, "a vampire should be alive after 700 ticks");
+            Assert.IsNotNull(vampire, "a vampire should be alive after 11.7 s");
             var entities = new Dictionary<AgentRole, SimEntity>
             {
                 { AgentRole.Player, player }, { AgentRole.Partner, partner }, { AgentRole.Vampire, vampire },
@@ -96,7 +97,7 @@ namespace AfterHour.Tests
         public void HostileSlotsAreSortedByDistance()
         {
             var ta = MakeArena(9);
-            Run(ta, 900);
+            Run(ta, Ticks(15f));
             var a = ta.Arena;
             var b = new ObservationBuilder(AgentRole.Player);
             var v = b.Build(a, a.Get<IPlayerInfo>().Body);
@@ -228,7 +229,7 @@ namespace AfterHour.Tests
             var p = a.Get<IPlayerInfo>().Body;
             var partner = a.Roster.Of(EntityKind.Partner)[0];
             var v = a.Get<IVampireFactory>().SpawnVampire("raver_tank", p.Position + new Vector2(-20f, 0f), VampireSpawnOptions.Default);
-            Run(ta, 25);   // past the spawn fade-in
+            Run(ta, Ticks(0.42f));   // past the spawn fade-in
             v.Position = p.Position + new Vector2(-20f, 0f);
             partner.Position = p.Position + new Vector2(200f, 0f);
             var b = new ObservationBuilder(AgentRole.Partner);
@@ -283,7 +284,7 @@ namespace AfterHour.Tests
                 arenas[i] = MakeArena(seeds[i]);
                 arenas[i].transform.position = new Vector3(i * 20f, 0f, 0f);
             }
-            for (int t = 0; t < 600; t++) foreach (var ta in arenas) ta.StepOnce(1f / 60f);   // interleaved on purpose
+            for (int t = 0; t < Ticks(10f); t++) foreach (var ta in arenas) ta.StepOnce(Arena.FixedStep);   // interleaved on purpose
             var sigs = new HashSet<string>();
             foreach (var ta in arenas) sigs.Add(Signature(ta));
             Assert.AreEqual(4, sigs.Count, "different seeds must give different runs");
@@ -291,7 +292,7 @@ namespace AfterHour.Tests
             // same seed again, alone: identical to the arena that ran interleaved with others
             var solo = MakeArena(seeds[2]);
             solo.transform.position = new Vector3(500f, 0f, 0f);
-            Run(solo, 600);
+            Run(solo, Ticks(10f));
             Assert.AreEqual(Signature(arenas[2]), Signature(solo), "same seed must reproduce the same run, wherever the arena sits");
         }
 
@@ -354,7 +355,7 @@ namespace AfterHour.Tests
             Assert.AreEqual(15, ta.Arena.Run.Wave, "the first episode starts at wave 15");
             Assert.AreEqual(RunPhase.Playing, ta.Arena.Phase);
             Assert.GreaterOrEqual(ta.Arena.Run.Level, 15, "with a build that matches the wave");
-            Run(ta, 50 * 20);
+            Run(ta, Ticks(20f));
             Assert.Greater(ta.Arena.Roster.Of(EntityKind.Vampire).Count, 0, "vampires spawn");
         }
 
@@ -368,11 +369,11 @@ namespace AfterHour.Tests
             ((AfterHour.Player.PlayerBody)ta.Arena.Get<IPlayerInfo>()).Brain = bot;
             int orders = 0;
             ta.Arena.Events.PartnerOrderGiven += o => orders++;
-            Run(ta, 60 * 20);
+            Run(ta, Ticks(20f));
             Assert.Greater(orders, 3, "orders in the first run");
             ta.EndEpisode(EpisodeEndReason.TimeLimit);
             orders = 0;
-            Run(ta, 60 * 6);
+            Run(ta, Ticks(6f));
             Assert.Greater(orders, 0, "the timers start again with the new run");
         }
 
@@ -389,7 +390,7 @@ namespace AfterHour.Tests
             Assert.AreEqual(0f, obs[hold0 + 2], "no hold order yet");
             var at = partner.Position;
             player.Brain = new HoldOnce();
-            a.Step(1f / 50f);
+            a.Step(Arena.FixedStep);
             Assert.AreEqual(PartnerOrder.Hold, player.PartnerOrder);
             Assert.Less(Vector2.Distance(at, partner.HoldPoint), 5f, "the spot where the order was given");
             partner.Position = partner.HoldPoint + new Vector2(-80f, 0f);
@@ -415,7 +416,7 @@ namespace AfterHour.Tests
             ta.Config.MaxEpisodeSeconds = 5f;
             var reasons = new List<EpisodeEndReason>();
             ta.EpisodeEnded += r => reasons.Add(r);
-            Run(ta, 60 * 6);
+            Run(ta, Ticks(6f));
             Assert.GreaterOrEqual(reasons.Count, 1);
             Assert.AreEqual(EpisodeEndReason.TimeLimit, reasons[0]);
             Assert.AreEqual(RunPhase.Playing, ta.Arena.Phase, "a new run started");

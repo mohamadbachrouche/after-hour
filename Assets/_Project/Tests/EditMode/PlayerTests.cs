@@ -24,7 +24,7 @@ namespace AfterHour.Tests
             _go = new GameObject("TestArena");
             arena = _go.AddComponent<Arena>();
             arena.AutoTick = false;
-            arena.Initialise(GameConfig.Defaults(), 7);
+            arena.Initialise(GameConfig.LoadFromFolder("Assets/_Project/Config"), 7);
             ArenaBootstrap.InstallAll(arena);
             arena.SetPhase(RunPhase.Playing);
             var p = (PlayerBody)arena.Get<IPlayerInfo>();
@@ -78,6 +78,7 @@ namespace AfterHour.Tests
             var p = MakeArena(out var arena);
             Assert.IsNotNull(p);
             Assert.AreEqual(arena.Config.Arena.playerSpawn, p.Position);
+            Assert.AreEqual(arena.Config.Tuning.baseMaxHp, p.MaxHp);
             Assert.AreEqual(p.MaxHp, p.Hp);
             Assert.IsNotNull(arena.Get<IHeroSpawner>());
         }

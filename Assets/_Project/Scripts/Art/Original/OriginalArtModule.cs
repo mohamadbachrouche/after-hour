@@ -72,6 +72,9 @@ namespace AfterHour.Art.Original
             return null;
         }
 
+        /// <summary>Parts whose tick already failed (ticks run every frame: report each part once).</summary>
+        readonly System.Collections.Generic.HashSet<IPart> _failedTicks = new System.Collections.Generic.HashSet<IPart>();
+
         void Update() => Run(Time.deltaTime);
 
         void Run(float dt)
@@ -79,7 +82,7 @@ namespace AfterHour.Art.Original
             for (int i = 0; i < _parts.Count; i++)
             {
                 try { _parts[i].Tick(dt); }
-                catch (System.Exception e) { Debug.LogError("[AfterHour] Original part " + _parts[i].GetType().Name + " tick failed: " + e.Message); }
+                catch (System.Exception e) { if (_failedTicks.Add(_parts[i])) Debug.LogError("[AfterHour] Original part " + _parts[i].GetType().Name + " tick failed: " + e); }
             }
         }
 
@@ -88,7 +91,11 @@ namespace AfterHour.Art.Original
 
         void OnDestroy()
         {
-            for (int i = 0; i < _parts.Count; i++) { try { _parts[i].Detach(); } catch { } }
+            for (int i = 0; i < _parts.Count; i++)
+            {
+                try { _parts[i].Detach(); }
+                catch (System.Exception e) { Debug.LogError("[AfterHour] Original part " + _parts[i].GetType().Name + " detach failed: " + e); }
+            }
             _parts.Clear();
         }
     }

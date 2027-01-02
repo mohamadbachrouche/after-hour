@@ -62,7 +62,9 @@ namespace AfterHour.Tests.PlayMode
             while (t < 6f && (bd.Boss == null || bd.Boss.Mode != BossMode.Fighting)) { t += Time.deltaTime; yield return null; }
             Assert.IsNotNull(bd.Boss, "boss fight started");
             Assert.IsNotNull(bd.Boss.transform.Find("Visual"), "boss has a visual");
+            Assert.AreEqual(BossMode.Fighting, bd.Boss.Mode, "boss is fighting");
             bd.Boss.TakeDamage(new DamageInfo { Amount = 1e9f });
+            Assert.AreEqual(1, a.Run.BossKills, "boss defeated");
             yield return new WaitForSeconds(2f);
             LogAssert.NoUnexpectedReceived();
         }

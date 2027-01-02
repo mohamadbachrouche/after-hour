@@ -326,7 +326,8 @@ namespace AfterHour.Audio
             var (bpm, phase) = DetectBpm(bass.On, fallbackBpm);
             stage?.Invoke(2);
             SongSections sec = null;
-            try { sec = AnalyzeSections(bass.On, bass.Env, HighEnvelope(mono, sampleRate), bpm, phase); } catch (Exception) { sec = null; }
+            try { sec = AnalyzeSections(bass.On, bass.Env, HighEnvelope(mono, sampleRate), bpm, phase); }
+            catch (Exception e) { UnityEngine.Debug.LogWarning("[AfterHour] OwnSongs: section detection failed, no light show sections: " + e.Message); sec = null; }
             return new SongAnalysis { Bpm = bpm, Phase = phase, Duration = (double)mono.Length / sampleRate, Sections = sec };
         }
 

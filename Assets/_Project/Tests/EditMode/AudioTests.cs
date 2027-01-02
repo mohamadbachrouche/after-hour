@@ -194,7 +194,7 @@ namespace AfterHour.Tests.EditMode
             {
                 var arena = go.AddComponent<Arena>();
                 arena.AutoTick = false;
-                arena.Initialise(GameConfig.Defaults(), 1);
+                arena.Initialise(GameConfig.LoadFromFolder("Assets/_Project/Config"), 1);
                 int beats = 0, drops = 0;
                 arena.Events.BeatTick += () => beats++;
                 arena.Events.DropTick += () => drops++;

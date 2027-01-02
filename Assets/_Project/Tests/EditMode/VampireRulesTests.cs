@@ -56,10 +56,10 @@ namespace AfterHour.Tests
 
         static void Run(TrainingArena ta, float seconds, System.Action each = null)
         {
-            for (int i = 0; i < seconds * 50f; i++)
+            for (int i = 0; i < Mathf.RoundToInt(seconds / Arena.FixedStep); i++)
             {
                 var p = ta.Arena.Get<IPlayerInfo>().Body; p.Hp = p.MaxHp;
-                ta.Arena.Step(1f / 50f); each?.Invoke();
+                ta.Arena.Step(Arena.FixedStep); each?.Invoke();
             }
         }
 
