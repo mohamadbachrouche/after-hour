@@ -12,6 +12,8 @@ namespace AfterHour.UI
     /// gear button, boss bar, the 2.2 s banner animation and the help line that fades after 12 s. New elements in the
     /// same style: partner HP bar + current order (F/G/H). Reads the arena null-safely, values polled ~10x/s; the
     /// banner listens to events. Nothing here changes the simulation.
+    /// Deliberate difference to the original: the left block is drawn at 80 % and fades while a character is behind it,
+    /// because it covers the top left of the playfield (see <see cref="HudCover"/>).
     /// </summary>
     public sealed class HudScreen : UiScreen
     {
@@ -26,6 +28,8 @@ namespace AfterHour.UI
         string _lastTimer, _bannerText; float _bannerStart = -10f;
         float _playTime, _helpAlpha = 1f; bool _helpHidden;
         const float BannerSeconds = 2.2f, HelpHideAfter = 12f;
+        const float LeftScale = 0.8f, LeftFadeSeconds = 0.25f;
+        RectTransform _left; CanvasGroup _leftCg; float _leftAlpha = HudCover.Clear;
 
         protected override void Build(Transform gameRoot)
         {
@@ -58,6 +62,8 @@ namespace AfterHour.UI
         {
             var left = OK.Rect(root, "HudLeft"); OK.Place(left, new Vector2(0, 1), new Vector2(0, 1), 2.2f, -1.4f, 0, 0);
             OK.V(left, 0.45f, TextAnchor.UpperLeft, false); AutoSize(left);
+            _left = left; left.localScale = new Vector3(LeftScale, LeftScale, 1f);   // the pivot is the top left corner
+            _leftCg = left.gameObject.AddComponent<CanvasGroup>(); _leftCg.blocksRaycasts = false; _leftCg.interactable = false;
             _hp = MakeBar(left, OrigColors.HpFill, "HpBar");
             _hpLabel = Lbl(left, "", 1.3f, OrigColors.Dim);
             _weapon = Lbl(left, "", 1.5f, OrigColors.Text);
@@ -181,7 +187,7 @@ namespace AfterHour.UI
             string sname = Ctx.AbilityName(run.AbilitySpace);
             SetBar(_dash, 1f - sc);
             _dash.FillImg.color = sc <= 0f ? OrigColors.Red : OrigColors.RedDark;
-            OK.SetText(_dashLabel, sc <= 0f ? Loc.T("hud.ability.ready", sname) : Loc.T("hud.ability.cd", sname, (sc * Ctx.AbilityCooldown(run.AbilitySpace)).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
+            OK.SetText(_dashLabel, sc <= 0f ? Loc.T("hud.ability.ready", sname) : Loc.T("hud.ability.cd", sname, (info?.SpaceCooldownLeft ?? 0f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
             // Q slot (Druckwelle / Subwoofer / Hypnose)
             string qname = Ctx.AbilityName(run.AbilityQ); bool ready; float frac;
             if (run.AbilityQ == "ult")
@@ -195,7 +201,7 @@ namespace AfterHour.UI
             {
                 float qc = info != null ? Mathf.Clamp01(info.QCooldown01) : 0f;
                 frac = 1f - qc; ready = qc <= 0f;
-                OK.SetText(_ultLabel, ready ? Loc.T("hud.ult.ready", qname) : Loc.T("hud.ability.cd", qname, (qc * Ctx.AbilityCooldown(run.AbilityQ)).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
+                OK.SetText(_ultLabel, ready ? Loc.T("hud.ult.ready", qname) : Loc.T("hud.ability.cd", qname, (info?.QCooldownLeft ?? 0f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
             }
             SetBar(_ult, frac);
             _ult.FillImg.color = ready ? OrigColors.Hex("ff2234") : OrigColors.RedDark;
@@ -251,11 +257,32 @@ namespace AfterHour.UI
             var help = Loc.T("hud.help");
             if (partner == null) help = help.Replace(" · F G H Partner", "").Replace(" · F G H partner", "");   // solo: no partner keys
             OK.SetText(_help, help);
+            _leftAlpha = LeftAlpha(a, body, partner);
+        }
+
+        /// <summary>How opaque the left block should be, depending on who stands behind it.</summary>
+        float LeftAlpha(Arena a, HeroBody player, HeroBody partner)
+        {
+            // top left anchor and pivot: the position is the offset of the corner, y upwards
+            var corner = _left.anchoredPosition;
+            var size = _left.rect.size;
+            var block = HudCover.SimRect(corner.x, -corner.y, size.x * LeftScale, size.y * LeftScale, Cqw.DesignWidth, a.Config.Arena.width);
+            bool behindPlayer = player != null && HudCover.Covers(block, player.Position);
+            bool behindOther = partner != null && partner.IsAlive && HudCover.Covers(block, partner.Position);
+            behindOther = behindOther || AnyBehind(block, a.Roster.Of(EntityKind.Vampire)) || AnyBehind(block, a.Roster.Of(EntityKind.Boss));
+            return HudCover.Alpha(behindPlayer, behindOther);
+        }
+
+        static bool AnyBehind(Rect block, System.Collections.Generic.IReadOnlyList<SimEntity> hostiles)
+        {
+            for (int i = 0; i < hostiles.Count; i++)
+                if (hostiles[i] is HostileBody h && h.IsAlive && HudCover.Covers(block, h.Position)) return true;
+            return false;
         }
 
         static float EaseOut(float x) => 1f - Mathf.Pow(1f - Mathf.Clamp01(x), 2.2f);
 
-        /// <summary>Per frame: the banner keyframes (bannerIn 2.2 s ease-out) and the help line fade (12 s after the run starts, 1 s opacity).</summary>
+        /// <summary>Per frame: the banner keyframes (bannerIn 2.2 s ease-out) and the help line fade (12 s after the run starts, 1 s opacity), and the fade of the left block.</summary>
         public void Tick(float dt, RunPhase phase)
         {
             float t = (Time.unscaledTime - _bannerStart) / BannerSeconds;
@@ -272,6 +299,8 @@ namespace AfterHour.UI
             if (_playTime > HelpHideAfter) _helpHidden = true;
             _helpAlpha = Mathf.MoveTowards(_helpAlpha, _helpHidden ? 0f : 1f, dt / 1f);
             _helpCg.alpha = _helpAlpha;
+            float cover = phase == RunPhase.Playing || phase == RunPhase.Intermission ? _leftAlpha : HudCover.Clear;
+            _leftCg.alpha = Mathf.MoveTowards(_leftCg.alpha, cover, dt / LeftFadeSeconds);
         }
     }
 }
