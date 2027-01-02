@@ -1,6 +1,6 @@
 # After Hour - PORT_PLAN (single source of truth for the Unity port)
 
-Derived from `reference/After_Hour.html` (Phaser, ~5,227 lines, German UI). Every constant below was copied from the code; `L1234` = line number in that file. Units: world is **640 x 360 px** (1 px = 1 world pixel); speeds px/s; times ms unless stated (as in the code). Where the spec (`docs/SPEC.md` section 3.2) CHANGES a rule (max alive 10+wave, XP/Pfand multipliers, elites/traits, AI partner, 3D look, EN/DE) the original value is given here as the baseline.
+Derived from `reference/After_Hour.html` (Phaser, ~5,227 lines, German UI). Every constant below was copied from the code; `L1234` = line number in that file. Units: world is **640 x 360 px** (1 px = 1 world pixel); speeds px/s; times ms unless stated (as in the code). Where the spec (`docs/archive/SPEC.md` section 3.2) CHANGES a rule (max alive 10+wave, XP/Pfand multipliers, elites/traits, AI partner, 3D look, EN/DE) the original value is given here as the baseline.
 
 ## 0. Table of contents / where to find what
 | Required section | Part(s) in this file |

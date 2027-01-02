@@ -14,7 +14,7 @@ code { background: #f3f0fa; padding: 1px 4px; border-radius: 3px; font-size: 9pt
 pre { background: #f3f0fa; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
 hr { border: none; border-top: 1px solid #ddd; }
 </style></head><body><h1>After Hour – Unity port: report for the "Original look" run</h1>
-<p><em>HTW Berlin · Unternehmenssoftware · state of <code>main</code> after milestone 20 (tag <code>m20</code>), report = milestone 21.</em></p>
+<p><em>HTW Berlin · Unternehmenssoftware · first written after milestone 20 (tag <code>m20</code>, 10 December 2026); tests, benchmark and the neural nets (sections 5 and 9) updated until 2 January 2027.</em></p>
 <p>This report covers the second run of the project. In the first run the web game by Philipp (<code>reference/After_Hour.html</code>, Phaser) was ported to Unity as a 3D "Brawl Stars" style game. Philipp did not want an AI-made look, so in this run the <strong>presentation was replaced</strong> by an exact copy of his game: his pixel art, his menus, his music and his sound effects. The simulation (waves, weapons, shop, boss, AI partner) was not touched. The 3D version is kept on its own branch (section 7).</p>
 <h2>1. What changed in this run</h2>
 <p><strong>Before:</strong> <code>main</code> showed 3D toon-shaded characters in two club styles (Neon / Bunker) with generated techno music.
@@ -53,7 +53,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 <tr>
 <td>New (not in the web game)</td>
-<td>Language switch English / German, <strong>neural nets as vampires and AI partner</strong> (section 9), elite vampires and traits, wave events, wave-modifier chips (the <strong>After Hour</strong> rules).</td>
+<td>Language switch English / German, <strong>neural nets as vampires and AI partner</strong> (they match our scripts and do not beat them, section 9), elite vampires and traits, wave events, wave-modifier chips (the <strong>After Hour</strong> rules).</td>
 </tr>
 <tr>
 <td>Classic rules</td>
@@ -80,7 +80,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <tbody>
 <tr>
 <td>1</td>
-<td>Setup: private repo, 3D branch archived, plan, presentation spec, parity table, capture runner</td>
+<td>Setup: repo (private then, public now), 3D branch archived, plan, presentation spec, parity table, capture runner</td>
 <td>done</td>
 <td><code>m12</code></td>
 <td>Opus (setup, plan); Sonnet (capture runner, presentation spec, PARITY.md with 349 rows)</td>
@@ -150,7 +150,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 </tbody>
 </table>
-<p>Worker/model log: <code>docs/PROGRESS.md</code>. Decisions taken without asking: <code>docs/ASSUMPTIONS.md</code> (A17–A26 and the own-songs notes).</p>
+<p>Worker/model log: <code>docs/archive/PROGRESS.md</code>. Decisions taken without asking: <code>docs/archive/ASSUMPTIONS.md</code> (A17–A26 and the own-songs notes).</p>
 <h2>2. Philipp's web game vs the Unity Original, side by side</h2>
 <p><strong>How it was measured.</strong> <code>tools/original/</code> runs the web game headlessly (Playwright + Chromium) with a seeded random generator, a controllable clock and test-mode wave selection, and takes 1920×1080 screenshots of 19 scenes. The Unity build is started with the same scene (Classic preset, German, same seed) and screenshots it at the same size. <code>tools/original/parity_score.py</code> compares them. These captures were made before Classic was removed from <code>main</code>; the Classic preset and the Unity-side parity tooling now live on branch <code>classic-rules</code> (tag <code>classic-final</code>). The left picture below is always the <strong>web game</strong>, the right one <strong>Unity</strong>. Full comparisons including heat maps are in <code>docs/parity/compare/</code>.</p>
 <p><strong>Scores</strong> (<code>docs/parity/SCORES.md</code>). SSIM: 1.00 = identical. "UI" = only the HTML overlay pixels, "canvas static" = the 640×360 canvas without moving things (vampires, player, beams, effects).</p>
@@ -280,7 +280,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tbody>
 </table>
 <p>Reading the numbers: the <strong>static canvas matches at 0.95</strong>; the remaining difference is random content (see section 4). The blackout scene scores 0.71 in the random version only because each side picks different lamp targets and colours; with the lamps frozen the canvas scores <strong>0.998</strong>. The parity pass raised the mean full SSIM from 0.830 to 0.849 on the 16 original scenarios (Chrome paints CSS borders in whole pixels, dashed borders, shop card heights and stat-row pitch were the real differences found and fixed).</p>
-<p><strong>Parity table.</strong> <code>docs/PARITY.md</code> lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): <strong>316 done</strong> (verified in screenshots or by reading the cited original lines), <strong>26 differ</strong> (reason given, section 4), <strong>7 n/a</strong> (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).</p>
+<p><strong>Parity table.</strong> <code>docs/archive/PARITY.md</code> lists 349 items of the web game (render, club, decor, lights, player, vampires, boss, effects, pickups, HUD, every screen, music, SFX, new elements): <strong>316 done</strong> (verified in screenshots or by reading the cited original lines), <strong>26 differ</strong> (reason given, section 4), <strong>7 n/a</strong> (dead code in the original: B/W strobe, boss "phase 2", the never-visible "E: Bar" prompt; touch HUD, error box; own-songs rows which were done later in milestone 9).</p>
 <h3>2.1 Screen by screen (left: web game, right: Unity; Classic preset, German)</h3>
 <p><strong>Start screen</strong> (full SSIM 0.839)</p>
 <p><img alt="start" src="shots/parity_pairs/start_screen.jpg" /></p>
@@ -340,7 +340,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 </tbody>
 </table>
-<p>The music comes through the importer essentially bit-exact. The few lower sound-effect scores are very quiet clips whose tails are dominated by Vorbis quantisation noise; level and length are unchanged, so nothing is missing or cut. An earlier Python re-creation of the sounds had been compared in <code>docs/audio_parity.md</code> (similarity 0.90–0.99, but its peak levels were far off the original); that is why the exact render of his code is used now.</p>
+<p>The music comes through the importer essentially bit-exact. The few lower sound-effect scores are very quiet clips whose tails are dominated by Vorbis quantisation noise; level and length are unchanged, so nothing is missing or cut. An earlier Python re-creation of the sounds had been compared in <code>docs/archive/audio_parity.md</code> (similarity 0.90–0.99, but its peak levels were far off the original); that is why the exact render of his code is used now.</p>
 <p>The sound of the game cannot be shown in a PDF; it was checked by the numbers above.</p>
 <h2>3. Screenshots of the planned changes in the Original look</h2>
 <p>All images are 1920×1080 from the built Mac app (<code>tools/report/capture_report_shots.sh</code>), <strong>After Hour</strong> rules, in <code>docs/shots/original/</code>. English on the left, German on the right.</p>
@@ -609,7 +609,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 </tr>
 </tbody>
 </table>
-<h3>4.2 Decisions taken without asking (docs/ASSUMPTIONS.md)</h3>
+<h3>4.2 Decisions taken without asking (docs/archive/ASSUMPTIONS.md)</h3>
 <table>
 <thead>
 <tr>
@@ -909,7 +909,7 @@ hr { border: none; border-top: 1px solid #ddd; }
 <li><strong>Title screen:</strong> difficulty = tempo (Easy 130, Normal 140, Medium 150, Hard 160 BPM) or <strong>Original tempo</strong> (his four tracks in random order, a new pick after every play-through, the game tempo follows the track); hovering a button shows what it does to the vampires' speed; <strong>Choose own songs</strong>; New run / Continue; <strong>Sprache / Language</strong> (Deutsch, English; changes immediately). After Hour rules are the only rules (Classic: branch <code>classic-rules</code>).</li>
 <li><strong>Settings (pause menu, gear icon in the HUD):</strong> music and effects volume, choose songs, screen shake, light show, play solo (no AI partner), AI vampires / AI partner (neural nets, on by default; off = scripted), language, test mode (his cheat shop).</li>
 <li><strong>Own songs:</strong> "Choose songs" opens a folder dialog (Mac). The game measures each song's tempo, finds the quiet and loud parts and plays them as the music, with the light show following. If the dialog is unavailable, put songs in the folder <code>AfterHour Songs</code> in your Music folder.</li>
-<li>Language, tempo, volumes, best wave and the saved run are stored per device; everyone starts on English and Normal.</li>
+<li>Language, tempo, volumes, best wave and the saved run are stored per device; the game starts in German on a German system, otherwise in English, and on Normal.</li>
 </ul>
 <h3>6.4 How teammates get the game</h3>
 <table>
@@ -960,15 +960,15 @@ git checkout 3d-brawl-stars
 <p>Details in <code>CREDITS.md</code>. All art, music and sound effects are <strong>Philipp's</strong> (extracted from, or rendered from, his web game). Font: Cascadia Mono (Microsoft, SIL OFL 1.1). Phaser 4.2.1 (MIT) is used only by the capture and comparison harness in <code>tools/original/</code>, not by the game. No third-party models, fonts or audio libraries are in <code>main</code>.</p>
 <h2>9. Neural nets as enemies and teammates (December 2026)</h2>
 <p><strong>Every vampire and the AI partner in the game are played by neural networks</strong> that we trained ourselves on a MacBook Air M3 (the boss is
-scripted). Full story with method and mistakes: <strong><code>docs/ML_RESULTS.md</code></strong>; every training run: <code>docs/ML_HISTORY.md</code>; commands: <code>ml/README.md</code>. In Settings either role can be
+scripted). Full story with method and mistakes: <strong><code>docs/ML_RESULTS.md</code></strong>; every training run: <code>docs/archive/ML_HISTORY.md</code>; commands: <code>ml/README.md</code>. In Settings either role can be
 switched back to the scripted version.</p>
 <p><img alt="What the two networks see and decide" src="ml/network_io.svg" /></p>
 <p><strong>Method.</strong> Two small networks (two hidden layers of 256 neurons) first learn by <strong>imitation</strong> from our hand-written AI (DAgger: the
 network plays, the teacher says what it would have done), then <strong>reinforcement learning</strong> (Unity ML-Agents: MA-POCA for the
-vampire team, PPO for the partner) tries to improve them. A network only goes into the game if it plays better in test games.
+vampire team, PPO for the partner) tries to improve them. Test games decide, not the training reward: the versions after reinforcement learning were not measurably better, so the game uses the imitated networks.
 The game runs the networks with our own C# code, so it needs no ML package and works in the browser.</p>
 <p><img alt="Imitation, reinforcement learning, test games" src="ml/training_pipeline.svg" /></p>
-<p><strong>Result.</strong> The neural vampires are about as dangerous as the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it <strong>obeys orders</strong>: told to hold, it stays within 12 px of the spot (script: 10 px).</p>
+<p><strong>Result: the networks match our scripts and do not beat them.</strong> The neural vampires are slightly less dangerous than the scripted ones (the player dies in 38 % ±2 of the test games, all scripted: 41 % ±1; compared within the same start waves 4 points less, z = -3.7). The neural partner keeps the player alive about as well as the scripted one (43 % ±2, within the noise; 44 % vs 44 % when it gets orders), with about a fifth fewer kills, and it <strong>obeys orders</strong>: told to hold, it stays within 12 px of the spot (script: 10 px).</p>
 <p><img alt="How often the player dies" src="ml/evaluation.png" /></p>
 <table>
 <thead>
@@ -1061,7 +1061,7 @@ The game runs the networks with our own C# code, so it needs no ML package and w
 </tr>
 </tbody>
 </table>
-<p>Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| &gt; 2 is a real difference to the scripted game.</p>
+<p>Measured on 29 and 30 December 2026 with the current game, 8,216 games. A bot plays the hero; start waves 1-30, ten random seeds (four for the neural partner alone and the orders); ± one standard error; |z| &gt; 2 is a real difference to the scripted game. The z in the table compares plain averages; within the same start waves it is -3.7 for the neural vampires, +1.9 for the neural partner and +0.7 for both.</p>
 <p><img alt="Player deaths by start wave" src="ml/by_wave.png" /></p>
 <p>Neural and scripted games get dangerous at the same waves. The test before the code review fixes
 (25 December, four of the ten seeds) gave nearly the same numbers, but 93 % of those games ran exactly the same again; the independent check is the six new seeds.
@@ -1139,7 +1139,7 @@ rules without Unity and trained two new networks in it. <strong>They are not in 
   and nobody dies in waves 1-7 at any setting.</li>
 <li><strong>A partner that chooses its own position:</strong> 42.7 kills per game instead of 31.3 (2,080 games each); the player dies just as often (42 %).</li>
 </ul>
-<p><strong>Attack slots</strong> (rule since 20 December, ASSUMPTIONS A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
+<p><strong>Attack slots</strong> (rule since 20 December, <code>docs/archive/ASSUMPTIONS.md</code> A27): at most 4 melee vampires may attack the player at once (3 per partner), the rest
 have to stay back, whichever brain they have.</p>
 <h2>Appendix: reproducing this report</h2>
 <pre><code class="language-bash">AH_PROJECT=&lt;checkout that has Builds/Mac&gt; tools/report/capture_report_shots.sh

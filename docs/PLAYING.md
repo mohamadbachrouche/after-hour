@@ -1,10 +1,11 @@
 # Playing After Hour
 
-Pick the way that fits your machine. All three are free; none needs an account.
+Pick the way that fits your machine. All are free; none needs an account. Ready-made Mac, Windows and browser zips are in the
+[latest release](https://github.com/mohamadbachrouche/after-hour/releases/latest).
 
 ## A. Mac app from a shared zip (easiest on a Mac)
 
-1. Get `AfterHour-mac-universal.zip` from whoever built it (works on Apple Silicon and Intel Macs).
+1. Get `AfterHour-mac-universal.zip` from the latest release (works on Apple Silicon and Intel Macs).
    A zip named `AfterHour-mac.zip` / a `Builds/Mac` build is **Apple Silicon only**.
 2. Double-click the zip, drag `AfterHour.app` to Applications (or anywhere).
 3. The app is not signed, so macOS blocks the first start. Either right-click the app > **Open** > **Open**,
@@ -16,7 +17,7 @@ Use a desktop Chrome, Edge, Firefox or Safari. Click once on the page so the mus
 
 **Locally:** unzip `AfterHour-webgl.zip`, then
 ```
-cd Builds/WebGL        # the unzipped folder
+cd WebGL               # the unzipped folder
 python3 -m http.server 8000
 ```
 and open <http://localhost:8000>. (Double-clicking `index.html` does not work: browsers block it.)
@@ -38,11 +39,13 @@ Your settings and best score are stored in the browser. Own songs are not availa
 4. Unity Hub > Add > open the cloned folder (first import takes a while).
 5. Quick try: open `Assets/_Project/Scenes/Game.unity` and press **Play**.
 6. Builds: menu **Tools > AfterHour >** `Build macOS App` (Apple Silicon), `Build macOS Universal App`, `Build WebGL`, `Build Windows`.
-   Results land in `Builds/` (not in git). `tools/package.sh` zips them into `Builds/dist/`.
+   Results land in `Builds/` (not in git). `tools/package.sh` (Mac only) zips the universal Mac app and the WebGL build into `Builds/dist/`; zip the Windows folder by hand.
 
 ## D. Windows .exe
 
-Not possible from a Mac build. On a Windows PC (or a Mac whose Unity has the module) install
+Ready-made: `AfterHour-windows.zip` from the latest release (64-bit). It was built on a Mac and **not tested on a real Windows PC yet**.
+
+To build it yourself, on Windows or on a Mac, install
 **Windows Build Support (Mono)** in Unity Hub (Installs > gear > Add modules), then run **Tools > AfterHour > Build Windows**
 (`BuildTools.BuildWindows`) to get `Builds/Windows/AfterHour.exe`. Without the module it stops with a clear error.
 In batch mode: `tools/unity.sh buildwin -quit -buildTarget Win64 -executeMethod AfterHour.Editor.BuildTools.BuildWindows`.
@@ -51,7 +54,8 @@ More info > Run anyway. If you just want to play, the browser build (B) is simpl
 
 ## E. Neural nets: vampires, partner, recording your play
 
-The normal game (A-D) is played by **neural nets**: every vampire and the AI partner. Three settings (Settings / pause menu;
+In the normal game (A-D) every vampire and the AI partner is played by a **neural net**. They match our scripts and do not beat them
+([ML_RESULTS.md](ML_RESULTS.md)). Three settings (Settings / pause menu;
 they apply from the next run):
 
 | Setting | Default | What it does |
