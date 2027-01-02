@@ -42,7 +42,7 @@ namespace AfterHour.Tests.PlayMode
             float until = Time.realtimeSinceStartup + 15f;
             while (a.Roster.Count(EntityKind.Vampire) < 2 && Time.realtimeSinceStartup < until) yield return null;
             Assert.GreaterOrEqual(a.Roster.Count(EntityKind.Vampire), 2, "vampires spawned");
-            string vampire = neural ? "NeuralVampireBrain" : "ScriptedVampireBrain", partner = neural ? "NeuralPartnerBrain" : "ScriptedPartnerBrain";
+            string vampire = neural ? "TeamVampireBrain" : "ScriptedVampireBrain", partner = neural ? "NeuralPartnerBrain" : "ScriptedPartnerBrain";
             foreach (var e in a.Roster.Of(EntityKind.Vampire)) Assert.AreEqual(vampire, ((VampireBody)e).Brain.GetType().Name);
             Assert.AreEqual(partner, ((PartnerBody)a.Roster.Of(EntityKind.Partner)[0]).Brain.GetType().Name);
             int kills = a.Run.Kills;

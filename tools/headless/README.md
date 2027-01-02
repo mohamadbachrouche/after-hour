@@ -1,4 +1,4 @@
-# Headless simulator (experiment tool)
+# Headless simulator
 
 Plays the real game rules (`Scripts/Core`, `Player`, `Enemies`, `Boss`, `Partner`, `Items`, `Waves`, `ML/Contract`, the JSON config and the networks) without Unity:
 `UnityShim.cs` replaces the few Unity types the simulation uses. Needs only the .NET 8 SDK. On 4 cloud cores about 3,000x real time.
@@ -10,6 +10,43 @@ SW=1-30 tools/headless/out/AfterHour.Headless base 77001 60 32 > base.txt      #
 python3 tools/headless/summary.py base.txt
 SW=8-23 tools/headless/out/AfterHour.Headless rew neuralpartner 240             # what the partner is paid for
 ```
+
+Tests of the game rules without Unity: `tools/headless/test.sh` (the project's own EditMode tests, without art, audio and menus).
+
+## Complete runs with a human-like player (January 2027)
+
+`HumanLikePlayerBrain` + `HumanLikeRunDecider` play **whole runs from wave 1 to 40 the way a person would**: shop, items, rerolls, level-ups, chests, pistols and
+katana, every Q and Space ability, orders to the partner, all four boss fights. It has human limits: it reacts after 0.18-0.34 s, its aim lags and trembles, it
+watches 4-10 enemies, walks in the eight WASD directions and is distracted now and then. A skill from 0 (beginner) to 1 (expert) sets how strong these limits are;
+every run draws a new person (average 0.5). **These limits are estimates.** Nobody has measured our real players yet.
+
+```
+tools/headless/out/AfterHour.Headless human human 900001 400 script.csv        # vampires, first seed, runs, result file [skill]
+tools/headless/out/AfterHour.Headless human human+team:Assets/_Project/Resources/ML/AfterHourVampireTeam.bytes 900001 400 network.csv
+python3 tools/headless/balance.py check script.csv network.csv                 # deaths per group against the target, excitement
+```
+
+One line per played wave; every run has its own seed, so the same command gives the same file. `AH_DANGER=0,0,0,0,0` plays with the plain numbers,
+`AH_STOP_AFTER=23` ends the runs after wave 23.
+
+## Setting how hard the game is
+
+`Assets/_Project/Config/waves.json`, `deathRates`: **change `targetDeathPct`** of a group of waves (of 100 players who reach it, how many should lose there). The game
+looks up how dangerous the waves must be on the measured curves, one for scripted vampires and one for the network. One step of danger multiplies
+health, damage, speed and number of the vampires (`danger...Mul`). After a change of the rules, items or vampires, measure the curves again:
+
+```
+python3 tools/headless/balance.py measure curve.json --vampires network && python3 tools/headless/balance.py write curve.json --vampires network
+```
+
+## Repeating everything
+
+`tools/headless/reproduce.sh <out dir>` builds, tests, trains the vampires, measures the curves and plays the final test, all from fixed seeds. Two training runs with the same
+seeds gave the identical file.
+
+## Older experiments (December 2026)
+
+They used the simple bot in games of three waves, dropped into a wave without the items a player would have. That made the game look much harder than it is.
 
 Modes: `base`, `neuralpartner`, `neuralvamp`, `nopartner`, `idle`, `nofire`, `dmg:2`, `slots:n`, `pp:<8 numbers>` (partner) and `vp:<8 numbers>` (vampires), see `Variants.cs`.
 
@@ -33,7 +70,7 @@ death costs 4. A lost game still pays 13.6. The partner in front kills more and 
 
 ## Learning partner (30 December 2026)
 
-`SW=8-23 python tools/headless/train.py partner <out dir> --minutes 25 --lr 3e-4` (Python with `jax`). The network first copies the script, then learns by
+`SW=8-23 python tools/headless/train.py partner <out dir> --rounds 100 --lr 3e-4` (Python with `jax`). The network first copies the script, then learns by
 trial and error (PPO) with the rewards in `partner_reward.json`. It decides where to stand and whom to shoot, three times a second (`TacticalBrain`);
 walking and aiming use the script's helpers. **Not in the game yet.** Direct stick control was tried first: 6,500 games, no progress.
 
@@ -68,7 +105,7 @@ Play: `vnet:tools/headless/networks/vampire_team.bytes:tools/headless/difficulty
 **Not in the game yet.**
 
 Two mistakes on the way: in the first run hits explained only 2 % of the reward, so easy and hard did not separate; then the difficulty input was scaled too steeply and
-worked like a switch (below 0.34 easy, above 0.66 hard). `networks/vampire_team.bytes` has both fixed. It learned from about 8,500 games in total.
+worked like a switch (below 0.34 easy, above 0.66 hard). `networks/vampire_team.bytes` has both fixed. It learned from about 8,500 games in total. It is the start for `AfterHourVampireTeam.bytes`, the network in the game.
 
 Fixed levels, start waves 8-30, 256 games each, seed 56001: player dies 3 / 7 / 17 / 34 / 36 % at 0 / 0.25 / 0.5 / 0.75 / 1; script 55 %.
 

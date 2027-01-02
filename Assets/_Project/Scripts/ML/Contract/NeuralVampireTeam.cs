@@ -25,7 +25,7 @@ namespace AfterHour.ML
         const float SideFull = 8f;                      // this many vampires on one side = input 1
 
         readonly Arena _a; readonly PolicyNet _net;
-        readonly List<Mate> _mates = new List<Mate>();
+        readonly List<TeamVampireBrain> _mates = new List<TeamVampireBrain>();
         readonly int[] _side = new int[4];
         readonly float[] _c = new float[2];
 
@@ -46,7 +46,7 @@ namespace AfterHour.ML
         /// <summary>Takes over a vampire that has just been spawned.</summary>
         public void Join(VampireBody body)
         {
-            var mate = new Mate(this, body);
+            var mate = new TeamVampireBrain(this, body);
             _mates.Add(mate);
             body.Brain = mate;
         }
@@ -69,7 +69,7 @@ namespace AfterHour.ML
         static int Side(Vector2 d) => (d.x >= 0f ? 1 : 0) + (d.y >= 0f ? 2 : 0);
 
         /// <summary>One vampire of the team.</summary>
-        sealed class Mate : IVampireBrain
+        sealed class TeamVampireBrain : IVampireBrain
         {
             public readonly VampireBody Body;
             readonly NeuralVampireTeam _team;
@@ -78,7 +78,7 @@ namespace AfterHour.ML
             readonly float _phase;
             int _wait; bool _throw; Vector2 _offset;
 
-            public Mate(NeuralVampireTeam team, VampireBody body)
+            public TeamVampireBrain(NeuralVampireTeam team, VampireBody body)
             {
                 _team = team; Body = body;
                 _phase = body.Position.x * 7f + body.Position.y * 3f;
