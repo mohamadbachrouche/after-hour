@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Imitation: trains an After Hour network to do what the scripted brain does, from teacher logs (TeacherLog.cs).
 
-  ~/.afterhour-ml/venv/bin/python tools/ml/clone.py partner|vampire <run-id> <log dir> [<log dir> ...] [--minutes 6] [--init run-id]
+  ~/.afterhour-ml/venv/bin/python tools/ml/clone.py partner|vampire <run-id> <log dir> [<log dir> ...] [--steps 30000] [--seed 0] [--init run-id]
 
 Same network as the RL trainer (ml/config/<role>.yaml), saved as an ML-Agents checkpoint in ml/results/<run-id>, so
 `train.sh <role> <new run> --init=<run-id>` can continue with RL, plus the .onnx for the game.
 ML-Agents divides continuous outputs by 3 (AgentAction.to_action_tuple), so the targets are 3 x the teacher's action. Its own
-behavioural cloning forgets that: agents trained with it moved at a third of the intended speed."""
+behavioural cloning forgets that: agents trained with it moved at a third of the intended speed.
+
+Repeatable: the length is a number of steps (not minutes) and all random numbers come from --seed. The accuracy is measured on whole
+log files (arenas) that are not trained on: neighbouring decisions of one game are nearly the same, so a split by single decisions
+would only test the memory."""
 import argparse, glob, math, os, sys, time
 import numpy as np, torch, yaml
 from mlagents_envs.base_env import ActionSpec, BehaviorSpec, DimensionProperty, ObservationSpec, ObservationType
@@ -21,25 +25,36 @@ ROLES = {"partner": ("AfterHourPartner", 4, (2,)), "vampire": ("AfterHourVampire
 SCALE = 3.0
 
 
+def split(files, rng):
+    """(held-out files, training files): every tenth file, at least one, is kept away from training"""
+    assert len(files) >= 2, "needs at least two log files (arenas), one of them only for the test"
+    ix = rng.permutation(len(files)); n = max(1, len(files) // 10)
+    return [files[i] for i in sorted(ix[:n])], [files[i] for i in sorted(ix[n:])]
+
+
+def load(files, width, rng, most):
+    parts = []
+    for f in files:
+        x = np.fromfile(f, dtype=np.float32); parts.append(x[: len(x) // width * width].reshape(-1, width))
+    data = np.concatenate(parts); rng.shuffle(data)
+    return torch.from_numpy(data[:most])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("role", choices=ROLES); ap.add_argument("run"); ap.add_argument("logs", nargs="+")
-    ap.add_argument("--minutes", type=float, default=6); ap.add_argument("--obs", type=int, required=True)
+    ap.add_argument("--steps", type=int, default=30_000); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--obs", type=int, required=True)
     ap.add_argument("--init"); ap.add_argument("--sigma", type=float, default=0.45, help="exploration noise left for RL")
     ap.add_argument("--max-samples", type=int, default=3_000_000)
     a = ap.parse_args()
     name, nc, branches = ROLES[a.role]
     width = a.obs + nc + len(branches)
-    parts = []
-    for d in a.logs:
-        for f in sorted(glob.glob(os.path.join(d, name + "_*.bin"))):
-            x = np.fromfile(f, dtype=np.float32); parts.append(x[: len(x) // width * width].reshape(-1, width))
-    data = np.concatenate(parts); del parts
-    assert np.abs(data[:, : a.obs]).max() < 1.01, "wrong --obs size (observations must lie in -1..1)"
-    rng = np.random.default_rng(0); rng.shuffle(data)
-    data = torch.from_numpy(data[: a.max_samples])
-    n_val = min(50_000, len(data) // 10); val, tr = data[:n_val], data[n_val:]
-    print(f"{len(data)} samples, {a.obs} inputs", flush=True)
+    files = [f for d in a.logs for f in sorted(glob.glob(os.path.join(d, name + "_*.bin")))]
+    rng = np.random.default_rng(a.seed); torch.manual_seed(a.seed)
+    held, train = split(files, rng)
+    val, tr = load(held, width, rng, 50_000), load(train, width, rng, a.max_samples)
+    assert tr[:, : a.obs].abs().max() < 1.01, "wrong --obs size (observations must lie in -1..1)"
+    print(f"{len(tr)} samples from {len(train)} files, tested on {len(val)} samples from {len(held)} other files, {a.obs} inputs", flush=True)
 
     torch.set_num_threads(6)
     spec = BehaviorSpec([ObservationSpec((a.obs,), (DimensionProperty.NONE,), ObservationType.DEFAULT, "VectorSensor_size%d" % a.obs)], ActionSpec(nc, branches))
@@ -71,14 +86,14 @@ def main():
 
     params = [p for n, p in actor.named_parameters() if "log_sigma" not in n]
     opt = torch.optim.Adam(params, lr=1e-3)
-    t0, limit, step, bs = time.time(), a.minutes * 60, 0, 2048
-    while (el := time.time() - t0) < limit:
-        for g in opt.param_groups: g["lr"] = 1e-3 * 0.5 * (1 + math.cos(math.pi * el / limit)) + 1e-5
+    t0, bs = time.time(), 2048
+    for step in range(1, a.steps + 1):
+        for g in opt.param_groups: g["lr"] = 1e-3 * 0.5 * (1 + math.cos(math.pi * step / a.steps)) + 1e-5
         b = tr[torch.randint(0, len(tr), (bs,))]
-        l, _, _ = loss_of(b); opt.zero_grad(); l.backward(); opt.step(); step += 1
+        l, _, _ = loss_of(b); opt.zero_grad(); l.backward(); opt.step()
         if step % 3000 == 0:
             with torch.no_grad(): v = loss_of(val)[0]
-            print(f"  {el:4.0f} s step {step} train {l.item():.4f} val {v.item():.4f}", flush=True)
+            print(f"  {time.time() - t0:4.0f} s step {step} train {l.item():.4f} val {v.item():.4f}", flush=True)
     with torch.no_grad():
         _, m, (move, ce) = loss_of(val)
         t = val[:, a.obs: a.obs + nc]; mv = (m[:, :2] / SCALE).clamp(-1, 1)

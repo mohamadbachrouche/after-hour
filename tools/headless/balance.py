@@ -17,6 +17,9 @@ NETWORK = "human+vnet:" + os.path.join(HERE, "networks/vampire_team.bytes") + ":
 GRID = [[0, .5, .8, 1.1, 1.4, 1.8], [0, .5, .8, 1.1, 1.5, 2], [0, 1, 1.5, 2, 2.7, 3.5], [2, 4, 5.5, 6.5, 8, 10], [3, 5, 6.5, 8, 10, 12]]   # danger steps tried per group
 
 
+CLOSE = .3   # a wave survived with less health than this at its worst moment counts as close
+
+
 def groups(): return json.load(open(WAVES))["deathRates"]
 
 
@@ -84,6 +87,10 @@ def check(a):
             out.append(f"{g['fromWave']}-{g['toWave']}: {p:.0f} % ±{e:.0f} of {n} (target {g['targetDeathPct']:.0f})")
         runs = {r["run"] for r in R}; won = len({r["run"] for r in R if r["wave"] == "40" and r["died"] == "0"})
         print(f"{os.path.basename(f)}: " + " | ".join(out) + f" | wins {100 * won / len(runs):.0f} % of {len(runs)} | gap {sum(gap) / len(gap):.0f} points")
+        N = [r for r in R if r["boss"] == "0"]; ok = [r for r in R if r["died"] == "0"]; sides = [float(r["sides"]) for r in N if float(r["sides"]) > 0]
+        close = sum(float(r["minHp"]) < CLOSE for r in ok); calm = sum(r["hits"] == "0" for r in N)
+        print(f"   excitement: {100 * close / len(ok):.1f} % of the survived waves were close (below {100 * CLOSE:.0f} % health), {close / len(runs):.2f} per run | "
+              f"{100 * calm / len(N):.0f} % of the waves without a single hit | attacked from {sum(sides) / max(1, len(sides)):.2f} of all sides | {sum(float(r['seconds']) for r in N) / len(N):.0f} s per wave")
 
 
 ap = argparse.ArgumentParser(); ap.add_argument("what", choices=["measure", "write", "check"]); ap.add_argument("file"); ap.add_argument("more", nargs="*")

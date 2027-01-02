@@ -26,10 +26,10 @@ tools/ml/build_training.sh                     # after every code/config change:
 
 # 1. imitation, partner (with random F/G/H orders)
 tools/ml/record_teacher.sh partner logs/p0 90               # the script plays and is recorded
-$PY tools/ml/clone.py partner partner_c0 logs/p0 --obs 130 --minutes 3
+$PY tools/ml/clone.py partner partner_c0 logs/p0 --obs 130 --steps 15000
 $PY tools/ml/export_policy.py partner partner_c0            # into the game; then build_training.sh
 tools/ml/record_teacher.sh partner logs/p1 90 --network     # the network plays, the script says what it would have done
-$PY tools/ml/clone.py partner partner_c1 logs/p0 logs/p1 --obs 130 --minutes 5 --init partner_c0
+$PY tools/ml/clone.py partner partner_c1 logs/p0 logs/p1 --obs 130 --steps 25000 --init partner_c0
 #    the same for the vampires: role vampire, --obs 53
 
 # 2. reinforcement learning from there

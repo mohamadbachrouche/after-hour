@@ -295,6 +295,7 @@ namespace AfterHour.Tests
             Assert.AreEqual(Signature(arenas[2]), Signature(solo), "same seed must reproduce the same run, wherever the arena sits");
         }
 
+#if UNITY_EDITOR   // always set in Unity; the tests without Unity (tools/headless/test.sh) cannot load prefabs
         [Test]
         public void TrainingPrefabKeepsItsConfigAndMlStaysOff()
         {
@@ -305,6 +306,7 @@ namespace AfterHour.Tests
             Assert.IsNotNull(cfg, "TrainingConfig is saved in the prefab (not a missing script)");
             Assert.IsFalse(cfg.UseMl, "ML stays off by default: the game plays with scripted brains");
         }
+#endif
 
         [Test]
         public void TrainingAppSwitchesComeFromTheCommandLine()

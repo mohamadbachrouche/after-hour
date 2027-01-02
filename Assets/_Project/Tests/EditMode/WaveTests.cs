@@ -12,7 +12,8 @@ namespace AfterHour.Tests
         GameConfig _cfg;
         WavesConfig W => _cfg.Waves;
 
-        [SetUp] public void Load() { _cfg = GameConfig.LoadFromFolder("Assets/_Project/Config"); }
+        /// <summary>The plain formulas, without the danger that belongs to the target death rates (BalanceTests).</summary>
+        [SetUp] public void Load() { _cfg = GameConfig.LoadFromFolder("Assets/_Project/Config"); _cfg.Waves.deathRates = new DeathRateGroup[0]; }
 
         [Test] public void MaxAliveFollowsNewFormula()
         {
