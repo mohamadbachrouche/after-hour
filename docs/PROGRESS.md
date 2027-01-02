@@ -14,7 +14,9 @@
 
 **Repeated 29/30 December on the current version** (`docs/ml/data/eval_after_fixes.md`, ten seeds): scripted 41 % ±1, neural partner 43 % ±2, neural vampires 38 % ±2, both 41 % ±2.
 **Final evaluation of 25 December** (`ml/results/eval_final`): scripted 39 % ±2, neural partner 43 % ±2, neural vampires 37 % ±4, both 44 % ±4 player deaths.
-**Next:** play tests by the three of us (`docs/ML_TODO.md`).
+**Since 30 December the goal is a balanced game** (`docs/ML_RESULTS.md`, "Next goal: a balanced game"). Simulator, new partner network and vampire network with a difficulty setting: branch
+`claude/project-thread-ycbs68`, not merged, not in the game, tested only with a bot.
+**Next:** agree on the target deaths per wave, merge the simulator, put the new networks into the game, play tests by the three of us (`docs/ML_TODO.md`).
 
 # (previous) Original theme (Philipp's look) – see docs/ORIGINAL_THEME_PLAN.md <<<
 ## Original run – status

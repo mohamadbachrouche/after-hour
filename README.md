@@ -5,6 +5,7 @@ HTW Berlin · Unternehmenssoftware group project.
 
 **The vampires and the AI partner are neural nets**, trained by us on a MacBook (how, and how well they play:
 [docs/ML_RESULTS.md](docs/ML_RESULTS.md)). In Settings you can switch either of them back to the scripted version.
+Next goal: networks that keep the game balanced, neither too easy nor too hard ([docs/ML_TODO.md](docs/ML_TODO.md)).
 
 **The game looks, sounds and feels like Philipp's original**: his pixel art (640×360 canvas, scaled up without smoothing), his
 HTML-style menus and HUD (Cascadia Mono), his music (four tracks, one per tempo) and his sound effects. On top of that it has the
