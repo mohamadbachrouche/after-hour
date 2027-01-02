@@ -82,7 +82,7 @@ namespace AfterHour.ML
             {
                 _team = team; Body = body;
                 _phase = body.Position.x * 7f + body.Position.y * 3f;
-                _wait = 1 + (team._mates.Count + 1) % 5;            // not everybody thinks in the same tick
+                _wait = 1 + team._mates.Count % 5;                 // not everybody thinks in the same tick
             }
 
             public VampireCommand Decide(HostileBody body, float dt)

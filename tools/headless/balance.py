@@ -13,7 +13,7 @@ import argparse, csv, json, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", ".."); WAVES = os.path.join(ROOT, "Assets/_Project/Config/waves.json")
 SIM = os.environ.get("AH_SIM", os.path.join(HERE, "out")) + "/AfterHour.Headless"
-NETWORK = "human+vnet:" + os.path.join(HERE, "networks/vampire_team.bytes") + ":" + "adaptive"
+NETWORK = "human+team:" + os.path.join(ROOT, "Assets/_Project/Resources/ML/AfterHourVampireTeam.bytes")   # the class and file of the real game
 GRID = [[0, .5, .8, 1.1, 1.4, 1.8], [0, .5, .8, 1.1, 1.5, 2], [0, 1, 1.5, 2, 2.7, 3.5], [2, 4, 5.5, 6.5, 8, 10], [3, 5, 6.5, 8, 10, 12]]   # danger steps tried per group
 
 
