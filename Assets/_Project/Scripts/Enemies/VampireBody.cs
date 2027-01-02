@@ -99,8 +99,8 @@ namespace AfterHour.Enemies
             var w = cfg.Waves;
             int wave = Mathf.Max(1, arena.Run.Wave);
             var band = w.Band(wave);
-            _bandSpeed = band.speedMul > 0f ? band.speedMul : 1f;
-            DmgMul *= band.dmgMul > 0f ? band.dmgMul : 1f;
+            _bandSpeed = (band.speedMul > 0f ? band.speedMul : 1f) * w.DangerSpeed(wave);
+            DmgMul *= (band.dmgMul > 0f ? band.dmgMul : 1f) * w.DangerDamage(wave);
             MaxHp = Hp = SimMath.Round1(Def.hp * WaveMath.HpFactor(w, wave) * _setupHpMul);
             Radius = Def.radius * _scale;
             Spawning = true; _spawnT = 0f;

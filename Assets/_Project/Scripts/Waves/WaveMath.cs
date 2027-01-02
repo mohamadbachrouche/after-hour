@@ -33,9 +33,9 @@ namespace AfterHour.Waves
         public static int GroupSize(WavesConfig c, int wave, float progress, float eventBonus = 0f)
             => c.GroupSize(wave) + Mathf.FloorToInt(progress * c.groupProgressBonus) + Mathf.FloorToInt(eventBonus);
 
-        /// <summary>Total HP factor of a wave: 1.05^10 steps x band x endless growth.</summary>
+        /// <summary>Total HP factor of a wave: 1.05^10 steps x band x endless growth x danger (target death rate).</summary>
         public static float HpFactor(WavesConfig c, int wave)
-            => c.HpScale(wave) * c.Band(wave).hpMul * (1f + c.endlessHpPerWave * Steps(c, wave));
+            => c.DangerHp(wave) * c.HpScale(wave) * c.Band(wave).hpMul * (1f + c.endlessHpPerWave * Steps(c, wave));
 
         public static bool EventActive(WavesConfig c, WaveEventDef e, int wave)
         {

@@ -262,6 +262,31 @@ namespace AfterHour.Core
         public bool blackout;
     }
 
+    /// <summary>
+    /// Target death rate of a group of waves: of 100 players who reach the group, how many should lose their run in it.
+    /// The curve was measured with the human-like test player (tools/headless/balance.py): at danger[i], deathPct[i] of them died.
+    /// Changing targetDeathPct is enough, the game looks up the danger that belongs to it.
+    /// </summary>
+    [Serializable]
+    public class DeathRateGroup
+    {
+        public int fromWave, toWave;            // inclusive
+        public float targetDeathPct;
+        public float[] danger = new float[0], deathPct = new float[0];   // measured points, both rising
+
+        /// <summary>The danger for the target, straight lines between the measured points, limited to them.</summary>
+        public float Danger()
+        {
+            int n = Mathf.Min(danger.Length, deathPct.Length);
+            if (n == 0) return 0f;
+            if (targetDeathPct <= deathPct[0]) return danger[0];
+            for (int i = 1; i < n; i++)
+                if (targetDeathPct <= deathPct[i])
+                    return Mathf.Lerp(danger[i - 1], danger[i], Mathf.InverseLerp(deathPct[i - 1], deathPct[i], targetDeathPct));
+            return danger[n - 1];
+        }
+    }
+
     [Serializable]
     public class WavesConfig
     {
@@ -306,9 +331,25 @@ namespace AfterHour.Core
             => Mathf.Lerp(rewardMulEarly, 1f, Mathf.Clamp01((wave - 1f) / Mathf.Max(1, rewardMulFullFromWave - 1)));
         public float WaveDuration(int wave) => wave < longFromWave ? durationShort : durationLong;
         public bool IsBossWave(int wave) => wave > 0 && wave % bossEvery == 0;
-        public int MaxAlive(int wave) => Mathf.FloorToInt(maxAliveBase + maxAlivePerWave * wave);
-        public float SpawnInterval(int wave) => Mathf.Max(intervalMin, intervalBase - wave * intervalPerWave);
+        public int MaxAlive(int wave) => Mathf.FloorToInt((maxAliveBase + maxAlivePerWave * wave) * DangerSpawn(wave));
+        public float SpawnInterval(int wave) => Mathf.Max(intervalMin, intervalBase - wave * intervalPerWave) / DangerSpawn(wave);
         public int GroupSize(int wave) => groupBase + wave / groupEveryWaves;
+        [Header("Balance: target death rate per group of waves")]
+        public DeathRateGroup[] deathRates = new DeathRateGroup[0];      // none = danger 0 = the plain numbers above
+        /// <summary>What one step of danger does to the vampires (factors, multiplied once per step) and to the boss.</summary>
+        public float dangerHpMul = 1.5f, dangerDmgMul = 1.15f, dangerSpeedMul = 1.05f, dangerSpawnMul = 1.1f;
+        public float dangerSpeedMax = 1.6f;      // vampires never get faster than this factor through danger
+        /// <summary>How dangerous a wave is beyond the plain numbers; 0 = plain numbers, endless waves use the last group.</summary>
+        public float Danger(int wave)
+        {
+            if (deathRates == null || deathRates.Length == 0) return 0f;
+            foreach (var g in deathRates) if (wave <= g.toWave) return g.Danger();
+            return deathRates[deathRates.Length - 1].Danger();
+        }
+        public float DangerHp(int wave) => Mathf.Pow(dangerHpMul, Danger(wave));
+        public float DangerDamage(int wave) => Mathf.Pow(dangerDmgMul, Danger(wave));
+        public float DangerSpeed(int wave) => Mathf.Min(dangerSpeedMax, Mathf.Pow(dangerSpeedMul, Danger(wave)));
+        public float DangerSpawn(int wave) => Mathf.Pow(dangerSpawnMul, Danger(wave));
         public float HpScale(int wave) => Mathf.Pow(hpStepBase, (wave - 1) / hpStepWaves);
         public WaveBand Band(int wave) { foreach (var b in bands) if (wave >= b.fromWave && wave <= b.toWave) return b; return bands[bands.Length - 1]; }
         public float endlessEliteChancePerWave = 0.005f, endlessEliteChanceMax = 0.5f;

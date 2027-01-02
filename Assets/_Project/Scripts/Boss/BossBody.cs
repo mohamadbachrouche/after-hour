@@ -56,8 +56,8 @@ namespace AfterHour.Boss
             int bossEvery = arena.Config.Waves.bossEvery;
             b.Wave = wave;
             b.Fight = BossMath.FightIndex(wave, bossEvery);
-            b.DmgMul = BossMath.DmgMul(c, wave, bossEvery);
-            b.MaxHp = b.Hp = BossMath.MaxHp(c, wave, bossEvery);
+            b.DmgMul = BossMath.DmgMul(c, wave, bossEvery) * arena.Config.Waves.DangerDamage(wave);
+            b.MaxHp = b.Hp = SimMath.Round(BossMath.MaxHp(c, wave, bossEvery) * arena.Config.Waves.DangerHp(wave));
             b.Radius = c.radius;
             arena.Roster.Add(b);
             return b;

@@ -20,6 +20,11 @@ namespace AfterHour.Enemies
         float _t, _flight, _damage;
         VampireBody _thrower;
 
+        /// <summary>Where the bottle lands; the game shows this spot with a marker, so a test player may know it too.</summary>
+        public Vector2 Target => _target;
+        /// <summary>Seconds until it lands.</summary>
+        public float TimeLeft => Mathf.Max(0f, _flight - _t);
+
         /// <summary>Marks the landing point for the player and starts the flight.</summary>
         public void Launch(Vector2 start, Vector2 target, float damage, VampireBody thrower = null)
         {
