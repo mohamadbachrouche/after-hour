@@ -2,6 +2,7 @@
 # "Scripts": quick checks without Unity. "Unity tests": compile + EditMode + PlayMode tests in the Unity Docker image.
 # The Unity tests need the repository secrets UNITY_EMAIL and UNITY_PASSWORD (free Unity Personal account without 2FA).
 # GitHub gives secrets to branches of this repository only, so pull requests from forks run just the quick checks.
+# Anyone with push access could change this file and read the login: use a Unity account made only for this.
 name: Checks
 
 on:
@@ -80,7 +81,9 @@ jobs:
           key: lfs-${{ steps.lfs.outputs.hash }}
           restore-keys: lfs-
       - run: git lfs pull --include "Assets/**"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Library (Unity's import cache, large): every run reads it, only main writes it, or pull requests would fill the cache limit
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: library
         with:
           path: Library
           key: library-${{ hashFiles('ProjectSettings/ProjectVersion.txt', 'Packages/**') }}-${{ hashFiles('Assets/**') }}
@@ -93,6 +96,11 @@ jobs:
         run: |
           VERSION="${IMAGE#*:ubuntu-}"; grep -qF "${VERSION%-base-*}" ProjectSettings/ProjectVersion.txt || { echo "::error::Update IMAGE in checks.yml to the project's Unity version."; exit 1; }
           docker run --rm --init -e UNITY_EMAIL -e UNITY_PASSWORD -v "$PWD:/project" -w /project "$IMAGE" tools/ci/unity_tests.sh
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: github.ref == 'refs/heads/main' && steps.library.outputs.cache-hit != 'true'
+        with:
+          path: Library
+          key: ${{ steps.library.outputs.cache-primary-key }}
       - name: Summary
         if: ${{ !cancelled() }}
         run: |

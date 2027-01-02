@@ -26,6 +26,7 @@ for try in 1 2 3; do
   sleep $((try * 20))
 done
 echo "Unity licence activated"
+unset UNITY_EMAIL UNITY_PASSWORD   # Unity and the project code must not see the login
 
 mkdir -p TestResults
 tools/compile.sh || exit 1

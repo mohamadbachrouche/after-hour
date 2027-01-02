@@ -20,6 +20,7 @@ LOG="${ROOT:?}/Logs/batch/${NAME:?}.log"; mkdir -p "$ROOT/Logs/batch"
 rm -f "${LOG:?}"   # never leave an old log behind when Unity does not start
 U="${AH_UNITY:-$(find_unity)}"
 [ -n "$U" ] || exit 127
+[ -x "$U" ] || { echo "AH_UNITY is not a program: $U" >&2; exit 127; }
 # Windows: Unity needs C:/... paths, Git Bash uses /c/...
 command -v cygpath >/dev/null && { ROOT="$(cygpath -m "$ROOT")"; LOG="$(cygpath -m "$LOG")"; }
 

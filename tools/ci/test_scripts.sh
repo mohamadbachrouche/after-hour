@@ -7,7 +7,7 @@ mkdir -p "$TMP/project/ProjectSettings"; cp ProjectSettings/ProjectVersion.txt "
 cat > "$TMP/unity" <<'FAKE'
 #!/bin/bash
 # FAKE_LOG: text for the log, FAKE_FAILED: number of failed tests (empty = no result file), FAKE_EXIT: exit code
-while [ $# -gt 0 ]; do case "$1" in -logFile) LOG="$2" ;; -testResults) XML="$2" ;; -executeMethod) echo "method=$2" ;; esac; shift; done
+while [ $# -gt 0 ]; do case "$1" in -logFile) LOG="$2" ;; -testResults) XML="$2" ;; -executeMethod) echo "method=$2" ;; -testPlatform) echo "platform=$2" ;; esac; shift; done
 echo "$FAKE_LOG" > "$LOG"
 [ -n "$XML" ] && [ -n "$FAKE_FAILED" ] && echo "<test-run result='x' total='3' passed='$((3 - FAKE_FAILED))' failed='$FAKE_FAILED' skipped='0'/>" > "$XML"
 exit "${FAKE_EXIT:-0}"
@@ -28,7 +28,9 @@ check "compile: Unity error fails"  1 "exit code 1"   env FAKE_LOG="No valid lic
 # a version nobody has installed, so this also works on a computer with Unity
 echo "m_EditorVersion: 0.0.0f0" > "$TMP/project/ProjectSettings/ProjectVersion.txt"
 check "compile: no Unity fails"     1 "did not run"   env AH_UNITY="" tools/compile.sh
+check "wrong AH_UNITY is reported"  1 "not a program" env AH_UNITY="$TMP/nothing" tools/build.sh web
 check "tests: all pass"             0 "failed=0"      env FAKE_FAILED=0 tools/test.sh EditMode
+check "tests: platform is passed on" 0 "platform=PlayMode" env FAKE_FAILED=0 tools/test.sh PlayMode
 check "tests: one fails"            1 "failed=1"      env FAKE_FAILED=1 tools/test.sh PlayMode
 check "tests: old result is not reused" 1 "NO RESULTS" env FAKE_EXIT=1 tools/test.sh EditMode
 check "tests: zero passed fails"    1 "passed=0"      env FAKE_FAILED=3 tools/test.sh EditMode
