@@ -13,7 +13,8 @@ namespace AfterHour.ML
     public sealed class PolicyNet
     {
         const int Magic = 0x31544E41;   // "ANT1"
-        const float NormClip = 5f, ActionClip = 3f;   // ML-Agents: inputs clipped to +-5, outputs to +-3 and divided by 3
+        const float NormClip = 5f;
+        public const float ActionClip = 3f;   // ML-Agents: inputs clipped to +-5, outputs to +-3 and divided by 3
 
         public readonly int Inputs, Continuous, Buttons;
         readonly float[] _mean, _invStd;
@@ -43,12 +44,18 @@ namespace AfterHour.ML
         /// </summary>
         public static PolicyNet Load(AgentRole role, string folder = null)
         {
-            string name = MLContract.BehaviorName(role), file = string.IsNullOrEmpty(folder) ? null : Path.Combine(folder, name + ".bytes");
+            return Load(MLContract.BehaviorName(role), MLContract.ObservationSize(role), folder);
+        }
+
+        /// <summary>Same for a network that is not an ML-Agents role: file name without ending and its number of inputs.</summary>
+        public static PolicyNet Load(string name, int inputs, string folder = null)
+        {
+            string file = string.IsNullOrEmpty(folder) ? null : Path.Combine(folder, name + ".bytes");
             byte[] data = file != null && File.Exists(file) ? File.ReadAllBytes(file) : Resources.Load<TextAsset>("ML/" + name)?.bytes;
             if (data == null) return null;
             var net = new PolicyNet(data);
-            if (net.Inputs == MLContract.ObservationSize(role)) return net;
-            Debug.LogError($"[AfterHour] The {role} network expects {net.Inputs} inputs, the game has {MLContract.ObservationSize(role)}: retrain or re-export it.");
+            if (net.Inputs == inputs) return net;
+            Debug.LogError($"[AfterHour] The network {name} expects {net.Inputs} inputs, the game has {inputs}: retrain or re-export it.");
             return null;
         }
 

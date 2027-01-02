@@ -26,6 +26,53 @@
         14,
         6
     ],
+    "deathRates": [
+        {
+            "fromWave": 1,
+            "toWave": 7,
+            "targetDeathPct": 5,
+            "danger": [],
+            "deathPct": [],
+            "dangerNetwork": [],
+            "deathPctNetwork": []
+        },
+        {
+            "fromWave": 8,
+            "toWave": 15,
+            "targetDeathPct": 15,
+            "danger": [],
+            "deathPct": [],
+            "dangerNetwork": [],
+            "deathPctNetwork": []
+        },
+        {
+            "fromWave": 16,
+            "toWave": 23,
+            "targetDeathPct": 30,
+            "danger": [],
+            "deathPct": [],
+            "dangerNetwork": [],
+            "deathPctNetwork": []
+        },
+        {
+            "fromWave": 24,
+            "toWave": 30,
+            "targetDeathPct": 45,
+            "danger": [],
+            "deathPct": [],
+            "dangerNetwork": [],
+            "deathPctNetwork": []
+        },
+        {
+            "fromWave": 31,
+            "toWave": 40,
+            "targetDeathPct": 45,
+            "danger": [],
+            "deathPct": [],
+            "dangerNetwork": [],
+            "deathPctNetwork": []
+        }
+    ],
     "hpStepBase": 1.628894567489624,
     "hpStepWaves": 10,
     "endlessDmgPerWave": 0.05000000074505806,

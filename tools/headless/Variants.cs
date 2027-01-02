@@ -30,6 +30,8 @@ public sealed class ParamVampire:IVampireBrain{
   return cmd; } }
 public static class Variants {
  public static float[] VP={0,0,0,0,110,160,1,60}; public static float[] PP={.5f,0,0,50,0,45,0,.5f};
+ /// <summary>The team presses while the player is healthy and lets go when the player is hurt: 1 above 70 % health, 0 below 25 %.</summary>
+ public static float Adaptive(Arena a){ var p=a.Get<IPlayerInfo>().Body; return Mathf.Clamp01((p.Hp/p.MaxHp-0.25f)/0.45f); }
  public static void Apply(TrainingArena ta,string mode){ var a=ta.Arena; Func<IPartnerBrain,IPartnerBrain> p=null; Func<VampireBody,IVampireBrain> v=null;
   foreach(var m in mode.Split('+')){ var x=m.Split(':'); var q=x.Length>1&&!x[0].EndsWith("net")?x[1].Split(',').Select(s=>float.Parse(s,CultureInfo.InvariantCulture)).ToArray():null;
    if(x[0]=="nopartner")a.Get<PartnerSpawner>().ForceEnabled=false;
@@ -40,7 +42,7 @@ public static class Variants {
    if(x[0]=="vp"){var w=q??VP;v=b=>new ParamVampire(a,w);}
    if(x[0]=="net")new TacticalBrain(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))};
    // vnet:<file>:<level> - vampire network at a fixed difficulty, or with a file wave -> difficulty (difficulty.json)
-   if(x[0]=="vnet"){ var t=new VampireTeam(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))}; if(x[2].EndsWith(".json")){ var c=new DifficultyCurve(x[2]); t.Level=()=>c.At(ta.Arena.Run.Wave); } else t.G=float.Parse(x[2],CultureInfo.InvariantCulture); Harness.Teams.Add(t); }
+   if(x[0]=="vnet"){ var t=new VampireTeam(ta,0){Net=new RawNet(System.IO.File.ReadAllBytes(x[1]))}; if(x[2]=="adaptive")t.Level=()=>Adaptive(a); else if(x[2].EndsWith(".json")){ var c=new DifficultyCurve(x[2]); t.Level=()=>c.At(ta.Arena.Run.Wave); } else t.G=float.Parse(x[2],CultureInfo.InvariantCulture); Harness.Teams.Add(t); }
    if(x[0]=="vbase"){ var t=new VampireTeam(ta,0){Teach=true}; Harness.Teams.Add(t); }   // the script, only measured
    if(x[0]=="slots")a.Config.Enemies.attackSlots=(int)q[0];
    // vadapt:<health share> - the tactic follows the player: pressing while healthy, wide interception (much easier) when hurt

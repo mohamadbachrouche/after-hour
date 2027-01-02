@@ -272,10 +272,13 @@ namespace AfterHour.Core
     {
         public int fromWave, toWave;            // inclusive
         public float targetDeathPct;
-        public float[] danger = new float[0], deathPct = new float[0];   // measured points, both rising
+        public float[] danger = new float[0], deathPct = new float[0];   // measured points with scripted vampires, both rising
+        public float[] dangerNetwork = new float[0], deathPctNetwork = new float[0];   // and with the network playing the vampires
 
         /// <summary>The danger for the target, straight lines between the measured points, limited to them.</summary>
-        public float Danger()
+        public float Danger(bool network) => network && dangerNetwork.Length > 0 ? Lookup(dangerNetwork, deathPctNetwork) : Lookup(danger, deathPct);
+
+        float Lookup(float[] danger, float[] deathPct)
         {
             int n = Mathf.Min(danger.Length, deathPct.Length);
             if (n == 0) return 0f;
@@ -339,12 +342,16 @@ namespace AfterHour.Core
         /// <summary>What one step of danger does to the vampires (factors, multiplied once per step) and to the boss.</summary>
         public float dangerHpMul = 1.5f, dangerDmgMul = 1.15f, dangerSpeedMul = 1.05f, dangerSpawnMul = 1.1f;
         public float dangerSpeedMax = 1.6f;      // vampires never get faster than this factor through danger
+        /// <summary>The team network lets go of a player below this share of health and presses fully above the other one.</summary>
+        public float letGoBelowHp = 0.25f, pressAboveHp = 0.7f;
+        /// <summary>Set when the team network plays the vampires of this arena.</summary>
+        [NonSerialized] public bool NetworkVampires;
         /// <summary>How dangerous a wave is beyond the plain numbers; 0 = plain numbers, endless waves use the last group.</summary>
         public float Danger(int wave)
         {
             if (deathRates == null || deathRates.Length == 0) return 0f;
-            foreach (var g in deathRates) if (wave <= g.toWave) return g.Danger();
-            return deathRates[deathRates.Length - 1].Danger();
+            foreach (var g in deathRates) if (wave <= g.toWave) return g.Danger(NetworkVampires);
+            return deathRates[deathRates.Length - 1].Danger(NetworkVampires);
         }
         public float DangerHp(int wave) => Mathf.Pow(dangerHpMul, Danger(wave));
         public float DangerDamage(int wave) => Mathf.Pow(dangerDmgMul, Danger(wave));

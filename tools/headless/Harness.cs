@@ -5,9 +5,9 @@ public static class Harness {
   // repo folder from AH_REPO, else the current directory (run from the repo root)
   static readonly string Repo=System.IO.Path.Combine(Environment.GetEnvironmentVariable("AH_REPO")??".","Assets/_Project/");
   public static GameConfigAsset Cfg(){ return new GameConfigAsset{ files=GameConfig.Files.Select(f=>new TextAsset{bytes=System.IO.File.ReadAllBytes(Repo+"Config/"+f)}).ToArray() }; }
-  public static TrainingArena Make(int seed,int seedOffset,string mode){
+  public static TrainingArena Make(int seed,int seedOffset,string mode,string startWaves=null){
     var go=new GameObject("TrainingArena"); var ar=go.AddComponent<Arena>(); ar.AutoTick=false; var tc=go.AddComponent<TrainingConfig>(); var ta=go.AddComponent<TrainingArena>();
-    var args=new List<string>{"-afterhourLogEpisodes","-afterhourMaxVampireAgents","200","-afterhourDeterministic","-afterhourStartWaves",Environment.GetEnvironmentVariable("SW")??"1-30","-afterhourSeed",seedOffset.ToString()};
+    var args=new List<string>{"-afterhourLogEpisodes","-afterhourMaxVampireAgents","200","-afterhourDeterministic","-afterhourStartWaves",startWaves??Environment.GetEnvironmentVariable("SW")??"1-30","-afterhourSeed",seedOffset.ToString()};
     var inf=new List<string>(); if(mode.Contains("neuralpartner"))inf.Add("partner"); if(mode.Contains("neuralvamp"))inf.Add("vampire"); if(inf.Count>0){args.Add("-afterhourInfer");args.Add(string.Join(",",inf));}
     if(mode.Contains("neural")&&Environment.GetEnvironmentVariable("AH_POLICY_DIR") is string pd){args.Add("-afterhourPolicyDir");args.Add(pd);} tc.ApplyCommandLine(args.ToArray()); ta.ConfigAsset=Cfg(); ta.Seed=seed; ta.AutoStart=false; ta.Begin();
     Variants.Apply(ta,mode); return ta; }

@@ -71,6 +71,7 @@ namespace AfterHour.ML
     {
         readonly Arena _a; readonly Func<AgentRole, bool> _wanted;
         readonly PolicyNet _vampire, _partner;
+        readonly NeuralVampireTeam _team;      // plays the vampires when its network is there, otherwise NeuralVampireBrain
         bool _vampiresOn, _partnerOn;
 
         public int Order => 1001;
@@ -79,6 +80,8 @@ namespace AfterHour.ML
         {
             _a = arena; _wanted = wanted;
             _vampire = PolicyNet.Load(AgentRole.Vampire, folder); _partner = PolicyNet.Load(AgentRole.Partner, folder);
+            var team = NeuralVampireTeam.LoadNet(folder);
+            if (team != null) { _team = new NeuralVampireTeam(arena, team); arena.Register(_team); }
             ReadSettings();
             arena.Events.EntitySpawned += OnSpawned;
             arena.Events.PhaseChanged += OnPhase;
@@ -86,7 +89,8 @@ namespace AfterHour.ML
 
         void ReadSettings()
         {
-            _vampiresOn = _vampire != null && _wanted(AgentRole.Vampire);
+            _vampiresOn = (_team != null || _vampire != null) && _wanted(AgentRole.Vampire);
+            _a.Config.Waves.NetworkVampires = _vampiresOn && _team != null;      // they need other danger values for the same death rate
             _partnerOn = _partner != null && _wanted(AgentRole.Partner);
             SyncPartner();
             // builds say who is playing (a silent fallback to the scripts must not go unnoticed); tests fail on unexpected logs
@@ -101,7 +105,9 @@ namespace AfterHour.ML
 
         void OnSpawned(SimEntity e)
         {
-            if (_vampiresOn && e is VampireBody v && v.Brain is ScriptedVampireBrain) v.Brain = new NeuralVampireBrain(_a, _vampire);
+            if (!_vampiresOn || !(e is VampireBody v) || !(v.Brain is ScriptedVampireBrain)) return;
+            if (_team != null) _team.Join(v);
+            else v.Brain = new NeuralVampireBrain(_a, _vampire);
         }
 
         public void SimTick(float dt) => SyncPartner();

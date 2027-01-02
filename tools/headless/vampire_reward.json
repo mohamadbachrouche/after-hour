@@ -3,5 +3,7 @@
   "teamHit": 0.02,
   "engage": 0.004,
   "engageRadius": 130.0,
-  "spread": 0.01
+  "spread": 0.01,
+  "trap": 0.02,
+  "trapRadius": 90.0
 }
